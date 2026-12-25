@@ -1,0 +1,2696 @@
+{
+  "title": "The Ultimate DevOps Book",
+  "repo": "https://github.com/rahul-saharan/the-ultimate-devops-book",
+  "site": "https://rahul-saharan.github.io/the-ultimate-devops-book/",
+  "parts": [
+    {
+      "title": "The Theory: Start From Zero",
+      "chapters": [
+        {
+          "id": "welcome",
+          "title": "Welcome: How to Use This Book",
+          "file": "welcome.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "What this book teaches, who it is for, and how to read it.",
+          "keywords": "introduction start guide"
+        },
+        {
+          "id": "what-is-devops",
+          "title": "What Is DevOps, and What Does a DevOps Engineer Do?",
+          "file": "what-is-devops.md",
+          "level": "beginner",
+          "time": "8 min",
+          "summary": "What DevOps is, what a DevOps engineer does all day, and how good teams measure themselves.",
+          "keywords": "devops culture dora metrics lifecycle platform engineering",
+          "more": [
+            "cloud-jobs",
+            "devops-roadmap",
+            "cicd-from-zero"
+          ]
+        },
+        {
+          "id": "your-computer",
+          "title": "Prepare Your Computer",
+          "file": "your-computer.md",
+          "level": "beginner",
+          "time": "12 min",
+          "summary": "Install the terminal, Git, Node.js, Docker and an editor on Windows, macOS or Linux, step by step.",
+          "keywords": "install setup wsl homebrew apt nvm node docker git vscode terminal windows mac linux",
+          "more": [
+            "linux-basics",
+            "git-teamwork",
+            "app-parts"
+          ]
+        },
+        {
+          "id": "how-web-works",
+          "title": "What Happens When You Open a Website",
+          "file": "how-web-works.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "Follow one click from the browser to the database: DNS, IP, ports, HTTP and APIs.",
+          "keywords": "dns ip port http https api json request response status code client server",
+          "more": [
+            "network-tools",
+            "route53",
+            "dns-deep"
+          ]
+        },
+        {
+          "id": "app-parts",
+          "title": "What Is an App Made Of?",
+          "file": "app-parts.md",
+          "level": "beginner",
+          "time": "8 min",
+          "summary": "Browser, server, database, cache, queue and worker: see each part of an app run on your own computer.",
+          "keywords": "frontend backend database api cache worker queue files session architecture parts app",
+          "more": [
+            "system-ideas",
+            "testing",
+            "one-app-1",
+            "your-computer",
+            "sql-basics"
+          ]
+        },
+        {
+          "id": "what-is-a-server",
+          "title": "Servers, Virtual Machines, Containers and Serverless",
+          "file": "what-is-a-server.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Servers, data centers, virtual machines, containers and serverless, step by step.",
+          "keywords": "cpu memory ram disk hypervisor vm container linux scale up out data center",
+          "more": [
+            "ec2-basics",
+            "containers-basics",
+            "lambda"
+          ]
+        },
+        {
+          "id": "what-is-cloud",
+          "title": "What Is the Cloud?",
+          "file": "what-is-cloud.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Cloud computing explained with everyday examples, and why companies use it.",
+          "keywords": "cloud computing server data center on-premises benefits",
+          "more": [
+            "aws-azure-gcp",
+            "cloud-jobs"
+          ]
+        },
+        {
+          "id": "cloud-history",
+          "title": "How We Got Here: A Short History",
+          "file": "cloud-history.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "From own servers in the cellar to Kubernetes and AI: why each step came, and what it solved.",
+          "keywords": "history mainframe virtual machine cloud containers devops timeline",
+          "more": [
+            "cloud-building-blocks",
+            "platform-engineering"
+          ]
+        },
+        {
+          "id": "cloud-types",
+          "title": "Types of Cloud: IaaS, PaaS, SaaS",
+          "file": "cloud-types.md",
+          "level": "beginner",
+          "time": "4 min",
+          "summary": "The three service types and the public, private and hybrid cloud.",
+          "keywords": "iaas paas saas public private hybrid multi-cloud",
+          "more": [
+            "simple-hosting",
+            "multi-cloud"
+          ]
+        },
+        {
+          "id": "cloud-building-blocks",
+          "title": "The Eight Building Blocks of Every Cloud",
+          "file": "cloud-building-blocks.md",
+          "level": "beginner",
+          "time": "5 min",
+          "summary": "Every cloud service belongs to one of eight groups. Learn the groups, not 200 names.",
+          "keywords": "compute storage network database identity queue object block file storage",
+          "more": [
+            "service-map",
+            "aws-map"
+          ]
+        },
+        {
+          "id": "system-ideas",
+          "title": "Twelve Ideas Behind Every System",
+          "file": "system-ideas.md",
+          "level": "beginner",
+          "time": "8 min",
+          "summary": "Twelve ideas that explain almost every system: bottlenecks, caches, queues, copies and failure.",
+          "keywords": "latency throughput bottleneck scaling cache queue coupling retry consistency theory",
+          "more": [
+            "design-basic",
+            "scaling-story"
+          ]
+        },
+        {
+          "id": "twelve-factor",
+          "title": "Build Apps That Are Easy to Run",
+          "file": "twelve-factor.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Twelve rules that make an app easy to run in any cloud.",
+          "keywords": "twelve factor 12 config env port logs stateless build release run",
+          "more": [
+            "k8s-config",
+            "one-app-1"
+          ]
+        },
+        {
+          "id": "regions-azs",
+          "title": "Regions, Availability Zones and Edge",
+          "file": "regions-azs.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "Where AWS keeps its computers, and how to choose the right place.",
+          "keywords": "region availability zone edge location latency mumbai virginia",
+          "more": [
+            "high-availability",
+            "save-network"
+          ]
+        },
+        {
+          "id": "shared-responsibility",
+          "title": "Who Protects What?",
+          "file": "shared-responsibility.md",
+          "level": "beginner",
+          "time": "4 min",
+          "summary": "What AWS secures for you and what you must secure yourself.",
+          "keywords": "shared responsibility model security",
+          "more": [
+            "security-checklist",
+            "iam-basics"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Daily Tools and Teamwork",
+      "chapters": [
+        {
+          "id": "linux-basics",
+          "title": "Linux: The First Commands",
+          "file": "linux-basics.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "The Linux commands you need on a cloud server, with a safe place to practice.",
+          "keywords": "linux terminal shell ls cd grep pipe files nano ssh",
+          "more": [
+            "appendix-devops",
+            "text-tools",
+            "your-computer"
+          ]
+        },
+        {
+          "id": "text-tools",
+          "title": "Text Tools: grep, sed, awk and Regular Expressions",
+          "file": "text-tools.md",
+          "level": "beginner",
+          "time": "11 min",
+          "summary": "Find and change text fast: grep, sed, awk, sort, uniq, jq and regular expressions.",
+          "keywords": "grep sed awk cut sort uniq regex regular expressions jq logs text",
+          "more": [
+            "shell-scripts",
+            "logs-traces",
+            "interview-scripts"
+          ]
+        },
+        {
+          "id": "yaml-json",
+          "title": "YAML and JSON: The Two Languages of Settings",
+          "file": "yaml-json.md",
+          "level": "beginner",
+          "time": "10 min",
+          "summary": "The two formats of all settings files, their traps, and how to check them.",
+          "keywords": "yaml json yq jq indent anchors schema config settings",
+          "more": [
+            "text-tools",
+            "k8s-basics",
+            "github-actions"
+          ]
+        },
+        {
+          "id": "git-teamwork",
+          "title": "Git and Teamwork: From First Commit to Pull Request",
+          "file": "git-teamwork.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Git from the first commit to pull requests in a team.",
+          "keywords": "git commit branch merge rebase pull request github conflict",
+          "more": [
+            "github-actions",
+            "appendix-devops",
+            "cicd-from-zero",
+            "teamwork",
+            "versions-releases"
+          ]
+        },
+        {
+          "id": "teamwork",
+          "title": "How a Team Works: Tickets, Scrum and Kanban",
+          "file": "teamwork.md",
+          "level": "beginner",
+          "time": "11 min",
+          "summary": "Tickets, Scrum, Kanban, estimates, meetings and good written messages.",
+          "keywords": "scrum kanban sprint ticket jira standup retrospective estimate backlog wip agile story points",
+          "more": [
+            "git-teamwork",
+            "incidents",
+            "cloud-jobs"
+          ]
+        },
+        {
+          "id": "linux-admin",
+          "title": "Linux: Users, Services, Disks and Updates",
+          "file": "linux-admin.md",
+          "level": "intermediate",
+          "time": "9 min",
+          "summary": "Users, permissions, processes, services, disks and logs on a Linux server.",
+          "keywords": "chmod systemd systemctl journalctl process disk df sudo package dnf apt cron",
+          "more": [
+            "systems-manager",
+            "troubleshooting",
+            "debug-linux"
+          ]
+        },
+        {
+          "id": "shell-scripts",
+          "title": "Shell Scripts: Automate Small Jobs",
+          "file": "shell-scripts.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Write Bash scripts that are safe, and automate small jobs.",
+          "keywords": "bash script variables loop if exit code set -euo pipefail cron shellcheck",
+          "more": [
+            "python-boto3",
+            "appendix-devops",
+            "text-tools",
+            "python-start"
+          ]
+        },
+        {
+          "id": "network-tools",
+          "title": "Network Tools: Why Can I Not Connect?",
+          "file": "network-tools.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Find out why a connection does not work, with six commands.",
+          "keywords": "ping curl dig nc ss traceroute timeout refused troubleshoot network dns tls",
+          "more": [
+            "troubleshooting",
+            "security-groups"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Domains, DNS and HTTPS",
+      "chapters": [
+        {
+          "id": "dns-deep",
+          "title": "DNS in Detail: Names, Records and Waiting",
+          "file": "dns-deep.md",
+          "level": "beginner",
+          "time": "9 min",
+          "summary": "How a name becomes an address: records, TTL, name servers, mistakes and how to find them.",
+          "keywords": "dns a aaaa cname mx txt ns ttl dig propagation registrar nameserver",
+          "more": [
+            "route53",
+            "connect-domain",
+            "network-tools"
+          ]
+        },
+        {
+          "id": "connect-domain",
+          "title": "Connect Your Domain: A Guide for Every Famous Platform",
+          "file": "connect-domain.md",
+          "level": "beginner",
+          "time": "13 min",
+          "summary": "Bind your domain to Vercel, Netlify, GitHub Pages, Cloudflare, Render, AWS, Azure, Google Cloud and more.",
+          "keywords": "custom domain vercel netlify github pages cloudflare render railway heroku shopify aws azure cloud run dns records",
+          "more": [
+            "https-tls",
+            "dns-deep",
+            "simple-hosting"
+          ]
+        },
+        {
+          "id": "https-tls",
+          "title": "HTTPS and Certificates in Simple Words",
+          "file": "https-tls.md",
+          "level": "beginner",
+          "time": "9 min",
+          "summary": "What the lock in the browser means, how certificates work, and how to get one for free.",
+          "keywords": "https tls ssl certificate lets encrypt acme caddy openssl mixed content",
+          "more": [
+            "reverse-proxy",
+            "k8s-security"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Azure, Google Cloud and Others",
+      "chapters": [
+        {
+          "id": "aws-azure-gcp",
+          "title": "AWS, Azure and Google Cloud Compared",
+          "file": "aws-azure-gcp.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "The three big clouds side by side: size, strong points, prices, free offers and jobs.",
+          "keywords": "compare comparison market share azure google cloud gcp which cloud to learn",
+          "more": [
+            "azure-basics",
+            "gcp-basics"
+          ]
+        },
+        {
+          "id": "service-map",
+          "title": "Same Service, Three Names",
+          "file": "service-map.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "One table to translate service names between AWS, Azure and Google Cloud.",
+          "keywords": "translate equivalent names s3 blob storage ec2 virtual machines compute engine",
+          "more": [
+            "gcp-basics",
+            "other-clouds"
+          ]
+        },
+        {
+          "id": "azure-basics",
+          "title": "Azure: How It Works and the Basic Services",
+          "file": "azure-basics.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "How Azure is organized, and its twelve most important services.",
+          "keywords": "microsoft azure entra resource group subscription portal blob functions aks",
+          "more": [
+            "project-three-clouds",
+            "azure-work"
+          ]
+        },
+        {
+          "id": "azure-lab",
+          "title": "Azure Hands-On: Your First Hour",
+          "file": "azure-lab.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "Create a virtual machine, a storage account and a container app, with the portal and the az command.",
+          "keywords": "azure cli az vm create storage container app budget portal",
+          "more": [
+            "project-three-clouds",
+            "terraform-start",
+            "azure-work"
+          ]
+        },
+        {
+          "id": "azure-work",
+          "title": "Azure at Work: What Companies Really Use",
+          "file": "azure-work.md",
+          "level": "advanced",
+          "time": "14 min",
+          "summary": "Landing zones, Azure Policy, PIM, hub and spoke, private endpoints, Bicep, KQL and prices.",
+          "keywords": "azure landing zone management group policy pim entra managed identity hub spoke private endpoint bicep kql bastion firewall",
+          "more": [
+            "azure-basics",
+            "terraform-clouds",
+            "organizations"
+          ]
+        },
+        {
+          "id": "gcp-basics",
+          "title": "Google Cloud: How It Works and the Basic Services",
+          "file": "gcp-basics.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "How Google Cloud is organized, and its most important services.",
+          "keywords": "google cloud gcp project compute engine cloud run bigquery gke",
+          "more": [
+            "project-three-clouds"
+          ]
+        },
+        {
+          "id": "gcp-lab",
+          "title": "Google Cloud Hands-On: Your First Hour",
+          "file": "gcp-lab.md",
+          "level": "beginner",
+          "time": "5 min",
+          "summary": "Deploy a container, a bucket and a virtual machine with the console and gcloud.",
+          "keywords": "gcloud cloud run cloud storage compute engine budget",
+          "more": [
+            "project-three-clouds",
+            "k8s-basics"
+          ]
+        },
+        {
+          "id": "other-clouds",
+          "title": "Smaller Clouds and When They Are Better",
+          "file": "other-clouds.md",
+          "level": "beginner",
+          "time": "5 min",
+          "summary": "Oracle, DigitalOcean, Hetzner, Cloudflare, Vercel and more: when a small cloud is better.",
+          "keywords": "oracle digitalocean hetzner cloudflare vercel linode ovh small cloud vps",
+          "more": [
+            "simple-hosting",
+            "cicd-deploy"
+          ]
+        },
+        {
+          "id": "multi-cloud",
+          "title": "Multi-Cloud: One Cloud or More?",
+          "file": "multi-cloud.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "When two clouds make sense, when they do not, and how to stay free to move.",
+          "keywords": "multicloud hybrid lock-in portable exit egress",
+          "more": [
+            "terraform-start",
+            "k8s-basics",
+            "migration"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Start With AWS",
+      "chapters": [
+        {
+          "id": "aws-account",
+          "title": "Open Your AWS Account Safely",
+          "file": "aws-account.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Create an account, protect it, and set a cost alert before anything else.",
+          "keywords": "sign up account root mfa free plan spend limit budget",
+          "more": [
+            "budgets-alerts",
+            "security-checklist"
+          ]
+        },
+        {
+          "id": "console-tour",
+          "title": "A Tour of the AWS Console: What Every Button Does",
+          "file": "console-tour.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Every part of the AWS console, and what each button does.",
+          "keywords": "console tour search region cloudshell menu buttons navigation widgets",
+          "more": [
+            "ec2-launch",
+            "s3-basics"
+          ]
+        },
+        {
+          "id": "console-cli",
+          "title": "The Console, the CLI and SDKs",
+          "file": "console-cli.md",
+          "level": "beginner",
+          "time": "4 min",
+          "summary": "Three ways to use AWS, and how to set up the command line.",
+          "keywords": "console cli sdk cloudshell aws login install configure",
+          "more": [
+            "appendix-cli",
+            "python-boto3"
+          ]
+        },
+        {
+          "id": "aws-map",
+          "title": "The AWS Map: The 25 Services That Matter",
+          "file": "aws-map.md",
+          "level": "beginner",
+          "time": "5 min",
+          "summary": "The AWS services you really need, on one page, with a picture of how they connect.",
+          "keywords": "aws services map overview big picture which services to learn",
+          "more": [
+            "architecture-patterns",
+            "appendix-services"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Users and Permissions (IAM)",
+      "chapters": [
+        {
+          "id": "iam-basics",
+          "title": "IAM in Simple Words",
+          "file": "iam-basics.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "Users, groups, roles and policies: who can do what in your account.",
+          "keywords": "iam user group role policy mfa least privilege identity center"
+        },
+        {
+          "id": "iam-policies",
+          "title": "Reading and Writing IAM Policies",
+          "file": "iam-policies.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Understand every line of a policy, and how AWS decides yes or no.",
+          "keywords": "policy json effect action resource condition deny allow arn",
+          "more": [
+            "troubleshooting",
+            "security-checklist"
+          ]
+        },
+        {
+          "id": "iam-roles",
+          "title": "Roles and Temporary Access",
+          "file": "iam-roles.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "How servers, functions and people get access without saved passwords.",
+          "keywords": "role assume sts trust policy instance profile temporary credentials",
+          "more": [
+            "github-actions",
+            "kms-secrets"
+          ]
+        },
+        {
+          "id": "organizations",
+          "title": "Many Accounts: AWS Organizations",
+          "file": "organizations.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "Why companies use many accounts, and how to manage them together.",
+          "keywords": "organizations scp ou control tower identity center multi-account consolidated billing",
+          "more": [
+            "iam-basics",
+            "cost-routine"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Networking",
+      "chapters": [
+        {
+          "id": "networking-basics",
+          "title": "Networking in Simple Words",
+          "file": "networking-basics.md",
+          "level": "beginner",
+          "time": "5 min",
+          "summary": "IP addresses, ports, DNS and CIDR, explained from zero.",
+          "keywords": "ip address port dns cidr tcp private public ipv4 ipv6",
+          "more": [
+            "network-tools"
+          ]
+        },
+        {
+          "id": "vpc",
+          "title": "VPC: Your Private Network",
+          "file": "vpc.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Subnets, route tables, internet gateway and NAT gateway.",
+          "keywords": "vpc subnet route table internet gateway nat gateway public private",
+          "more": [
+            "network-tools",
+            "project-terraform-web"
+          ]
+        },
+        {
+          "id": "security-groups",
+          "title": "Security Groups and Network ACLs",
+          "file": "security-groups.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "The two firewalls of AWS, and which one to use.",
+          "keywords": "security group nacl firewall inbound outbound port stateful",
+          "more": [
+            "network-tools",
+            "troubleshooting"
+          ]
+        },
+        {
+          "id": "vpc-connect",
+          "title": "Connecting Networks: Endpoints, Peering, VPN",
+          "file": "vpc-connect.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "Private ways to reach AWS services, other VPCs and your office.",
+          "keywords": "vpc endpoint gateway interface privatelink peering transit gateway vpn direct connect",
+          "more": [
+            "save-network",
+            "multi-cloud"
+          ]
+        },
+        {
+          "id": "route53",
+          "title": "Route 53: Domain Names",
+          "file": "route53.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "Buy a domain, point it to your app, and route users.",
+          "keywords": "route 53 dns domain hosted zone record alias routing policy",
+          "more": [
+            "ses-email",
+            "cloudfront",
+            "dns-deep"
+          ]
+        },
+        {
+          "id": "load-balancers",
+          "title": "Load Balancers",
+          "file": "load-balancers.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Share traffic between many servers and skip the broken ones.",
+          "keywords": "elb alb nlb target group health check listener https acm",
+          "more": [
+            "auto-scaling",
+            "deploy-strategies",
+            "reverse-proxy"
+          ]
+        },
+        {
+          "id": "cloudfront",
+          "title": "CloudFront: Fast Everywhere",
+          "file": "cloudfront.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Keep copies of your files near users, and pay less for data transfer.",
+          "keywords": "cloudfront cdn cache edge distribution origin invalidation",
+          "more": [
+            "project-static-site",
+            "threat-protection"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Servers with EC2",
+      "chapters": [
+        {
+          "id": "ec2-basics",
+          "title": "EC2: Virtual Servers",
+          "file": "ec2-basics.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "What an EC2 instance is, and how to read names like t4g.micro.",
+          "keywords": "ec2 instance type family size ami graviton vcpu",
+          "more": [
+            "simple-hosting",
+            "compute-choose"
+          ]
+        },
+        {
+          "id": "ec2-launch",
+          "title": "Launch Your First Web Server",
+          "file": "ec2-launch.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Start a server, open it in a browser, connect to it, and delete it.",
+          "keywords": "launch instance user data session manager ssh nginx key pair",
+          "more": [
+            "linux-basics",
+            "systems-manager",
+            "troubleshooting"
+          ]
+        },
+        {
+          "id": "ebs-ami",
+          "title": "Disks and Images: EBS and AMI",
+          "file": "ebs-ami.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "Hard disks for servers, backups of disks, and server templates.",
+          "keywords": "ebs gp3 snapshot ami volume instance store iops adaptive",
+          "more": [
+            "efs-backup",
+            "project-image-pipeline"
+          ]
+        },
+        {
+          "id": "auto-scaling",
+          "title": "Auto Scaling",
+          "file": "auto-scaling.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Add servers when busy and remove them when quiet.",
+          "keywords": "auto scaling group launch template target tracking desired capacity",
+          "more": [
+            "project-three-tier",
+            "k8s-config"
+          ]
+        },
+        {
+          "id": "systems-manager",
+          "title": "Systems Manager: Control Many Servers Without SSH",
+          "file": "systems-manager.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Connect to servers without SSH, run commands on many of them, and install updates.",
+          "keywords": "ssm session manager parameter store patch run command fleet",
+          "more": [
+            "ansible",
+            "linux-admin"
+          ]
+        },
+        {
+          "id": "simple-hosting",
+          "title": "Simple Hosting: Lightsail, Beanstalk, Amplify and ECS Express",
+          "file": "simple-hosting.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "Lightsail, Elastic Beanstalk, Amplify and ECS Express Mode: put an app online with little work.",
+          "keywords": "lightsail beanstalk amplify express mode paas hosting deploy simple",
+          "more": [
+            "compute-choose",
+            "other-clouds",
+            "connect-domain"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Storage",
+      "chapters": [
+        {
+          "id": "s3-basics",
+          "title": "S3: Store Any File",
+          "file": "s3-basics.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Buckets, objects, and how to upload, download and sync files.",
+          "keywords": "s3 bucket object key upload sync versioning presigned url",
+          "more": [
+            "project-image-pipeline"
+          ]
+        },
+        {
+          "id": "s3-security",
+          "title": "Keep S3 Private",
+          "file": "s3-security.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "Stop data leaks with Block Public Access, policies and encryption.",
+          "keywords": "s3 security block public access bucket policy encryption origin access control",
+          "more": [
+            "iam-policies",
+            "security-checklist"
+          ]
+        },
+        {
+          "id": "s3-classes",
+          "title": "S3 Storage Classes and Lifecycle",
+          "file": "s3-classes.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Move old files to cheaper storage automatically.",
+          "keywords": "storage class standard ia glacier deep archive intelligent tiering lifecycle",
+          "more": [
+            "save-storage-db",
+            "analytics"
+          ]
+        },
+        {
+          "id": "efs-backup",
+          "title": "Shared Files and Backups",
+          "file": "efs-backup.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "EFS, FSx and AWS Backup, and how to plan backups.",
+          "keywords": "efs fsx aws backup nfs restore rpo rto",
+          "more": [
+            "high-availability"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Databases",
+      "chapters": [
+        {
+          "id": "sql-basics",
+          "title": "SQL: Talk to a Database",
+          "file": "sql-basics.md",
+          "level": "beginner",
+          "time": "10 min",
+          "summary": "Tables, SELECT, JOIN, GROUP BY, transactions and safe changes, with a real PostgreSQL.",
+          "keywords": "sql select join group by insert update delete transaction postgres psql table index",
+          "more": [
+            "db-choose",
+            "rds",
+            "db-operate"
+          ]
+        },
+        {
+          "id": "db-choose",
+          "title": "Which Database Should I Use?",
+          "file": "db-choose.md",
+          "level": "beginner",
+          "time": "4 min",
+          "summary": "A simple way to choose between SQL, NoSQL and cache.",
+          "keywords": "database sql nosql relational choose rds dynamodb",
+          "more": [
+            "dynamodb",
+            "sql-basics"
+          ]
+        },
+        {
+          "id": "rds",
+          "title": "RDS: Managed SQL Databases",
+          "file": "rds.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Run PostgreSQL or MySQL without managing the server.",
+          "keywords": "rds postgresql mysql multi-az read replica backup snapshot",
+          "more": [
+            "elasticache",
+            "project-three-tier",
+            "db-operate",
+            "sql-basics"
+          ]
+        },
+        {
+          "id": "aurora",
+          "title": "Aurora: SQL That Scales",
+          "file": "aurora.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "What Aurora adds, Aurora Serverless, and when to pay for it.",
+          "keywords": "aurora serverless acu dsql cluster reader",
+          "more": [
+            "save-storage-db"
+          ]
+        },
+        {
+          "id": "dynamodb",
+          "title": "DynamoDB: Fast NoSQL",
+          "file": "dynamodb.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Tables, keys, indexes, and designing for your questions.",
+          "keywords": "dynamodb partition key sort key gsi query scan on-demand",
+          "more": [
+            "project-serverless-api"
+          ]
+        },
+        {
+          "id": "elasticache",
+          "title": "ElastiCache: A Fast Memory Layer",
+          "file": "elasticache.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "Use a cache to make apps faster and databases cheaper.",
+          "keywords": "elasticache redis valkey memcached cache ttl",
+          "more": [
+            "scaling-story",
+            "queues-kafka"
+          ]
+        },
+        {
+          "id": "db-operate",
+          "title": "Run a Database: Speed, Locks and Backups",
+          "file": "db-operate.md",
+          "level": "advanced",
+          "time": "13 min",
+          "summary": "Indexes, slow queries, connections, locks, changes without downtime, and tested backups.",
+          "keywords": "postgres index explain locks pgbouncer connections vacuum pg_dump restore migration replica slow query",
+          "more": [
+            "sql-basics",
+            "rds",
+            "high-availability"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Python for DevOps",
+      "chapters": [
+        {
+          "id": "python-start",
+          "title": "Python From Zero, for DevOps",
+          "file": "python-start.md",
+          "level": "beginner",
+          "time": "10 min",
+          "summary": "Variables, lists, loops, functions and errors, with small examples from daily DevOps work.",
+          "keywords": "python variables lists dict loop function venv pip uv beginner",
+          "more": [
+            "python-files-apis",
+            "shell-scripts",
+            "python-boto3"
+          ]
+        },
+        {
+          "id": "python-files-apis",
+          "title": "Python at Work: Files, APIs and Errors",
+          "file": "python-files-apis.md",
+          "level": "intermediate",
+          "time": "10 min",
+          "summary": "Read files, JSON and YAML, talk to APIs, handle errors, timeouts and retries.",
+          "keywords": "python files json yaml api requests http retry timeout subprocess logging exceptions",
+          "more": [
+            "python-start",
+            "python-tool",
+            "yaml-json"
+          ]
+        },
+        {
+          "id": "python-tool",
+          "title": "Build a Real Tool in Python",
+          "file": "python-tool.md",
+          "level": "intermediate",
+          "time": "11 min",
+          "summary": "A command line tool with options, tests, linting, a package and a container.",
+          "keywords": "python argparse pytest ruff uv pyproject package cli tests container",
+          "more": [
+            "python-files-apis",
+            "testing",
+            "cicd-from-zero"
+          ]
+        },
+        {
+          "id": "python-boto3",
+          "title": "Python with AWS: Small Tools That Save Hours",
+          "file": "python-boto3.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Small Python programs that control AWS.",
+          "keywords": "python boto3 sdk automation paginator script",
+          "more": [
+            "lambda",
+            "project-cost-guard",
+            "python-tool",
+            "python-files-apis"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Serverless and Messaging",
+      "chapters": [
+        {
+          "id": "lambda",
+          "title": "Lambda: Run Code Without Servers",
+          "file": "lambda.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Write a function, run it on events, and pay per use.",
+          "keywords": "lambda function trigger event cold start memory timeout",
+          "more": [
+            "project-serverless-api",
+            "python-boto3"
+          ]
+        },
+        {
+          "id": "api-gateway",
+          "title": "API Gateway: A Door for Your Code",
+          "file": "api-gateway.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "Turn a Lambda function into a web address.",
+          "keywords": "api gateway http api rest websocket route throttling function url",
+          "more": [
+            "project-serverless-api"
+          ]
+        },
+        {
+          "id": "sqs",
+          "title": "SQS: Queues",
+          "file": "sqs.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Let work wait in line so nothing is lost.",
+          "keywords": "sqs queue message visibility timeout dead letter fifo",
+          "more": [
+            "project-image-pipeline",
+            "queues-kafka"
+          ]
+        },
+        {
+          "id": "sns-eventbridge",
+          "title": "SNS and EventBridge",
+          "file": "sns-eventbridge.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "Tell many systems that something happened.",
+          "keywords": "sns topic subscription eventbridge rule schedule event bus fan-out",
+          "more": [
+            "architecture-patterns",
+            "queues-kafka"
+          ]
+        },
+        {
+          "id": "queues-kafka",
+          "title": "Queues Without AWS: RabbitMQ and Kafka",
+          "file": "queues-kafka.md",
+          "level": "intermediate",
+          "time": "11 min",
+          "summary": "Workers, dead letters, partitions, consumer groups and lag, with RabbitMQ and Kafka on your computer.",
+          "keywords": "rabbitmq kafka queue topic partition consumer group lag offset dead letter broker event streaming msk",
+          "more": [
+            "sqs",
+            "sns-eventbridge",
+            "design-medium"
+          ]
+        },
+        {
+          "id": "step-functions",
+          "title": "Step Functions: Many Steps, One Flow",
+          "file": "step-functions.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "Run steps in order with retries and error handling.",
+          "keywords": "step functions state machine workflow retry catch",
+          "more": [
+            "architecture-patterns"
+          ]
+        },
+        {
+          "id": "ses-email",
+          "title": "SES: Send Emails That Arrive",
+          "file": "ses-email.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Send emails from your app that arrive in the inbox and not in spam.",
+          "keywords": "ses email spf dkim dmarc sandbox bounce",
+          "more": [
+            "route53",
+            "cognito"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Containers",
+      "chapters": [
+        {
+          "id": "containers-basics",
+          "title": "Containers and ECR",
+          "file": "containers-basics.md",
+          "level": "beginner",
+          "time": "5 min",
+          "summary": "What containers solve, how to build one, and where to store it.",
+          "keywords": "docker container image ecr registry dockerfile",
+          "more": [
+            "ecs-fargate",
+            "k8s-basics",
+            "one-app-2",
+            "container-inside"
+          ]
+        },
+        {
+          "id": "docker-deep",
+          "title": "Docker in Practice: Good Images and Docker Compose",
+          "file": "docker-deep.md",
+          "level": "intermediate",
+          "time": "9 min",
+          "summary": "Good Dockerfiles, small and safe images, volumes, networks and Docker Compose.",
+          "keywords": "docker dockerfile multi-stage layers cache compose volumes healthcheck",
+          "more": [
+            "devsecops",
+            "project-container-pipeline",
+            "one-app-2",
+            "container-inside",
+            "versions-releases"
+          ]
+        },
+        {
+          "id": "container-inside",
+          "title": "Inside a Container: Build One by Hand",
+          "file": "container-inside.md",
+          "level": "advanced",
+          "time": "11 min",
+          "summary": "Namespaces, cgroups and layers: build a container by hand, and understand exit code 137.",
+          "keywords": "namespace cgroup overlayfs chroot unshare oom 137 throttling pid 1 signals runc containerd",
+          "more": [
+            "docker-deep",
+            "k8s-inside",
+            "debug-linux"
+          ]
+        },
+        {
+          "id": "reverse-proxy",
+          "title": "Reverse Proxy: One Door for All Your Apps",
+          "file": "reverse-proxy.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "One server, many apps: Nginx, Caddy and Traefik as the front door, with HTTPS.",
+          "keywords": "nginx caddy traefik reverse proxy load balancing https virtual host",
+          "more": [
+            "https-tls",
+            "load-balancers",
+            "home-cloud-apps"
+          ]
+        },
+        {
+          "id": "ecs-fargate",
+          "title": "ECS and Fargate",
+          "file": "ecs-fargate.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Run containers on AWS without managing servers.",
+          "keywords": "ecs fargate task service cluster task definition express mode",
+          "more": [
+            "project-container-pipeline",
+            "deploy-strategies"
+          ]
+        },
+        {
+          "id": "compute-choose",
+          "title": "EC2, Lambda or Containers?",
+          "file": "compute-choose.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "A simple decision guide with real price examples.",
+          "keywords": "compare compute choose ec2 lambda fargate cost",
+          "more": [
+            "save-compute",
+            "architecture-patterns"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Kubernetes",
+      "chapters": [
+        {
+          "id": "k8s-basics",
+          "title": "Kubernetes From Zero, on Your Own Laptop",
+          "file": "k8s-basics.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Kubernetes from zero on your own computer: pods, deployments and services.",
+          "keywords": "kubernetes k8s kind kubectl pod deployment service cluster",
+          "more": [
+            "project-kubernetes-local",
+            "eks",
+            "k8s-inside",
+            "yaml-json",
+            "repair-lab-k8s"
+          ]
+        },
+        {
+          "id": "k8s-inside",
+          "title": "Inside Kubernetes: What Happens After \"apply\"",
+          "file": "k8s-inside.md",
+          "level": "intermediate",
+          "time": "9 min",
+          "summary": "What happens inside when you type kubectl apply: API server, etcd, scheduler, controllers and kubelet.",
+          "keywords": "control plane etcd scheduler controller kubelet cni kube-proxy operator crd architecture",
+          "more": [
+            "k8s-debug",
+            "k8s-clusters"
+          ]
+        },
+        {
+          "id": "k8s-clusters",
+          "title": "Create a Cluster Everywhere: Laptop, Own Server, AWS, Azure, Google",
+          "file": "k8s-clusters.md",
+          "level": "intermediate",
+          "time": "11 min",
+          "summary": "Create a cluster on your laptop, on your own server, and in AWS, Azure, Google Cloud and DigitalOcean.",
+          "keywords": "kind k3s kubeadm eks aks gke doks create cluster install",
+          "more": [
+            "eks",
+            "home-cloud-apps",
+            "k8s-production"
+          ]
+        },
+        {
+          "id": "k8s-config",
+          "title": "Kubernetes: Settings, Health and Scaling",
+          "file": "k8s-config.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Settings, passwords, health checks, limits and automatic scaling in Kubernetes.",
+          "keywords": "configmap secret probe liveness readiness requests limits hpa namespace",
+          "more": [
+            "k8s-debug",
+            "project-kubernetes-local",
+            "one-app-3",
+            "secrets-vault"
+          ]
+        },
+        {
+          "id": "k8s-network-storage",
+          "title": "Kubernetes: Network and Storage",
+          "file": "k8s-network-storage.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "How traffic enters a cluster, and where data is kept.",
+          "keywords": "ingress gateway api clusterip nodeport loadbalancer persistentvolume pvc statefulset network policy",
+          "more": [
+            "eks",
+            "project-kubernetes-local"
+          ]
+        },
+        {
+          "id": "k8s-debug",
+          "title": "Kubernetes: When Pods Do Not Start",
+          "file": "k8s-debug.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Pods that do not start: read the status, find the reason, repair it.",
+          "keywords": "crashloopbackoff imagepullbackoff pending oomkilled kubectl describe logs debug",
+          "more": [
+            "troubleshooting",
+            "appendix-devops",
+            "k8s-inside",
+            "repair-lab-k8s"
+          ]
+        },
+        {
+          "id": "k8s-security",
+          "title": "Kubernetes Security: Close the Doors",
+          "file": "k8s-security.md",
+          "level": "advanced",
+          "time": "10 min",
+          "summary": "Rights, safe Pods, network walls, policies and secrets, each tried with a real attack.",
+          "keywords": "rbac serviceaccount pod security networkpolicy kyverno external secrets admission",
+          "more": [
+            "devsecops",
+            "k8s-production",
+            "ai-devops",
+            "secrets-vault"
+          ]
+        },
+        {
+          "id": "helm-gitops",
+          "title": "Helm and GitOps: Kubernetes for Teams",
+          "file": "helm-gitops.md",
+          "level": "advanced",
+          "time": "7 min",
+          "summary": "Package your app with Helm, and let Argo CD deploy it from Git.",
+          "keywords": "helm chart values argocd gitops flux kustomize",
+          "more": [
+            "deploy-strategies",
+            "project-kubernetes-local",
+            "one-app-3"
+          ]
+        },
+        {
+          "id": "eks",
+          "title": "EKS: Kubernetes on AWS",
+          "file": "eks.md",
+          "level": "advanced",
+          "time": "6 min",
+          "summary": "What Kubernetes is, what EKS manages, and when you need it.",
+          "keywords": "eks kubernetes pod node karpenter auto mode",
+          "more": [
+            "k8s-basics",
+            "k8s-clusters"
+          ]
+        },
+        {
+          "id": "k8s-production",
+          "title": "Kubernetes in Production: The Second Day",
+          "file": "k8s-production.md",
+          "level": "advanced",
+          "time": "10 min",
+          "summary": "Updates, node repairs, autoscaling, quotas, certificates and backups for a cluster with real users.",
+          "keywords": "karpenter pdb drain upgrade cert-manager velero quota priority production checklist",
+          "more": [
+            "k8s-monitoring",
+            "helm-gitops"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CI/CD: From Code to Users",
+      "chapters": [
+        {
+          "id": "cicd-from-zero",
+          "title": "Build Your Own CI/CD From Zero",
+          "file": "cicd-from-zero.md",
+          "level": "beginner",
+          "time": "11 min",
+          "summary": "Build your own small pipeline by hand, and understand what every CI/CD tool does.",
+          "keywords": "ci cd pipeline from scratch git hook deploy rollback bash beginner",
+          "more": [
+            "cicd-platforms",
+            "cicd-deploy",
+            "testing",
+            "versions-releases"
+          ]
+        },
+        {
+          "id": "testing",
+          "title": "Automatic Tests: Know That It Works",
+          "file": "testing.md",
+          "level": "intermediate",
+          "time": "11 min",
+          "summary": "Unit, integration, end-to-end, load and smoke tests, each with a small example that runs.",
+          "keywords": "test unit integration e2e playwright k6 load smoke pytest jest coverage",
+          "more": [
+            "cicd-from-zero",
+            "one-app-1",
+            "python-tool"
+          ]
+        },
+        {
+          "id": "cicd",
+          "title": "CI/CD: Deploy Without Fear",
+          "file": "cicd.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Push code and let AWS or GitHub Actions deploy it.",
+          "keywords": "cicd codebuild codepipeline github actions oidc deploy blue green",
+          "more": [
+            "deploy-strategies",
+            "devsecops",
+            "cicd-from-zero"
+          ]
+        },
+        {
+          "id": "github-actions",
+          "title": "GitHub Actions: A Pipeline From Zero",
+          "file": "github-actions.md",
+          "level": "intermediate",
+          "time": "9 min",
+          "summary": "Build, test, scan and deploy with GitHub Actions: jobs, caches, environments and approvals.",
+          "keywords": "github actions workflow yaml runner cache matrix environment secret",
+          "more": [
+            "project-container-pipeline",
+            "devsecops",
+            "cicd-platforms",
+            "versions-releases",
+            "yaml-json"
+          ]
+        },
+        {
+          "id": "cicd-platforms",
+          "title": "The Same Pipeline on Every Platform",
+          "file": "cicd-platforms.md",
+          "level": "intermediate",
+          "time": "13 min",
+          "summary": "The same pipeline on GitHub, GitLab, Bitbucket, Azure DevOps, CircleCI, AWS, Google Cloud and Jenkins.",
+          "keywords": "github actions gitlab ci bitbucket azure devops circleci codebuild codepipeline cloud build jenkins setup",
+          "more": [
+            "cicd-deploy",
+            "jenkins-gitlab"
+          ]
+        },
+        {
+          "id": "cicd-deploy",
+          "title": "Deploy to Every Cloud From CI",
+          "file": "cicd-deploy.md",
+          "level": "intermediate",
+          "time": "12 min",
+          "summary": "Deploy from a pipeline to a server, AWS, Azure, Google Cloud, Cloudflare and Kubernetes, without stored passwords.",
+          "keywords": "deploy oidc ssh ecs lambda azure container apps cloud run cloudflare kubernetes workload identity",
+          "more": [
+            "deploy-strategies",
+            "iam-roles",
+            "one-app-4"
+          ]
+        },
+        {
+          "id": "versions-releases",
+          "title": "Versions, Releases and Package Stores",
+          "file": "versions-releases.md",
+          "level": "intermediate",
+          "time": "12 min",
+          "summary": "Version numbers, changelogs, tags, release pipelines, registries and monorepos.",
+          "keywords": "semver version tag changelog release registry artifact npm pypi ecr ghcr nexus harbor monorepo conventional commits",
+          "more": [
+            "github-actions",
+            "deploy-strategies",
+            "docker-deep"
+          ]
+        },
+        {
+          "id": "cicd-own-server",
+          "title": "Run Your Own CI/CD Server",
+          "file": "cicd-own-server.md",
+          "level": "intermediate",
+          "time": "10 min",
+          "summary": "Your own Git server and your own runners: Forgejo, Jenkins, GitHub and GitLab runners.",
+          "keywords": "self-hosted runner forgejo gitea jenkins docker gitlab runner own ci server",
+          "more": [
+            "home-cloud-apps",
+            "jenkins-gitlab"
+          ]
+        },
+        {
+          "id": "jenkins-gitlab",
+          "title": "Jenkins and GitLab CI: Read Any Pipeline",
+          "file": "jenkins-gitlab.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Read and write pipelines in Jenkins and GitLab CI, because many companies use them.",
+          "keywords": "jenkins jenkinsfile gitlab ci pipeline runner stages",
+          "more": [
+            "devsecops",
+            "cicd-own-server"
+          ]
+        },
+        {
+          "id": "deploy-strategies",
+          "title": "Deploy Strategies: New Versions Without Fear",
+          "file": "deploy-strategies.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Rolling, blue/green, canary and feature flags, and how to go back in one minute.",
+          "keywords": "blue green canary rolling deployment rollback feature flag",
+          "more": [
+            "slo-sre",
+            "project-container-pipeline",
+            "cicd-deploy"
+          ]
+        },
+        {
+          "id": "devsecops",
+          "title": "Security in the Pipeline (DevSecOps)",
+          "file": "devsecops.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Security in the pipeline: scan code, images and setup before they reach production.",
+          "keywords": "devsecops trivy scan secrets sbom gitleaks supply chain checkov",
+          "more": [
+            "threat-protection",
+            "kms-secrets",
+            "k8s-security",
+            "secrets-vault",
+            "compliance"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Terraform and Setup as Code",
+      "chapters": [
+        {
+          "id": "cloudformation",
+          "title": "CloudFormation: Your Setup as Code",
+          "file": "cloudformation.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Create, change and delete everything from one file.",
+          "keywords": "cloudformation template stack yaml infrastructure as code change set drift",
+          "more": [
+            "terraform-start",
+            "project-cost-guard"
+          ]
+        },
+        {
+          "id": "cdk-terraform",
+          "title": "CDK and Terraform: Other Ways to Write It",
+          "file": "cdk-terraform.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Two other popular ways to write infrastructure as code.",
+          "keywords": "cdk terraform iac state plan apply synth",
+          "more": [
+            "terraform-team"
+          ]
+        },
+        {
+          "id": "terraform-start",
+          "title": "Terraform: From the First File to a Web Server",
+          "file": "terraform-start.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Terraform from the first file to a working web server, step by step.",
+          "keywords": "terraform hcl plan apply resource variable output provider opentofu",
+          "more": [
+            "project-terraform-web",
+            "appendix-devops",
+            "terraform-language"
+          ]
+        },
+        {
+          "id": "terraform-language",
+          "title": "The Terraform Language: Lists, Loops and Checks",
+          "file": "terraform-language.md",
+          "level": "intermediate",
+          "time": "13 min",
+          "summary": "Types, loops, functions, checks and secrets in Terraform, all on your own computer.",
+          "keywords": "hcl for_each count dynamic locals functions validation lifecycle sensitive ephemeral",
+          "more": [
+            "terraform-clouds",
+            "terraform-production"
+          ]
+        },
+        {
+          "id": "terraform-clouds",
+          "title": "Terraform on Every Cloud: AWS, Azure, Google, Cloudflare, GitHub, Kubernetes",
+          "file": "terraform-clouds.md",
+          "level": "intermediate",
+          "time": "14 min",
+          "summary": "Set up Terraform for AWS, Azure, Google Cloud, Cloudflare, GitHub and Kubernetes: login, state and a first app.",
+          "keywords": "azurerm google cloudflare github kubernetes helm provider backend state setup",
+          "more": [
+            "cicd-deploy",
+            "connect-domain"
+          ]
+        },
+        {
+          "id": "terraform-team",
+          "title": "Terraform in a Team: State, Modules and Environments",
+          "file": "terraform-team.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Modules, remote state, environments and safe changes in a team.",
+          "keywords": "terraform module state backend workspace import moved drift",
+          "more": [
+            "github-actions",
+            "project-terraform-web",
+            "terraform-production"
+          ]
+        },
+        {
+          "id": "terraform-production",
+          "title": "Terraform for Years: Tests, Drift and Accidents",
+          "file": "terraform-production.md",
+          "level": "advanced",
+          "time": "13 min",
+          "summary": "Big projects: small states, tests without a cloud, drift, safe rebuilds and accidents.",
+          "keywords": "terraform test mock drift state recovery moved opentofu refactor upgrade",
+          "more": [
+            "one-app-6",
+            "terraform-team"
+          ]
+        },
+        {
+          "id": "ansible",
+          "title": "Ansible: Set Up Many Servers the Same Way",
+          "file": "ansible.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Set up many servers the same way with Ansible.",
+          "keywords": "ansible playbook inventory role idempotent configuration management",
+          "more": [
+            "systems-manager",
+            "terraform-start"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Monitoring and Reliability",
+      "chapters": [
+        {
+          "id": "cloudwatch",
+          "title": "CloudWatch: See What Is Happening",
+          "file": "cloudwatch.md",
+          "level": "intermediate",
+          "time": "9 min",
+          "summary": "Metrics, logs, alarms and dashboards.",
+          "keywords": "cloudwatch metrics logs alarm dashboard logs insights x-ray",
+          "more": [
+            "incidents",
+            "monitoring-tools"
+          ]
+        },
+        {
+          "id": "observability",
+          "title": "Observability: See Inside Your System",
+          "file": "observability.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Metrics, logs and traces: what to measure, and what to wake up for.",
+          "keywords": "observability metrics logs traces opentelemetry golden signals red use",
+          "more": [
+            "slo-sre",
+            "logs-traces"
+          ]
+        },
+        {
+          "id": "prometheus-grafana",
+          "title": "Prometheus and Grafana",
+          "file": "prometheus-grafana.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Collect metrics with Prometheus, draw them with Grafana, and write alerts.",
+          "keywords": "prometheus grafana promql alertmanager exporter dashboard",
+          "more": [
+            "project-monitoring",
+            "k8s-monitoring"
+          ]
+        },
+        {
+          "id": "logs-traces",
+          "title": "Logs and Traces: Follow One Request",
+          "file": "logs-traces.md",
+          "level": "intermediate",
+          "time": "11 min",
+          "summary": "Follow one request through your app with OpenTelemetry, Loki and Tempo.",
+          "keywords": "opentelemetry otel loki tempo tracing span logs correlation grafana",
+          "more": [
+            "k8s-monitoring",
+            "monitoring-tools",
+            "text-tools"
+          ]
+        },
+        {
+          "id": "k8s-monitoring",
+          "title": "Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone",
+          "file": "k8s-monitoring.md",
+          "level": "intermediate",
+          "time": "10 min",
+          "summary": "Watch a whole cluster: Prometheus, Grafana, alerts to your phone, and the numbers that matter.",
+          "keywords": "kube-prometheus-stack servicemonitor alertmanager grafana kubernetes metrics server",
+          "more": [
+            "prometheus-grafana",
+            "one-app-5"
+          ]
+        },
+        {
+          "id": "monitoring-tools",
+          "title": "Monitoring Tools: Which One, and How to Start",
+          "file": "monitoring-tools.md",
+          "level": "intermediate",
+          "time": "9 min",
+          "summary": "CloudWatch, Azure Monitor, Google Cloud, Datadog, New Relic, Grafana Cloud, Sentry and Uptime Kuma: which one, and how to start.",
+          "keywords": "datadog new relic grafana cloud sentry uptime kuma azure monitor compare tools",
+          "more": [
+            "slo-sre",
+            "incidents"
+          ]
+        },
+        {
+          "id": "slo-sre",
+          "title": "SLOs and SRE: How Reliable Is Reliable Enough?",
+          "file": "slo-sre.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "How reliable must it be? SLOs, error budgets and the work of an SRE.",
+          "keywords": "sre slo sli sla error budget reliability toil",
+          "more": [
+            "high-availability",
+            "one-app-4"
+          ]
+        },
+        {
+          "id": "incidents",
+          "title": "Incidents: When Production Is Down",
+          "file": "incidents.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "What to do when production is down: roles, steps, messages and the review after.",
+          "keywords": "incident on-call postmortem runbook outage severity",
+          "more": [
+            "interview-scenarios",
+            "debug-linux"
+          ]
+        },
+        {
+          "id": "debug-linux",
+          "title": "When a Server Is Slow: Look Inside Linux",
+          "file": "debug-linux.md",
+          "level": "advanced",
+          "time": "12 min",
+          "summary": "Find the reason for a slow server: CPU, memory, disk, network and system calls.",
+          "keywords": "top vmstat iostat ss strace lsof perf load average oom dmesg use method slow server",
+          "more": [
+            "linux-admin",
+            "troubleshooting",
+            "container-inside"
+          ]
+        },
+        {
+          "id": "troubleshooting",
+          "title": "Troubleshooting: A Method, and 15 Common Problems",
+          "file": "troubleshooting.md",
+          "level": "intermediate",
+          "time": "9 min",
+          "summary": "A method for any problem, and the 15 most common AWS problems with their fix.",
+          "keywords": "troubleshoot debug timeout 502 503 504 access denied cannot connect",
+          "more": [
+            "k8s-debug",
+            "interview-scenarios",
+            "debug-linux",
+            "repair-lab"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Security",
+      "chapters": [
+        {
+          "id": "cloudtrail-config",
+          "title": "CloudTrail and Config: Who Did What?",
+          "file": "cloudtrail-config.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Find who did something, and watch for unsafe settings.",
+          "keywords": "cloudtrail config audit history event rule",
+          "more": [
+            "threat-protection",
+            "incidents",
+            "compliance"
+          ]
+        },
+        {
+          "id": "kms-secrets",
+          "title": "KMS and Secrets Manager: Keys and Passwords",
+          "file": "kms-secrets.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Lock your data with KMS and keep passwords out of code.",
+          "keywords": "kms encryption key secrets manager parameter store tls",
+          "more": [
+            "devsecops",
+            "iam-roles",
+            "secrets-vault"
+          ]
+        },
+        {
+          "id": "secrets-vault",
+          "title": "Secrets Everywhere: SOPS, Vault and Kubernetes",
+          "file": "secrets-vault.md",
+          "level": "advanced",
+          "time": "11 min",
+          "summary": "Passwords in Git, in pipelines and in Kubernetes: SOPS, Vault, OpenBao and External Secrets.",
+          "keywords": "secrets vault openbao sops age external secrets kubernetes rotation dynamic passwords encryption",
+          "more": [
+            "kms-secrets",
+            "k8s-security",
+            "devsecops"
+          ]
+        },
+        {
+          "id": "threat-protection",
+          "title": "WAF, Shield, GuardDuty, Inspector and Macie",
+          "file": "threat-protection.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Which security service does what, and which to turn on first.",
+          "keywords": "waf shield guardduty inspector macie security hub ddos",
+          "more": [
+            "security-checklist",
+            "incidents"
+          ]
+        },
+        {
+          "id": "login-sso",
+          "title": "Login for Your Apps: OAuth, OIDC, JWT and SSO",
+          "file": "login-sso.md",
+          "level": "intermediate",
+          "time": "14 min",
+          "summary": "How login really works: OAuth 2, OpenID Connect, tokens, cookies and single sign-on, with Keycloak.",
+          "keywords": "oauth oidc jwt sso saml keycloak token cookie session login pkce identity provider passkey",
+          "more": [
+            "cognito",
+            "iam-basics",
+            "https-tls"
+          ]
+        },
+        {
+          "id": "cognito",
+          "title": "Cognito: Login for Your App",
+          "file": "cognito.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "Add sign-up and sign-in to your app without building it yourself.",
+          "keywords": "cognito user pool login jwt token identity pool social sign-in",
+          "more": [
+            "project-serverless-api",
+            "login-sso"
+          ]
+        },
+        {
+          "id": "compliance",
+          "title": "Rules and Risks: GDPR, SOC 2 and Threat Modelling",
+          "file": "compliance.md",
+          "level": "intermediate",
+          "time": "12 min",
+          "summary": "GDPR, SOC 2, ISO 27001 and the Cyber Resilience Act in simple words, and how to find risks early.",
+          "keywords": "gdpr soc2 iso 27001 cra dpdp hipaa pci audit threat modelling stride compliance evidence",
+          "more": [
+            "security-checklist",
+            "cloudtrail-config",
+            "devsecops"
+          ]
+        },
+        {
+          "id": "security-checklist",
+          "title": "Security Checklist: 20 Things To Do Today",
+          "file": "security-checklist.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "20 checks to do today, this week and every month.",
+          "keywords": "security checklist best practices access keys mfa",
+          "more": [
+            "devsecops",
+            "cloudtrail-config",
+            "compliance"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Billing and Cost: Keep Your Bill Small",
+      "chapters": [
+        {
+          "id": "billing-basics",
+          "title": "How AWS Charges You",
+          "file": "billing-basics.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "The four things you pay for, with real prices and a first bill.",
+          "keywords": "billing pricing pay as you go hourly request storage data transfer price",
+          "more": [
+            "cost-routine",
+            "budgets-alerts"
+          ]
+        },
+        {
+          "id": "free-tier",
+          "title": "The Free Tier, Explained",
+          "file": "free-tier.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Free plan, credits, always-free services, and the traps.",
+          "keywords": "free tier free plan credits always free spend limit upgrade expire",
+          "more": [
+            "surprise-bills",
+            "aws-account"
+          ]
+        },
+        {
+          "id": "read-bill",
+          "title": "Read Your Bill Line by Line",
+          "file": "read-bill.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Find what cost money, where, and why. Invoices, tax and payments.",
+          "keywords": "bill invoice billing console charges by service payment method tax credits usage type",
+          "more": [
+            "cost-explorer"
+          ]
+        },
+        {
+          "id": "budgets-alerts",
+          "title": "Budgets, Alerts and Spend Limits",
+          "file": "budgets-alerts.md",
+          "level": "beginner",
+          "time": "9 min",
+          "summary": "Get a warning early, and stop spending automatically.",
+          "keywords": "aws budgets alert budget action anomaly detection spend limit email",
+          "more": [
+            "bill-emergency",
+            "project-cost-guard"
+          ]
+        },
+        {
+          "id": "cost-explorer",
+          "title": "Cost Explorer: Find Where Money Goes",
+          "file": "cost-explorer.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Filters, groups and forecasts, with seven questions to ask.",
+          "keywords": "cost explorer filter group by usage type forecast data exports cur",
+          "more": [
+            "save-compute"
+          ]
+        },
+        {
+          "id": "tags-allocation",
+          "title": "Tags: Who Spent This?",
+          "file": "tags-allocation.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Label resources so each team and project sees its own cost.",
+          "keywords": "tags cost allocation tags cost categories showback tag policy",
+          "more": [
+            "cost-routine",
+            "terraform-start"
+          ]
+        },
+        {
+          "id": "ways-to-pay",
+          "title": "On-Demand, Savings Plans, Reserved and Spot",
+          "file": "ways-to-pay.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Four ways to pay for the same server, and how to choose safely.",
+          "keywords": "savings plans reserved instances spot on-demand commitment discount"
+        },
+        {
+          "id": "save-compute",
+          "title": "Save on Servers and Compute",
+          "file": "save-compute.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Turn off, right-size, use Graviton, then commit.",
+          "keywords": "rightsizing graviton schedule stop instances compute optimizer lambda memory",
+          "more": [
+            "compute-choose",
+            "project-cost-guard"
+          ]
+        },
+        {
+          "id": "save-storage-db",
+          "title": "Save on Storage and Databases",
+          "file": "save-storage-db.md",
+          "level": "intermediate",
+          "time": "9 min",
+          "summary": "Clean disks and snapshots, move old files, and right-size databases.",
+          "keywords": "gp3 snapshot lifecycle rds stop database savings plans dynamodb storage",
+          "more": [
+            "s3-classes",
+            "ebs-ami"
+          ]
+        },
+        {
+          "id": "save-network",
+          "title": "Save on Network and Data Transfer",
+          "file": "save-network.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "NAT gateways, cross-zone traffic, IPv4 addresses and CloudFront.",
+          "keywords": "data transfer nat gateway cross-az ipv4 vpc endpoint cloudfront egress",
+          "more": [
+            "vpc-connect",
+            "cloudfront"
+          ]
+        },
+        {
+          "id": "surprise-bills",
+          "title": "25 Surprise Charges and How to Avoid Them",
+          "file": "surprise-bills.md",
+          "level": "beginner",
+          "time": "8 min",
+          "summary": "The small things that make big bills, with a fix for each.",
+          "keywords": "hidden costs surprise bill unexpected charge idle unused",
+          "more": [
+            "budgets-alerts"
+          ]
+        },
+        {
+          "id": "bill-emergency",
+          "title": "What To Do When a Bill Is Too High",
+          "file": "bill-emergency.md",
+          "level": "beginner",
+          "time": "8 min",
+          "summary": "Calm steps for the first hour, the first day and the first week.",
+          "keywords": "high bill refund hacked emergency support case stop delete close account",
+          "more": [
+            "security-checklist",
+            "cost-routine"
+          ]
+        },
+        {
+          "id": "cost-estimate",
+          "title": "Estimate a Cost Before You Build",
+          "file": "cost-estimate.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Work out a monthly cost by hand, with four complete examples.",
+          "keywords": "estimate pricing calculator monthly cost example unit cost",
+          "more": [
+            "appendix-prices",
+            "scaling-story"
+          ]
+        },
+        {
+          "id": "cost-routine",
+          "title": "Your Monthly Cost Routine",
+          "file": "cost-routine.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "A 5-minute weekly check, a monthly check, and a cost culture for teams.",
+          "keywords": "finops checklist monthly review cost optimization hub routine",
+          "more": [
+            "project-cost-guard",
+            "organizations"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Good Architecture",
+      "chapters": [
+        {
+          "id": "well-architected",
+          "title": "The Six Pillars of a Good Design",
+          "file": "well-architected.md",
+          "level": "intermediate",
+          "time": "5 min",
+          "summary": "The AWS Well-Architected ideas in plain words.",
+          "keywords": "well-architected framework pillars reliability security cost performance sustainability",
+          "more": [
+            "architecture-patterns",
+            "system-design"
+          ]
+        },
+        {
+          "id": "design-basic",
+          "title": "Seven Basic Designs: From One Server to Three Layers",
+          "file": "design-basic.md",
+          "level": "beginner",
+          "time": "9 min",
+          "summary": "Seven small designs, from one server to three layers, each with a picture, a price and its weak point.",
+          "keywords": "architecture basic single server three tier static reverse proxy worker monolith",
+          "more": [
+            "system-ideas",
+            "design-medium"
+          ]
+        },
+        {
+          "id": "design-medium",
+          "title": "Eight Designs for a Growing Product",
+          "file": "design-medium.md",
+          "level": "intermediate",
+          "time": "11 min",
+          "summary": "Eight designs for a growing product: cache, CDN, read copies, queues, events, gateway, search and many customers.",
+          "keywords": "architecture cache aside cdn read replica queue dlq pub sub api gateway microservices multi-tenant search",
+          "more": [
+            "architecture-patterns",
+            "sqs",
+            "queues-kafka"
+          ]
+        },
+        {
+          "id": "design-advanced",
+          "title": "Ten Designs for Big Systems",
+          "file": "design-advanced.md",
+          "level": "advanced",
+          "time": "13 min",
+          "summary": "Ten designs for big systems: saga, outbox, CQRS, sharding, cells, many Regions, zero trust, streams and RAG.",
+          "keywords": "architecture saga outbox cqrs event sourcing sharding cell multi-region zero trust hub spoke streaming rag",
+          "more": [
+            "system-design",
+            "high-availability"
+          ]
+        },
+        {
+          "id": "architecture-patterns",
+          "title": "Seven Common Designs You Can Copy",
+          "file": "architecture-patterns.md",
+          "level": "advanced",
+          "time": "6 min",
+          "summary": "Seven designs you will see everywhere, and when to use each.",
+          "keywords": "patterns three tier microservices event driven static site serverless queue worker",
+          "more": [
+            "system-design",
+            "design-medium"
+          ]
+        },
+        {
+          "id": "high-availability",
+          "title": "High Availability and Disaster Recovery",
+          "file": "high-availability.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Plan for failure, and choose a recovery plan you can afford.",
+          "keywords": "high availability disaster recovery rto rpo multi-az pilot light warm standby",
+          "more": [
+            "slo-sre",
+            "incidents",
+            "design-advanced"
+          ]
+        },
+        {
+          "id": "scaling-story",
+          "title": "From 1 User to 1 Million",
+          "file": "scaling-story.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "One app grows step by step, with the monthly cost at each step.",
+          "keywords": "scaling growth architecture steps users cost",
+          "more": [
+            "system-design",
+            "design-basic"
+          ]
+        },
+        {
+          "id": "quotas-limits",
+          "title": "Quotas and Limits: Know Them Before Your Users Do",
+          "file": "quotas-limits.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Every service has limits. Know them before your users find them.",
+          "keywords": "service quotas limits throttling increase concurrency retry backoff",
+          "more": [
+            "troubleshooting",
+            "auto-scaling"
+          ]
+        },
+        {
+          "id": "migration",
+          "title": "Moving to the Cloud: Migration",
+          "file": "migration.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Move an old system to the cloud: seven ways, and a plan.",
+          "keywords": "migration 7 rs rehost replatform dms lift and shift transform cutover",
+          "more": [
+            "vpc-connect",
+            "high-availability",
+            "db-operate"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Your Own Cloud at Home",
+      "chapters": [
+        {
+          "id": "home-cloud",
+          "title": "Build Your Own Cloud at Home",
+          "file": "home-cloud.md",
+          "level": "beginner",
+          "time": "15 min",
+          "summary": "Turn an old laptop or a mini PC into your own server: hardware, Linux, security, power and a safe way to the internet.",
+          "keywords": "homelab home server old laptop mini pc raspberry pi ubuntu proxmox cloudflare tunnel tailscale self-host",
+          "more": [
+            "connect-domain",
+            "linux-admin"
+          ]
+        },
+        {
+          "id": "home-cloud-apps",
+          "title": "Put Apps Online From Home, for Free",
+          "file": "home-cloud-apps.md",
+          "level": "intermediate",
+          "time": "13 min",
+          "summary": "Put apps online from home for free: Coolify, k3s, domains, HTTPS, backups and monitoring.",
+          "keywords": "coolify dokploy k3s docker compose self-host backup restic uptime kuma free deployment",
+          "more": [
+            "cicd-own-server",
+            "k8s-clusters",
+            "reverse-proxy"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Projects and Repair Labs",
+      "chapters": [
+        {
+          "id": "project-static-site",
+          "title": "Project 1: A Website for Almost Zero Dollars",
+          "file": "project-static-site.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Put a fast, secure website online for a few cents a month.",
+          "keywords": "project static website s3 cloudfront https origin access control",
+          "more": [
+            "github-actions",
+            "cloudfront"
+          ]
+        },
+        {
+          "id": "project-serverless-api",
+          "title": "Project 2: An API Without Servers",
+          "file": "project-serverless-api.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Build an API with Lambda, API Gateway and DynamoDB.",
+          "keywords": "project serverless api lambda dynamodb api gateway python crud",
+          "more": [
+            "cognito",
+            "cloudwatch"
+          ]
+        },
+        {
+          "id": "project-three-tier",
+          "title": "Project 3: A Web App in Three Layers",
+          "file": "project-three-tier.md",
+          "level": "advanced",
+          "time": "11 min",
+          "summary": "Load balancer, auto scaling servers and a private database.",
+          "keywords": "project three tier alb auto scaling rds vpc cloudformation",
+          "more": [
+            "project-terraform-web",
+            "high-availability"
+          ]
+        },
+        {
+          "id": "project-cost-guard",
+          "title": "Project 4: A Robot That Watches Your Bill",
+          "file": "project-cost-guard.md",
+          "level": "intermediate",
+          "time": "10 min",
+          "summary": "A budget, daily cost email, and servers that stop at night.",
+          "keywords": "project cost budget lambda stop ec2 schedule email automation",
+          "more": [
+            "python-boto3",
+            "cost-routine"
+          ]
+        },
+        {
+          "id": "project-image-pipeline",
+          "title": "Project 5: A Photo Machine That Works by Itself",
+          "file": "project-image-pipeline.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Users upload photos, and small versions appear automatically.",
+          "keywords": "image thumbnail s3 sqs lambda event project",
+          "more": [
+            "sqs",
+            "cv-portfolio"
+          ]
+        },
+        {
+          "id": "project-container-pipeline",
+          "title": "Project 6: From git push to a Running Container",
+          "file": "project-container-pipeline.md",
+          "level": "advanced",
+          "time": "11 min",
+          "summary": "Every push to GitHub becomes a tested container that runs on ECS.",
+          "keywords": "docker ecr ecs fargate github actions pipeline project",
+          "more": [
+            "deploy-strategies",
+            "cv-portfolio",
+            "one-app-1"
+          ]
+        },
+        {
+          "id": "project-terraform-web",
+          "title": "Project 7: A Web Setup With Terraform",
+          "file": "project-terraform-web.md",
+          "level": "advanced",
+          "time": "10 min",
+          "summary": "A complete web setup with Terraform: network, load balancer and servers that scale.",
+          "keywords": "terraform vpc alb auto scaling project",
+          "more": [
+            "terraform-team",
+            "cv-portfolio"
+          ]
+        },
+        {
+          "id": "project-kubernetes-local",
+          "title": "Project 8: Kubernetes on Your Laptop",
+          "file": "project-kubernetes-local.md",
+          "level": "intermediate",
+          "time": "10 min",
+          "summary": "A full Kubernetes system on your laptop, for zero dollars.",
+          "keywords": "kind kubernetes helm gateway project local free",
+          "more": [
+            "helm-gitops",
+            "eks",
+            "one-app-1",
+            "repair-lab-k8s"
+          ]
+        },
+        {
+          "id": "project-monitoring",
+          "title": "Project 9: Build a Monitoring System",
+          "file": "project-monitoring.md",
+          "level": "intermediate",
+          "time": "10 min",
+          "summary": "Build a monitoring system with Prometheus, Grafana and alerts, on your laptop.",
+          "keywords": "prometheus grafana docker compose alerts project",
+          "more": [
+            "slo-sre",
+            "incidents",
+            "monitoring-tools"
+          ]
+        },
+        {
+          "id": "project-three-clouds",
+          "title": "Project 10: One App on Three Clouds",
+          "file": "project-three-clouds.md",
+          "level": "intermediate",
+          "time": "6 min",
+          "summary": "Put the same small app online in AWS, Azure and Google Cloud, and compare.",
+          "keywords": "azure google cloud aws compare project containers serverless",
+          "more": [
+            "service-map",
+            "multi-cloud"
+          ]
+        },
+        {
+          "id": "repair-lab",
+          "title": "Repair Lab 1: Eight Broken Systems",
+          "file": "repair-lab.md",
+          "level": "intermediate",
+          "time": "15 min",
+          "summary": "Eight broken Linux and Docker systems. Find the reason, repair them, and let a script check you.",
+          "keywords": "repair lab debug broken nginx docker dns permissions disk practice sadservers",
+          "more": [
+            "troubleshooting",
+            "debug-linux",
+            "repair-lab-k8s"
+          ]
+        },
+        {
+          "id": "repair-lab-k8s",
+          "title": "Repair Lab 2: Eight Broken Clusters",
+          "file": "repair-lab-k8s.md",
+          "level": "advanced",
+          "time": "15 min",
+          "summary": "Eight broken Kubernetes apps on your computer: images, probes, memory, DNS, network rules and rights.",
+          "keywords": "repair lab kubernetes crashloopbackoff imagepullbackoff pending oomkilled probes networkpolicy rbac kind practice cka",
+          "more": [
+            "k8s-debug",
+            "repair-lab",
+            "project-kubernetes-local"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "One App, From Code to Production",
+      "chapters": [
+        {
+          "id": "one-app-1",
+          "title": "One App 1: The App and Its Tests",
+          "file": "one-app-1.md",
+          "level": "intermediate",
+          "time": "14 min",
+          "summary": "A small bookshop with a real database, tests, and everything it needs for production.",
+          "keywords": "project node postgres tests dockerfile migration health metrics",
+          "more": [
+            "testing",
+            "twelve-factor"
+          ]
+        },
+        {
+          "id": "one-app-2",
+          "title": "One App 2: The Pipeline",
+          "file": "one-app-2.md",
+          "level": "intermediate",
+          "time": "9 min",
+          "summary": "GitHub Actions tests, builds, scans and saves each version by itself.",
+          "keywords": "project github actions pipeline ghcr trivy branch protection",
+          "more": [
+            "cicd-from-zero",
+            "docker-deep"
+          ]
+        },
+        {
+          "id": "one-app-3",
+          "title": "One App 3: Online With GitOps",
+          "file": "one-app-3.md",
+          "level": "intermediate",
+          "time": "15 min",
+          "summary": "Argo CD brings the shop online in test and production, only from Git.",
+          "keywords": "project gitops argo cd kustomize applicationset kind environments promote",
+          "more": [
+            "helm-gitops",
+            "k8s-config"
+          ]
+        },
+        {
+          "id": "one-app-4",
+          "title": "One App 4: A Bad Day",
+          "file": "one-app-4.md",
+          "level": "intermediate",
+          "time": "12 min",
+          "summary": "Break the shop on purpose: alarm, git revert, and a repair that lasts.",
+          "keywords": "project alert prometheus incident rollback revert postmortem settings",
+          "more": [
+            "k8s-monitoring",
+            "incidents"
+          ]
+        },
+        {
+          "id": "one-app-5",
+          "title": "One App 5: Change the Database While People Buy",
+          "file": "one-app-5.md",
+          "level": "advanced",
+          "time": "10 min",
+          "summary": "Rename a database column while people buy, without losing one order.",
+          "keywords": "project expand contract migration zero downtime postgres schema change",
+          "more": [
+            "deploy-strategies",
+            "design-medium"
+          ]
+        },
+        {
+          "id": "one-app-6",
+          "title": "One App 6: Into the Real Cloud",
+          "file": "one-app-6.md",
+          "level": "advanced",
+          "time": "12 min",
+          "summary": "The same shop on EKS and RDS with Terraform, for one dollar an afternoon.",
+          "keywords": "project eks rds terraform auto mode load balancer aws production",
+          "more": [
+            "terraform-production",
+            "eks",
+            "cv-portfolio"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Data, AI and Platforms",
+      "chapters": [
+        {
+          "id": "analytics",
+          "title": "Data Analytics: Athena, Glue, Kinesis and Redshift",
+          "file": "analytics.md",
+          "level": "intermediate",
+          "time": "7 min",
+          "summary": "Athena, Glue, Kinesis, Redshift and QuickSight in one simple map.",
+          "keywords": "athena glue redshift kinesis firehose data lake quicksight parquet",
+          "more": [
+            "s3-classes",
+            "sql-basics"
+          ]
+        },
+        {
+          "id": "ai-bedrock",
+          "title": "Bedrock: Add AI to Your App",
+          "file": "ai-bedrock.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "Use AI models in your app, and control what they cost.",
+          "keywords": "bedrock ai model token sagemaker agentcore rag guardrails prompt",
+          "more": [
+            "lambda",
+            "cost-estimate",
+            "ai-devops"
+          ]
+        },
+        {
+          "id": "ai-devops",
+          "title": "AI in DevOps",
+          "file": "ai-devops.md",
+          "level": "intermediate",
+          "time": "29 min",
+          "summary": "Run AI models, and let AI help you in DevOps without giving it the keys.",
+          "keywords": "ai llm agents mcp gpu inference ollama vllm mlops claude devops",
+          "more": [
+            "ai-bedrock",
+            "k8s-security",
+            "platform-engineering"
+          ]
+        },
+        {
+          "id": "platform-engineering",
+          "title": "Platform Engineering",
+          "file": "platform-engineering.md",
+          "level": "advanced",
+          "time": "18 min",
+          "summary": "Build a road for other developers: templates, a portal, and rules that help.",
+          "keywords": "platform engineering internal developer platform backstage golden path portal self-service",
+          "more": [
+            "helm-gitops",
+            "terraform-team",
+            "cloud-jobs"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Your Cloud Career",
+      "chapters": [
+        {
+          "id": "cloud-jobs",
+          "title": "Cloud Jobs: Who Does What?",
+          "file": "cloud-jobs.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Cloud engineer, DevOps, SRE, platform, architect: what they do and what they need.",
+          "keywords": "jobs roles career salary skills cloud engineer devops sre platform architect",
+          "more": [
+            "cv-portfolio",
+            "platform-engineering",
+            "teamwork"
+          ]
+        },
+        {
+          "id": "devops-roadmap",
+          "title": "The Roadmap: 24 Weeks to Your First Interviews",
+          "file": "devops-roadmap.md",
+          "level": "beginner",
+          "time": "8 min",
+          "summary": "A plan of 24 weeks from zero to your first interviews.",
+          "keywords": "roadmap plan learn study schedule path",
+          "more": [
+            "one-app-1",
+            "certifications",
+            "your-computer"
+          ]
+        },
+        {
+          "id": "certifications",
+          "title": "AWS Certificates: Which One Is for You?",
+          "file": "certifications.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Which exam to take first, what it costs, and a study plan.",
+          "keywords": "certification cloud practitioner solutions architect exam study plan",
+          "more": [
+            "interview"
+          ]
+        },
+        {
+          "id": "cv-portfolio",
+          "title": "Your Portfolio and Your CV",
+          "file": "cv-portfolio.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Show your projects so that a company wants to talk to you.",
+          "keywords": "cv resume portfolio github readme linkedin",
+          "more": [
+            "project-container-pipeline",
+            "one-app-1"
+          ]
+        },
+        {
+          "id": "interview",
+          "title": "40 Interview Questions With Simple Answers",
+          "file": "interview.md",
+          "level": "intermediate",
+          "time": "8 min",
+          "summary": "40 common questions with short, clear answers.",
+          "keywords": "interview questions answers job",
+          "more": [
+            "interview-scenarios"
+          ]
+        },
+        {
+          "id": "interview-devops",
+          "title": "52 DevOps Interview Questions",
+          "file": "interview-devops.md",
+          "level": "intermediate",
+          "time": "10 min",
+          "summary": "Questions with answers about Linux, Git, Docker, Kubernetes, Terraform, CI/CD, monitoring, databases, login and secrets.",
+          "keywords": "interview questions devops docker kubernetes terraform linux",
+          "more": [
+            "system-design",
+            "k8s-inside",
+            "interview-scripts",
+            "repair-lab"
+          ]
+        },
+        {
+          "id": "interview-scripts",
+          "title": "Twelve Small Scripts for the Interview",
+          "file": "interview-scripts.md",
+          "level": "intermediate",
+          "time": "11 min",
+          "summary": "Twelve typical coding tasks with tests and solutions: logs, versions, retries, limits and more.",
+          "keywords": "interview coding python bash log parsing rate limit retry topological sort brackets tasks",
+          "more": [
+            "interview-devops",
+            "python-start",
+            "text-tools"
+          ]
+        },
+        {
+          "id": "interview-scenarios",
+          "title": "Interview: Twelve Situations",
+          "file": "interview-scenarios.md",
+          "level": "advanced",
+          "time": "7 min",
+          "summary": "\"The site is down. What do you do?\" Twelve situations with good answers.",
+          "keywords": "interview scenario situation troubleshooting star method",
+          "more": [
+            "troubleshooting",
+            "incidents",
+            "repair-lab"
+          ]
+        },
+        {
+          "id": "system-design",
+          "title": "System Design: Draw a System in 45 Minutes",
+          "file": "system-design.md",
+          "level": "advanced",
+          "time": "8 min",
+          "summary": "Design a system on a whiteboard, step by step, with three full examples.",
+          "keywords": "system design interview url shortener chat video estimate",
+          "more": [
+            "architecture-patterns",
+            "scaling-story",
+            "design-advanced"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Appendices",
+      "chapters": [
+        {
+          "id": "appendix-services",
+          "title": "Appendix A: Every Important Service in One Line",
+          "file": "appendix-services.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "A quick list of the services you will hear about.",
+          "keywords": "list of services short description",
+          "appendix": "A",
+          "more": [
+            "service-map",
+            "aws-map"
+          ]
+        },
+        {
+          "id": "appendix-cli",
+          "title": "Appendix B: Commands You Will Use Often",
+          "file": "appendix-cli.md",
+          "level": "beginner",
+          "time": "4 min",
+          "summary": "The commands you will use most, ready to copy.",
+          "keywords": "cli commands cheat sheet",
+          "appendix": "B"
+        },
+        {
+          "id": "appendix-prices",
+          "title": "Appendix C: Price List for Quick Estimates",
+          "file": "appendix-prices.md",
+          "level": "beginner",
+          "time": "6 min",
+          "summary": "Important prices in one place, with monthly numbers.",
+          "keywords": "prices cheat sheet monthly cost",
+          "appendix": "C",
+          "more": [
+            "cost-estimate"
+          ]
+        },
+        {
+          "id": "appendix-glossary",
+          "title": "Appendix D: Glossary in Simple Words",
+          "file": "appendix-glossary.md",
+          "level": "beginner",
+          "time": "16 min",
+          "summary": "Every hard word in this book, explained in one line.",
+          "keywords": "glossary meaning words definitions",
+          "appendix": "D"
+        },
+        {
+          "id": "appendix-retired",
+          "title": "Appendix E: Retired Services and Old Advice",
+          "file": "appendix-retired.md",
+          "level": "beginner",
+          "time": "4 min",
+          "summary": "Services that old tutorials use but new accounts cannot.",
+          "keywords": "deprecated retired closed renamed app runner cloud9",
+          "appendix": "E"
+        },
+        {
+          "id": "appendix-devops",
+          "title": "Appendix F: DevOps Commands on One Page",
+          "file": "appendix-devops.md",
+          "level": "beginner",
+          "time": "7 min",
+          "summary": "Linux, Git, Docker, kubectl, Terraform, az and gcloud commands on one page.",
+          "keywords": "cheat sheet commands linux git docker kubectl helm terraform az gcloud",
+          "appendix": "F"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>On-Demand, Savings Plans, Reserved and Spot - The Ultimate DevOps Book</title>
+  <meta name="description" content="Four ways to pay for the same server, and how to choose safely." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="On-Demand, Savings Plans, Reserved and Spot" />
+  <meta property="og:description" content="Four ways to pay for the same server, and how to choose safely." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ways-to-pay/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ways-to-pay/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "On-Demand, Savings Plans, Reserved and Spot", "description": "Four ways to pay for the same server, and how to choose safely.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ways-to-pay/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>On-Demand, Savings Plans, Reserved and Spot</h1><p>The same server can have four prices. The server does not change. Only <strong>your promise</strong> changes.</p><p>Think of a hotel. You can pay for one night at the normal price. You can rent a room for a year and pay less per night. Or you can take a last-minute empty room very cheaply, and leave when a full-price guest arrives.</p><h2 id="the-four-ways">The four ways</h2><div class="table-scroll"><table><thead><tr><th>Way</th><th>Your promise</th><th>Discount</th><th>Hotel</th></tr></thead><tbody><tr><td><strong>On-demand</strong></td><td>Nothing</td><td>0%</td><td>One night</td></tr><tr><td><strong>Savings Plan</strong></td><td>"I will spend $X per hour for 1 or 3 years"</td><td>Up to 66% or 72%</td><td>A yearly rent</td></tr><tr><td><strong>Reserved Instance</strong></td><td>"I will use this type for 1 or 3 years"</td><td>Up to 72%</td><td>A reserved room</td></tr><tr><td><strong>Spot</strong></td><td>"You can take it back at any time"</td><td>Up to 90%</td><td>An empty room tonight</td></tr></tbody></table></div><h2 id="a-real-example">A real example</h2><p>One <code>m7g.large</code> server in Virginia, running all month:</p><div class="table-scroll"><table><thead><tr><th>How you pay</th><th>Per hour</th><th>Per month</th><th>Saving</th></tr></thead><tbody><tr><td>On-demand</td><td>$0.0816</td><td><strong>$59.57</strong></td><td>0%</td></tr><tr><td>1 year, flexible plan, nothing upfront</td><td>$0.0599</td><td><strong>$43.73</strong></td><td>27%</td></tr><tr><td>1 year, one server family, nothing upfront</td><td>$0.0540</td><td><strong>$39.42</strong></td><td>34%</td></tr><tr><td>1 year, one server family, all paid upfront ($441)</td><td>$0.0503</td><td><strong>$36.75</strong></td><td>38%</td></tr><tr><td>3 years, one server family, part paid upfront ($450)</td><td>$0.0342</td><td><strong>$24.98</strong></td><td>58%</td></tr></tbody></table></div><p>A longer promise, less flexibility and paying earlier all give a lower price.</p><h2 id="savings-plans-the-best-choice-for-most-people">Savings Plans: the best choice for most people</h2><p>You promise to spend an <strong>amount per hour</strong>, not to use a certain server.</p><p>There are three kinds you should know:</p><div class="table-scroll"><table><thead><tr><th>Plan</th><th>Works for</th><th>Discount</th><th>Flexibility</th></tr></thead><tbody><tr><td><strong>Compute</strong></td><td>EC2, Fargate and Lambda, any Region, any size</td><td>Up to 66%</td><td>Highest. <strong>Start with this one.</strong></td></tr><tr><td><strong>EC2 Instance</strong></td><td>One server family in one Region, such as <code>m7g</code> in Virginia</td><td>Up to 72%</td><td>Size can change, family cannot</td></tr><tr><td><strong>Database</strong></td><td>RDS, Aurora, DynamoDB, ElastiCache and more</td><td>Up to 35%</td><td>1 year, nothing upfront</td></tr></tbody></table></div><p>(There is also one for SageMaker AI.)</p><h3 id="how-the-hourly-promise-works">How the hourly promise works</h3><p>You promise <strong>$0.50 per hour</strong>. Each hour:</p><ul><li>You use services worth $0.50 at plan prices: all covered, at the lower price.</li><li>You use more: the extra part is charged on-demand.</li><li>You use less: <strong>you still pay $0.50</strong>.</li></ul><figure class="figure"><ul><li>Use above the promise: normal on-demand price</li><li>Your promise, $0.50: lower price, always paid</li></ul></figure><div class="callout plain"><p class="callout-title"><span>Promise the floor, not the average</span></p><p>Look at your <strong>quietest</strong> hours, for example Sunday at 4 in the morning. Promise about 70% to 80% of that amount. You can always buy a second plan later. You cannot make a plan smaller.</p></div><h3 id="before-you-buy-five-checks">Before you buy: five checks</h3><ol><li><strong>Clean first.</strong> Turn off waste and choose the right size <strong>before</strong> you promise. If not, you promise to pay for waste.</li><li><strong>History:</strong> is your use steady for at least two or three months?</li><li><strong>Future:</strong> will this app still exist in one year?</li><li><strong>Start small:</strong> one year, nothing upfront.</li><li><strong>Look at the advice</strong> in <strong>Savings Plans</strong>, then <strong>Recommendations</strong>. The <strong>Purchase Analyzer</strong> lets you test an amount.</li></ol><div class="callout bad"><p class="callout-title"><span>You cannot cancel</span></p><p>A Savings Plan runs until its last day. There is one small exception: if the promise is $100 per hour or less, you can <strong>return</strong> it within <strong>7 days</strong> of buying it, and only in the <strong>same calendar month</strong>. Do not buy on the last day of the month.</p></div><h2 id="reserved-instances">Reserved Instances</h2><p>RIs are the older way. You reserve a certain type. For EC2, Savings Plans are easier in most cases.</p><p>RIs are still useful for:</p><ul><li>Some services that Database Savings Plans do not cover, such as <strong>Redshift</strong></li><li>Databases, when the RI discount for your exact type is higher than the Database Savings Plan</li><li><strong>Standard EC2 RIs</strong> can be sold to other customers on the RI Marketplace, if you follow its rules</li></ul><div class="callout "><p class="callout-title"><span>A discount is not a server</span></p><p>A Savings Plan or a Reserved Instance does not start any server. It is only a lower price for servers that you run yourself.</p></div><h2 id="spot-very-cheap-can-disappear">Spot: very cheap, can disappear</h2><p>AWS sells its <strong>unused</strong> computers at up to 90% off. When AWS needs them back, you get a <strong>2-minute warning</strong>, and the server goes away.</p><div class="table-scroll"><table><thead><tr><th>Good for Spot</th><th>Bad for Spot</th></tr></thead><tbody><tr><td>Video conversion, reports</td><td>Your only web server</td></tr><tr><td>Test and build servers</td><td>Databases</td></tr><tr><td>Machine learning with saved progress</td><td>Anything that cannot restart</td></tr><tr><td>Some of the servers behind a load balancer</td><td>Long jobs with no saved progress</td></tr></tbody></table></div><p>How to use it safely:</p><ul><li>Allow <strong>many</strong> server types, not only one. If one type is full, AWS gives another.</li><li>Use an Auto Scaling group with some on-demand and some Spot servers.</li><li>Save your progress to S3 often.</li></ul><div class="code-block"><div class="code-top"><span class="filename">mixed.json</span></div><pre><code>{
+  "LaunchTemplate": {
+    "LaunchTemplateSpecification": {
+      "LaunchTemplateName": "web", "Version": "$Latest"
+    },
+    "Overrides": [
+      { "InstanceType": "m7g.large" },
+      { "InstanceType": "m8g.large" },
+      { "InstanceType": "c7g.large" },
+      { "InstanceType": "r7g.large" }
+    ]
+  },
+  "InstancesDistribution": {
+    "OnDemandBaseCapacity": 2,
+    "OnDemandPercentageAboveBaseCapacity": 25,
+    "SpotAllocationStrategy": "price-capacity-optimized"
+  }
+}</code></pre></div><p>This means: the first 2 servers are always normal. Above that, 25% normal and 75% Spot.</p><p>Fargate also has Spot, at up to 70% off.</p><h2 id="how-to-mix-them">How to mix them</h2><figure class="figure"><ul><li>Sudden peaks: on-demand</li><li>Work that can stop: Spot</li><li>Always running: Savings Plan</li></ul></figure><ul><li><strong>The base</strong> that runs day and night: Savings Plan.</li><li><strong>Work that can be interrupted:</strong> Spot.</li><li><strong>Everything else:</strong> on-demand.</li></ul><h2 id="two-numbers-to-watch-after-buying">Two numbers to watch after buying</h2><div class="table-scroll"><table><thead><tr><th>Number</th><th>Question</th><th>Good value</th></tr></thead><tbody><tr><td><strong>Utilization</strong></td><td>How much of my promise do I use?</td><td>Close to 100%</td></tr><tr><td><strong>Coverage</strong></td><td>How much of my total use has the lower price?</td><td>70% to 80%</td></tr></tbody></table></div><p>Low utilization means you promised too much. Low coverage means you could promise more. You can create a budget alert for both, free.</p><h2 id="common-mistakes">Common mistakes</h2><div class="callout bad"><p class="callout-title"><span>Common mistake</span></p><ul><li><strong>Buying in the first month.</strong> You do not know your pattern yet.</li><li><strong>Buying 3 years for the biggest discount.</strong> Technology and plans change. Use 3 years only for a small base that you are sure about.</li><li><strong>Buying before right-sizing.</strong> Then you are locked into servers that are too big.</li><li><strong>Forgetting the end date.</strong> When the plan ends, prices go back to on-demand <strong>the same day</strong>. Put a reminder in your calendar one month before. You can also queue a new plan to start on that date.</li></ul></div><div class="callout plain"><p class="callout-title"><span>Make the decision</span></p><p>Your app uses, for EC2 at normal prices: $2.00 an hour in the day, $1.20 at night, and never less than $1.10.</p><ol><li>You choose a 1-year Compute Savings Plan. For about how much usage do you promise?</li><li>A month later, you change half of it from EC2 to Fargate. Is the promise lost?</li><li>The report shows: utilization 71%. What does it mean, and what did you do wrong?</li><li>Every night, a job of three hours checks pictures. It can start again at any time.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">For the part that is always there, about $1.00 to $1.10 an hour, and not for the average of $1.60. The rest stays on demand. (The plan itself asks for the price <strong>after</strong> the discount, so about $0.75.)</li><li value="2">No. A Compute Savings Plan also works for Fargate and Lambda. An EC2 Instance Savings Plan does not.</li><li value="3">You pay for 100% of the promise, but use only 71%. You bought too much, or you deleted servers later. Clean up first, buy after.</li><li value="4">Spot, for up to 90% less.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>The four ways are on-demand, Savings Plans, Reserved and Spot.</li><li>Clean and right-size first, then buy a 1-year Compute Savings Plan for the base.</li><li>Promise less than your quietest hour.</li><li>Use Spot only for work that can stop at any moment.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your app uses $1.00 per hour in the day and $0.40 per hour at night. What should you promise?</summary><p>Around $0.30 per hour, which is 70% to 80% of the quietest hours.</p></details><details><summary>Does a Compute Savings Plan work if you move from EC2 to Fargate?</summary><p>Yes. It covers EC2, Fargate and Lambda.</p></details><details><summary>Can you run your only database on Spot?</summary><p>No. It can disappear with a 2-minute warning.</p></details></div><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../tags-allocation/"><div class="dir">Previous</div><div class="title">Tags: Who Spent This?</div></a><a class="next" href="../save-compute/"><div class="dir">Next</div><div class="title">Save on Servers and Compute</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

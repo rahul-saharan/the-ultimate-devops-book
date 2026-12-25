@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAM in Simple Words - The Ultimate DevOps Book</title>
+  <meta name="description" content="Users, groups, roles and policies: who can do what in your account." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="IAM in Simple Words" />
+  <meta property="og:description" content="Users, groups, roles and policies: who can do what in your account." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/iam-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/iam-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "IAM in Simple Words", "description": "Users, groups, roles and policies: who can do what in your account.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Users and Permissions (IAM)", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/iam-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>IAM in Simple Words</h1><p><strong>IAM</strong> means Identity and Access Management. It answers one question for every request in AWS:</p><blockquote><p><strong>Who</strong> can do <strong>what</strong>, on <strong>which</strong> thing?</p></blockquote><p>IAM is free. It is also the most important service for security, because every other service asks IAM before doing anything.</p><h2 id="think-about-an-office">Think about an office</h2><ul><li>A <strong>user</strong> is a person with an ID card.</li><li>A <strong>group</strong> is a department. Everyone in "Accounts" can open the accounts room.</li><li>A <strong>role</strong> is a visitor badge. You wear it for a short time, use its access, then give it back.</li><li>A <strong>policy</strong> is the list of rules: which doors this card can open.</li></ul><figure class="figure"><figcaption><strong>People and programs get rights in two ways</strong></figcaption><ol><li>A <strong>person</strong> is in a group.</li><li>The group has a <strong>policy</strong>. New people get the same rights when you add them to the group.</li><li>A <strong>program</strong> uses a role. It has no password.</li><li>The role has a policy too: only what this program needs.</li></ol></figure><h2 id="the-four-parts">The four parts</h2><div class="table-scroll"><table><thead><tr><th>Part</th><th>What it is</th><th>Used by</th></tr></thead><tbody><tr><td><strong>User</strong></td><td>A permanent identity with a password</td><td>A person (old way)</td></tr><tr><td><strong>Group</strong></td><td>A set of users who share permissions</td><td>Teams</td></tr><tr><td><strong>Role</strong></td><td>A temporary identity with no password</td><td>Servers, functions, and people</td></tr><tr><td><strong>Policy</strong></td><td>A document that says what is allowed</td><td>Attached to the three above</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Least privilege</span></p><p>Give each person or program only the access it needs, and nothing more. If a key is stolen, the thief can do only a little damage.</p></div><h2 id="how-people-should-log-in-today">How people should log in today</h2><p>AWS recommends that people do <strong>not</strong> use IAM users for daily work. They should use temporary access instead.</p><div class="table-scroll"><table><thead><tr><th>Situation</th><th>Use</th></tr></thead><tbody><tr><td>New sign-up account</td><td>AWS Settings. Invite people there.</td></tr><tr><td>A company with many people or accounts</td><td><strong>IAM Identity Center</strong> (one login for every account)</td></tr><tr><td>A single advanced account, just you</td><td>IAM Identity Center, or one IAM user with MFA</td></tr><tr><td>A program on EC2 or Lambda</td><td>A <strong>role</strong></td></tr><tr><td>A program outside AWS, like GitHub</td><td>A role with <strong>OIDC</strong> (see <a href="../cicd/">CI/CD</a>)</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Remember this</span></p><p>People and programs should use <strong>temporary</strong> access that expires. Permanent passwords and keys are the main reason accounts get hacked.</p></div><h2 id="hands-on-an-admin-user-for-a-single-advanced-account">Hands-on: an admin user for a single advanced account</h2><p>If your account uses the new sign-up, you can skip this and only read it.</p><ol><li>Open <strong>IAM</strong> in the console, then <strong>User groups</strong>, then <strong>Create group</strong>.</li><li>Name it <code>Admins</code> and attach the policy <code>AdministratorAccess</code>.</li><li>Open <strong>Users</strong>, then <strong>Create user</strong>. Name it, and allow console access.</li><li>Add the user to <code>Admins</code>.</li><li>Log out of root. Log in as the new user. Turn on MFA for it.</li></ol><p>The same with commands:</p><div class="code-block"><pre><code>aws iam create-group --group-name Admins
+aws iam attach-group-policy \
+  --group-name Admins \
+  --policy-arn arn:aws:iam::aws:policy/AdministratorAccess
+aws iam create-user --user-name asha
+aws iam add-user-to-group --group-name Admins --user-name asha</code></pre></div><div class="callout good"><p class="callout-title"><span>Let this user see the bill</span></p><p>By default, only root can open billing pages. Log in as root once, open the <strong>Account</strong> page, find <strong>IAM user and role access to Billing information</strong>, and activate it.</p></div><h2 id="ready-made-policies">Ready-made policies</h2><p>AWS gives you many ready policies. These are called <strong>AWS managed policies</strong>.</p><div class="table-scroll"><table><thead><tr><th>Policy</th><th>What it allows</th></tr></thead><tbody><tr><td><code>AdministratorAccess</code></td><td>Everything. Give it to very few people.</td></tr><tr><td><code>PowerUserAccess</code></td><td>Everything except managing users</td></tr><tr><td><code>ReadOnlyAccess</code></td><td>Look, but do not change</td></tr><tr><td><code>AmazonS3ReadOnlyAccess</code></td><td>Look at S3 only</td></tr><tr><td><code>Billing</code></td><td>See and manage billing</td></tr></tbody></table></div><p>Start with these. When you know exactly what is needed, write a smaller policy. The <a href="../iam-policies/">next chapter</a> shows how.</p><div class="callout bad"><p class="callout-title"><span>Giving everyone AdministratorAccess</span></p><p>It feels easy, because nothing is ever blocked. But one stolen laptop then means a lost company. Give admin access to one or two people.</p></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="callout cost"><p class="callout-title"><span>Cost note</span></p><p>IAM users, groups, roles and policies are free. IAM Identity Center is free too. The cost comes from <strong>bad</strong> IAM: a stolen key can create thousands of dollars of servers in one night.</p></div><div class="callout plain"><p class="callout-title"><span>User, group, role or policy?</span></p><p>What do you use?</p><ol><li>Six developers need the same permissions.</li><li>A Lambda function must write into a DynamoDB table.</li><li>A new colleague works with AWS every day.</li><li>A tax advisor needs to look at the bills, one time a year.</li><li>A developer asks for <code>AdministratorAccess</code> "because it is easier".</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">One group (or one permission set in Identity Center) with a policy.</li><li value="2">A role for this function, with permission for only this table.</li><li value="3">A login in Identity Center, with MFA. No access key.</li><li value="4">A login with a read-only billing permission, and you remove it after the work.</li><li value="5">Ask what they need to do. Start with a ready policy such as <code>PowerUserAccess</code> in the <strong>test</strong> account, and less in production.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>IAM decides who can do what on which thing.</li><li>Groups give the same access to many people. Roles give temporary access.</li><li>People should use Identity Center or the new sign-up, with MFA.</li><li>Programs should always use roles.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between a user and a role?</summary><p>A user is permanent and has a password. A role is temporary. Someone or something uses it for a short time and gets keys that expire.</p></details><details><summary>Your Lambda function must read a file from S3. What do you give it?</summary><p>A role with a small policy that allows reading that bucket. Never an access key in the code.</p></details><details><summary>What does least privilege mean?</summary><p>Give only the access that is needed, and nothing more.</p></details></div><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../aws-map/"><div class="dir">Previous</div><div class="title">The AWS Map: The 25 Services That Matter</div></a><a class="next" href="../iam-policies/"><div class="dir">Next</div><div class="title">Reading and Writing IAM Policies</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

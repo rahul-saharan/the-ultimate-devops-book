@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One App 2: The Pipeline - The Ultimate DevOps Book</title>
+  <meta name="description" content="GitHub Actions tests, builds, scans and saves each version by itself." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="One App 2: The Pipeline" />
+  <meta property="og:description" content="GitHub Actions tests, builds, scans and saves each version by itself." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-2/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-2/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "One App 2: The Pipeline", "description": "GitHub Actions tests, builds, scans and saves each version by itself.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "One App, From Code to Production", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-2/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>One App 2: The Pipeline</h1><p>The app works on your computer. Now a machine must do the boring work: test every change, build an image, look for security holes, and save the image with a number.</p><p>From today, <strong>nobody builds by hand</strong>. What did not go through the pipeline does not go online.</p><h2 id="what-will-happen-at-every-push">What will happen at every push</h2><figure class="figure"><figcaption><strong>Two ways through the pipeline</strong></figcaption><ol><li><strong>A pull request is a question</strong>: may this go in? The pipeline only tests.</li><li><strong>A push to main is a decision.</strong> The pipeline tests again, and goes on.</li><li><strong>One red test</strong>, and everything ends here. No image exists.</li><li><strong>One image</strong> is built. This same image later runs in test and in production.</li><li><strong>No bad holes?</strong> Then the image gets its number and is saved.</li></ol></figure><h2 id="step-1-put-the-code-on-github">Step 1: Put the code on GitHub</h2><p>With the <a href="https://cli.github.com">GitHub command line</a>:</p><div class="code-block"><pre><code>gh auth login
+gh repo create bookshop --public --source . --push</code></pre></div><div class="callout "><p class="callout-title"><span>Public or private?</span></p><p>A public repository gets the pipeline for free without a limit. A private one has 2,000 free minutes each month. In a public repository everybody can read your code, so <strong>no passwords in the files</strong>. The password <code>test</code> in <code>compose.yaml</code> is fine: it opens only the database on your own computer.</p></div><h2 id="step-2-the-pipeline-file">Step 2: The pipeline file</h2><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/build.yml</span></div><pre><code>name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: &gt;-
+          --health-cmd "pg_isready -h 127.0.0.1"
+          --health-interval 2s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:test@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run migrate
+      - run: npm test
+
+  image:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}:v${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: docker build --build-arg VERSION=v${{ github.run_number }} -t "$IMAGE" .
+      - name: Does it start?
+        run: docker run --rm "$IMAGE" node --check src/main.mjs
+      - name: Look for known security holes
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL \
+            --ignore-unfixed --exit-code 1 "$IMAGE"
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save the image
+        run: docker push "$IMAGE"</code></pre></div><p>The parts that matter:</p><div class="table-scroll"><table><thead><tr><th>Lines</th><th>Why</th></tr></thead><tbody><tr><td><code>permissions: contents: read</code></td><td>The pipeline may only read. The job <code>image</code> gets one more right: to save packages.</td></tr><tr><td><code>services: db</code></td><td>GitHub starts a real PostgreSQL next to the tests, and deletes it after.</td></tr><tr><td><code>npm audit --omit=dev --audit-level=high</code></td><td>Do our packages have known security holes?</td></tr><tr><td><code>npm run migrate</code></td><td>Tests also the migrations, on an empty database.</td></tr><tr><td><code>if: github.event_name == &#x27;push&#x27;</code></td><td>Pull requests never create an image.</td></tr><tr><td><code>v${{ github.run_number }}</code></td><td>The number of this run: v1, v2, v3 ... It never comes twice.</td></tr><tr><td><code>node --check</code></td><td>A quick look: does the program exist in the image, and can Node read it?</td></tr><tr><td><code>--ignore-unfixed --exit-code 1</code></td><td>Stop only for holes that have a repair. You cannot do anything about the others.</td></tr><tr><td><code>secrets.GITHUB_TOKEN</code></td><td>GitHub makes this password itself, for one run. You store nothing.</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>A number, never "latest"</span></p><p><code>latest</code> means something else every day. If you see <code>v7</code> in production, you know which code it is: look at run number 7. The numbers may have gaps, because pull requests count too. That does not matter.</p></div><p>Send it:</p><div class="code-block"><pre><code>git add .github
+git commit -m "Add the pipeline"
+git push
+gh run watch</code></pre></div><h2 id="step-3-look-at-the-result">Step 3: Look at the result</h2><figure class="figure"><figcaption><strong>Add the pipeline</strong></figcaption><ol><li><strong>Re-run all jobs.</strong> Runs the same code again. Good if a server at GitHub had a problem. If a test is red only sometimes, do not just press this. Find out why.</li><li><strong>Green or red.</strong> The job <code>image</code> waits for <code>test</code>. If <code>test</code> is red, it does not even start.</li><li><strong>The log.</strong> Red? Open the job, and read from the bottom to the top. The first error is what counts.</li><li><strong>The image.</strong> You find it on the first page of your repository, on the right side under <strong>Packages</strong>.</li></ol></figure><p>Is the image public? Click on the package, then <strong>Package settings</strong>. For our cluster in the next chapter, it must be <strong>public</strong>, or the cluster needs a password.</p><p>Try it on your computer:</p><div class="code-block"><pre><code>docker run --rm ghcr.io/my-name/bookshop:v1 node --version</code></pre></div><h2 id="step-4-close-the-door-of-main">Step 4: Close the door of main</h2><p>At the moment, everybody with access can push directly to <code>main</code>. Switch that off:</p><figure class="figure"><figcaption><strong>New branch ruleset</strong></figcaption><ol><li><strong>Active.</strong> With "Disabled", the rule exists but does nothing. A common mistake.</li><li><strong>Default branch.</strong> This is <code>main</code>.</li><li><strong>Pull request.</strong> Nobody pushes directly to main, also not you.</li><li><strong>Approvals.</strong> You work alone? Leave 0, because you cannot approve your own request. In a team, take 1.</li><li><strong>Status checks.</strong> Type <code>test</code> and choose it. Now the green button works only if the tests are green.</li><li><strong>Block force pushes.</strong> Nobody can delete the history.</li></ol></figure><h2 id="step-5-the-first-change-the-right-way">Step 5: The first change, the right way</h2><p>The boss wants to see how much we sold. We add a page <code>/sales</code>. First a <strong>branch</strong>:</p><div class="code-block"><pre><code>git switch -c sales-page</code></pre></div><p>In <code>src/app.mjs</code>, add this before the line <code>&#x27;POST /orders&#x27;</code>:</p><div class="code-block"><pre><code>  'GET /sales': async (db) =&gt; {
+    const { rows: [sum] } = await db.query('SELECT count(*)::int AS orders, coalesce(sum(cents), 0)::int AS cents FROM orders');
+    return { json: sum };
+  },</code></pre></div><p>And in <code>test/api.test.mjs</code>:</p><div class="code-block"><pre><code>test('sales grow with each order', async () =&gt; {
+  const sales = async () =&gt; (await fetch(`${url}/sales`)).json();
+  const before = await sales();
+  await order({ bookId: 2, count: 1 });
+  const now = await sales();
+  assert.equal(now.orders, before.orders + 1);
+  assert.equal(now.cents, before.cents + 1990);
+});</code></pre></div><p>The test does not say "there are 3 orders". It says "one more than before". So it is right on every computer, no matter what is already in the database.</p><div class="code-block"><pre><code>npm test
+git commit -am "Add a sales page"
+git push -u origin sales-page
+gh pr create --fill
+gh pr checks --watch
+gh pr merge --squash --delete-branch</code></pre></div><p>After the merge, the pipeline runs again on <code>main</code>, and a new image is there.</p><div class="callout bad"><p class="callout-title"><span>A real shop would lock this page</span></p><p><code>/sales</code> shows the numbers of the company to everybody. For learning, that is fine. In real life it needs a login, or it must not be reachable from outside. See <a href="../cognito/">Accounts and Login</a>.</p></div><h2 id="if-it-is-red">If it is red</h2><div class="table-scroll"><table><thead><tr><th>Message</th><th>Reason</th><th>What to do</th></tr></thead><tbody><tr><td><code>npm ci can only install ... when your package.json and package-lock.json are in sync</code></td><td>You changed one file only</td><td><code>npm install</code>, and commit both</td></tr><tr><td><code>connect ECONNREFUSED 127.0.0.1:5432</code></td><td>The database is not ready</td><td>Is <code>--health-cmd</code> there? Is the port the same?</td></tr><tr><td><code>denied: permission_denied: write_package</code></td><td>The job may not save packages</td><td><code>packages: write</code> in the job. If the package was first made by hand: open its settings, and give the repository access</td></tr><tr><td>Trivy ends with exit code 1</td><td>A hole with a repair exists</td><td>Build again: often the new <code>node:24-slim</code> already has it. Otherwise update the package.</td></tr><tr><td><code>repository name must be lowercase</code></td><td>Your GitHub name has big letters</td><td>Write the image name by hand, in small letters</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>What does it cost?</span></p><p>For a <strong>public</strong> repository: $0, without a limit. For a private one: about 2 minutes for each run. With 2,000 free minutes, that is 1,000 runs each month. Public images on GitHub cost nothing.</p><p>Old images pile up. After some months, delete the ones that never went online: <strong>Package settings</strong>, or the action <code>actions/delete-package-versions</code>.</p></div><div class="callout plain"><p class="callout-title"><span>Try it yourself</span></p><ol><li>Make a branch and change the shipping price to 590 in <code>price.mjs</code>. Open a pull request. Which tests are red? Can you still press Merge?</li><li>Look into the log of the job <code>image</code>. How many lines say <code>CACHED</code>? Why?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">"small orders pay for shipping" and "the coupon can bring shipping back" in one file, and the sales test in the other. Merge is locked.</li><li value="2">None. Each run gets a fresh computer without memory. For a small app that is fine. For a big one, see <code>cache-from</code> in <a href="../github-actions/">GitHub Actions</a>.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A pull request only tests. A push to <code>main</code> tests, builds, scans and saves.</li><li>The image gets the run number. <code>latest</code> is not used.</li><li>The same image goes everywhere. Nobody builds again for production.</li><li>The rule on <code>main</code> makes sure that nothing goes around the tests.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why does a pull request not create an image?</summary><p>It is only a question. The code may still change or never be accepted. An image in the registry means: this went through everything.</p></details><details><summary>Why does the test not say "there are exactly 3 orders"?</summary><p>Because it depends on what is already in the database. "One more than before" is always right.</p></details><details><summary>Where does the password for the registry come from?</summary><p>GitHub creates it for each run and it dies after the run. You do not store any password.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cicd-from-zero/">Build Your Own CI/CD From Zero</a>: Build your own small pipeline by hand, and understand what every CI/CD tool does.</li><li><a href="../docker-deep/">Docker in Practice: Good Images and Docker Compose</a>: Good Dockerfiles, small and safe images, volumes, networks and Docker Compose.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../one-app-1/"><div class="dir">Previous</div><div class="title">One App 1: The App and Its Tests</div></a><a class="next" href="../one-app-3/"><div class="dir">Next</div><div class="title">One App 3: Online With GitOps</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

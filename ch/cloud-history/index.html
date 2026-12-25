@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How We Got Here: A Short History - The Ultimate DevOps Book</title>
+  <meta name="description" content="From own servers in the cellar to Kubernetes and AI: why each step came, and what it solved." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="How We Got Here: A Short History" />
+  <meta property="og:description" content="From own servers in the cellar to Kubernetes and AI: why each step came, and what it solved." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloud-history/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloud-history/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How We Got Here: A Short History", "description": "From own servers in the cellar to Kubernetes and AI: why each step came, and what it solved.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloud-history/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>How We Got Here: A Short History</h1><p>Why are there virtual machines <strong>and</strong> containers <strong>and</strong> serverless? Because each of them solved a problem of the one before. If you know the story, you do not have to learn the tools by heart. You understand <strong>why</strong> they exist.</p><h2 id="the-story-in-one-picture">The story in one picture</h2><figure class="figure"><figcaption><strong>Each step solved one problem, and made a new one</strong></figcaption><ol><li><strong>Problem:</strong> the servers are bored, and they are expensive.</li><li><strong>Problem:</strong> buying a new machine takes weeks.</li><li><strong>Problem:</strong> it is easy to make servers, and now every server is different.</li><li><strong>Problem:</strong> machines are big, and slow to start.</li><li><strong>Problem:</strong> too many containers. Who starts them again at night?</li><li>The other way: "I want no servers at all."</li></ol></figure><h2 id="act-1-the-server-under-the-desk-until-about-2000">Act 1: the server under the desk (until about 2000)</h2><p>A company buys a computer for each app. The email server. The web server. The accounting server. Each is busy for maybe 10% of the day, but you cannot put two apps on one machine, because they fight about libraries.</p><p>New server? Write an order, wait six weeks, carry it into the room, install it by hand.</p><p><strong>The problem:</strong> expensive metal that does nothing.</p><h2 id="act-2-virtual-machines-from-about-2000">Act 2: virtual machines (from about 2000)</h2><p><strong>VMware</strong> makes it possible to run many <strong>virtual machines</strong> on one real computer. Each believes that it has its own hardware. Now ten apps share one server, safely separated.</p><p><strong>New problem:</strong> you still must buy the big computers before you need them. And somebody must run the room, the power and the cooling.</p><h2 id="act-3-the-cloud-2006">Act 3: the cloud (2006)</h2><p><strong>Amazon</strong> had learned to run huge data centers for its shop. In March 2006 it starts to rent out storage (<strong>S3</strong>), and in August servers (<strong>EC2</strong>). You pay by the hour, with a credit card, and you get a server in minutes.</p><p>This changes who can start a company. Two students can now rent the same computers as a bank. <strong>Google App Engine</strong> comes in 2008, and Microsoft's <strong>Azure</strong> in 2010.</p><p><strong>New problem:</strong> it is so easy to make servers that soon there are 200 of them. Each was set up by hand, and each is a bit different. People call them <strong>snowflakes</strong>: every one is unique, and nobody dares to touch it.</p><h2 id="act-4-devops-and-setup-as-code-from-2009">Act 4: DevOps and setup as code (from 2009)</h2><p>In 2009, a conference in Belgium gets the name <strong>DevOpsDays</strong>, and the movement has a word. The idea: developers and operations are one team, and <strong>everything is code</strong>.</p><ul><li><strong>Puppet</strong> (2005), <strong>Chef</strong> (2009) and <strong>Ansible</strong> (2012) set up servers from text files.</li><li><strong>Jenkins</strong> (2011, before that it was called Hudson) builds and tests every change.</li><li><strong>CloudFormation</strong> (2011) and <strong>Terraform</strong> (2014) build whole networks from files.</li></ul><p><strong>New problem:</strong> the servers are the same now, but a virtual machine is heavy. It starts in minutes, and each carries a complete operating system. And "it works on my computer" is still there.</p><h2 id="act-5-containers-2013">Act 5: containers (2013)</h2><p><strong>Docker</strong> does not invent containers. Linux had the parts for years. Docker makes them <strong>easy</strong>: one file, one command, one package that runs everywhere. Containers start in about a second.</p><p><strong>New problem:</strong> companies soon have thousands of containers. Which one runs on which server? Who starts it again when it dies? How do they find each other?</p><h2 id="act-6-kubernetes-2014">Act 6: Kubernetes (2014)</h2><p>Google had run everything in containers for ten years, with a system called Borg. In 2014 it publishes <strong>Kubernetes</strong>, built from this experience. You say <strong>what</strong> you want: "five copies of this app, always". Kubernetes makes it true and keeps it true.</p><p>Every cloud soon offers it as a service. It is the common language of large systems today.</p><p><strong>New problem:</strong> Kubernetes is powerful, but it is also work. Many small teams do not need it.</p><h2 id="act-7-serverless-2014">Act 7: serverless (2014)</h2><p>In the same year, AWS shows <strong>Lambda</strong>. You bring only a function. No server, no container, no scaling to think about. If nobody calls it, you pay nothing.</p><p>Later come <strong>Google Cloud Run</strong>, <strong>AWS Fargate</strong> and <strong>Azure Container Apps</strong>: you bring a container, and the cloud does the rest.</p><p><strong>The limit:</strong> you give up control, and at very high, constant load it can cost more than servers.</p><h2 id="act-8-platforms-and-ai-today">Act 8: platforms and AI (today)</h2><ul><li><strong>Platform teams</strong> hide the difficult parts. A developer clicks "new service" and gets a repository, a pipeline and a dashboard. See <a href="../platform-engineering/">Platform Engineering</a>.</li><li><strong>AI</strong> writes a lot of the code and the setup. More changes arrive each day, so tests, review and safe deploys matter <strong>more</strong> than before. See <a href="../ai-devops/">AI in DevOps</a>.</li><li><strong>GPUs</strong> are the new expensive hardware. The old question is back: how do we keep them busy?</li><li>Some companies move steady work <strong>back</strong> to own servers, because it is cheaper there. The cloud is a tool, not a religion.</li></ul><h2 id="what-the-story-teaches">What the story teaches</h2><div class="table-scroll"><table><thead><tr><th>Lesson</th><th>Example</th></tr></thead><tbody><tr><td>Each tool solves the pain of the last one</td><td>Containers did not replace virtual machines. They run <strong>on</strong> them.</td></tr><tr><td>Nothing old disappears</td><td>Banks still run mainframes. EC2 is still one of the most used services.</td></tr><tr><td>Every step hides more work</td><td>You give up control and win time</td></tr><tr><td>The new problem comes for free</td><td>Ask of every new tool: "What will be difficult <strong>after</strong> we use it?"</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Choose the oldest tool that solves your problem</span></p><p>A small shop can run on one virtual machine for years. You do not need Act 6 when your problem is from Act 3.</p></div><div class="callout plain"><p class="callout-title"><span>Find the act</span></p><p>Which act solves each problem? (1) "Setting up a new test server takes me a day." (2) "Our report runs one minute per day, but the server costs money all day." (3) "We have 80 containers on 12 servers and I start them by hand."</p><details class="answers"><summary>Answers</summary><ol><li value="1">Act 4, setup as code.</li><li value="2">Act 7, serverless.</li><li value="3">Act 6, Kubernetes, or a simpler container service.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>One server for each app, then virtual machines, cloud, setup as code, containers, Kubernetes, serverless.</li><li>Each step repaired one problem and brought a new one.</li><li>Old and new live side by side, often in the same company.</li><li>Do not ask "what is modern?" Ask "which problem do I have?"</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What did Docker change, if containers existed before?</summary><p>It made them easy: one file to describe, one command to run, one package that works everywhere.</p></details><details><summary>What is a snowflake server?</summary><p>A server that was set up by hand and is different from all others, so nobody can rebuild it.</p></details><details><summary>Why do containers still need virtual machines in most clouds?</summary><p>The virtual machine separates customers from each other safely. The containers run inside it.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cloud-building-blocks/">The Eight Building Blocks of Every Cloud</a>: Every cloud service belongs to one of eight groups. Learn the groups, not 200 names.</li><li><a href="../platform-engineering/">Platform Engineering</a>: Build a road for other developers: templates, a portal, and rules that help.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../what-is-cloud/"><div class="dir">Previous</div><div class="title">What Is the Cloud?</div></a><a class="next" href="../cloud-types/"><div class="dir">Next</div><div class="title">Types of Cloud: IaaS, PaaS, SaaS</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

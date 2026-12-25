@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How a Team Works: Tickets, Scrum and Kanban - The Ultimate DevOps Book</title>
+  <meta name="description" content="Tickets, Scrum, Kanban, estimates, meetings and good written messages." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="How a Team Works: Tickets, Scrum and Kanban" />
+  <meta property="og:description" content="Tickets, Scrum, Kanban, estimates, meetings and good written messages." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/teamwork/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/teamwork/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How a Team Works: Tickets, Scrum and Kanban", "description": "Tickets, Scrum, Kanban, estimates, meetings and good written messages.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Daily Tools and Teamwork", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/teamwork/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>How a Team Works: Tickets, Scrum and Kanban</h1><p>On your first day in a real job, nobody asks you for a Kubernetes cluster. You get a <strong>board with tickets</strong>, a <strong>daily meeting</strong> at 9:30, and a list of chat channels. Many good beginners are surprised by this part. This chapter shows you how work moves through a team, so you can help from the first week.</p><h2 id="who-is-in-the-team">Who is in the team?</h2><div class="table-scroll"><table><thead><tr><th>Role</th><th>Asks the question</th></tr></thead><tbody><tr><td><strong>Product owner</strong> or product manager</td><td>What is the most useful thing for the users?</td></tr><tr><td><strong>Developers</strong></td><td>How do we build it?</td></tr><tr><td><strong>DevOps, SRE or platform engineer</strong></td><td>How does it get online, and does it stay healthy?</td></tr><tr><td><strong>Designer</strong></td><td>Is it easy to use?</td></tr><tr><td><strong>Tester (QA)</strong></td><td>Does it really work, also in strange cases?</td></tr><tr><td><strong>Team lead</strong> or engineering manager</td><td>Do the people have what they need?</td></tr></tbody></table></div><p>In a small company, one person has three of these roles.</p><h2 id="the-life-of-a-ticket">The life of a ticket</h2><p>A <strong>ticket</strong> (also <em>issue</em> or <em>card</em>) is one piece of work with a number. Tools: Jira, GitHub Issues, GitLab, Linear, Azure Boards. They all do the same.</p><figure class="figure"><figcaption><strong>One ticket, from an idea to the users</strong></figcaption><ol><li>The team sorts the ideas. A ticket is <strong>ready</strong> when everybody understands it and it is small enough.</li><li>You take the top ticket, put your name on it, and make a branch.</li><li>You open a pull request. A second person reads it.</li><li>After the merge, the pipeline tests and deploys it.</li><li><strong>Done</strong> means: real users have it, and it is watched. Not: "it works on my laptop".</li><li>Did it solve the problem? The answer becomes the next idea.</li></ol></figure><p>This is what such a board looks like:</p><figure class="figure"><figcaption><strong>A team board</strong></figcaption><ol><li><strong>Filter.</strong> Show only your tickets, or only one topic: <code>assignee:@me label:infra</code>.</li><li><strong>Insights.</strong> How many tickets does the team finish each week?</li><li><strong>New item.</strong> Write the idea down in ten seconds. Sort it later.</li><li><strong>Ready.</strong> The top one is the most important. Take the top one, not the most fun one.</li><li><strong>3 of 3.</strong> The limit of this column. It is full, so nobody may start something new. Help to finish instead.</li><li><strong>A ticket.</strong> Click it to see the description, the discussion and the linked pull request.</li><li><strong>Blocked.</strong> It waits for somebody else. Write <strong>who</strong> and <strong>since when</strong> into the ticket, and say it in the meeting.</li></ol></figure><h2 id="a-good-ticket">A good ticket</h2><p>Compare these two:</p><blockquote><p>"Fix the alarms"</p></blockquote><p>and:</p><div class="code-block"><pre><code>Title:   Alarm when the order queue is older than 10 minutes
+
+Why:     Last Friday, confirmation emails were 3 hours late.
+         A customer told us. We did not see it.
+
+What:    - Alarm on the age of the oldest message, limit 10 minutes
+         - It goes to the channel #shop-alerts
+         - A runbook with the first three steps
+
+Not now: Automatic scaling of the workers (ticket #140)
+
+Done when: We stop the worker in the test environment,
+           and the alarm arrives in less than 15 minutes.</code></pre></div><p>The second one has four parts: <strong>why, what, not now, done when</strong>. The last part is the most useful. It is a small test, and you both know when it is finished.</p><div class="callout good"><p class="callout-title"><span>Too big?</span></p><p>If a ticket needs more than two or three days, split it. Small tickets move. Big tickets stand in "in progress" for three weeks, and nobody knows what is happening.</p></div><h2 id="scrum-work-in-short-rounds">Scrum: work in short rounds</h2><p><strong>Scrum</strong> cuts the time into rounds of the same length, mostly two weeks. A round is a <strong>sprint</strong>.</p><div class="table-scroll"><table><thead><tr><th>Meeting</th><th>When</th><th>How long</th><th>What for</th></tr></thead><tbody><tr><td><strong>Planning</strong></td><td>First day</td><td>1 to 2 hours</td><td>What do we want to finish in this sprint?</td></tr><tr><td><strong>Daily</strong></td><td>Every day</td><td>15 minutes</td><td>What is in the way?</td></tr><tr><td><strong>Review</strong></td><td>Last day</td><td>1 hour</td><td>Show the result to the people who asked for it</td></tr><tr><td><strong>Retrospective</strong>, "retro"</td><td>Last day</td><td>1 hour</td><td>What should <strong>we</strong> do better?</td></tr></tbody></table></div><p>Three names you will hear: the <strong>product owner</strong> decides what is important, the <strong>scrum master</strong> helps the team to work well, and the <strong>backlog</strong> is the sorted list of all work.</p><p>Some teams guess the size of each ticket in <strong>story points</strong>: 1, 2, 3, 5, 8. The numbers are for comparing tickets inside one team. They are not hours, and you cannot compare two teams with them.</p><h2 id="kanban-work-in-a-steady-flow">Kanban: work in a steady flow</h2><p><strong>Kanban</strong> has no rounds. There is a board, and two rules:</p><ol><li><strong>Take new work only when you finished something.</strong></li><li><strong>Each column has a limit</strong>, for example three. This is the <em>WIP limit</em> (work in progress).</li></ol><p>Why is a limit good? A person with six open tasks finishes nothing. A ticket that waits helps no user. The limit makes people finish together instead of starting alone.</p><h2 id="which-one">Which one?</h2><div class="table-scroll"><table><thead><tr><th></th><th>Scrum</th><th>Kanban</th></tr></thead><tbody><tr><td>Time</td><td>Rounds of 1 to 4 weeks</td><td>No rounds</td></tr><tr><td>New urgent work</td><td>Waits for the next sprint, if possible</td><td>Goes to the top</td></tr><tr><td>Good for</td><td>Teams that build a product</td><td>Operations, support, platform teams</td></tr><tr><td>Danger</td><td>Many meetings</td><td>Nobody looks further than this week</td></tr></tbody></table></div><p>Most DevOps teams use Kanban, or a mix, because alarms do not wait for the next sprint.</p><div class="callout plain"><p class="callout-title"><span>The board is a tool, not the work</span></p><p>If the team spends more time with tickets than with users, something is wrong. Change the process. This is what the retro is for.</p></div><h2 id="planned-work-and-surprises">Planned work and surprises</h2><p>Operations work has two kinds:</p><ul><li><strong>Planned</strong>: a new cluster, an update, a better pipeline.</li><li><strong>Surprise</strong>: an alarm, "I cannot log in", "can you create a database?"</li></ul><p>If you plan 100% of your time, every surprise breaks the plan. Two ways that work:</p><ul><li>Plan only about 60 to 70% of the week.</li><li>One person each week takes all surprises (the "support hero"). The others can concentrate.</li></ul><p>Write down the surprises too. When the same question comes for the third time, automate it, or write a page. Work that repeats, is done by hand and brings nothing new is called <strong>toil</strong>. Good teams measure it, and make it smaller each month.</p><h2 id="write-things-down">Write things down</h2><p>The team that writes needs fewer meetings. Four kinds of pages are enough:</p><div class="table-scroll"><table><thead><tr><th>Page</th><th>Answers</th><th>Where</th></tr></thead><tbody><tr><td><strong>README</strong></td><td>How do I start this project on my computer?</td><td>In the repository</td></tr><tr><td><strong>Runbook</strong></td><td>The alarm rings. What do I do?</td><td>Link inside the alarm. See <a href="../incidents/">Incidents</a>.</td></tr><tr><td><strong>Diagram</strong></td><td>What talks to what?</td><td>README</td></tr><tr><td><strong>Decision record (ADR)</strong></td><td>Why did we do it like this?</td><td>Folder <code>docs/adr</code></td></tr></tbody></table></div><p>An <strong>ADR</strong> (Architecture Decision Record) is half a page. In one year, a new person will ask "Why do you not use Kubernetes?", and the answer is there:</p><div class="code-block"><div class="code-top"><span class="filename">docs/adr/0007-queue-for-emails.md</span></div><pre><code># 7. Send emails through a queue
+
+Date: 2026-12-10. Status: accepted.
+
+## Problem
+The checkout waits for the email service. If it is slow, the user waits too.
+
+## Decision
+The checkout writes a message to an SQS queue. A worker sends the email.
+
+## We also looked at
+- Send it in the background of the web server: lost when the server restarts.
+- Kafka: good, but too much for 2,000 emails a day.
+
+## Results
+- Good: the checkout is fast, also when the email service is down.
+- Bad: one more part to watch. We need an alarm for the queue.</code></pre></div><p>Never change an old decision. Write a new one that says "replaces number 7".</p><h2 id="ask-for-help-like-a-professional">Ask for help like a professional</h2><p>Everybody gets stuck. Try alone for 30 minutes, then ask. A good question has four parts:</p><div class="code-block"><pre><code>Goal:   I want to deploy the shop to the test cluster.
+Tried:  Pipeline run #812. I also ran it again.
+Result: "ImagePullBackOff" on the pod web-6d5f.
+Idea:   The tag 1.4.2 is not in ECR. Can I look there? I have no access.</code></pre></div><ul><li>Ask in the <strong>team channel</strong>, not in a private message. Others can help, and others learn.</li><li>Paste errors as <strong>text</strong>, not as a photo of the screen.</li><li>When it is solved, write the answer under your question.</li></ul><div class="callout bad"><p class="callout-title"><span>"Hello, can I ask you something?"</span></p><p>The other person must answer, then wait for your question. Write the whole question in the first message.</p></div><h2 id="your-first-30-days">Your first 30 days</h2><div class="table-scroll"><table><thead><tr><th>Week</th><th>Do</th></tr></thead><tbody><tr><td>1</td><td>Get your access. Start the project on your laptop. Repair the README where it was wrong. That is your first pull request.</td></tr><tr><td>2</td><td>Take a small ticket from "Ready". Watch how a deploy works, from the merge to the users.</td></tr><tr><td>3</td><td>Sit next to the person who is on call. Read the last three postmortems.</td></tr><tr><td>4</td><td>Draw the system on one page. Show it to somebody: "Is this right?" They will learn something too.</td></tr></tbody></table></div><p>Nobody expects speed in the first month. They look at two things: do you ask good questions, and do you finish what you start?</p><div class="callout good"><p class="callout-title"><span>A message at the end of the day</span></p><p>Three lines are enough: <em>done today, next, in the way</em>. In a team that works from home, this is worth more than any meeting.</p></div><div class="callout plain"><p class="callout-title"><span>Make your own board</span></p><ol><li>Open GitHub, then <strong>Projects</strong>, then <strong>New project</strong>, and choose <strong>Board</strong>. It is free.</li><li>Add five tickets for your learning. Write one of them with <em>why, what, not now, done when</em>.</li><li>Set the limit of the column "In progress" to 2. You find it in the menu <code>...</code> of the column.</li><li>A friend says: "We do Scrum, but the plan changes every day because of alarms." What do you suggest?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="2">For example: <em>Why: I cannot explain DNS. What: read the DNS chapter and connect a name. Not now: DNSSEC. Done when: I explain it to a friend without notes.</em></li><li value="4">Plan less, maybe 60% of the time. Give the surprises to one person each week, or change to Kanban. And look at the alarms: which three come most often, and can they be repaired?</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A ticket says why, what, not now, and when it is done.</li><li>Scrum works in rounds. Kanban works in a flow with limits. Operations teams mostly use Kanban.</li><li>Leave free time for surprises, and automate what repeats.</li><li>Write a README, runbooks, one diagram, and short decision records.</li><li>Ask with goal, tried, result and idea.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is a WIP limit good for?</summary><p>People finish work before they start new work. Tickets reach the users faster.</p></details><details><summary>When is a ticket really done?</summary><p>When users have it, it works, and somebody watches it. Not when the code is written.</p></details><details><summary>Why does a team write decision records?</summary><p>So that later everybody can read why something was decided, and which other ways were looked at.</p></details></div><h2>Read more about this</h2><ul><li><a href="../git-teamwork/">Git and Teamwork: From First Commit to Pull Request</a>: Git from the first commit to pull requests in a team.</li><li><a href="../incidents/">Incidents: When Production Is Down</a>: What to do when production is down: roles, steps, messages and the review after.</li><li><a href="../cloud-jobs/">Cloud Jobs: Who Does What?</a>: Cloud engineer, DevOps, SRE, platform, architect: what they do and what they need.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../git-teamwork/"><div class="dir">Previous</div><div class="title">Git and Teamwork: From First Commit to Pull Request</div></a><a class="next" href="../linux-admin/"><div class="dir">Next</div><div class="title">Linux: Users, Services, Disks and Updates</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

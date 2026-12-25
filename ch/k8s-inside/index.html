@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inside Kubernetes: What Happens After &quot;apply&quot; - The Ultimate DevOps Book</title>
+  <meta name="description" content="What happens inside when you type kubectl apply: API server, etcd, scheduler, controllers and kubelet." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Inside Kubernetes: What Happens After &quot;apply&quot;" />
+  <meta property="og:description" content="What happens inside when you type kubectl apply: API server, etcd, scheduler, controllers and kubelet." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-inside/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-inside/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Inside Kubernetes: What Happens After \"apply\"", "description": "What happens inside when you type kubectl apply: API server, etcd, scheduler, controllers and kubelet.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Kubernetes", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-inside/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Inside Kubernetes: What Happens After "apply"</h1><p>You type <code>kubectl apply</code>, and some seconds later your app runs on three servers. Who did that? If you know the answer, Kubernetes stops being magic, and you find errors much faster. We follow one command from your keyboard to the running container, and at the end we write our <strong>own</strong> small controller.</p><p>You need the cluster from <a href="../k8s-basics/">Kubernetes Basics</a>.</p><h2 id="the-one-idea-loops-that-never-stop">The one idea: loops that never stop</h2><p>Kubernetes is a group of small programs. Each of them does the same thing, forever:</p><figure class="figure"><ul><li>Look: what is wanted?</li><li>Look: what is there?</li><li>Different?</li><li>Do one small step</li></ul></figure><p>This is called a <strong>reconcile loop</strong> or <strong>controller</strong>. The heating at home works in the same way: you say 21 degrees, and it does not matter <strong>why</strong> it is cold.</p><div class="callout plain"><p class="callout-title"><span>You never give orders</span></p><p>You do not say "start a container". You write a <strong>wish</strong>: "there should be three". Loops make it true, and they do it again when a server dies at night. That is why Kubernetes repairs itself.</p></div><h2 id="the-parts">The parts</h2><div class="table-scroll"><table><thead><tr><th>Part</th><th>Where</th><th>Job</th></tr></thead><tbody><tr><td><strong>API server</strong></td><td>Control plane</td><td>The only door. Checks who you are, checks the file, saves it.</td></tr><tr><td><strong>etcd</strong></td><td>Control plane</td><td>The database with all wishes and all facts</td></tr><tr><td><strong>Controller manager</strong></td><td>Control plane</td><td>Many loops: for Deployments, Jobs, nodes and more</td></tr><tr><td><strong>Scheduler</strong></td><td>Control plane</td><td>Chooses a node for each new Pod</td></tr><tr><td><strong>kubelet</strong></td><td>Each node</td><td>Starts and watches the containers of this node</td></tr><tr><td><strong>Container runtime</strong></td><td>Each node</td><td>Runs containers. Usually <strong>containerd</strong>.</td></tr><tr><td><strong>kube-proxy</strong> or the network plugin</td><td>Each node</td><td>Sends traffic for a Service to a real Pod</td></tr><tr><td><strong>CoreDNS</strong></td><td>Two Pods</td><td>Names inside the cluster</td></tr></tbody></table></div><p>You can see most of them. They are Pods too:</p><div class="code-block"><pre><code>kubectl get pods -n kube-system</code></pre></div><p>Look closely at the picture: no part talks to another part directly. Everybody talks <strong>only to the API server</strong>.</p><h2 id="the-journey-of-one-deployment">The journey of one Deployment</h2><figure class="figure"><figcaption><strong>From one file to a running container</strong></figcaption><ol><li><code>kubectl</code> sends your file. The API server checks: Who are you? May you do this? Is the file correct?</li><li>It saves the wish in <strong>etcd</strong>. At this moment, <code>kubectl</code> says "created". <strong>Nothing runs yet!</strong></li><li>The Deployment controller sees a new Deployment. Its only job: make a <strong>ReplicaSet</strong> for this version.</li><li>The ReplicaSet controller sees: 3 Pods wanted, 0 there. It writes three Pod objects. They have no node yet, so they are <em>Pending</em>.</li><li>The <strong>scheduler</strong> sees Pods without a node. It chooses one for each, and writes the name into the Pod.</li><li>The <strong>kubelet</strong> on node 2 sees: "A Pod with my name!"</li><li>It pulls the image, connects the network, starts the container, and reports: <em>Running</em>.</li></ol></figure><p>Watch it live. In a first terminal:</p><div class="code-block"><pre><code>kubectl get events --watch</code></pre></div><p>In a second one:</p><div class="code-block"><pre><code>kubectl create deployment web --image=nginx:alpine --replicas=2
+kubectl get deployment,replicaset,pod -l app=web</code></pre></div><div class="code-block"><pre><code>LAST SEEN   TYPE     REASON              OBJECT                      MESSAGE
+0s          Normal   ScalingReplicaSet   deployment/web              Scaled up replica set web-6b7f675859 from 0 to 2
+0s          Normal   SuccessfulCreate    replicaset/web-6b7f675859   Created pod: web-6b7f675859-8xk2p
+0s          Normal   Scheduled           pod/web-6b7f675859-8xk2p    Successfully assigned default/web-6b7f675859-8xk2p to book-worker
+0s          Normal   Pulling             pod/web-6b7f675859-8xk2p    Pulling image "nginx:alpine"
+0s          Normal   Started             pod/web-6b7f675859-8xk2p    Container started</code></pre></div><p>Each line comes from another program. So the events also tell you <strong>who</strong> has a problem:</p><div class="table-scroll"><table><thead><tr><th>No event after…</th><th>Ask</th></tr></thead><tbody><tr><td>Deployment, no Pods</td><td>The ReplicaSet: <code>kubectl describe rs</code>. Often a quota or a policy forbids it.</td></tr><tr><td>Pod is <em>Pending</em></td><td>The scheduler: no node has enough space, or none fits the rules</td></tr><tr><td><em>ContainerCreating</em> for a long time</td><td>The kubelet: image, network or volume</td></tr></tbody></table></div><h2 id="the-owner-chain">The owner chain</h2><p>A Pod knows who made it:</p><div class="code-block"><pre><code>kubectl get pod -l app=web \
+  -o custom-columns='POD:.metadata.name,OWNER:.metadata.ownerReferences[0].kind,NAME:.metadata.ownerReferences[0].name'</code></pre></div><p>If you delete a Pod, its owner makes a new one. If you delete the Deployment, everything below it goes too. That is why "delete the Pod" is a restart, and "delete the Deployment" is the end.</p><h2 id="labels-are-the-glue">Labels are the glue</h2><p>How does a Service know its Pods? Not by name. By <strong>label</strong>:</p><div class="code-block"><pre><code>kubectl expose deployment web --port=80
+kubectl get endpointslices -l kubernetes.io/service-name=web</code></pre></div><p>The Service says <code>selector: app=web</code>. A controller looks for all <strong>ready</strong> Pods with this label, and writes their addresses into a list, the <strong>EndpointSlice</strong>. The network part of each node reads the list.</p><p>Take the label away from one Pod, and see what happens:</p><div class="code-block"><pre><code>POD=$(kubectl get pod -l app=web -o name | head -1)
+kubectl label "$POD" app-
+kubectl get pods --show-labels</code></pre></div><p>The Pod still runs, but it belongs to nobody. The ReplicaSet counts only one, and starts a new one. This is a real trick in an emergency: you take a sick Pod out of the traffic, a healthy one takes its place, and you can examine the sick one in peace.</p><h2 id="how-the-scheduler-decides">How the scheduler decides</h2><p>First it removes all nodes that do not fit. Then it gives points to the rest.</p><div class="table-scroll"><table><thead><tr><th>Rule</th><th>In simple words</th></tr></thead><tbody><tr><td><code>resources.requests</code></td><td>Is enough <strong>reserved</strong> space free? It does not look at the real use.</td></tr><tr><td><code>nodeSelector</code>, <code>affinity</code></td><td>"I want a node with a GPU" or "in zone a"</td></tr><tr><td><code>taints</code> and <code>tolerations</code></td><td>The node says: "Only special guests"</td></tr><tr><td><code>topologySpreadConstraints</code></td><td>"Do not put all my copies in one place"</td></tr><tr><td><code>podAntiAffinity</code></td><td>"Not next to that one"</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>The node is almost idle, but the Pod does not fit</span></p><p>The scheduler counts <strong>requests</strong>, not use. If ten Pods ask for 1 CPU each and use nothing, a node with 8 CPUs is full. <code>kubectl describe node</code> shows it under <strong>Allocated resources</strong>.</p></div><h2 id="what-if-a-part-dies">What if a part dies?</h2><div class="table-scroll"><table><thead><tr><th>Dead part</th><th>Your running apps</th><th>What does not work</th></tr></thead><tbody><tr><td>API server</td><td>Go on</td><td>You cannot change or see anything</td></tr><tr><td>etcd</td><td>Go on</td><td>The same. Without a backup, all wishes are lost.</td></tr><tr><td>Controller manager</td><td>Go on</td><td>A dead Pod is not replaced</td></tr><tr><td>Scheduler</td><td>Go on</td><td>New Pods stay <em>Pending</em></td></tr><tr><td>kubelet on one node</td><td>Go on for now</td><td>After about 5 minutes, its Pods are started on other nodes</td></tr><tr><td>CoreDNS</td><td>Go on</td><td>Names do not work. For users, it looks like everything is broken.</td></tr></tbody></table></div><p>The good news: a broken control plane does not stop your website. In EKS, AKS and GKE, the cloud takes care of the control plane for you.</p><h2 id="write-your-own-controller">Write your own controller</h2><p>A controller is only a loop. So here is one in Bash. The rule of our company: <strong>every namespace with the label <code>team</code> must have a limit for memory.</strong> People forget it, so a loop does it:</p><div class="code-block"><div class="code-top"><span class="filename">controller.sh</span></div><pre><code>#!/usr/bin/env bash
+set -euo pipefail
+echo "watching namespaces..."
+while true; do
+  for ns in $(kubectl get ns -l team -o jsonpath='{.items[*].metadata.name}'); do   # wanted
+    if ! kubectl -n "$ns" get quota team-quota &gt;/dev/null 2&gt;&amp;1; then                # there?
+      kubectl -n "$ns" create quota team-quota --hard=limits.memory=4Gi,pods=20     # do it
+    fi
+  done
+  sleep 3
+done</code></pre></div><p>Start it, and in a second terminal:</p><div class="code-block"><pre><code>kubectl create namespace red
+kubectl label namespace red team=red
+sleep 4
+kubectl get quota -n red
+kubectl delete quota team-quota -n red
+sleep 4
+kubectl get quota -n red</code></pre></div><p>You delete the quota, and four seconds later it is back. That is Kubernetes, in ten lines.</p><h2 id="your-own-kinds-of-objects">Your own kinds of objects</h2><p>Real controllers bring their own words. With a <strong>CRD</strong> (Custom Resource Definition), you teach the API server a new kind, for example <code>Certificate</code> or <code>PostgresCluster</code>. A CRD plus a controller that knows how to run this thing is an <strong>operator</strong>.</p><div class="table-scroll"><table><thead><tr><th>Operator</th><th>You write</th><th>It does</th></tr></thead><tbody><tr><td><strong>cert-manager</strong></td><td><code>Certificate</code></td><td>Gets and renews certificates</td></tr><tr><td><strong>CloudNativePG</strong></td><td><code>Cluster</code></td><td>Runs PostgreSQL with copies and backups</td></tr><tr><td><strong>Argo CD</strong></td><td><code>Application</code></td><td>Keeps the cluster equal to Git</td></tr><tr><td><strong>Prometheus Operator</strong></td><td><code>ServiceMonitor</code></td><td>Collects metrics</td></tr></tbody></table></div><p>See what your cluster knows: <code>kubectl api-resources</code>. And read about any field without leaving the terminal: <code>kubectl explain deployment.spec.strategy</code>.</p><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>kubectl delete deployment,service web
+kubectl delete pod -l pod-template-hash
+kubectl delete namespace red</code></pre></div><p>The second line removes the Pod without an owner.</p><div class="callout plain"><p class="callout-title"><span>Find the guilty program</span></p><p>Create a Deployment with the image <code>nginx:does-not-exist</code>, and another one with <code>resources.requests.cpu: &quot;500&quot;</code>. Look only at the events. Which program reports the first problem, and which the second?</p><details class="answers"><summary>Answer</summary><p>The kubelet cannot pull the image. The scheduler finds no node with 500 CPUs.</p></details></div><h2 id="summary">Summary</h2><ul><li>Kubernetes is a group of loops that compare the wish with the reality.</li><li>Everybody talks only to the API server. <code>etcd</code> is the memory.</li><li>Deployment makes ReplicaSet, ReplicaSet makes Pods, scheduler chooses the node, kubelet starts the container.</li><li>Labels connect things. Events tell you which program has a problem.</li><li>An operator is a new kind of object with its own loop.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>kubectl says "created". Is your app running?</summary><p>Not yet. It only means that your wish was saved in etcd.</p></details><details><summary>The API server is down for ten minutes. What do the users of your website see?</summary><p>Nothing special. The running containers go on. You only cannot change anything.</p></details><details><summary>A Pod is Pending, but the nodes are only 10% busy. Why?</summary><p>The scheduler counts the requested CPU and memory, not the real use. The nodes may be fully reserved.</p></details></div><h2>Read more about this</h2><ul><li><a href="../k8s-debug/">Kubernetes: When Pods Do Not Start</a>: Pods that do not start: read the status, find the reason, repair it.</li><li><a href="../k8s-clusters/">Create a Cluster Everywhere: Laptop, Own Server, AWS, Azure, Google</a>: Create a cluster on your laptop, on your own server, and in AWS, Azure, Google Cloud and DigitalOcean.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../k8s-basics/"><div class="dir">Previous</div><div class="title">Kubernetes From Zero, on Your Own Laptop</div></a><a class="next" href="../k8s-clusters/"><div class="dir">Next</div><div class="title">Create a Cluster Everywhere: Laptop, Own Server, AWS, Azure, Google</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

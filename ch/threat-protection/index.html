@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAF, Shield, GuardDuty, Inspector and Macie - The Ultimate DevOps Book</title>
+  <meta name="description" content="Which security service does what, and which to turn on first." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="WAF, Shield, GuardDuty, Inspector and Macie" />
+  <meta property="og:description" content="Which security service does what, and which to turn on first." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/threat-protection/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/threat-protection/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "WAF, Shield, GuardDuty, Inspector and Macie", "description": "Which security service does what, and which to turn on first.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Security", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/threat-protection/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>WAF, Shield, GuardDuty, Inspector and Macie</h1><p>These five services have strange names, but each does one simple job. Think of a shop:</p><div class="table-scroll"><table><thead><tr><th>Service</th><th>In the shop</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Shield</strong></td><td>A strong door against crowds</td><td>Stops attacks that send huge traffic</td></tr><tr><td><strong>WAF</strong></td><td>A guard who checks each visitor</td><td>Blocks bad web requests</td></tr><tr><td><strong>GuardDuty</strong></td><td>An alarm with sensors</td><td>Notices strange behavior</td></tr><tr><td><strong>Inspector</strong></td><td>A safety inspector</td><td>Finds old software with known holes</td></tr><tr><td><strong>Macie</strong></td><td>Someone who checks open papers</td><td>Finds personal data in S3</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>Guards in front, and guards inside</strong></figcaption><ol><li><strong>Shield</strong> stops floods of traffic. The basic version is free and always on.</li><li><strong>WAF</strong> looks at each request, and blocks known attacks.</li><li><strong>GuardDuty</strong> watches the logs: is a server talking to a known bad address?</li><li><strong>Inspector</strong> looks for old software with known holes.</li></ol></figure><h2 id="shield">Shield</h2><p>A <strong>DDoS</strong> attack sends so much traffic that real users cannot reach you.</p><ul><li><strong>Shield Standard</strong> is <strong>free and always on</strong> for everyone.</li><li><strong>Shield Advanced</strong> costs <strong>$3,000 a month</strong>, with a one-year promise. It is for large companies.</li></ul><div class="callout bad"><p class="callout-title"><span>Do not turn on Shield Advanced to "try it"</span></p><p>It is $3,000 each month for a year: <strong>$36,000</strong>. Read every page before you accept.</p></div><p>The best free protection is a good design: CloudFront in front, and servers in private subnets.</p><h2 id="waf">WAF</h2><p><strong>Web Application Firewall</strong> looks at each web request and decides: allow or block. You connect it to CloudFront, an Application Load Balancer, or API Gateway.</p><p>What it can block:</p><ul><li>Known attacks, such as <strong>SQL injection</strong> and <strong>cross-site scripting</strong></li><li>Too many requests from one IP address</li><li>Requests from certain countries</li><li>Known bad IP addresses and simple bots</li></ul><p>You do not write this alone. AWS has ready <strong>managed rule groups</strong>. Three good ones to start:</p><ol><li><code>AWSManagedRulesCommonRuleSet</code> – the most common attacks</li><li><code>AWSManagedRulesAmazonIpReputationList</code> – known bad addresses</li><li>A <strong>rate-based rule</strong> – for example, at most 1,000 requests in 5 minutes from one address</li></ol><div class="callout good"><p class="callout-title"><span>First count, then block</span></p><p>Set new rules to <strong>Count</strong> for some days. Look at which requests would be blocked. If real users are not in the list, change it to <strong>Block</strong>.</p></div><h3 id="the-price-changes-in-february-2027">The price changes in February 2027</h3><div class="table-scroll"><table><thead><tr><th></th><th>Until 31 January 2027</th><th>From 1 February 2027</th></tr></thead><tbody><tr><td>Base</td><td>$5 per month for each web ACL</td><td>$0.01 per hour for each protected resource (about $7.30 a month)</td></tr><tr><td>Rules</td><td>$1 per month for each</td><td>Included</td></tr><tr><td>Requests</td><td>$0.60 per million</td><td>$0.60 per million</td></tr></tbody></table></div><p>Example with one website, three rules, 5 million requests: now $5 + $3 + $3 = <strong>$11</strong>. Later: $7.30 + $3 = <strong>$10.30</strong>. CloudFront flat-rate plans already include WAF.</p><h2 id="guardduty">GuardDuty</h2><p>GuardDuty reads your logs (CloudTrail, network and DNS) and looks for strange things:</p><ul><li>Your server talks to an address that is known for crypto mining.</li><li>An access key is used from a country where you have nobody.</li><li>Someone tries many API calls to see what they can do.</li></ul><p>It installs nothing on your servers and does not slow them down. One click turns it on:</p><div class="code-block"><pre><code>aws guardduty create-detector --enable</code></pre></div><p>Do this in <strong>each Region</strong> that you use. It is better to do it in all Regions, because attackers like the ones you do not watch.</p><p>The first <strong>30 days</strong> are free. After that, the price depends on the amount of logs. A small account often pays only a few dollars a month. In the trial, the console shows what you <strong>would</strong> pay. Look at it before day 30.</p><div class="callout plain"><p class="callout-title"><span>If you use only one paid security service</span></p><p>Choose GuardDuty. It finds stolen keys and crypto mining early, and this can save you thousands of dollars.</p></div><h2 id="inspector">Inspector</h2><p>Inspector looks for <strong>known holes</strong> in software: on EC2 servers, in container images and in Lambda functions. It gives a list, with the worst first.</p><p>You pay for each server, image and function that it scans. There is a 15-day trial. It is useful when you have many servers. For one or two servers, install updates each week.</p><h2 id="macie">Macie</h2><p>Macie reads S3 buckets and finds sensitive data: names, card numbers, passports, keys. It also tells you which buckets are public.</p><p>You pay for each GB that it reads. <strong>Do not run it on 50 TB without looking at the price.</strong> Use sampling, or choose a few buckets.</p><h2 id="security-hub">Security Hub</h2><p>When you have several of these tools, <strong>AWS Security Hub</strong> collects the results on one page and shows which problems are most urgent. It is useful with many accounts. For one small account, you can wait.</p><h2 id="iam-access-analyzer">IAM Access Analyzer</h2><p>This helper is <strong>free</strong> for its main job: it shows which of your resources can be used by someone <strong>outside</strong> your account, such as a public bucket or a role that another account can use.</p><div class="code-block"><pre><code>aws accessanalyzer create-analyzer --analyzer-name outside-access --type ACCOUNT</code></pre></div><h2 id="what-should-i-turn-on">What should I turn on?</h2><div class="table-scroll"><table><thead><tr><th>Your situation</th><th>Turn on</th></tr></thead><tbody><tr><td><strong>Learning</strong></td><td>Shield Standard (already on), Access Analyzer (free), GuardDuty trial</td></tr><tr><td><strong>Small public website</strong></td><td>The above + GuardDuty + CloudFront with WAF</td></tr><tr><td><strong>Company with customer data</strong></td><td>The above + Security Hub, Inspector, and Macie for some buckets</td></tr><tr><td><strong>Bank, large shop</strong></td><td>All of these, and Shield Advanced after a cost discussion</td></tr></tbody></table></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws guardduty delete-detector --detector-id 12abc34d567e8fa901bc2d34e56789f0</code></pre></div><p>If you tried WAF, delete the web ACL after you disconnect it from CloudFront or the load balancer.</p><div class="callout plain"><p class="callout-title"><span>Who finds it?</span></p><p>Which service tells you, or stops it?</p><ol><li>A server talks to a known address of crypto miners.</li><li>A container image has an old OpenSSL with a known hole.</li><li>A robot tries 5,000 passwords on your login page.</li><li>A bucket can be read from another AWS account.</li><li>A file with 20,000 passport numbers is in the wrong bucket.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">GuardDuty.</li><li value="2">Inspector.</li><li value="3">WAF, with a rate-based rule for the path of the login.</li><li value="4">IAM Access Analyzer.</li><li value="5">Macie. Only the third one <strong>stops</strong> something. The others only tell you. So somebody must read the messages, and they must arrive where people look.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Shield Standard is free and always on.</li><li>WAF filters web requests. Use the managed rules, and count before you block.</li><li>GuardDuty finds strange behavior and is the best first paid service.</li><li>Inspector finds old software. Macie finds personal data.</li><li>Shield Advanced costs $3,000 a month. Do not click it by accident.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Which service blocks a SQL injection attempt?</summary><p>WAF.</p></details><details><summary>Which service tells you that a server is mining crypto coins?</summary><p>GuardDuty.</p></details><details><summary>Why should a new WAF rule start in Count mode?</summary><p>To see if it would block real users before it really blocks anything.</p></details></div><h2>Read more about this</h2><ul><li><a href="../security-checklist/">Security Checklist: 20 Things To Do Today</a>: 20 checks to do today, this week and every month.</li><li><a href="../incidents/">Incidents: When Production Is Down</a>: What to do when production is down: roles, steps, messages and the review after.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../secrets-vault/"><div class="dir">Previous</div><div class="title">Secrets Everywhere: SOPS, Vault and Kubernetes</div></a><a class="next" href="../login-sso/"><div class="dir">Next</div><div class="title">Login for Your Apps: OAuth, OIDC, JWT and SSO</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

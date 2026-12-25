@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 2: An API Without Servers - The Ultimate DevOps Book</title>
+  <meta name="description" content="Build an API with Lambda, API Gateway and DynamoDB." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Project 2: An API Without Servers" />
+  <meta property="og:description" content="Build an API with Lambda, API Gateway and DynamoDB." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-serverless-api/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-serverless-api/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project 2: An API Without Servers", "description": "Build an API with Lambda, API Gateway and DynamoDB.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-serverless-api/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Project 2: An API Without Servers</h1><p>You build an API for a to-do list: create, read, change and delete tasks. It has a small web page. There is no server, and it costs nothing when nobody uses it.</p><div class="table-scroll"><table><tbody><tr><td><strong>Time</strong></td><td>45 minutes</td></tr><tr><td><strong>Cost</strong></td><td>About $0 for practice. $1 for each million requests.</td></tr><tr><td><strong>You learn</strong></td><td>API Gateway, Lambda, DynamoDB, SAM templates, logs</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>What you build</strong></figcaption><ol><li>The page calls <code>GET /tasks</code>. The API lets through 10 requests per second at most. This protects your bill.</li><li>API Gateway starts your function.</li><li>The function reads or writes the table.</li><li>Everything that you <code>print</code> is in the logs.</li></ol></figure><div class="table-scroll"><table><thead><tr><th>Request</th><th>What it does</th></tr></thead><tbody><tr><td><code>GET /tasks</code></td><td>Show all tasks</td></tr><tr><td><code>POST /tasks</code></td><td>Create one</td></tr><tr><td><code>PUT /tasks/{id}</code></td><td>Mark as done, or not done</td></tr><tr><td><code>DELETE /tasks/{id}</code></td><td>Delete one</td></tr></tbody></table></div><h2 id="step-1-the-code">Step 1: the code</h2><p>Make a folder <code>tasks-api</code>, and inside it a folder <code>src</code>:</p><div class="code-block"><div class="code-top"><span class="filename">tasks-api/src/app.py</span></div><pre><code>import json
+import os
+import time
+import uuid
+
+import boto3
+from boto3.dynamodb.conditions import Attr, Key
+from botocore.exceptions import ClientError
+
+table = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
+USER = "demo"  # later: the user ID from the login token
+
+def reply(status, body=None):
+    return {
+        "statusCode": status,
+        "headers": {"content-type": "application/json"},
+        "body": "" if body is None else json.dumps(body, default=int),
+    }
+
+def read_body(event):
+    try:
+        data = json.loads(event.get("body") or "{}")
+    except json.JSONDecodeError:
+        return None
+    return data if isinstance(data, dict) else None
+
+def list_tasks(event):
+    found = table.query(KeyConditionExpression=Key("userId").eq(USER), Limit=100)
+    return reply(200, found["Items"])
+
+def create_task(event):
+    data = read_body(event)
+    title = str((data or {}).get("title", "")).strip()
+    if not 1 &lt;= len(title) &lt;= 200:
+        return reply(400, {"error": "title must have 1 to 200 characters"})
+    task = {
+        "userId": USER,
+        "taskId": uuid.uuid4().hex,
+        "title": title,
+        "done": False,
+        "createdAt": int(time.time()),
+    }
+    table.put_item(Item=task)
+    return reply(201, task)
+
+def update_task(event):
+    data = read_body(event)
+    if data is None or not isinstance(data.get("done"), bool):
+        return reply(400, {"error": "done must be true or false"})
+    try:
+        result = table.update_item(
+            Key={"userId": USER, "taskId": event["pathParameters"]["id"]},
+            UpdateExpression="SET done = :d",
+            ExpressionAttributeValues={":d": data["done"]},
+            ConditionExpression=Attr("taskId").exists(),
+            ReturnValues="ALL_NEW",
+        )
+    except ClientError as error:
+        if error.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            return reply(404, {"error": "task not found"})
+        raise
+    return reply(200, result["Attributes"])
+
+def delete_task(event):
+    table.delete_item(Key={"userId": USER, "taskId": event["pathParameters"]["id"]})
+    return reply(204)
+
+ROUTES = {
+    "GET /tasks": list_tasks,
+    "POST /tasks": create_task,
+    "PUT /tasks/{id}": update_task,
+    "DELETE /tasks/{id}": delete_task,
+}
+
+def handler(event, context):
+    print(json.dumps({"route": event["routeKey"]}))
+    return ROUTES[event["routeKey"]](event)</code></pre></div><p>Three things to notice:</p><ol><li>The database connection is created <strong>outside</strong> the handler. It is used again by the next request.</li><li>We <strong>check</strong> the input. Never trust data from the internet.</li><li><code>ConditionExpression</code> means "only if it exists". Without it, an update would create a new, strange item.</li></ol><h2 id="step-2-the-template">Step 2: the template</h2><div class="code-block"><div class="code-top"><span class="filename">tasks-api/template.yaml</span></div><pre><code>AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: To-do API without servers
+
+Resources:
+  Tasks:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: userId, AttributeType: S }
+        - { AttributeName: taskId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: userId, KeyType: HASH }
+        - { AttributeName: taskId, KeyType: RANGE }
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, POST, PUT, DELETE]
+        AllowHeaders: [content-type]
+
+  Function:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Runtime: python3.13
+      Architectures: [arm64]
+      MemorySize: 256
+      Timeout: 10
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Tasks
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref Tasks
+      LoggingConfig:
+        LogGroup: !Ref Logs
+      Events:
+        List: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET, Path: /tasks } }
+        Create: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: /tasks } }
+        Update: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: PUT, Path: "/tasks/{id}" } }
+        Delete: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: DELETE, Path: "/tasks/{id}" } }
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+
+Outputs:
+  Url:
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"</code></pre></div><p>Look at the protection: <strong>throttling</strong> (10 requests per second), a <strong>timeout</strong> and a <strong>log retention</strong> of 14 days.</p><div class="callout "><p class="callout-title"><span>What is the Transform line?</span></p><p>It turns on <strong>SAM</strong>. <code>AWS::Serverless::Function</code> is a short form. AWS changes it into a function, a role and permissions.</p></div><h2 id="step-3-put-it-online">Step 3: put it online</h2><p>You need a bucket for the code. Then two commands, from the folder <code>tasks-api</code>:</p><div class="code-block"><pre><code>aws s3 mb s3://deploy-111122223333-tasks
+
+aws cloudformation package --template-file template.yaml \
+  --s3-bucket deploy-111122223333-tasks --output-template-file packed.yaml
+
+aws cloudformation deploy --template-file packed.yaml --stack-name tasks-api \
+  --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND</code></pre></div><p>The first uploads your code. The second creates everything.</p><p>If you installed the <strong>SAM CLI</strong>, <code>sam build</code> and <code>sam deploy --guided</code> do the same.</p><h2 id="step-4-try-it">Step 4: try it</h2><div class="code-block"><pre><code>URL=$(aws cloudformation describe-stacks --stack-name tasks-api \
+  --query "Stacks[0].Outputs[?OutputKey=='Url'].OutputValue" --output text)
+
+curl -X POST "$URL/tasks" -H "content-type: application/json" \
+  -d '{"title":"Learn AWS"}'
+curl "$URL/tasks"</code></pre></div><div class="code-block"><pre><code>[{"userId": "demo", "taskId": "5f1c...", "title": "Learn AWS", "done": false, "createdAt": 1797900000}]</code></pre></div><p>Change and delete it, with the <code>taskId</code> from your answer:</p><div class="code-block"><pre><code>curl -X PUT "$URL/tasks/TASK-ID" -H "content-type: application/json" -d '{"done":true}'
+curl -X DELETE "$URL/tasks/TASK-ID" -i</code></pre></div><h2 id="step-5-a-small-web-page">Step 5: a small web page</h2><p>Put your URL in the third line of the script, and open the file in a browser:</p><div class="code-block"><div class="code-top"><span class="filename">tasks-api/web/index.html</span></div><pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;My tasks&lt;/title&gt;&lt;/head&gt;
+&lt;body style="font-family:system-ui;max-width:30rem;margin:3rem auto"&gt;
+&lt;h1&gt;My tasks&lt;/h1&gt;
+&lt;form id="new"&gt;&lt;input id="title" required maxlength="200"&gt; &lt;button&gt;Add&lt;/button&gt;&lt;/form&gt;
+&lt;ul id="list"&gt;&lt;/ul&gt;
+&lt;script&gt;
+  const list = document.getElementById("list");
+  const title = document.getElementById("title");
+  const URL_BASE = "https://YOUR-API-ID.execute-api.us-east-1.amazonaws.com";
+  const call = (method, path, data) =&gt; fetch(URL_BASE + path, {
+    method,
+    headers: data ? { "content-type": "application/json" } : {},
+    body: data &amp;&amp; JSON.stringify(data),
+  });
+
+  async function show() {
+    const tasks = await (await call("GET", "/tasks")).json();
+    list.replaceChildren(...tasks.map(task =&gt; {
+      const li = document.createElement("li");
+      li.textContent = task.title;          // textContent is safe, innerHTML is not
+      li.style.cursor = "pointer";
+      li.style.textDecoration = task.done ? "line-through" : "none";
+      li.onclick = async () =&gt; {
+        await call("PUT", "/tasks/" + task.taskId, { done: !task.done });
+        show();
+      };
+      return li;
+    }));
+  }
+
+  document.getElementById("new").onsubmit = async event =&gt; {
+    event.preventDefault();
+    await call("POST", "/tasks", { title: title.value });
+    title.value = "";
+    show();
+  };
+  show();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><p>You can put this page online with <a href="../project-static-site/">Project 1</a>. Then change <code>AllowOrigins</code> from <code>*</code> to your own address.</p><h2 id="step-6-watch-it-work">Step 6: watch it work</h2><div class="code-block"><pre><code>aws logs tail $(aws cloudformation describe-stack-resource --stack-name tasks-api \
+  --logical-resource-id Logs --query StackResourceDetail.PhysicalResourceId --output text) \
+  --follow</code></pre></div><p>Send some requests. You see each route, how long it took, and how much memory it used.</p><div class="callout bad"><p class="callout-title"><span>This API has no login</span></p><p>Everyone who knows the address can read and change the tasks. This is fine for one hour of practice. For real use, add <a href="../cognito/">Cognito</a>, and take <code>USER</code> from the token: <code>event[&quot;requestContext&quot;][&quot;authorizer&quot;][&quot;jwt&quot;][&quot;claims&quot;][&quot;sub&quot;]</code></p></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="table-scroll"><table><thead><tr><th>Requests per month</th><th>HTTP API</th><th>Lambda</th><th>DynamoDB</th><th>Total</th></tr></thead><tbody><tr><td>1,000</td><td>$0.00</td><td>$0</td><td>$0.00</td><td><strong>$0.00</strong></td></tr><tr><td>1 million (half write)</td><td>$1.00</td><td>$0</td><td>$0.38</td><td><strong>about $1.40</strong></td></tr></tbody></table></div><h2 id="if-something-does-not-work">If something does not work</h2><div class="table-scroll"><table><thead><tr><th>You see</th><th>Reason</th></tr></thead><tbody><tr><td><code>{&quot;message&quot;:&quot;Not Found&quot;}</code></td><td>Wrong path or method. Is there a <code>/</code> at the end?</td></tr><tr><td><code>{&quot;message&quot;:&quot;Internal Server Error&quot;}</code></td><td>An error in the code. Look at the logs.</td></tr><tr><td><code>Too Many Requests</code></td><td>Throttling works</td></tr><tr><td>CORS error in the browser</td><td>The API did not answer correctly. Test with <code>curl</code> first.</td></tr></tbody></table></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws cloudformation delete-stack --stack-name tasks-api
+aws cloudformation wait stack-delete-complete --stack-name tasks-api
+aws s3 rb s3://deploy-111122223333-tasks --force</code></pre></div><p>This deletes the table with all tasks, too.</p><div class="callout plain"><p class="callout-title"><span>Go on</span></p><ol><li>Add an address <code>GET /items/{id}</code> for one single item.</li><li>Send a body of 2 MB, a broken JSON, and an empty text. What does your API answer?</li><li>Create an alarm for errors, and test it with a mistake on purpose.</li><li>Let only people with a login write.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">A new event in the template, <code>get_item</code> in the code, and 404 if there is no <code>Item</code>.</li><li value="2">A good API answers <strong>400</strong> with a clear text. If you see <strong>500</strong>, your code trusts its visitors too much.</li><li value="3">Metric <code>Errors</code> of the function, more than 0 in 5 minutes, with an SNS topic.</li><li value="4">A JWT authorizer with a Cognito user pool, only for <code>POST</code> and <code>DELETE</code>. See <a href="../cognito/">Cognito</a>.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>API Gateway, Lambda and DynamoDB make a full API without servers.</li><li>SAM is a short way to write the template.</li><li>Always add throttling, a timeout and log retention.</li><li>Check every input, and add a login before real users come.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why is the table object created outside the handler?</summary><p>Lambda uses it again for the next request, so it is faster.</p></details><details><summary>What happens when someone sends 1,000 requests per second?</summary><p>API Gateway allows about 10 per second and answers the others with "Too Many Requests". This also protects your bill.</p></details><details><summary>What must you change before real users use it?</summary><p>Add a login, and take the user ID from the checked token.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cognito/">Cognito: Login for Your App</a>: Add sign-up and sign-in to your app without building it yourself.</li><li><a href="../cloudwatch/">CloudWatch: See What Is Happening</a>: Metrics, logs, alarms and dashboards.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../project-static-site/"><div class="dir">Previous</div><div class="title">Project 1: A Website for Almost Zero Dollars</div></a><a class="next" href="../project-three-tier/"><div class="dir">Next</div><div class="title">Project 3: A Web App in Three Layers</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

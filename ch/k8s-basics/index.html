@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes From Zero, on Your Own Laptop - The Ultimate DevOps Book</title>
+  <meta name="description" content="Kubernetes from zero on your own computer: pods, deployments and services." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Kubernetes From Zero, on Your Own Laptop" />
+  <meta property="og:description" content="Kubernetes from zero on your own computer: pods, deployments and services." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kubernetes From Zero, on Your Own Laptop", "description": "Kubernetes from zero on your own computer: pods, deployments and services.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Kubernetes", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Kubernetes From Zero, on Your Own Laptop</h1><p>Your app runs in one container. Now you want ten copies on five servers, new versions without a pause, and broken copies replaced by themselves. <strong>Kubernetes</strong> does this. People write it <strong>K8s</strong>, because there are 8 letters between K and s.</p><p>You do not need AWS for this chapter. Everything runs on your computer and costs nothing.</p><div class="callout "><p class="callout-title"><span>Do you need Kubernetes?</span></p><p>For your own small app, usually not: <a href="../ecs-fargate/">ECS</a> is simpler. For a <strong>job</strong>, very often yes. In a study of 6,645 job ads for DevOps and platform engineers in 2026, 59% asked for it.</p></div><h2 id="the-big-idea-say-what-you-want">The big idea: say what you want</h2><p>You do not tell Kubernetes <em>how</em> to do something. You write what you <strong>want</strong>: "three copies of version 2". Kubernetes looks at what is there, and changes it until it is right. It never stops looking.</p><p>If a server dies at night, two copies are missing. Kubernetes sees "I should have three, but I have one" and starts two new ones. You sleep.</p><div class="callout plain"><p class="callout-title"><span>Wanted and real</span></p><p>This loop is called <strong>reconciliation</strong>: compare what is wanted with what is real, and repair the difference. Understand this, and you understand Kubernetes.</p></div><h2 id="what-is-inside-a-cluster">What is inside a cluster?</h2><figure class="figure"><figcaption><strong>A Kubernetes cluster</strong></figcaption><ol><li>You send a file to the <strong>API server</strong>: "I want three copies of shop-api."</li><li>It saves your wish in <strong>etcd</strong>, the memory of the cluster.</li><li>The <strong>scheduler</strong> looks for servers with enough free CPU and memory, and gives each pod a place.</li><li>On each node, a helper named <strong>kubelet</strong> starts the containers and reports back.</li></ol></figure><div class="table-scroll"><table><thead><tr><th>Word</th><th>In simple words</th></tr></thead><tbody><tr><td><strong>Cluster</strong></td><td>All servers together</td></tr><tr><td><strong>Node</strong></td><td>One server</td></tr><tr><td><strong>Pod</strong></td><td>The smallest thing. One container, sometimes with a helper container.</td></tr><tr><td><strong>Deployment</strong></td><td>"Always keep N copies of this pod"</td></tr><tr><td><strong>Service</strong></td><td>One fixed address for a group of pods</td></tr><tr><td><strong>Namespace</strong></td><td>A folder, for example <code>test</code> and <code>prod</code></td></tr><tr><td><strong>kubectl</strong></td><td>The command that talks to the cluster</td></tr></tbody></table></div><h2 id="start-a-cluster-on-your-laptop">Start a cluster on your laptop</h2><p>You need Docker (<a href="../your-computer/">how to install it</a>) and two small programs. <code>kubectl</code> talks to the cluster. <strong>kind</strong> means "Kubernetes in Docker": each node is a container.</p><p>On Linux or Windows with WSL:</p><div class="code-block"><pre><code>VERSION=$(curl -Ls https://dl.k8s.io/release/stable.txt)
+curl -Lo kubectl "https://dl.k8s.io/release/$VERSION/bin/linux/amd64/kubectl"
+curl -Lo kind https://kind.sigs.k8s.io/dl/latest/kind-linux-amd64
+sudo install kubectl kind /usr/local/bin/</code></pre></div><p>On a Mac: <code>brew install kubectl kind</code>. Is your Linux computer an ARM computer (<code>uname -m</code> says <code>aarch64</code>)? Then write <code>arm64</code> instead of <code>amd64</code>.</p><p>Now start the cluster:</p><div class="code-block"><pre><code>kind create cluster --name book
+kubectl get nodes</code></pre></div><div class="code-block"><pre><code>NAME                 STATUS   ROLES           AGE   VERSION
+book-control-plane   Ready    control-plane   40s   v1.37.0</code></pre></div><p>Build the image from <a href="../docker-deep/">the Docker chapter</a>, and put it into the cluster:</p><div class="code-block"><pre><code>docker build -t shop-api:v1 .
+kind load docker-image shop-api:v1 --name book</code></pre></div><h2 id="the-first-deployment">The first deployment</h2><p>First the database, then the app. Write both into one file. The line <code>---</code> separates them.</p><div class="code-block"><div class="code-top"><span class="filename">shop.yaml</span></div><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: redis }
+  template:
+    metadata:
+      labels: { app: redis }
+    spec:
+      containers:
+        - name: redis
+          image: redis:8
+          ports:
+            - containerPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+spec:
+  selector: { app: redis }
+  ports:
+    - port: 6379
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: shop-api }
+  template:
+    metadata:
+      labels: { app: shop-api }
+    spec:
+      containers:
+        - name: api
+          image: shop-api:v1
+          ports:
+            - containerPort: 8080
+          env:
+            - name: REDIS_URL
+              value: redis://redis:6379
+            - name: VERSION
+              value: v1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-api
+spec:
+  selector: { app: shop-api }
+  ports:
+    - port: 80
+      targetPort: 8080</code></pre></div><div class="code-block"><pre><code>kubectl apply -f shop.yaml
+kubectl get pods</code></pre></div><div class="code-block"><pre><code>NAME                        READY   STATUS    RESTARTS   AGE
+redis-6b8f7c9d4-x2k8p       1/1     Running   0          12s
+shop-api-5f6d8b7c9-4hj2k    1/1     Running   0          12s
+shop-api-5f6d8b7c9-8sdf3    1/1     Running   0          12s
+shop-api-5f6d8b7c9-zq9wl    1/1     Running   0          12s</code></pre></div><p>Open a way from your laptop to the service:</p><div class="code-block"><pre><code>kubectl port-forward service/shop-api 8080:80</code></pre></div><p>Now <code>curl http://localhost:8080</code> answers.</p><h3 id="how-to-read-such-a-file">How to read such a file</h3><p>Every Kubernetes file has the same four parts:</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Question</th></tr></thead><tbody><tr><td><code>apiVersion</code> and <code>kind</code></td><td><strong>What</strong> is it? A Deployment, a Service...</td></tr><tr><td><code>metadata</code></td><td>What is its <strong>name</strong>, and which labels does it have?</td></tr><tr><td><code>spec</code></td><td>What do I <strong>want</strong>?</td></tr><tr><td><code>status</code></td><td>What is <strong>real</strong>? Kubernetes writes this, not you.</td></tr></tbody></table></div><h3 id="labels-hold-everything-together">Labels hold everything together</h3><p>How does the Service know its pods? By <strong>labels</strong>. The Service says: "All pods with <code>app: shop-api</code>". A Deployment finds its pods in the same way.</p><figure class="figure"><figcaption><strong>The label is the glue</strong></figcaption><ol><li>Deployment: wants 3</li><li>Pod: app: shop-api</li><li>Pod: app: shop-api</li><li>Pod: app: shop-api</li><li>Service: app: shop-api</li></ol></figure><div class="callout bad"><p class="callout-title"><span>One wrong letter in a label</span></p><p>The Service has <code>app: shop-api</code>, and the pods have <code>app: shopapi</code>. There is no error message. The Service simply has no pods, and nothing answers. Check with <code>kubectl get endpointslices</code>.</p></div><h2 id="break-it-and-watch">Break it and watch</h2><p>Delete a pod and look at once:</p><div class="code-block"><pre><code>kubectl delete pod -l app=shop-api --wait=false
+kubectl get pods -w</code></pre></div><p>New pods appear in seconds. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop watching.</p><p>Change the number of copies:</p><div class="code-block"><pre><code>kubectl scale deployment shop-api --replicas 5</code></pre></div><div class="callout good"><p class="callout-title"><span>Better in the file</span></p><p><code>kubectl scale</code> is good for an experiment. In real life, change <code>replicas</code> in the file, commit it to Git, and <code>kubectl apply</code> again. Then the file and the cluster are always the same.</p></div><h2 id="a-new-version-without-a-pause">A new version without a pause</h2><div class="code-block"><pre><code>docker build -t shop-api:v2 .
+kind load docker-image shop-api:v2 --name book
+kubectl set image deployment/shop-api api=shop-api:v2
+kubectl rollout status deployment/shop-api</code></pre></div><p>Kubernetes starts a new pod, waits until it is ready, and then stops an old one. Step by step, until all are new. This is a <strong>rolling update</strong>.</p><p>The new version is bad? Go back:</p><div class="code-block"><pre><code>kubectl rollout undo deployment/shop-api
+kubectl rollout history deployment/shop-api</code></pre></div><h2 id="ten-commands-for-every-day">Ten commands for every day</h2><div class="table-scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>kubectl get pods</code></td><td>List pods. Also: <code>deployments</code>, <code>services</code>, <code>nodes</code>, <code>all</code></td></tr><tr><td><code>kubectl get pods -A</code></td><td>In all namespaces</td></tr><tr><td><code>kubectl describe pod NAME</code></td><td>Everything about one pod. <strong>Read the events at the end.</strong></td></tr><tr><td><code>kubectl logs NAME</code></td><td>Logs. <code>-f</code> follows, <code>--previous</code> shows the crashed one.</td></tr><tr><td><code>kubectl exec -it NAME -- bash</code></td><td>A shell inside the container</td></tr><tr><td><code>kubectl apply -f FILE</code></td><td>Make it like the file</td></tr><tr><td><code>kubectl delete -f FILE</code></td><td>Delete everything from the file</td></tr><tr><td><code>kubectl diff -f FILE</code></td><td>What would change?</td></tr><tr><td><code>kubectl explain deployment.spec</code></td><td>Help for a field</td></tr><tr><td><code>kubectl config get-contexts</code></td><td>Which cluster am I talking to?</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Which cluster?</span></p><p>Many people deleted something in production because they thought they were in the test cluster. Check <code>kubectl config current-context</code> before each <code>delete</code>. Put the name of the cluster into your prompt, for example with the tool <code>kube-ps1</code>.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>kind delete cluster --name book</code></pre></div><p>Keep it if you continue with <a href="../k8s-inside/">Inside Kubernetes</a> now.</p><div class="callout plain"><p class="callout-title"><span>Play for fifteen minutes</span></p><ol><li>Start the cluster and the shop.</li><li>Scale to 10 copies. Look at <code>kubectl get pods -o wide</code>.</li><li>Call the address ten times. Look at <code>host</code> in the answer. Why does it stay the same with <code>port-forward</code>?</li><li>Change the label of the Service to something wrong, apply, and see what happens. Repair it.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="2">The Pods are on different nodes, if you have more than one.</li><li value="3"><code>port-forward</code> connects you to <strong>one</strong> Pod only, also when you name the Service. A request inside the cluster goes through the Service and reaches all of them.</li><li value="4"><code>kubectl get endpointslices</code> shows no address for the Service. All Pods are <code>Running</code>, and nothing reports an error, but nobody can reach the shop. A Service with a wrong label is one of the most common mistakes in Kubernetes.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>You write what you want. Kubernetes makes it real, and repairs it again and again.</li><li>A Deployment keeps N pods. A Service gives them one address. Labels connect the two.</li><li><code>get</code>, <code>describe</code>, <code>logs</code>, <code>apply</code> are 80% of the work.</li><li>Rolling updates change versions without a pause, and <code>rollout undo</code> goes back.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A server with two of your pods dies. What does Kubernetes do?</summary><p>It sees that pods are missing, and starts new ones on other nodes.</p></details><details><summary>What does a Service do?</summary><p>It gives a group of pods one fixed name and address, and shares the traffic between them.</p></details><details><summary>How does a Service find its pods?</summary><p>By their labels.</p></details><details><summary>Which command do you run before you delete something?</summary><p>kubectl config current-context, to see which cluster you are using.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-kubernetes-local/">Project 8: Kubernetes on Your Laptop</a>: A full Kubernetes system on your laptop, for zero dollars.</li><li><a href="../eks/">EKS: Kubernetes on AWS</a>: What Kubernetes is, what EKS manages, and when you need it.</li><li><a href="../k8s-inside/">Inside Kubernetes: What Happens After &quot;apply&quot;</a>: What happens inside when you type kubectl apply: API server, etcd, scheduler, controllers and kubelet.</li><li><a href="../yaml-json/">YAML and JSON: The Two Languages of Settings</a>: The two formats of all settings files, their traps, and how to check them.</li><li><a href="../repair-lab-k8s/">Repair Lab 2: Eight Broken Clusters</a>: Eight broken Kubernetes apps on your computer: images, probes, memory, DNS, network rules and rights.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../compute-choose/"><div class="dir">Previous</div><div class="title">EC2, Lambda or Containers?</div></a><a class="next" href="../k8s-inside/"><div class="dir">Next</div><div class="title">Inside Kubernetes: What Happens After &quot;apply&quot;</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

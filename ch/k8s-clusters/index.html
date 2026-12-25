@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Cluster Everywhere: Laptop, Own Server, AWS, Azure, Google - The Ultimate DevOps Book</title>
+  <meta name="description" content="Create a cluster on your laptop, on your own server, and in AWS, Azure, Google Cloud and DigitalOcean." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Create a Cluster Everywhere: Laptop, Own Server, AWS, Azure, Google" />
+  <meta property="og:description" content="Create a cluster on your laptop, on your own server, and in AWS, Azure, Google Cloud and DigitalOcean." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-clusters/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-clusters/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Create a Cluster Everywhere: Laptop, Own Server, AWS, Azure, Google", "description": "Create a cluster on your laptop, on your own server, and in AWS, Azure, Google Cloud and DigitalOcean.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Kubernetes", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-clusters/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Create a Cluster Everywhere: Laptop, Own Server, AWS, Azure, Google</h1><p>The files that you write for Kubernetes work on every cluster in the world. Only the <strong>creation</strong> of the cluster is different. This chapter shows it on seven platforms, from zero, always with the same test app and with the command to delete it all.</p><h2 id="which-one-do-i-need">Which one do I need?</h2><div class="table-scroll"><table><thead><tr><th>You want to</th><th>Take</th><th>Cost</th></tr></thead><tbody><tr><td>Learn and test</td><td><strong>kind</strong> on your laptop</td><td>$0</td></tr><tr><td>Run small things on one own server</td><td><strong>k3s</strong></td><td>The server</td></tr><tr><td>Understand every screw, or pass the CKA exam</td><td><strong>kubeadm</strong></td><td>Two or three servers</td></tr><tr><td>Work in AWS</td><td><strong>EKS</strong></td><td>$73 a month for the control plane, plus nodes</td></tr><tr><td>Work in Azure</td><td><strong>AKS</strong></td><td>Control plane $0 (Free) or $73 (Standard), plus nodes</td></tr><tr><td>Work in Google Cloud</td><td><strong>GKE</strong></td><td>$73, but one small cluster is covered by a free credit, plus Pods or nodes</td></tr><tr><td>A cheap managed one</td><td><strong>DigitalOcean</strong> and others</td><td>Control plane $0, nodes from about $12 a month</td></tr></tbody></table></div><p>The control plane costs $0.10 an hour at all three big clouds. It is never the big part of the bill. The nodes are.</p><figure class="figure"><figcaption><strong>Who does the work?</strong></figcaption><ol><li>The <strong>control plane</strong> is the brain. On your own server, you update it, save it and repair it.</li><li>The <strong>nodes</strong> do the work. On your own server, you buy them.</li><li>In the cloud, the brain has a price per hour, and the cloud repairs it at night.</li><li>With Auto Mode, Automatic or Autopilot, the cloud also takes care of the nodes.</li></ol></figure><p>Your YAML files are the <strong>same</strong> on both sides. That is the big gift of Kubernetes.</p><div class="callout bad"><p class="callout-title"><span>A forgotten cluster costs more than a forgotten server</span></p><p>Cluster, nodes, load balancers, disks, NAT gateway: easily $150 a month and more. In the cloud, always set a budget alert first, and delete the cluster on the same day.</p></div><h2 id="the-test-app-the-same-for-all">The test app, the same for all</h2><div class="code-block"><div class="code-top"><span class="filename">hello.yaml</span></div><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: hello }
+  template:
+    metadata:
+      labels: { app: hello }
+    spec:
+      containers:
+        - name: hello
+          image: registry.k8s.io/e2e-test-images/agnhost:2.53
+          args: [netexec, --http-port=8080]
+          ports:
+            - containerPort: 8080
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello
+spec:
+  selector: { app: hello }
+  ports:
+    - port: 80
+      targetPort: 8080</code></pre></div><p>Every time, you do the same three things:</p><div class="code-block"><pre><code>kubectl apply -f hello.yaml
+kubectl rollout status deployment/hello
+kubectl port-forward service/hello 8080:80 &amp;
+sleep 2; curl localhost:8080/hostname; kill %1</code></pre></div><p>The answer is the name of a Pod. <code>port-forward</code> makes a tunnel from your laptop, so you need no public address and no load balancer.</p><h2 id="1-laptop-kind">1. Laptop: kind</h2><p>Install <a href="https://kind.sigs.k8s.io/">kind</a> and <code>kubectl</code>. A cluster with three nodes:</p><div class="code-block"><div class="code-top"><span class="filename">kind.yaml</span></div><pre><code>kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker</code></pre></div><div class="code-block"><pre><code>kind create cluster --name book --config kind.yaml
+kind delete cluster --name book</code></pre></div><p>Similar tools: <strong>minikube</strong>, <strong>k3d</strong>, and the Kubernetes button in Docker Desktop.</p><h2 id="2-one-linux-server-k3s">2. One Linux server: k3s</h2><p><strong>k3s</strong> is a complete, certified Kubernetes in one small file. It needs about 2 GB of memory for the first server. It is perfect for an old computer at home or a small VPS.</p><div class="code-block"><pre><code>curl -sfL https://get.k3s.io | sh -
+sudo k3s kubectl get nodes
+sudo cat /var/lib/rancher/k3s/server/node-token</code></pre></div><p>A second computer joins with the token:</p><div class="code-block"><pre><code>curl -sfL https://get.k3s.io | K3S_URL=https://192.168.1.10:6443 K3S_TOKEN=the-token sh -</code></pre></div><p>To work from your laptop, copy <code>/etc/rancher/k3s/k3s.yaml</code>, and change <code>127.0.0.1</code> to the address of the server. k3s already has <strong>Traefik</strong> as the door for web traffic, and it can keep data on the local disk.</p><p>Delete it: <code>/usr/local/bin/k3s-uninstall.sh</code>, or on the second computer <code>k3s-agent-uninstall.sh</code>.</p><h2 id="3-by-hand-kubeadm">3. By hand: kubeadm</h2><p>This is how clusters are really made. It is work, but you see each part. You need at least two Ubuntu servers with 2 CPUs and 2 GB of memory. On <strong>all</strong> servers:</p><div class="code-block"><pre><code>sudo swapoff -a &amp;&amp; sudo sed -i '/ swap / s/^/#/' /etc/fstab
+printf 'overlay\nbr_netfilter\n' | sudo tee /etc/modules-load.d/k8s.conf
+sudo modprobe -a overlay br_netfilter
+echo 'net.ipv4.ip_forward = 1' | sudo tee /etc/sysctl.d/k8s.conf &amp;&amp; sudo sysctl --system
+
+sudo apt-get update &amp;&amp; sudo apt-get install -y containerd apt-transport-https ca-certificates curl gpg
+sudo mkdir -p /etc/containerd /etc/apt/keyrings
+containerd config default | sed 's/SystemdCgroup = false/SystemdCgroup = true/' \
+  | sudo tee /etc/containerd/config.toml &gt;/dev/null
+sudo systemctl restart containerd
+
+V=v1.38
+curl -fsSL "https://pkgs.k8s.io/core:/stable:/$V/deb/Release.key" \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes.gpg
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes.gpg] https://pkgs.k8s.io/core:/stable:/$V/deb/ /" \
+  | sudo tee /etc/apt/sources.list.d/kubernetes.list
+sudo apt-get update &amp;&amp; sudo apt-get install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl</code></pre></div><p>On the <strong>first</strong> server only:</p><div class="code-block"><pre><code>sudo kubeadm init --pod-network-cidr=10.244.0.0/16
+mkdir -p ~/.kube &amp;&amp; sudo cp /etc/kubernetes/admin.conf ~/.kube/config &amp;&amp; sudo chown "$(id -u)" ~/.kube/config
+kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml</code></pre></div><p><code>kubeadm init</code> prints a <code>kubeadm join …</code> command. Run it on the other servers. After a minute, <code>kubectl get nodes</code> shows them as <em>Ready</em>.</p><div class="table-scroll"><table><thead><tr><th>Step</th><th>Why</th></tr></thead><tbody><tr><td>Swap off</td><td>The kubelet wants exact memory limits</td></tr><tr><td><code>SystemdCgroup = true</code></td><td>The kubelet and containerd must count memory in the same way. The most common mistake!</td></tr><tr><td>Flannel</td><td>Kubernetes has no Pod network of its own. You must choose one: Flannel, Calico or Cilium.</td></tr><tr><td><code>apt-mark hold</code></td><td>A cluster must be updated step by step, not by accident</td></tr></tbody></table></div><p>After that, <strong>you</strong> are responsible for updates, certificates, backups of etcd, and a second and third control plane. This is why most companies pay $73 a month.</p><h2 id="4-aws-eks">4. AWS: EKS</h2><p><code>eksctl</code> is the easiest tool. <strong>Auto Mode</strong> also takes care of the nodes:</p><div class="code-block"><pre><code>eksctl create cluster --name book --region us-east-1 --enable-auto-mode
+kubectl get nodes
+kubectl apply -f hello.yaml</code></pre></div><p>It takes about 15 minutes. At first you see no nodes. They appear when your first Pod needs one.</p><div class="code-block"><pre><code>kubectl delete -f hello.yaml
+eksctl delete cluster --name book --region us-east-1 --wait</code></pre></div><p>More in <a href="../eks/">EKS: Kubernetes on AWS</a>, and with Terraform in <a href="../one-app-6/">One App 6</a>.</p><p>In the console, the same thing looks like this:</p><figure class="figure"><figcaption><strong>Create a cluster in the EKS console</strong></figcaption><ol><li><strong>Quick configuration.</strong> Auto Mode: AWS starts, updates and removes the servers for you. You pay a small extra price for each server.</li><li><strong>Custom configuration.</strong> You choose each part: add-ons, network, who may reach the API. Later, do this with Terraform.</li><li><strong>Version.</strong> Take the newest one that is offered. An old version costs six times more after its normal time ends.</li><li><strong>Roles.</strong> <em>Create recommended role</em> makes them with one click, if the list is empty.</li><li><strong>Subnets.</strong> Two private ones, in two zones.</li><li><strong>Create.</strong> From now on $0.10 an hour, also without any app. It takes about 10 minutes.</li></ol></figure><h2 id="5-azure-aks">5. Azure: AKS</h2><div class="code-block"><pre><code>az group create --name book-rg --location eastus
+az aks create -g book-rg -n book --node-count 1 --generate-ssh-keys
+az aks get-credentials -g book-rg -n book
+kubectl get nodes
+kubectl apply -f hello.yaml</code></pre></div><div class="code-block"><pre><code>az group delete --name book-rg --yes --no-wait</code></pre></div><ul><li><code>--tier standard</code> buys a promise of availability for the control plane. For learning, the free one is right.</li><li><strong>AKS Automatic</strong> (<code>--sku automatic</code>) manages the nodes for you, similar to Auto Mode in EKS.</li></ul><figure class="figure"><figcaption><strong>AKS: the page of a cluster</strong></figcaption><ol><li><strong>Workloads.</strong> Your Deployments and Pods. Good for a quick look. Make changes in files, not here.</li><li><strong>Node pools.</strong> Groups of servers. <strong>This is where the money goes.</strong> Here you change the size or switch on automatic scaling.</li><li><strong>Insights.</strong> Memory, CPU and logs. The logs cost extra for each GB.</li><li><strong>Connect.</strong> Shows the exact <code>az aks get-credentials</code> command for this cluster.</li><li><strong>Stop</strong> and <strong>Start.</strong> Azure can switch off the whole cluster. You pay only for the disks. AWS and Google have no such button.</li><li><strong>Delete.</strong> Also delete the resource group, or disks and IP addresses may stay.</li></ol></figure><h2 id="6-google-cloud-gke">6. Google Cloud: GKE</h2><p>Kubernetes comes from Google, and GKE is often called the most comfortable one. In <strong>Autopilot</strong> mode you see no nodes and pay for what your Pods request:</p><div class="code-block"><pre><code>gcloud services enable container.googleapis.com
+gcloud container clusters create-auto book --location=us-central1
+gcloud container clusters get-credentials book --location=us-central1
+kubectl apply -f hello.yaml</code></pre></div><div class="code-block"><pre><code>gcloud container clusters delete book --location=us-central1 --quiet</code></pre></div><p>If <code>kubectl</code> says that a plugin is missing: <code>gcloud components install gke-gcloud-auth-plugin</code>.</p><h2 id="7-digitalocean">7. DigitalOcean</h2><div class="code-block"><pre><code>doctl kubernetes cluster create book --count 1 --size s-1vcpu-2gb --region fra1
+kubectl apply -f hello.yaml
+doctl kubernetes cluster delete book --dangerous</code></pre></div><p><code>--dangerous</code> sounds bad, but it is helpful: it also deletes the load balancers and disks that belong to the cluster. Similar offers exist at Akamai (Linode), Civo, OVHcloud, Scaleway and Oracle.</p><h2 id="many-clusters-one-kubectl">Many clusters, one kubectl</h2><p>Each cluster adds a <strong>context</strong> to the file <code>~/.kube/config</code>:</p><div class="code-block"><pre><code>kubectl config get-contexts
+kubectl config use-context kind-book
+kubectl config set-context --current --namespace=shop</code></pre></div><div class="callout bad"><p class="callout-title"><span>The right command in the wrong cluster</span></p><p>Almost everyone has deleted something in production because the terminal was still connected to it. Three things help: show the context in your prompt (<strong>kube-ps1</strong>), use <code>kubectx</code> to switch, and do not have write access to production on your laptop. Changes go through <a href="../helm-gitops/">GitOps</a>.</p></div><h2 id="what-is-really-different-between-the-clouds">What is really different between the clouds?</h2><div class="table-scroll"><table><thead><tr><th></th><th>EKS</th><th>AKS</th><th>GKE</th></tr></thead><tbody><tr><td>Nodes without work</td><td>Auto Mode, Fargate</td><td>Automatic</td><td>Autopilot</td></tr><tr><td>Cloud rights for Pods</td><td>Pod Identity</td><td>Workload Identity</td><td>Workload Identity Federation</td></tr><tr><td>Door for web traffic</td><td>AWS load balancer</td><td>Application Gateway for Containers</td><td>GKE Gateway</td></tr><tr><td>Old versions</td><td>Up to 26 months, the last 12 cost 6 times more</td><td>Long-term support in the Premium tier</td><td>Extended channel</td></tr><tr><td>Updates</td><td>You start them</td><td>Automatic channels</td><td>Automatic</td></tr></tbody></table></div><p>Your Deployments, Services and Helm charts stay the same. What changes: storage classes, the web door, the rights, and the node settings. Keep these in separate small files, and you can move a cluster in days.</p><div class="callout plain"><p class="callout-title"><span>Two clusters, same files</span></p><p>Create two kind clusters, <code>test</code> and <code>prod</code>. Install <code>hello.yaml</code> in both, with 1 copy in <code>test</code> and 3 in <code>prod</code>. Switch between them with <code>kubectl config use-context</code>. Then delete <code>test</code> and check that <code>prod</code> is still alive.</p><details class="answers"><summary>What you should see</summary><p>After <code>kubectl config use-context kind-test</code>, one Pod. After <code>kind-prod</code>, three. The files are the same, only the number is different. The danger is clear too: one wrong context, and you delete in <code>prod</code>. Always look at <code>kubectl config current-context</code> before you delete.</p></details></div><h2 id="summary">Summary</h2><ul><li>Learn on kind. Use k3s for one own server. Use the managed service in the cloud.</li><li>kubeadm shows how a cluster is built, and why people pay others to do it.</li><li>The control plane costs about $73 a month. The nodes cost more.</li><li>The app files are the same everywhere. Watch your context.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You have one old computer with 8 GB of memory and want Kubernetes on it. What do you install?</summary><p>k3s. It is a complete Kubernetes, but small and easy.</p></details><details><summary>A new kubeadm cluster shows its nodes as NotReady. What did you probably forget?</summary><p>The Pod network, for example Flannel, Calico or Cilium.</p></details><details><summary>In which mode does GKE charge for what the Pods request, and not for nodes?</summary><p>Autopilot.</p></details></div><h2>Read more about this</h2><ul><li><a href="../eks/">EKS: Kubernetes on AWS</a>: What Kubernetes is, what EKS manages, and when you need it.</li><li><a href="../home-cloud-apps/">Put Apps Online From Home, for Free</a>: Put apps online from home for free: Coolify, k3s, domains, HTTPS, backups and monitoring.</li><li><a href="../k8s-production/">Kubernetes in Production: The Second Day</a>: Updates, node repairs, autoscaling, quotas, certificates and backups for a cluster with real users.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../k8s-inside/"><div class="dir">Previous</div><div class="title">Inside Kubernetes: What Happens After &quot;apply&quot;</div></a><a class="next" href="../k8s-config/"><div class="dir">Next</div><div class="title">Kubernetes: Settings, Health and Scaling</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

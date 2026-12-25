@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNS and EventBridge - The Ultimate DevOps Book</title>
+  <meta name="description" content="Tell many systems that something happened." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="SNS and EventBridge" />
+  <meta property="og:description" content="Tell many systems that something happened." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/sns-eventbridge/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/sns-eventbridge/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SNS and EventBridge", "description": "Tell many systems that something happened.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Serverless and Messaging", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/sns-eventbridge/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>SNS and EventBridge</h1><p>SQS sends one message to <strong>one</strong> worker. But sometimes one thing happens and <strong>many</strong> systems want to know. A new order arrives. The warehouse, the email system and the reports all need the news.</p><p>Two services do this: <strong>SNS</strong> and <strong>EventBridge</strong>.</p><h2 id="sns-shout-to-everyone">SNS: shout to everyone</h2><p><strong>SNS</strong> (Simple Notification Service) has a <strong>topic</strong>. You publish one message to the topic, and every <strong>subscriber</strong> gets a copy.</p><figure class="figure"><figcaption><strong>One message, many readers</strong></figcaption><ol><li>The order service says <strong>one time</strong>: "There is a new order." It does not know who listens.</li><li>Everybody who subscribed gets their own copy.</li><li>A queue between SNS and the worker keeps the copy safe.</li><li>Tomorrow you add a fourth reader. The order service does not change.</li></ol></figure><p>Subscribers can be SQS queues, Lambda functions, email, SMS, phone notifications or web addresses.</p><div class="code-block"><pre><code>TOPIC=$(aws sns create-topic --name new-orders --query TopicArn --output text)
+
+aws sns subscribe --topic-arn $TOPIC \
+  --protocol email --notification-endpoint you@example.com
+
+# Open your email and confirm first, then:
+aws sns publish --topic-arn $TOPIC \
+  --subject "New order" --message "Order 42 arrived"</code></pre></div><div class="callout plain"><p class="callout-title"><span>SNS plus SQS is called fan-out</span></p><p>Do not connect SNS directly to important workers. Put a <strong>queue</strong> between them. If a worker is down, its copy waits in the queue.</p></div><h2 id="eventbridge-a-smart-post-office">EventBridge: a smart post office</h2><p><strong>EventBridge</strong> also receives events, but it reads them and decides where each one goes. You write <strong>rules</strong>.</p><p>AWS services send events to it by themselves: "A server stopped", "A file was uploaded", "Someone logged in as root".</p><div class="code-block"><div class="code-top"><span class="filename">pattern.json</span></div><pre><code>{
+  "source": ["aws.ec2"],
+  "detail-type": ["EC2 Instance State-change Notification"],
+  "detail": { "state": ["running"] }
+}</code></pre></div><div class="code-block"><pre><code>aws events put-rule --name server-started --event-pattern file://pattern.json
+aws events put-targets --rule server-started --targets "Id=1,Arn=$TOPIC"</code></pre></div><p>Now you get an email each time a server starts. The topic also needs a policy that lets <code>events.amazonaws.com</code> publish to it. The console adds this policy for you when you choose the topic there.</p><p>You can also send your own events:</p><div class="code-block"><pre><code>aws events put-events --entries '[{
+  "Source": "my.shop",
+  "DetailType": "OrderPlaced",
+  "Detail": "{\"orderId\": 42, \"total\": 990}"
+}]'</code></pre></div><h2 id="eventbridge-scheduler-a-clock">EventBridge Scheduler: a clock</h2><p>Run something at a time you choose. For example, stop test servers each evening:</p><div class="code-block"><pre><code>aws scheduler create-schedule --name stop-test-server \
+  --schedule-expression "cron(0 19 ? * MON-FRI *)" \
+  --schedule-expression-timezone "Asia/Kolkata" \
+  --flexible-time-window Mode=OFF \
+  --target '{
+    "Arn": "arn:aws:scheduler:::aws-sdk:ec2:stopInstances",
+    "RoleArn": "arn:aws:iam::111122223333:role/scheduler-stop-ec2",
+    "Input": "{\"InstanceIds\": [\"i-0abc1234\"]}"
+  }'</code></pre></div><p>No Lambda is needed. The first <strong>14 million</strong> scheduled runs each month are free, so this costs $0.</p><div class="callout "><p class="callout-title"><span>Cron</span></p><p><strong>Cron</strong> is a short way to write a time. <code>cron(0 19 ? * MON-FRI *)</code> means minute 0, hour 19, Monday to Friday.</p></div><h2 id="which-one-should-i-use">Which one should I use?</h2><div class="table-scroll"><table><thead><tr><th>You want</th><th>Use</th></tr></thead><tbody><tr><td>One job done by one worker</td><td><strong>SQS</strong></td></tr><tr><td>The same message to many receivers, very fast</td><td><strong>SNS</strong></td></tr><tr><td>Email or SMS alerts</td><td><strong>SNS</strong></td></tr><tr><td>Rules like "only orders above 1,000"</td><td><strong>EventBridge</strong></td></tr><tr><td>To react to AWS services</td><td><strong>EventBridge</strong></td></tr><tr><td>To run something at a time</td><td><strong>EventBridge Scheduler</strong></td></tr></tbody></table></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="callout cost"><p class="callout-title"><span>Cost note</span></p><div class="table-scroll"><table><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody><tr><td>SNS publish</td><td>First 1 million a month free, then $0.50 per million</td></tr><tr><td>SNS to Lambda and SQS</td><td>No delivery charge (normal data transfer rules apply)</td></tr><tr><td>SNS email</td><td>First 1,000 free, then $2 per 100,000</td></tr><tr><td>SNS SMS</td><td>Different for each country, and it can be expensive</td></tr><tr><td>EventBridge, events from AWS services</td><td>Free</td></tr><tr><td>EventBridge, your own events</td><td>$1.00 per million</td></tr><tr><td>Scheduler</td><td>First 14 million a month free</td></tr></tbody></table></div></div><div class="callout bad"><p class="callout-title"><span>SMS in a loop</span></p><p>SMS is the only expensive item here. A bug that sends SMS again and again can cost a lot in one hour. SNS has a monthly SMS spending limit. Keep it low.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws sns delete-topic --topic-arn $TOPIC
+aws events remove-targets --rule server-started --ids 1
+aws events delete-rule --name server-started
+aws scheduler delete-schedule --name stop-test-server</code></pre></div><div class="callout plain"><p class="callout-title"><span>SQS, SNS, EventBridge or Scheduler?</span></p><ol><li>After an order, the store, the emails and the statistics must all know.</li><li>Make a report every Monday at 7:00.</li><li>Send a message to Slack when somebody opens port 22 to the world.</li><li>The email system is broken for one hour. No message should be lost.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">One event to SNS or EventBridge, and one queue for each of the three.</li><li value="2">EventBridge Scheduler. Set the time zone, or the report comes at another hour in summer.</li><li value="3">EventBridge with a rule on the CloudTrail event <code>AuthorizeSecurityGroupIngress</code>.</li><li value="4">A queue between SNS and the email system. SNS alone tries only for a limited time.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>SNS sends one message to many receivers.</li><li>EventBridge reads events and sends them by rules.</li><li>Put a queue in front of each important worker.</li><li>Use the Scheduler for anything that runs on a clock.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>One new order must reach three systems. What do you use?</summary><p>An SNS topic with three SQS queues, which is called fan-out. EventBridge also works.</p></details><details><summary>You want an email each time someone starts a server. What do you use?</summary><p>An EventBridge rule for EC2 state changes, with an SNS topic as the target.</p></details><details><summary>How do you stop a test server every evening without a Lambda function?</summary><p>EventBridge Scheduler can call the EC2 stop action directly.</p></details></div><h2>Read more about this</h2><ul><li><a href="../architecture-patterns/">Seven Common Designs You Can Copy</a>: Seven designs you will see everywhere, and when to use each.</li><li><a href="../queues-kafka/">Queues Without AWS: RabbitMQ and Kafka</a>: Workers, dead letters, partitions, consumer groups and lag, with RabbitMQ and Kafka on your computer.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../sqs/"><div class="dir">Previous</div><div class="title">SQS: Queues</div></a><a class="next" href="../queues-kafka/"><div class="dir">Next</div><div class="title">Queues Without AWS: RabbitMQ and Kafka</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disks and Images: EBS and AMI - The Ultimate DevOps Book</title>
+  <meta name="description" content="Hard disks for servers, backups of disks, and server templates." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Disks and Images: EBS and AMI" />
+  <meta property="og:description" content="Hard disks for servers, backups of disks, and server templates." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ebs-ami/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ebs-ami/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Disks and Images: EBS and AMI", "description": "Hard disks for servers, backups of disks, and server templates.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Servers with EC2", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ebs-ami/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Disks and Images: EBS and AMI</h1><p>A server needs a disk. <strong>EBS</strong> (Elastic Block Store) is the hard disk service for EC2. An <strong>AMI</strong> (Amazon Machine Image) is a photo of a complete server that you can copy.</p><h2 id="ebs-volumes">EBS volumes</h2><p>A <strong>volume</strong> is one virtual hard disk.</p><ul><li>It lives in <strong>one Availability Zone</strong>. A server in zone a cannot use a disk in zone b.</li><li>It stays when the server stops.</li><li>You can make it bigger while it is running. You <strong>cannot</strong> make it smaller.</li></ul><div class="callout plain"><p class="callout-title"><span>You pay for the size you ask for</span></p><p>With normal EBS volumes, a 500 GB disk with 10 GB of files costs the same as a full 500 GB disk. Start small. Growing later is easy.</p></div><h2 id="types-of-volume">Types of volume</h2><div class="table-scroll"><table><thead><tr><th>Type</th><th>What it is</th><th>Price per GB-month</th><th>Use</th></tr></thead><tbody><tr><td><strong>gp3</strong></td><td>Normal SSD</td><td>$0.08</td><td>Almost everything</td></tr><tr><td><strong>gp2</strong></td><td>Older SSD</td><td>$0.10</td><td>Move to gp3</td></tr><tr><td><strong>io2</strong></td><td>Very fast SSD</td><td>$0.125, plus speed</td><td>Large, important databases</td></tr><tr><td><strong>st1</strong></td><td>Hard disk for big files</td><td>$0.045</td><td>Logs, big data</td></tr><tr><td><strong>sc1</strong></td><td>Slow hard disk</td><td>$0.015</td><td>Rarely used data</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Change gp2 to gp3</span></p><p>gp3 is 20% cheaper than gp2, and it is as fast or faster for most disks. The change needs no downtime: <code>aws ec2 modify-volume --volume-id vol-0abc --volume-type gp3</code></p></div><div class="callout "><p class="callout-title"><span>New: pay only for stored data</span></p><p>In late 2026, AWS added <strong>Adaptive Volumes</strong> (<code>gp3a</code> and <code>io2a</code>). They charge for the data you <strong>store</strong>, not for the size you ask for. AWS says to use <code>gp3a</code> for volumes with more than 250 GB of <strong>empty</strong> space, and to keep small disks on gp3.</p></div><div class="callout "><p class="callout-title"><span>IOPS and throughput</span></p><p><strong>IOPS:</strong> how many small reads and writes per second. <strong>Throughput:</strong> how many megabytes per second. gp3 includes 3,000 IOPS and 125 MB/s for free. You can buy more.</p></div><h2 id="instance-store-fast-but-temporary">Instance store: fast but temporary</h2><p>Some servers have disks inside the same physical machine. They are very fast, and <strong>everything on them disappears</strong> when the server stops. Use them only for temporary files.</p><h2 id="snapshots-backups-of-disks">Snapshots: backups of disks</h2><p>A <strong>snapshot</strong> is a backup of a volume. The first one copies everything. Later ones copy only what changed.</p><div class="code-block"><pre><code>aws ec2 create-snapshot --volume-id vol-0abc1234 \
+  --description "Before the big update"</code></pre></div><p>Price: <strong>$0.05 per GB-month</strong> for the data stored. Old snapshots can move to an archive for $0.0125 per GB-month, with a 90-day minimum.</p><div class="callout bad"><p class="callout-title"><span>Snapshots that live forever</span></p><p>Snapshots do not delete themselves. After two years of daily backups, a small team can pay more for old snapshots than for the disks. Use <strong>Data Lifecycle Manager</strong> (free) or <a href="../efs-backup/">AWS Backup</a> to delete them after, for example, 14 days.</p></div><p>Turn on encryption for all new disks. It is free and you will not notice it:</p><div class="code-block"><pre><code>aws ec2 enable-ebs-encryption-by-default</code></pre></div><h2 id="ami-a-photo-of-a-server">AMI: a photo of a server</h2><p>You spent an hour preparing a server. You do not want to do it ten times. Make an AMI from it, and launch ten copies.</p><div class="code-block"><pre><code>aws ec2 create-image --instance-id i-0abc1234 \
+  --name "web-server-2026-12-22" --description "nginx ready"</code></pre></div><p>An AMI is made of snapshots, so you pay the snapshot price.</p><div class="callout bad"><p class="callout-title"><span>Deleting an AMI but keeping its snapshots</span></p><p>When you remove (deregister) an AMI, its snapshots can stay and keep costing money. Delete both.</p></div><h2 id="find-waste">Find waste</h2><p>This shows disks that are not attached to any server. You pay for them and nobody uses them:</p><div class="code-block"><pre><code>aws ec2 describe-volumes --filters Name=status,Values=available \
+  --query "Volumes[].[VolumeId,Size,CreateTime]" --output table</code></pre></div><p>Not sure if you need one? Make a snapshot first (cheaper), then delete the volume.</p><div class="callout plain"><p class="callout-title"><span>Tidy up</span></p><p>Your account has: a 500 GB <code>gp2</code> disk on a server (60 GB used), three disks of 100 GB in the state <code>available</code>, and 40 old snapshots.</p><ol><li>What do the three disks cost each month? What do you do with them?</li><li>How do you make the 500 GB disk cheaper <strong>today</strong>, without stopping the server?</li><li>Can you make it smaller too?</li><li>May you delete the old snapshots?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">300 GB × $0.08 = $24 a month (with <code>gp3</code>). <code>available</code> means that no server uses them. Make one snapshot, wait a week, and delete the disks.</li><li value="2">Change the type to <code>gp3</code> in the console. It saves 20%, and the server keeps running.</li><li value="3">No, a disk can only grow. Make a new, small disk, copy the files, and change the disks.</li><li value="4">Ask three things: Is an AMI built on it? Does a law want it? Is there a newer one? Then let the Data Lifecycle Manager do this job for ever.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>EBS is a hard disk in one zone. You pay for the size you ask for.</li><li>gp3 is the right choice for most disks.</li><li>Snapshots are backups. Give them an end date.</li><li>An AMI is a photo of a server. Use it to make copies.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You have a 1,000 GB gp3 disk with only 50 GB used. How much do you pay each month?</summary><p>About $80. You pay for the 1,000 GB you asked for. A new, smaller disk would cost much less.</p></details><details><summary>Can you attach a volume from us-east-1a to a server in us-east-1b?</summary><p>No. Make a snapshot, then create a new volume from it in the other zone.</p></details><details><summary>Which is cheaper, gp2 or gp3?</summary><p>gp3, by 20%.</p></details></div><h2>Read more about this</h2><ul><li><a href="../efs-backup/">Shared Files and Backups</a>: EFS, FSx and AWS Backup, and how to plan backups.</li><li><a href="../project-image-pipeline/">Project 5: A Photo Machine That Works by Itself</a>: Users upload photos, and small versions appear automatically.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../ec2-launch/"><div class="dir">Previous</div><div class="title">Launch Your First Web Server</div></a><a class="next" href="../auto-scaling/"><div class="dir">Next</div><div class="title">Auto Scaling</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

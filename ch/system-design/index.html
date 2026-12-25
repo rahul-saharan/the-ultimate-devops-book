@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Design: Draw a System in 45 Minutes - The Ultimate DevOps Book</title>
+  <meta name="description" content="Design a system on a whiteboard, step by step, with three full examples." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="System Design: Draw a System in 45 Minutes" />
+  <meta property="og:description" content="Design a system on a whiteboard, step by step, with three full examples." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/system-design/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/system-design/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "System Design: Draw a System in 45 Minutes", "description": "Design a system on a whiteboard, step by step, with three full examples.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Your Cloud Career", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/system-design/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>System Design: Draw a System in 45 Minutes</h1><p>"Design a service like YouTube." It sounds impossible. But nobody wants YouTube. They want to see that you can ask, estimate, choose, and find the weak point. This chapter gives you a method and three examples.</p><h2 id="the-method">The method</h2><div class="table-scroll"><table><thead><tr><th>Minutes</th><th>Step</th><th>What you do</th></tr></thead><tbody><tr><td>0 to 5</td><td><strong>Ask</strong></td><td>What must it do? For how many people? What is not needed?</td></tr><tr><td>5 to 10</td><td><strong>Estimate</strong></td><td>Requests for each second, storage, traffic</td></tr><tr><td>10 to 20</td><td><strong>Draw the simple way</strong></td><td>One line from the user to the data</td></tr><tr><td>20 to 35</td><td><strong>Find the weak points</strong></td><td>What breaks first with 10 times more?</td></tr><tr><td>35 to 45</td><td><strong>Check</strong></td><td>Failure, security, cost, monitoring</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Start boring</span></p><p>A load balancer, some containers, one PostgreSQL database and S3 are the right start for 90% of all systems. Then make <strong>one</strong> part better at a time, and say why.</p></div><h2 id="estimate-with-simple-numbers">Estimate with simple numbers</h2><p>A day has 86,400 seconds. Take <strong>100,000</strong>: then it is easy.</p><div class="table-scroll"><table><thead><tr><th>Per day</th><th>Per second (average)</th><th>At the busiest time (×5)</th></tr></thead><tbody><tr><td>100,000</td><td>1</td><td>5</td></tr><tr><td>1 million</td><td>10</td><td>50</td></tr><tr><td>10 million</td><td>100</td><td>500</td></tr><tr><td>100 million</td><td>1,000</td><td>5,000</td></tr></tbody></table></div><p>What can things do, roughly?</p><div class="table-scroll"><table><thead><tr><th>Thing</th><th>Roughly</th></tr></thead><tbody><tr><td>One small container</td><td>200 to 1,000 simple requests for each second</td></tr><tr><td>One normal PostgreSQL server</td><td>A few thousand simple queries for each second</td></tr><tr><td>Redis</td><td>100,000 and more for each second</td></tr><tr><td>Read from memory / SSD / another continent</td><td>0.0001 ms / 0.1 ms / 150 ms</td></tr></tbody></table></div><p>These are only rough numbers. Say: "I would test this."</p><hr><h2 id="example-1-a-short-link-service">Example 1: a short link service</h2><p>"Like bit.ly: a long address becomes a short one."</p><p><strong>Ask:</strong> Do links live for ever? Do we count clicks? How many? <em>Say: 1 million new links a day, 100 million clicks a day.</em></p><p><strong>Estimate:</strong> 10 writes and 1,000 reads for each second, 5,000 at the busiest time. Reads are <strong>100 times</strong> more than writes. Storage: 1 million × 500 bytes = 0.5 GB a day, 180 GB a year. Small!</p><figure class="figure"><figcaption><strong>Short links: many reads, few writes</strong></figcaption><ol><li>A click on a short link. A popular link is in the cache, and the answer comes in 10 ms.</li><li>Only links that are not in the cache go further.</li><li>One key, one value. This is exactly what DynamoDB is good at.</li><li>We count <strong>later</strong>. The user does not wait for statistics.</li><li>The clicks go to S3 in packs, and Athena counts them.</li></ol></figure><p><strong>The interesting question: how to make the code?</strong> 7 characters from 62 letters and numbers give 3,500 billion possibilities. Take a random code, and write it with the condition "only if it does not exist". If it exists, take another. Do not use 1, 2, 3: then everybody can guess all links.</p><p><strong>Weak points:</strong> A cached answer is not counted. Decide: exact statistics, or cheap and fast? You can count from the CloudFront logs. Also: people use such services for bad links. You need a check.</p><hr><h2 id="example-2-a-chat">Example 2: a chat</h2><p><strong>Ask:</strong> Groups or only two people? How large? Must old messages stay? <em>Say: 1 million users, 100,000 online at the same time, 50 messages each a day.</em></p><p><strong>Estimate:</strong> 50 million messages a day = 500 for each second, 2,500 at the busiest time.</p><p><strong>The problem:</strong> a normal website asks, and the server answers. In a chat, the <strong>server</strong> must speak first. So we need an open connection: <strong>WebSocket</strong>.</p><figure class="figure"><figcaption><strong>Chat: open connections</strong></figcaption><ol><li>Rina has an open connection. She sends "Hello".</li><li>The chat service gets the message.</li><li><strong>First</strong> save it. Then nothing is lost, also when Omar is offline.</li><li>Where is Omar connected? Redis knows.</li><li>The message goes to Omar's phone. Is he offline? Then he gets a push message, and reads the rest later.</li></ol></figure><p><strong>The key of the table:</strong> chat ID as partition key, and time as sort key. Then "the last 50 messages of this chat" is one fast query.</p><p><strong>Weak points:</strong> A group with 100,000 people: one message becomes 100,000. For such groups, let the phones <strong>fetch</strong> the messages. Order: use the time of the server, not of the phone. Double: each message has an ID from the phone, so a retry is not shown twice.</p><hr><h2 id="example-3-a-video-platform">Example 3: a video platform</h2><p><strong>Ask:</strong> Live or uploads? How long? <em>Say: 1,000 uploads a day, each 1 GB. 1 million views a day, each 200 MB.</em></p><p><strong>Estimate:</strong> Storage: 1 TB a day. Traffic: 1 million × 200 MB = <strong>200 TB a day</strong>. This is the point where you say: "The traffic is the problem, and the cost."</p><figure class="figure"><figcaption><strong>Video: work in the back, cache in front</strong></figcaption><ol><li>The creator uploads directly to S3, in parts. The 1 GB do not go through our servers.</li><li>An event starts the work. Nobody waits for it.</li><li>The video is made in 4 sizes, and cut into pieces of 6 seconds.</li><li>CloudFront takes each piece <strong>once</strong> from S3, and gives it to thousands of people.</li><li>The player chooses the size: slow internet, small picture. This is why it does not stop.</li></ol></figure><p><strong>Cost:</strong> 200 TB a day through CloudFront, with the normal price, would be over $10,000 <strong>each day</strong>. So the first question is a special contract, other CDNs, better compression, and deleting sizes that nobody watches. A candidate who says this number aloud is remembered.</p><hr><h2 id="the-final-check">The final check</h2><p>Go through these six questions before you say "done":</p><ul><li><strong>What if one part dies?</strong> Two zones, retries, a queue in between</li><li><strong>What if 10 times more people come?</strong> Where does it break first?</li><li><strong>Who may see what?</strong> Login, encryption, private subnets</li><li><strong>How do I see problems?</strong> Golden signals, one business number</li><li><strong>What does it cost?</strong> The three biggest parts</li><li><strong>What is simpler?</strong> Can I remove a box?</li></ul><h2 id="useful-building-blocks">Useful building blocks</h2><div class="table-scroll"><table><thead><tr><th>Problem</th><th>Block</th></tr></thead><tbody><tr><td>Too many reads</td><td>Cache (Redis, CloudFront), read copy</td></tr><tr><td>Too many writes</td><td>Queue, split by key, write in packs</td></tr><tr><td>Slow work</td><td>Queue and workers, answer "we are working on it"</td></tr><tr><td>Large files</td><td>S3 with presigned URL, CDN</td></tr><tr><td>Search in text</td><td>OpenSearch</td></tr><tr><td>Do it exactly once</td><td>An ID for each action, and check whether it is done</td></tr><tr><td>The user waits for news</td><td>WebSocket, or ask every 10 seconds (often enough!)</td></tr><tr><td>Another service is slow</td><td>Timeout, retry with growing pause, circuit breaker</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Kafka, Kubernetes and 12 microservices in minute 3</span></p><p>For 500 visitors a day? Each box in your drawing must have a reason. "I start with one service, and split it when the teams are larger" is a strong sentence.</p></div><div class="callout plain"><p class="callout-title"><span>Three to practice</span></p><p>Take 45 minutes, paper and a timer for each:</p><ol><li>A service that sends 1 million birthday emails, between 8:00 and 9:00 in the user's own time</li><li>A ticket shop: 50,000 people want 1,000 tickets at 10:00</li><li>A "file box" like Dropbox for a small company</li></ol><details class="answers"><summary>Hints</summary><ol><li value="1">Scheduler, queue, and the limit of the email service.</li><li value="2">A waiting room, and a conditional write, so no seat is sold twice.</li><li value="3">S3 with versions, presigned URLs, and what happens when two people change the same file?</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Ask, estimate, simple drawing, weak points, final check.</li><li>100,000 seconds in a day makes the math easy.</li><li>Find the <strong>one</strong> real problem: reads, open connections or traffic.</li><li>Say the disadvantages and the cost, without being asked.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>10 million requests a day. How many for each second?</summary><p>About 100 on average. Plan for 500 at the busiest time.</p></details><details><summary>Why do large uploads go directly to S3?</summary><p>Your servers do not have to carry the data. A presigned URL gives the right for one upload.</p></details><details><summary>What is the first thing you do in a system design interview?</summary><p>Ask questions: what must it do, for how many people, and what is not needed.</p></details></div><h2>Read more about this</h2><ul><li><a href="../architecture-patterns/">Seven Common Designs You Can Copy</a>: Seven designs you will see everywhere, and when to use each.</li><li><a href="../scaling-story/">From 1 User to 1 Million</a>: One app grows step by step, with the monthly cost at each step.</li><li><a href="../design-advanced/">Ten Designs for Big Systems</a>: Ten designs for big systems: saga, outbox, CQRS, sharding, cells, many Regions, zero trust, streams and RAG.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../interview-scenarios/"><div class="dir">Previous</div><div class="title">Interview: Twelve Situations</div></a><a class="next" href="../appendix-services/"><div class="dir">Next</div><div class="title">Appendix A: Every Important Service in One Line</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

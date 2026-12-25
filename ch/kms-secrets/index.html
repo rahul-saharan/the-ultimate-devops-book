@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KMS and Secrets Manager: Keys and Passwords - The Ultimate DevOps Book</title>
+  <meta name="description" content="Lock your data with KMS and keep passwords out of code." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="KMS and Secrets Manager: Keys and Passwords" />
+  <meta property="og:description" content="Lock your data with KMS and keep passwords out of code." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/kms-secrets/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/kms-secrets/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "KMS and Secrets Manager: Keys and Passwords", "description": "Lock your data with KMS and keep passwords out of code.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Security", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/kms-secrets/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>KMS and Secrets Manager: Keys and Passwords</h1><p>Two simple questions in this chapter:</p><ol><li>If someone steals a disk, can they read it?</li><li>Where does your program keep the database password?</li></ol><h2 id="encryption-in-one-minute">Encryption in one minute</h2><p><strong>Encryption</strong> changes readable data into nonsense. Only a person with the <strong>key</strong> can change it back.</p><figure class="figure"><ul><li>Hello Asha</li><li>x9#kQ2!vb</li></ul></figure><p>There are two moments when data needs protection:</p><div class="table-scroll"><table><thead><tr><th>Name</th><th>When</th><th>How in AWS</th></tr></thead><tbody><tr><td><strong>At rest</strong></td><td>It lies on a disk</td><td>KMS keys</td></tr><tr><td><strong>In transit</strong></td><td>It moves in a cable</td><td>HTTPS (TLS) certificates, free from ACM</td></tr></tbody></table></div><h2 id="kms-the-safe-for-keys">KMS: the safe for keys</h2><p><strong>AWS Key Management Service</strong> keeps your keys in special hardware. The key itself never leaves KMS. Other services ask KMS to use it.</p><p>There are three kinds of keys:</p><div class="table-scroll"><table><thead><tr><th>Kind</th><th>Who controls it</th><th>Price</th><th>Use it when</th></tr></thead><tbody><tr><td><strong>AWS owned</strong></td><td>AWS. You do not see it.</td><td>Free</td><td>The default for many services</td></tr><tr><td><strong>AWS managed</strong> (<code>aws/s3</code>, <code>aws/ebs</code>)</td><td>AWS. You see it in your account.</td><td>No monthly fee</td><td>Simple projects</td></tr><tr><td><strong>Customer managed</strong></td><td><strong>You</strong></td><td>$1 per month + $0.03 per 10,000 uses</td><td>You need your own rules, or sharing with other accounts</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>For most projects</span></p><p>The default encryption is good. S3 encrypts every new file automatically, free. For disks and databases, tick the encryption box when you create them. You need your own key only when you want to control <strong>who</strong> can use it.</p></div><p>Turn on encryption for all new disks in a Region:</p><div class="code-block"><pre><code>aws ec2 enable-ebs-encryption-by-default</code></pre></div><p>Create your own key:</p><div class="code-block"><pre><code>aws kms create-key --description "customer files"
+aws kms create-alias --alias-name alias/customer-files \
+  --target-key-id 1234abcd-12ab-34cd-56ef-1234567890ab
+aws kms enable-key-rotation --key-id 1234abcd-12ab-34cd-56ef-1234567890ab</code></pre></div><p><strong>Rotation</strong> makes new key material each year. Old data still opens.</p><div class="callout bad"><p class="callout-title"><span>Deleting a key destroys the data</span></p><p>If you delete a KMS key, everything encrypted with it is <strong>lost forever</strong>. This is why AWS makes you wait 7 to 30 days. If you are not sure, <strong>disable</strong> the key and do not delete it.</p></div><div class="callout bad"><p class="callout-title"><span>"Access denied" on a file that I can access</span></p><p>With your own KMS key, a user needs <strong>two</strong> permissions: one for the file (<code>s3:GetObject</code>) and one for the key (<code>kms:Decrypt</code>). People often forget the second.</p></div><h3 id="an-s3-tip-that-saves-money">An S3 tip that saves money</h3><p>If you use a KMS key with S3, turn on <strong>S3 Bucket Keys</strong>. S3 then asks KMS much less often. AWS says that this can cut KMS request costs by up to 99%.</p><h2 id="where-to-keep-passwords">Where to keep passwords</h2><p>Not here:</p><ul><li>❌ In the code</li><li>❌ In a Git repository, even a private one</li><li>❌ In a file on the server</li><li>❌ In a chat message</li></ul><p>Use one of two services:</p><div class="table-scroll"><table><thead><tr><th></th><th><strong>Parameter Store</strong></th><th><strong>Secrets Manager</strong></th></tr></thead><tbody><tr><td>Made for</td><td>Settings and simple secrets</td><td>Passwords and keys</td></tr><tr><td>Price</td><td><strong>Free</strong> (standard)</td><td>$0.40 per secret per month</td></tr><tr><td>Changes the password automatically</td><td>No</td><td><strong>Yes</strong></td></tr><tr><td>Copy to other Regions</td><td>No</td><td>Yes</td></tr><tr><td>Size</td><td>4 KB</td><td>64 KB</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>Simple rule</span></p><p>Settings, and secrets that you change by hand: <strong>Parameter Store</strong>. Database passwords that should change automatically: <strong>Secrets Manager</strong>.</p></div><h3 id="parameter-store">Parameter Store</h3><div class="code-block"><pre><code>aws ssm put-parameter --name /shop/prod/api-key \
+  --type SecureString --value "my-secret-value"
+
+aws ssm get-parameter --name /shop/prod/api-key \
+  --with-decryption --query Parameter.Value --output text</code></pre></div><p><code>SecureString</code> means encrypted. Names with <code>/</code> work like folders, so you can give a program access to <code>/shop/prod/*</code> only.</p><div class="callout "><p class="callout-title"><span>Your terminal remembers</span></p><p>A command with a secret stays in the history of your terminal. For real secrets, put the value in a file, use <code>--value file://secret.txt</code>, and delete the file. Or use the console.</p></div><h3 id="secrets-manager">Secrets Manager</h3><figure class="figure"><figcaption><strong>Keep a password safe</strong></figcaption><ol><li><strong>RDS.</strong> Choose the database, and Secrets Manager can change the password there by itself.</li><li><strong>Other type.</strong> For API keys. You can store several values in one secret.</li><li><strong>Encryption key.</strong> The normal key is free. An own KMS key costs $1 a month.</li><li><strong>Secret name.</strong> Use a path: app, environment, thing. Then a role can be allowed to read only <code>shop/prod/*</code>.</li><li><strong>Rotation.</strong> A new password every 30 days. Your app must read the secret again when the login fails.</li><li><strong>Sample code.</strong> Shows how to read it in Python, Java, JavaScript and others.</li><li><strong>Store.</strong> $0.40 a month for each secret.</li></ol></figure><div class="code-block"><pre><code>aws secretsmanager create-secret --name shop/prod/db \
+  --secret-string '{"username":"app","password":"CHANGE-ME"}'</code></pre></div><p>Read it in Python:</p><div class="code-block"><div class="code-top"><span class="filename">db_secret.py</span></div><pre><code>import json
+import boto3
+
+client = boto3.client("secretsmanager")
+_cache = None
+
+def db_secret():
+    global _cache
+    if _cache is None:
+        value = client.get_secret_value(SecretId="shop/prod/db")
+        _cache = json.loads(value["SecretString"])
+    return _cache</code></pre></div><p>The <code>_cache</code> keeps the value in memory. So you do not pay for a call and wait each time.</p><p>The program needs no password to read the password. It uses its <a href="../iam-roles/">IAM role</a>.</p><h3 id="even-better-no-password">Even better: no password</h3><ul><li><strong>RDS can manage its own password</strong> in Secrets Manager. Tick "Manage master credentials in AWS Secrets Manager", or use <code>--manage-master-user-password</code>.</li><li><strong>IAM database authentication:</strong> log in to RDS with an IAM role and a token that lives for 15 minutes.</li></ul><h2 id="i-put-a-secret-on-github-what-now">I put a secret on GitHub. What now?</h2><ol><li><strong>Change the secret first.</strong> Deleting the commit is not enough. Bots copy it in seconds.</li><li>If it was an AWS key: make it <strong>inactive</strong> at once. Then follow <a href="../bill-emergency/">the emergency steps</a>.</li><li>Look in CloudTrail to see if someone used it.</li><li>Move it to Secrets Manager or Parameter Store.</li></ol><h2 id="what-does-it-cost">What does it cost?</h2><div class="table-scroll"><table><thead><tr><th>Example</th><th>Per month</th></tr></thead><tbody><tr><td>20 settings in Parameter Store</td><td>$0</td></tr><tr><td>3 secrets in Secrets Manager</td><td>$1.20</td></tr><tr><td>50 secrets</td><td>$20.00</td></tr><tr><td>One own KMS key, few uses</td><td>$1.00</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Put related values in one secret</span></p><p>A secret can hold JSON with user, password, host and port. That is one secret ($0.40), not four ($1.60).</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws ssm delete-parameter --name /shop/prod/api-key
+aws secretsmanager delete-secret --secret-id shop/prod/db --recovery-window-in-days 7
+aws kms schedule-key-deletion --key-id 1234abcd-12ab-34cd-56ef-1234567890ab \
+  --pending-window-in-days 7</code></pre></div><div class="callout plain"><p class="callout-title"><span>Safe or not?</span></p><ol><li>A password is in an environment variable of a Lambda function. Who can read it?</li><li>A colleague plans to delete an old KMS key, "nobody uses it". What do you check first?</li><li>You find an access key in the Git history, three years old. The file is deleted since long ago. Is it a problem?</li><li>12 secrets that never change are in Secrets Manager, at $0.40 each. Is there a cheaper way?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Everybody who may look at the function in the console (<code>lambda:GetFunctionConfiguration</code>). Save only the <strong>name</strong> of the secret there, and let the code read it.</li><li value="2">In CloudTrail, who used the key for <code>Decrypt</code> in the last months? First <strong>disable</strong> it and wait. Deleting is for ever, and all data under this key is lost.</li><li value="3">Yes. Everybody with the repository can read the history. Turn off the key first, then clean up.</li><li value="4"><code>SecureString</code> in Parameter Store costs nothing. You save $57.60 a year.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Encrypt data at rest with KMS and in transit with HTTPS.</li><li>The default keys are good for most projects.</li><li>Never put secrets in code. Use Parameter Store (free) or Secrets Manager.</li><li>Deleting a KMS key destroys all data that uses it.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Which service can change a database password automatically?</summary><p>Secrets Manager.</p></details><details><summary>A user can read the bucket but gets "access denied" on an encrypted file. Why?</summary><p>The user probably has no kms:Decrypt permission for the key.</p></details><details><summary>You pushed an access key to GitHub and deleted it one minute later. Are you safe?</summary><p>No. Make the key inactive at once, because bots copy keys in seconds.</p></details></div><h2>Read more about this</h2><ul><li><a href="../devsecops/">Security in the Pipeline (DevSecOps)</a>: Security in the pipeline: scan code, images and setup before they reach production.</li><li><a href="../iam-roles/">Roles and Temporary Access</a>: How servers, functions and people get access without saved passwords.</li><li><a href="../secrets-vault/">Secrets Everywhere: SOPS, Vault and Kubernetes</a>: Passwords in Git, in pipelines and in Kubernetes: SOPS, Vault, OpenBao and External Secrets.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cloudtrail-config/"><div class="dir">Previous</div><div class="title">CloudTrail and Config: Who Did What?</div></a><a class="next" href="../secrets-vault/"><div class="dir">Next</div><div class="title">Secrets Everywhere: SOPS, Vault and Kubernetes</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

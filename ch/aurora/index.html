@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora: SQL That Scales - The Ultimate DevOps Book</title>
+  <meta name="description" content="What Aurora adds, Aurora Serverless, and when to pay for it." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Aurora: SQL That Scales" />
+  <meta property="og:description" content="What Aurora adds, Aurora Serverless, and when to pay for it." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aurora/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aurora/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Aurora: SQL That Scales", "description": "What Aurora adds, Aurora Serverless, and when to pay for it.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Databases", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aurora/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Aurora: SQL That Scales</h1><p><strong>Aurora</strong> is a database made by AWS. Your app talks to it exactly like PostgreSQL or MySQL, but the inside is different. The storage is separate from the server and keeps <strong>six copies</strong> of your data in three zones.</p><h2 id="why-choose-aurora">Why choose Aurora?</h2><div class="table-scroll"><table><thead><tr><th></th><th>RDS PostgreSQL</th><th>Aurora PostgreSQL</th></tr></thead><tbody><tr><td>Copies of data</td><td>1, or 2 with Multi-AZ</td><td>6, in 3 zones, always</td></tr><tr><td>Storage</td><td>You choose the size</td><td>Grows by itself</td></tr><tr><td>Read replicas</td><td>Up to 15, each with its own disk</td><td>Up to 15, sharing the same storage</td></tr><tr><td>If the main server breaks</td><td>Usually 1 to 2 minutes</td><td>Often under 30 seconds with a replica</td></tr><tr><td>Price for small apps</td><td>Lower</td><td>Higher</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>Many servers, one shared storage</strong></figcaption><ol><li>Only the <strong>writer</strong> changes data. The storage keeps 6 copies in 3 zones.</li><li>The <strong>readers</strong> read from the same storage. So they need no own copy, and a new reader is ready in minutes.</li><li>The writer dies? A reader becomes the writer, usually in under 30 seconds.</li></ol></figure><div class="callout plain"><p class="callout-title"><span>When to use it</span></p><p>Start with RDS. Move to Aurora when you need faster failover, many readers, or storage that grows by itself. The move is not hard, because your app speaks the same language.</p></div><h2 id="two-addresses">Two addresses</h2><p>An Aurora <strong>cluster</strong> gives you two addresses:</p><ul><li><strong>Writer endpoint:</strong> for writing.</li><li><strong>Reader endpoint:</strong> shares reads between all readers.</li></ul><p>If the writer breaks, a reader becomes the writer, and the writer address moves to it by itself.</p><h2 id="aurora-serverless">Aurora Serverless</h2><p>With normal Aurora you choose a server size. With <strong>Aurora Serverless v2</strong> the size changes by itself.</p><div class="callout "><p class="callout-title"><span>ACU</span></p><p>An <strong>ACU</strong> (Aurora capacity unit) is about 2 GB of memory with matching processor power. You set a minimum and a maximum number, for example 0 to 4. You pay for each second.</p></div><div class="code-block"><pre><code>aws rds create-db-cluster \
+  --db-cluster-identifier my-cluster \
+  --engine aurora-postgresql \
+  --serverless-v2-scaling-configuration MinCapacity=0,MaxCapacity=4 \
+  --master-username appadmin --manage-master-user-password \
+  --storage-encrypted
+
+aws rds create-db-instance \
+  --db-instance-identifier my-cluster-1 \
+  --db-cluster-identifier my-cluster \
+  --engine aurora-postgresql \
+  --db-instance-class db.serverless</code></pre></div><p>With <code>MinCapacity=0</code>, the database can <strong>pause</strong> when nobody uses it. You then pay only for storage. The first request after a pause waits several seconds, usually about 15.</p><div class="callout cost"><p class="callout-title"><span>Good for test, not always for production</span></p><ul><li><strong>Test database used 3 hours a day:</strong> Serverless with minimum 0 is excellent.</li><li><strong>Production, busy all day:</strong> a normal server with a <a href="../ways-to-pay/">Database Savings Plan</a> is often cheaper.</li><li><strong>Always set a maximum.</strong> One bad query can push the size up, and the maximum limits the cost.</li></ul></div><h2 id="the-two-storage-prices">The two storage prices</h2><div class="table-scroll"><table><thead><tr><th>Type</th><th>You pay for</th><th>Choose it when</th></tr></thead><tbody><tr><td><strong>Aurora Standard</strong></td><td>Storage, plus every million reads and writes to storage (I/O)</td><td>Normal apps</td></tr><tr><td><strong>Aurora I/O-Optimized</strong></td><td>Higher storage and server price, but no I/O charge</td><td>I/O is more than about 25% of your Aurora bill</td></tr></tbody></table></div><p>Look at your bill. If the line with <strong>StorageIOUsage</strong> is large, compare the two.</p><h2 id="aurora-dsql">Aurora DSQL</h2><p><strong>Aurora DSQL</strong> is a newer, fully serverless SQL database. There is no server size at all, and it can work in several Regions at the same time. It speaks the PostgreSQL language but does not support every PostgreSQL feature. Consider it for new apps that need very high availability. For a normal first project, RDS is easier.</p><h2 id="global-database">Global database</h2><p><strong>Aurora Global Database</strong> copies data to other Regions, usually in under one second. It is for apps with users on several continents or very strict disaster plans. It adds the cost of servers and storage in each Region, plus charges for the copied writes.</p><div class="callout bad"><p class="callout-title"><span>Choosing Aurora for a small blog</span></p><p>A tiny <code>db.t4g.micro</code> on RDS costs about $14 a month with storage. Aurora does not have such a small normal server. For a small app that is always on, RDS is cheaper.</p></div><h2 id="clean-up">Clean up</h2><p>Delete the server first, then the cluster:</p><div class="code-block"><pre><code>aws rds delete-db-instance --db-instance-identifier my-cluster-1
+aws rds delete-db-cluster --db-cluster-identifier my-cluster --skip-final-snapshot</code></pre></div><div class="callout plain"><p class="callout-title"><span>Aurora or RDS?</span></p><ol><li>A blog with 300 visitors a day, always online, as cheap as possible</li><li>A test database that is used on workdays for three hours</li><li>A shop with twelve reading services, and a failover must be very fast</li><li>An Aurora bill: servers $180, storage $20, I/O $310. What do you check?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">RDS with a small server. The smallest Aurora costs more.</li><li value="2">Aurora Serverless v2 with minimum 0. It sleeps when nobody asks. The first request in the morning waits about 15 seconds.</li><li value="3">Aurora: up to 15 readers on the same storage, and a failover in under a minute.</li><li value="4"><em>I/O-Optimized</em>: servers and storage cost more, but I/O costs nothing. A simple rule: it is cheaper when I/O is over 25% of the Aurora bill. Here it is 60%.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Aurora speaks PostgreSQL or MySQL, with six copies of your data.</li><li>It gives faster failover and shared storage for readers.</li><li>Serverless v2 changes its size, and can pause at zero.</li><li>For small apps that are always on, RDS is usually cheaper.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>How many copies of your data does Aurora keep?</summary><p>Six, in three Availability Zones.</p></details><details><summary>A test database is used only a few hours each day. What is a good choice?</summary><p>Aurora Serverless v2 with a minimum of 0, so it pauses when idle.</p></details><details><summary>Your Aurora bill has a very large I/O line. What should you compare?</summary><p>Aurora I/O-Optimized, which has no I/O charge.</p></details></div><h2>Read more about this</h2><ul><li><a href="../save-storage-db/">Save on Storage and Databases</a>: Clean disks and snapshots, move old files, and right-size databases.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../rds/"><div class="dir">Previous</div><div class="title">RDS: Managed SQL Databases</div></a><a class="next" href="../dynamodb/"><div class="dir">Next</div><div class="title">DynamoDB: Fast NoSQL</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

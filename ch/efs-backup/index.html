@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared Files and Backups - The Ultimate DevOps Book</title>
+  <meta name="description" content="EFS, FSx and AWS Backup, and how to plan backups." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Shared Files and Backups" />
+  <meta property="og:description" content="EFS, FSx and AWS Backup, and how to plan backups." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/efs-backup/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/efs-backup/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Shared Files and Backups", "description": "EFS, FSx and AWS Backup, and how to plan backups.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Storage", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/efs-backup/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Shared Files and Backups</h1><p>This chapter has two topics: a disk that many servers share, and backups that save you on a bad day.</p><h2 id="three-kinds-of-storage">Three kinds of storage</h2><div class="table-scroll"><table><thead><tr><th></th><th><strong>EBS</strong></th><th><strong>EFS</strong></th><th><strong>S3</strong></th></tr></thead><tbody><tr><td>Like</td><td>A hard disk in one computer</td><td>A shared office folder</td><td>A huge online cupboard</td></tr><tr><td>Used by</td><td>Usually one server</td><td>Many Linux servers together</td><td>Anything</td></tr><tr><td>Size</td><td>You choose</td><td>Grows and shrinks by itself</td><td>No limit</td></tr><tr><td>Price per GB-month</td><td>$0.08</td><td>$0.30</td><td>$0.023</td></tr></tbody></table></div><h2 id="efs-a-shared-folder">EFS: a shared folder</h2><p><strong>EFS</strong> (Elastic File System) is a folder that many Linux servers, containers and Lambda functions can open at the same time.</p><p>Use it when your app needs normal files <strong>and</strong> several servers. For example, a WordPress site on three servers that share one uploads folder.</p><div class="code-block"><pre><code>aws efs create-file-system --encrypted \
+  --throughput-mode elastic \
+  --tags Key=Name,Value=shared-files</code></pre></div><div class="callout cost"><p class="callout-title"><span>EFS is expensive per GB</span></p><p>EFS Standard costs $0.30 per GB-month, about <strong>13 times</strong> the price of S3. Use these three ideas:</p><ul><li>Turn on <strong>lifecycle management</strong>. Files not used for 30 days move to Infrequent Access ($0.016 per GB-month).</li><li>If your app can use S3, use S3.</li><li>For development, use <strong>One Zone</strong> ($0.16 per GB-month).</li></ul></div><h2 id="fsx-shared-folders-for-special-needs">FSx: shared folders for special needs</h2><div class="table-scroll"><table><thead><tr><th>Service</th><th>For</th></tr></thead><tbody><tr><td>FSx for Windows File Server</td><td>Windows shared drives</td></tr><tr><td>FSx for Lustre</td><td>Very fast work, such as AI training</td></tr><tr><td>FSx for NetApp ONTAP, and OpenZFS</td><td>Companies that already use these systems</td></tr></tbody></table></div><p>Most beginners never need FSx.</p><h2 id="backups-why-you-need-them">Backups: why you need them</h2><p>Things that destroy data: a wrong command, a bug, an angry worker, a hacker. A copy in another zone does <strong>not</strong> help, because the delete is copied too.</p><div class="callout plain"><p class="callout-title"><span>A copy is not a backup</span></p><p>Replication copies your mistakes in one second. A <strong>backup</strong> lets you go back to yesterday.</p></div><h3 id="two-questions-to-ask">Two questions to ask</h3><div class="table-scroll"><table><thead><tr><th>Question</th><th>Short name</th><th>Example</th></tr></thead><tbody><tr><td>How much data can we lose?</td><td><strong>RPO</strong> (recovery point objective)</td><td>"One hour" means a backup every hour</td></tr><tr><td>How fast must we be back?</td><td><strong>RTO</strong> (recovery time objective)</td><td>"Four hours" means practice until it takes less</td></tr></tbody></table></div><figure class="figure"><ul><li>data lost = RPO</li><li>time offline = RTO</li></ul></figure><h3 id="the-3-2-1-rule">The 3-2-1 rule</h3><p><strong>3</strong> copies of your data, on <strong>2</strong> kinds of storage, with <strong>1</strong> copy somewhere else. In AWS, "somewhere else" means another Region or, better, another <strong>account</strong>.</p><h2 id="aws-backup">AWS Backup</h2><p>Many services have their own backup button. <strong>AWS Backup</strong> puts them in one place: EBS, RDS, DynamoDB, EFS, S3 and more.</p><p>You write a <strong>plan</strong> (when, and how long to keep) and choose resources by <strong>tag</strong>. Every resource with <code>backup = daily</code> is then included automatically.</p><div class="code-block"><div class="code-top"><span class="filename">plan.json</span></div><pre><code>{
+  "BackupPlanName": "daily-14-days",
+  "Rules": [
+    {
+      "RuleName": "every-night",
+      "TargetBackupVaultName": "Default",
+      "ScheduleExpression": "cron(0 20 * * ? *)",
+      "Lifecycle": { "DeleteAfterDays": 14 }
+    }
+  ]
+}</code></pre></div><div class="code-block"><pre><code>aws backup create-backup-plan --backup-plan file://plan.json</code></pre></div><div class="callout cost"><p class="callout-title"><span>Backups grow silently</span></p><p>You pay for every GB of backup, for as long as you keep it. Daily for 14 days, weekly for 2 months and monthly for a year is enough for many small companies. "Keep forever" is a bill that grows forever.</p></div><div class="callout bad"><p class="callout-title"><span>A backup you never tested is only a hope</span></p><p>Once every three months, restore a backup to a new place and open the data. Write down how long it took. That is your real RTO.</p></div><div class="callout plain"><p class="callout-title"><span>Which one, and is it enough?</span></p><ol><li>Four web servers must see the same folder with uploads. EBS, EFS or S3?</li><li>The database writes to EBS. RPO is one hour, RTO is four hours. Say this in simple words.</li><li>"We have Multi-AZ, so we do not need backups." What do you answer?</li><li>A backup runs every night. When did you last look inside?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">EFS works without changing the app. S3 is much cheaper, if you can change the code.</li><li value="2">We may lose the data of at most one hour, and we must be online again after at most four hours. So we need a backup at least every hour.</li><li value="3">Multi-AZ protects from a broken computer. If somebody deletes a table, it is deleted on both sides, at once.</li><li value="4">If the answer is "never", it is not a backup, only a hope. Restore one this week, and measure the time.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>EBS is for one server, EFS is for many, S3 is for almost everything else.</li><li>EFS is easy but costs much more than S3.</li><li>A copy is not a backup. Backups protect you from mistakes.</li><li>Choose RPO and RTO, set an end date for backups, and test a restore.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your database is copied to another zone in real time. Do you still need backups?</summary><p>Yes. If someone deletes data by mistake, the copy deletes it too.</p></details><details><summary>RPO is one hour. What does that mean?</summary><p>You accept losing at most one hour of data, so you need a backup at least every hour.</p></details><details><summary>Why not use EFS for all files?</summary><p>It costs about 13 times more per GB than S3.</p></details></div><h2>Read more about this</h2><ul><li><a href="../high-availability/">High Availability and Disaster Recovery</a>: Plan for failure, and choose a recovery plan you can afford.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../s3-classes/"><div class="dir">Previous</div><div class="title">S3 Storage Classes and Lifecycle</div></a><a class="next" href="../sql-basics/"><div class="dir">Next</div><div class="title">SQL: Talk to a Database</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

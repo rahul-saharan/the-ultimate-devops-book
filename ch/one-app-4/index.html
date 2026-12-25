@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One App 4: A Bad Day - The Ultimate DevOps Book</title>
+  <meta name="description" content="Break the shop on purpose: alarm, git revert, and a repair that lasts." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="One App 4: A Bad Day" />
+  <meta property="og:description" content="Break the shop on purpose: alarm, git revert, and a repair that lasts." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-4/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-4/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "One App 4: A Bad Day", "description": "Break the shop on purpose: alarm, git revert, and a repair that lasts.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "One App, From Code to Production", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-4/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>One App 4: A Bad Day</h1><p>All tests are green. The version goes online. And then <strong>no customer can buy anything</strong>.</p><p>This happens in every company. The question is not <em>if</em>, but: how fast do you see it, and how fast are you back? In this chapter you break your own shop, on purpose, and measure both.</p><h2 id="what-we-do">What we do</h2><figure class="figure"><figcaption><strong>From "broken" to "good again"</strong></figcaption><ol><li><strong>The mistake</strong> that no test has seen.</li><li><strong>Prometheus counts</strong> all answers with 500.</li><li><strong>More than 5% errors for one minute</strong>: that is no accident.</li><li><strong>You ask only one question</strong>: what was the last change?</li><li><strong>First go back</strong>, then search for the reason. Not the other way around.</li></ol></figure><h2 id="step-1-watch-the-shop">Step 1: Watch the shop</h2><p>You need <a href="../helm-gitops/">Helm</a>. This installs Prometheus, Grafana and Alertmanager together. <a href="../k8s-monitoring/">Monitoring in Kubernetes</a> explains each part.</p><div class="code-block"><div class="code-top"><span class="filename">values.yaml</span></div><pre><code># Take rules and monitors from every namespace, not only from this chart
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    retention: 7d
+    resources:
+      requests: { cpu: 100m, memory: 400Mi }
+
+grafana:
+  sidecar:
+    dashboards:
+      searchNamespace: ALL
+
+# kind and most managed clusters do not show these four. Without this, you get false alarms.
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeEtcd: { enabled: false }
+kubeProxy: { enabled: false }</code></pre></div><div class="code-block"><pre><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm install mon prometheus-community/kube-prometheus-stack \
+  -n monitoring --create-namespace -f values.yaml --wait --timeout 10m</code></pre></div><p>Now Prometheus must know our app. In the repository <code>bookshop-deploy</code>:</p><div class="code-block"><div class="code-top"><span class="filename">base/monitoring.yaml</span></div><pre><code>apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: bookshop
+spec:
+  selector:
+    matchLabels: { app: bookshop }
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">base/kustomization.yaml</span></div><pre><code>apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [db.yaml, migrate.yaml, api.yaml, monitoring.yaml]</code></pre></div><p>A <strong>ServiceMonitor</strong> says: every 15 seconds, get the numbers from <code>/metrics</code> of each copy.</p><h2 id="step-2-the-alarm">Step 2: The alarm</h2><p>Only production gets one. Nobody wants to wake up because of a test.</p><div class="code-block"><div class="code-top"><span class="filename">envs/prod/alarm.yaml</span></div><pre><code>apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: bookshop
+spec:
+  groups:
+    - name: bookshop
+      rules:
+        - record: bookshop:requests:rate2m
+          expr: |
+            sum by (route, code) (
+              rate(http_request_duration_seconds_count{namespace="bookshop-prod", job="bookshop", route!~"GET /(health|ready|metrics)"}[2m])
+            )
+        - alert: BookshopErrors
+          expr: |
+            sum by (route) (bookshop:requests:rate2m{code=~"5.."})
+              / sum by (route) (bookshop:requests:rate2m) &gt; 0.05
+          for: 1m
+          labels: { severity: page }
+          annotations:
+            summary: "{{ $value | humanizePercentage }} of {{ $labels.route }} fail in production"
+            runbook: Look at the last merge in bookshop-deploy. If it is younger than this alarm, revert it first.</code></pre></div><p>In <code>envs/prod/kustomization.yaml</code>, change one line:</p><div class="code-block"><pre><code>resources: [../../base, alarm.yaml]</code></pre></div><p>Read the alarm like a sentence: <em>"If more than 5% of the requests to one address fail, and this goes on for one minute, wake somebody up."</em></p><div class="table-scroll"><table><thead><tr><th>Detail</th><th>Why</th></tr></thead><tbody><tr><td><code>route!~&quot;GET /(health|ready|metrics)&quot;</code></td><td>Kubernetes asks all the time, and these questions are always fine. They would hide the errors of real people.</td></tr><tr><td><code>by (route)</code></td><td>If only orders fail and 1,000 people look at books, the average looks healthy. So count each address alone.</td></tr><tr><td><code>code=~&quot;5..&quot;</code></td><td>Only our own mistakes. A customer with wrong input gets 400, and that is no reason to wake up.</td></tr><tr><td><code>for: 1m</code></td><td>One bad second is no alarm.</td></tr><tr><td><code>runbook</code></td><td>At 3 in the morning, nobody thinks well. Write down the first step.</td></tr></tbody></table></div><div class="code-block"><pre><code>git add .
+git commit -m "Watch the bookshop"
+git push</code></pre></div><p>Let people buy, so that there is something to count. Leave this running in its own window for the whole chapter (3600 seconds are one hour):</p><div class="code-block"><pre><code>node tools/shop.mjs http://localhost:8080 3600</code></pre></div><p>Look at Prometheus:</p><div class="code-block"><pre><code>kubectl -n monitoring port-forward svc/mon-kube-prometheus-stack-prometheus 9090:9090</code></pre></div><p>Open <code>http://localhost:9090</code>, click <strong>Alerts</strong>, and search for <code>BookshopErrors</code>. It must be green (<strong>inactive</strong>).</p><figure class="figure"><figcaption><strong>Find your alarm in Prometheus</strong></figcaption><ol><li><strong>Alerts.</strong> All alarm rules, and their state at this moment.</li><li><strong>Status.</strong> Under <em>Targets</em> you see if Prometheus can read your app. Look here first if a number is missing.</li><li><strong>Inactive.</strong> The question is asked every few seconds, and the answer is "all fine".</li><li><strong>Pending.</strong> The answer is bad, but not long enough. It waits for the time in <code>for: 1m</code>.</li><li><strong>Firing.</strong> Now somebody gets a message.</li><li><strong>Your alarm.</strong> Click it to see the question, and the answer of this second.</li><li><strong>Watchdog.</strong> This one fires <strong>always</strong>. If it is quiet, your alarm system itself is dead.</li></ol></figure><h2 id="step-3-build-the-mistake">Step 3: Build the mistake</h2><p>The boss says: "The shipping price changes often. I do not want a new version each time." Good idea: a <strong>setting</strong>. In the repository <code>bookshop</code>, on a new branch, <code>src/price.mjs</code>:</p><div class="code-block"><pre><code>+const shipping = Number(process.env.SHIPPING_CENTS);
++
+ export function total(cents, count, coupon) {
+   ...
+-  return sum - off + (sum - off &gt;= 5000 ? 0 : 490);
++  return sum - off + (sum - off &gt;= 5000 ? 0 : shipping);
+ }</code></pre></div><p>The tests are red now, because the setting is missing. So you add it to the pipeline, in <code>build.yml</code> under <code>env:</code> of the job <code>test</code>:</p><div class="code-block"><pre><code>      SHIPPING_CENTS: "490"</code></pre></div><p>And on your computer: <code>export SHIPPING_CENTS=490</code>. All green! Pull request, merge, test, production.</p><p><strong>Do you see the mistake?</strong> The setting is in the pipeline. It is not in the cluster.</p><div class="callout "><p class="callout-title"><span>Why does nobody see it in "test"?</span></p><p>Because nobody bought a book there. The page opens, the health check is green, everybody is happy. An environment in which nobody does anything finds nothing. In <a href="../testing/">Testing</a> you learn the <strong>smoke test</strong>: a small script that really buys something after each release.</p></div><h2 id="step-4-what-happens-now">Step 4: What happens now</h2><p>These are the real numbers from my own test, with 20 orders each second:</p><figure class="figure"><ul><li>pending</li><li>firing</li></ul></figure><p>All health checks were green the whole time. <code>/ready</code> asks only: "is the database there?" It was. That is why you need an alarm on <strong>what customers feel</strong>.</p><p>The alarm says:</p><div class="code-block"><pre><code>100% of POST /orders fail in production</code></pre></div><h2 id="step-5-first-go-back">Step 5: First go back</h2><p>Do not search for the reason now. Every minute costs 1,200 orders. What was the last change?</p><div class="code-block"><pre><code>cd bookshop-deploy
+git pull
+git log --oneline -3</code></pre></div><div class="code-block"><pre><code>031d844 prod: bookshop v3
+9950a1b Watch the bookshop
+f5e7070 prod: bookshop v2</code></pre></div><div class="code-block"><pre><code>git revert --no-edit 031d844
+git push</code></pre></div><p>After about 20 seconds, v2 is online again. Look into the window with <code>shop.mjs</code>, or into Prometheus: the alarm turns green.</p><div class="callout good"><p class="callout-title"><span>Why not "rollback" with kubectl?</span></p><p><code>kubectl rollout undo</code> works for one second. Then Argo CD puts the bad version back, because Git still says v3. In GitOps there is one truth, so you change the truth.</p></div><p>How much did it cost? About 130 seconds × 20 orders = <strong>2,600 lost orders</strong>. Without an alarm, you hear it from an angry customer after an hour: 72,000.</p><h2 id="step-6-now-find-the-reason">Step 6: Now find the reason</h2><p>The bad version is gone, but its log tells you everything. In a real cluster it is in <a href="../logs-traces/">Loki or CloudWatch</a>. In your test, start v3 alone on your computer and buy a book:</p><div class="code-block"><pre><code>{"level":"error","route":"POST /orders","msg":"invalid input syntax for type integer: \"NaN\""}</code></pre></div><p><code>NaN</code> means "not a number". <code>Number(undefined)</code> is <code>NaN</code>, and the database refused it. We had <strong>luck</strong>: with a different calculation, the shop would sell books for a wrong price, without any error.</p><h2 id="step-7-repair-it-so-that-it-can-never-happen-again">Step 7: Repair it so that it can never happen again</h2><p>A quick person adds the setting and goes home. A good engineer asks: <strong>how do I make this kind of mistake impossible?</strong></p><p>The app must stop <strong>at the start</strong> if a setting is missing, not at the first customer:</p><div class="code-block"><div class="code-top"><span class="filename">src/settings.mjs</span></div><pre><code>function need(name) {
+  const value = process.env[name];
+  if (!value) {
+    console.error(`the setting ${name} is missing`);
+    process.exit(1);
+  }
+  return value;
+}
+
+export const databaseUrl = need('DATABASE_URL');
+export const shippingCents = Number(need('SHIPPING_CENTS'));</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">src/price.mjs</span></div><pre><code>import { shippingCents } from './settings.mjs';
+
+export function total(cents, count, coupon) {
+  if (!Number.isInteger(count) || count &lt; 1) throw new Error('count must be 1 or more');
+  const sum = cents * count;
+  const off = coupon === 'BOOK10' ? Math.round(sum * 0.1) : 0;
+  return sum - off + (sum - off &gt;= 5000 ? 0 : shippingCents);
+}</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">src/db.mjs</span></div><pre><code>import pg from 'pg';
+import { databaseUrl } from './settings.mjs';
+
+export const db = new pg.Pool({ connectionString: databaseUrl, max: 5, connectionTimeoutMillis: 3000 });
+db.on('error', (e) =&gt; console.log(JSON.stringify({ level: 'error', msg: `database: ${e.message}` })));</code></pre></div><p>Release this version <strong>without</strong> adding the setting to the cluster. I want you to see what happens:</p><div class="code-block"><pre><code>kubectl -n bookshop-prod get pods
+kubectl -n bookshop-prod logs job/migrate</code></pre></div><div class="code-block"><pre><code>NAME                       READY   STATUS
+bookshop-57b96bc56-45nd2   1/1     Running
+bookshop-57b96bc56-zdjsl   1/1     Running
+db-0                       1/1     Running
+migrate-4z4tj              0/1     Error
+
+the setting SHIPPING_CENTS is missing</code></pre></div><p>The migration runs first, and it uses the same settings file. It stops, and Argo CD does not touch the app. In my test: <strong>792 orders, none lost</strong>. The same mistake as before, but no customer noticed it.</p><figure class="figure"><figcaption><strong>The same mistake, two versions</strong></figcaption><ol><li>v3 starts: says: ready</li><li>Customer buys: </li><li>Error 500: 3,432 times</li><li>v4 starts: setting missing</li><li>Stops at once: says why</li><li>v2 goes on: 0 errors</li></ol></figure><p>Now add the setting, in <code>bookshop-deploy</code>:</p><div class="code-block"><div class="code-top"><span class="filename">base/kustomization.yaml</span></div><pre><code>apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [db.yaml, migrate.yaml, api.yaml, monitoring.yaml]
+configMapGenerator:
+  - name: bookshop
+    literals:
+      - SHIPPING_CENTS=490</code></pre></div><p>And in <code>base/api.yaml</code> <strong>and</strong> <code>base/migrate.yaml</code>, just above <code>env:</code></p><div class="code-block"><pre><code>          envFrom:
+            - configMapRef: { name: bookshop }</code></pre></div><p>Push it. 20 seconds later, v4 is online. The boss gets what they wanted: to change the shipping price, change one number in Git.</p><div class="callout good"><p class="callout-title"><span>A new number starts new Pods</span></p><p>Kustomize gives the ConfigMap a name with a code at the end, like <code>bookshop-kgfc92mbbh</code>. If the content changes, the name changes, and Kubernetes starts new copies. With a plain ConfigMap, the old copies would go on with the old price.</p></div><h2 id="step-8-write-it-down-without-blame">Step 8: Write it down, without blame</h2><p>One page, on the same day:</p><div class="code-block"><div class="code-top"><span class="filename">2026-12-22-orders-failed.md</span></div><pre><code>What happened?   No orders from 14:03 to 14:06. About 2,600 lost.
+How did we see?  Alarm BookshopErrors, 93 seconds after the release.
+How did we stop? git revert of "prod: bookshop v3".
+Why?             The setting SHIPPING_CENTS was in the pipeline, not in the cluster.
+What went well?  The alarm. Going back took 20 seconds.
+What we change:
+  [x] The app stops at the start if a setting is missing     (done, v4)
+  [ ] After each release, a script buys one book in test     (Anna, Friday)
+  [ ] Show a new version to 10% of the customers first       (Ben, next month)</code></pre></div><p>The name of the person who forgot the setting is not there. It does not matter. If one person can break the shop with a small mistake, then the <strong>way</strong> is wrong, not the person. More in <a href="../incidents/">Incidents</a>.</p><div class="callout plain"><p class="callout-title"><span>Could we lose even less?</span></p><p>Yes. With a <strong>canary</strong>, only 10% of the customers get the new version at first. A robot looks at the errors, and goes back alone. In Kubernetes, <a href="../deploy-strategies/">Argo Rollouts</a> does this. We would have lost about 200 orders and not 2,600. It is the next step after you have good alarms, not before. A robot without good numbers cannot decide anything.</p></div><div class="callout plain"><p class="callout-title"><span>Try it yourself</span></p><ol><li>Change the alarm to <code>for: 5m</code>, and calculate: how many orders do you lose now?</li><li>Stop the database: <code>kubectl -n bookshop-prod scale statefulset db --replicas=0</code>. What happens, and why?</li><li>Write an alarm for "slow": 95% of all requests must be faster than half a second. Tip: <code>histogram_quantile(0.95, ...)</code>, see <a href="../prometheus-grafana/">Prometheus and Grafana</a>.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">4 more minutes × 1,200 = 4,800 more.</li><li value="2">Almost nothing: Argo CD puts it back to 1 at once. For a few seconds, <code>/ready</code> fails and orders are lost.</li><li value="3">Put this rule under <code>BookshopErrors</code>, with the same distance from the left:</li></ol><div class="code-block"><pre><code>- alert: BookshopSlow
+  expr: |
+    histogram_quantile(0.95, sum by (le, route) (
+      rate(http_request_duration_seconds_bucket{namespace="bookshop-prod", job="bookshop", route!~"GET /(health|ready|metrics)"}[5m])
+    )) &gt; 0.5
+  for: 5m
+  labels: { severity: ticket }
+  annotations:
+    summary: "{{ $labels.route }} is slow: 5% of the requests need more than {{ $value | humanizeDuration }}"</code></pre></div><p>The label is <code>ticket</code>, not <code>page</code>: slow is annoying, but nobody must get up at night for it.</p></details></div><h2 id="summary">Summary</h2><ul><li>Green tests and green health checks do not mean that customers can buy.</li><li>An alarm looks at what customers feel: how many real requests fail?</li><li>First go back, then search. With GitOps, going back is <code>git revert</code>.</li><li>Settings are checked at the start. A program that stops at once and says why is a friendly program.</li><li>After each accident: one page, no blame, and one change that makes it impossible next time.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why were all health checks green while no order worked?</summary><p>/ready asks only if the database answers. It does not buy a book. Health checks help Kubernetes. For customers you need an alarm on real errors.</p></details><details><summary>Why do you not use kubectl rollout undo here?</summary><p>Git still says v3. Argo CD would bring the bad version back at once. git revert changes the truth.</p></details><details><summary>What is the best repair, after the shop works again?</summary><p>Not only adding the setting. The app must stop at the start if any setting is missing. Then a whole group of mistakes can never reach a customer again.</p></details></div><h2>Read more about this</h2><ul><li><a href="../k8s-monitoring/">Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone</a>: Watch a whole cluster: Prometheus, Grafana, alerts to your phone, and the numbers that matter.</li><li><a href="../incidents/">Incidents: When Production Is Down</a>: What to do when production is down: roles, steps, messages and the review after.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../one-app-3/"><div class="dir">Previous</div><div class="title">One App 3: Online With GitOps</div></a><a class="next" href="../one-app-5/"><div class="dir">Next</div><div class="title">One App 5: Change the Database While People Buy</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

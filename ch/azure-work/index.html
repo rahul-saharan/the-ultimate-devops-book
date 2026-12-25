@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure at Work: What Companies Really Use - The Ultimate DevOps Book</title>
+  <meta name="description" content="Landing zones, Azure Policy, PIM, hub and spoke, private endpoints, Bicep, KQL and prices." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Azure at Work: What Companies Really Use" />
+  <meta property="og:description" content="Landing zones, Azure Policy, PIM, hub and spoke, private endpoints, Bicep, KQL and prices." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/azure-work/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/azure-work/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Azure at Work: What Companies Really Use", "description": "Landing zones, Azure Policy, PIM, hub and spoke, private endpoints, Bicep, KQL and prices.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Azure, Google Cloud and Others", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/azure-work/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Azure at Work: What Companies Really Use</h1><p>About one of three DevOps job ads asks for Azure. In the first chapters you made one server in one resource group. In a company, you find hundreds of subscriptions, strict rules, private networks and logins without passwords. This chapter shows how this looks, and you build a small app that reads a secret without any password in the code.</p><p>Read <a href="../azure-basics/">Azure: How It Works</a> first.</p><h2 id="how-a-company-sorts-its-subscriptions">How a company sorts its subscriptions</h2><p>A <strong>management group</strong> is a folder for subscriptions. Rules and permissions that you put on a folder work for everything inside. Microsoft has a ready plan for these folders, the <strong>Azure landing zones</strong>. Most large companies use it, or something close to it.</p><figure class="figure"><figcaption><strong>A landing zone: folders for subscriptions</strong></figcaption><ol><li>A rule here works for <strong>everything</strong>. For example: "Only regions in Europe".</li><li>The <strong>platform</strong> team owns the things that everybody needs.</li><li>One subscription holds the central network, the firewall and the way to the office.</li><li>The <strong>app teams</strong> get their own subscriptions here, one for each app and environment.</li><li><em>Corp</em> apps are private and connected to the office. <em>Online</em> apps talk to the internet.</li></ol></figure><p>As an app developer, you normally get one or two subscriptions, with the network and the rules already there. If something is forbidden, it is probably a rule from a folder above. That leads us to policies.</p><h2 id="azure-policy-rules-that-nobody-can-forget">Azure Policy: rules that nobody can forget</h2><p>A policy checks each change <strong>before</strong> it happens.</p><figure class="figure"><figcaption><strong>A rule for all resources</strong></figcaption><ol><li><strong>Scope.</strong> The folder, subscription or resource group for which the rule works.</li><li><strong>Policy definition.</strong> Microsoft has hundreds of ready rules: allowed regions, required tags, no public storage.</li><li><strong>Disabled</strong> only counts who breaks the rule. Always start with this for a week, and look at the list.</li><li><strong>Review + create.</strong> From now on, changes that break the rule are refused.</li></ol></figure><div class="table-scroll"><table><thead><tr><th>Effect</th><th>What happens</th></tr></thead><tbody><tr><td><strong>Audit</strong></td><td>It is allowed, but it appears in a list</td></tr><tr><td><strong>Deny</strong></td><td>The change is refused</td></tr><tr><td><strong>Modify</strong></td><td>The missing thing, for example a tag, is added</td></tr><tr><td><strong>DeployIfNotExists</strong></td><td>A second thing is created too, for example the log settings</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>"RequestDisallowedByPolicy"</span></p><p>This message in your pipeline is not a missing permission. Even an Owner gets it. The text shows the name of the policy. Change your setup, or ask the platform team for an <em>exemption</em>.</p></div><h2 id="entra-id-who-may-do-what-and-for-how-long">Entra ID: who may do what, and for how long</h2><div class="table-scroll"><table><thead><tr><th>You need</th><th>Use</th><th>Licence</th></tr></thead><tbody><tr><td>Permissions for a team</td><td>A <strong>group</strong> gets the role, never single people</td><td>Free</td></tr><tr><td>MFA for everybody</td><td><strong>Security defaults</strong></td><td>Free</td></tr><tr><td>"Admins only from company laptops"</td><td><strong>Conditional Access</strong></td><td>P1, $7 a person each month</td></tr><tr><td>Admin rights only for two hours</td><td><strong>PIM</strong> (Privileged Identity Management)</td><td>P2, $10 a person each month</td></tr></tbody></table></div><p>With PIM, nobody is an admin all day. You <em>may become</em> one when you need it:</p><figure class="figure"><figcaption><strong>Ask for more rights, for a short time</strong></figcaption><ol><li><strong>Eligible</strong> means: you have the right to ask for this role. Right now you do not have it.</li><li><strong>Duration.</strong> After this time, the role goes away by itself.</li><li><strong>Reason.</strong> It is saved in the log. Another person can read it later.</li><li><strong>Activate.</strong> For important roles, a colleague must say yes first.</li></ol></figure><h3 id="a-login-for-programs">A login for programs</h3><div class="table-scroll"><table><thead><tr><th></th><th>Managed identity</th><th>App registration (service principal)</th></tr></thead><tbody><tr><td>For</td><td>Programs <strong>inside</strong> Azure</td><td>Programs <strong>outside</strong>, and apps where people log in</td></tr><tr><td>Password</td><td>None. Azure cares for it.</td><td>A secret that expires, or better <em>federated credentials</em></td></tr><tr><td>Example</td><td>A container reads a secret</td><td>GitHub Actions puts code online</td></tr></tbody></table></div><p>There are two kinds of managed identity. <strong>System-assigned</strong> belongs to one resource and dies with it. <strong>User-assigned</strong> is a thing of its own. You can give it its permissions <strong>before</strong> the app starts, so it is the better choice for setup as code.</p><p>For GitHub Actions, use federated credentials. This is the same idea as the <a href="../cicd-deploy/">OIDC role in AWS</a>: GitHub proves who it is, and Azure gives a login for a short time. No secret is saved.</p><h2 id="the-network-a-hub-and-its-spokes">The network: a hub and its spokes</h2><figure class="figure"><figcaption><strong>Hub and spoke</strong></figcaption><ol><li>People from the office come through the <strong>hub</strong>. There is one firewall for all.</li><li>Each app has its own network, a <strong>spoke</strong>. Spokes are connected to the hub (<em>peering</em>), but not to each other.</li><li>A <strong>private endpoint</strong> is a private address for a service such as Azure SQL or Storage.</li><li>So the database can switch off its public address completely.</li></ol></figure><p>Three things cause most of the trouble:</p><ol><li><strong>DNS for private endpoints.</strong> The name <code>myshop.database.windows.net</code> must now give the private address. For this you need the <em>private DNS zone</em> <code>privatelink.database.windows.net</code>, <strong>linked</strong> to your network. If a connection fails after "public access off", run <code>nslookup</code> first. A public address in the answer means that the zone or the link is missing.</li><li><strong>The way out.</strong> In new virtual networks, servers do not get a hidden way to the internet any more (since 31 March 2026). <code>apt update</code> hangs until you add a NAT gateway, a public address, or a route through the firewall.</li><li><strong>Peering is not passed on.</strong> If A is connected to the hub, and B is connected to the hub, then A still cannot reach B. The traffic needs a route through the firewall.</li></ol><div class="table-scroll"><table><thead><tr><th>Azure word</th><th>In AWS</th></tr></thead><tbody><tr><td>NSG (network security group)</td><td>Security group and network ACL in one. It has numbers and "deny" rules.</td></tr><tr><td>Application Gateway</td><td>ALB with WAF</td></tr><tr><td>Azure Front Door</td><td>CloudFront with WAF</td></tr><tr><td>ExpressRoute</td><td>Direct Connect</td></tr><tr><td>Virtual WAN</td><td>Transit Gateway and Cloud WAN</td></tr><tr><td>Azure Bastion</td><td>Session Manager, but with a price per hour</td></tr></tbody></table></div><h2 id="build-it-an-app-without-a-password">Build it: an app without a password</h2><p>The app needs an API key. The key lives in <strong>Key Vault</strong>. The app has an identity, and the identity may read secrets.</p><figure class="figure"><figcaption><strong>Nobody writes the key into the app</strong></figcaption><ol><li>One file describes everything.</li><li>The app <strong>is</strong> this identity. There is no password.</li><li>The role <em>Key Vault Secrets User</em> allows reading, and nothing else.</li></ol></figure><p><strong>Bicep</strong> is Microsoft's language for <a href="../terraform-start/">setup as code</a>. Many companies with only Azure use it. Others use Terraform. The ideas are the same.</p><div class="code-block"><div class="code-top"><span class="filename">main.bicep</span></div><pre><code>// One app that reads a secret, without any password in the code.
+param location string = resourceGroup().location
+param name string = 'shop${uniqueString(resourceGroup().id)}'
+
+@secure()
+param apiKey string
+
+resource who 'Microsoft.ManagedIdentity/userAssignedIdentities@2024-11-30' = {
+  name: '${name}-id'
+  location: location
+}
+
+resource vault 'Microsoft.KeyVault/vaults@2024-11-01' = {
+  name: take(name, 24)
+  location: location
+  properties: {
+    tenantId: tenant().tenantId
+    sku: { family: 'A', name: 'standard' }
+    enableRbacAuthorization: true
+    softDeleteRetentionInDays: 7
+  }
+}
+
+resource key 'Microsoft.KeyVault/vaults/secrets@2024-11-01' = {
+  parent: vault
+  name: 'api-key'
+  properties: { value: apiKey }
+}
+
+// "Key Vault Secrets User" may read secrets, nothing else
+var secretsUser = subscriptionResourceId(
+  'Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-874b-0445c86b69e6')
+
+resource mayRead 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(vault.id, who.id, secretsUser)
+  scope: vault
+  properties: {
+    roleDefinitionId: secretsUser
+    principalId: who.properties.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+resource logs 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
+  name: '${name}-logs'
+  location: location
+  properties: { retentionInDays: 30, workspaceCapping: { dailyQuotaGb: 1 } }
+}
+
+resource env 'Microsoft.App/managedEnvironments@2025-01-01' = {
+  name: '${name}-env'
+  location: location
+  properties: {
+    appLogsConfiguration: {
+      destination: 'log-analytics'
+      logAnalyticsConfiguration: {
+        customerId: logs.properties.customerId
+        sharedKey: logs.listKeys().primarySharedKey
+      }
+    }
+  }
+}
+
+resource app 'Microsoft.App/containerApps@2025-01-01' = {
+  name: 'shop'
+  location: location
+  identity: { type: 'UserAssigned', userAssignedIdentities: { '${who.id}': {} } }
+  dependsOn: [mayRead]
+  properties: {
+    environmentId: env.id
+    configuration: {
+      ingress: { external: true, targetPort: 80 }
+      secrets: [{ name: 'api-key', keyVaultUrl: key.properties.secretUri, identity: who.id }]
+    }
+    template: {
+      containers: [{
+        name: 'shop'
+        image: 'mcr.microsoft.com/k8se/quickstart:latest'
+        resources: { cpu: json('0.25'), memory: '0.5Gi' }
+        env: [{ name: 'API_KEY', secretRef: 'api-key' }]
+      }]
+      scale: { minReplicas: 0, maxReplicas: 2 }
+    }
+  }
+}
+
+output url string = 'https://${app.properties.configuration.ingress.fqdn}'</code></pre></div><p>Run it in Cloud Shell. You need the role <strong>Owner</strong> in this subscription, because the file also gives a permission:</p><div class="code-block"><pre><code>az group create --name shop-test --location eastus
+read -rs API_KEY       # type any text; it is not shown
+
+az deployment group what-if --resource-group shop-test \
+  --template-file main.bicep --parameters apiKey="$API_KEY"
+
+az deployment group create --resource-group shop-test \
+  --template-file main.bicep --parameters apiKey="$API_KEY" \
+  --query properties.outputs.url.value</code></pre></div><p><code>what-if</code> shows the changes first, similar to <code>terraform plan</code>. The last command prints the address of your app. The first visit takes some seconds, because the app sleeps when nobody uses it (<code>minReplicas: 0</code>).</p><div class="callout good"><p class="callout-title"><span>Bicep has no state file</span></p><p>Terraform remembers what it created. Bicep only sends the wish to Azure. If you delete a resource from the file, it <strong>stays</strong> in Azure. A <strong>deployment stack</strong> (<code>az stack group create</code>) solves this: it knows its resources and can delete the old ones. It can also forbid changes by hand.</p></div><h2 id="look-into-the-logs-with-kql">Look into the logs with KQL</h2><p>All logs of Azure go into <strong>Log Analytics</strong>. You ask questions in <strong>KQL</strong>. Read it from top to bottom: each <code>|</code> passes the result to the next line, as in the terminal.</p><div class="code-block"><pre><code>// What did my app write in the last hour?
+ContainerAppConsoleLogs_CL
+| where TimeGenerated &gt; ago(1h)
+| where ContainerAppName_s == "shop"
+| project TimeGenerated, Log_s
+| order by TimeGenerated desc</code></pre></div><div class="code-block"><pre><code>// Which pages fail most often?
+AppRequests
+| where TimeGenerated &gt; ago(1d) and Success == false
+| summarize errors = count() by Name, ResultCode
+| top 10 by errors</code></pre></div><div class="code-block"><pre><code>// Who deleted something this week?
+AzureActivity
+| where TimeGenerated &gt; ago(7d) and OperationNameValue endswith "DELETE"
+| project TimeGenerated, Caller, OperationNameValue, ResourceGroup</code></pre></div><p>The words are close to SQL: <code>where</code> chooses rows, <code>project</code> chooses columns, <code>summarize … by</code> is <code>GROUP BY</code>. <code>AppRequests</code> is filled by <strong>Application Insights</strong>, <code>AzureActivity</code> only after you send the activity log to the workspace.</p><h2 id="what-does-it-cost">What does it cost?</h2><div class="callout cost"><p class="callout-title"><span>The big and the small prices (East US, December 2026)</span></p><div class="table-scroll"><table><thead><tr><th>Thing</th><th>Price</th><th>For a month</th></tr></thead><tbody><tr><td>Azure Firewall Standard</td><td>$1.25 an hour</td><td><strong>about $913</strong></td></tr><tr><td>Azure Firewall Basic</td><td>$0.395 an hour</td><td>about $288</td></tr><tr><td>VPN gateway (<code>VpnGw1AZ</code>)</td><td>$0.21 an hour</td><td>about $153</td></tr><tr><td>Bastion Basic</td><td>$0.19 an hour</td><td>about $139</td></tr><tr><td>NAT gateway</td><td>$0.045 an hour + $0.045 a GB</td><td>from $33</td></tr><tr><td>One private endpoint</td><td>$0.01 an hour + $0.01 a GB</td><td>from $7.30</td></tr><tr><td>Logs</td><td>First 5 GB free, then $2.30 a GB</td><td>100 GB: about $219</td></tr><tr><td>Key Vault</td><td>$0.03 for 10,000 reads</td><td>cents</td></tr></tbody></table></div><p>For learning, never create a firewall, a VPN gateway or a Bastion and forget it. A hub network with a firewall costs more than ten small apps. That is why companies share <strong>one</strong>.</p></div><p>You can read all prices without a login. This is good for your own scripts:</p><div class="code-block"><pre><code>curl -sG https://prices.azure.com/api/retail/prices --data-urlencode \
+  "\$filter=serviceName eq 'Azure Bastion' and armRegionName eq 'eastus' and skuName eq 'Basic'" |
+  jq -r '.Items[] | "\(.meterName)\t\(.retailPrice)\t\(.unitOfMeasure)"'</code></pre></div><div class="code-block"><pre><code>Basic Data Transfer Out   0       1 GB
+Basic Data Transfer Out   0.083   1 GB
+Basic Data Transfer Out   0.05    1 GB
+Basic Data Transfer Out   0.087   1 GB
+Basic Data Transfer Out   0.07    1 GB
+Basic Gateway             0.19    1 Hour</code></pre></div><p>Three ways to pay less: <strong>reservations and savings plans</strong> (1 or 3 years), the <strong>Hybrid Benefit</strong> for Windows and SQL licences that you already have, and <strong>Dev/Test</strong> subscriptions, where Windows costs no extra licence.</p><div class="callout plain"><p class="callout-title"><span>Find the reason</span></p><ol><li>A pipeline with the role Owner gets <code>RequestDisallowedByPolicy</code>. A colleague wants to give it more rights. Does this help?</li><li>You switched off the public access of a storage account and made a private endpoint. Now the app cannot connect. <code>nslookup</code> shows <code>20.60.…</code>. What is missing?</li><li>You remove a Container App from the Bicep file and deploy again. The app is still online. Why?</li><li>A new Linux server in a new network cannot download packages. The NSG allows everything to go out. Why?</li><li>In a small team of five, each app has its own Azure Firewall Standard. There are three apps. What do you propose?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">No. A policy also stops an Owner. Read the name of the policy in the message, and change the setup or ask for an exemption.</li><li value="2">The private DNS zone <code>privatelink.blob.core.windows.net</code>, or its link to the network. <code>20.60.…</code> is a public address.</li><li value="3">Bicep only creates and changes. Delete the app by hand, or use a deployment stack.</li><li value="4">New networks have no hidden way out. Add a NAT gateway.</li><li value="5">One shared hub, or no firewall at all: NSGs and private endpoints are often enough for a small team. Three firewalls cost about $2,740 a month, without traffic.</li></ol></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>KV=$(az keyvault list --resource-group shop-test --query "[0].name" -o tsv)
+az group delete --name shop-test --yes
+az keyvault purge --name "$KV"</code></pre></div><p>A deleted Key Vault stays in a bin for some days, and its name is taken during this time. <code>purge</code> empties the bin.</p><h2 id="summary">Summary</h2><ul><li>Management groups are folders for subscriptions. Rules and permissions go down.</li><li>Azure Policy refuses wrong changes, even for an Owner.</li><li>Groups get roles, not people. PIM gives strong rights only for hours. Programs use managed identities.</li><li>Hub and spoke: one shared firewall, one network for each app. Most errors are DNS for private endpoints.</li><li>Bicep describes the wish. <code>what-if</code> shows the change. A deployment stack also deletes.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why is a managed identity better than a service principal with a secret?</summary><p>There is no password that can leak or expire. Azure cares for it. But it works only for programs inside Azure.</p></details><details><summary>What does "eligible" mean in PIM?</summary><p>You do not have the role now, but you may ask for it for some hours, with a reason.</p></details><details><summary>A private endpoint exists, but the app still goes to the public address. What do you check first?</summary><p>DNS: the private DNS zone with "privatelink" in its name, and its link to the network of the app.</p></details></div><h2>Read more about this</h2><ul><li><a href="../azure-basics/">Azure: How It Works and the Basic Services</a>: How Azure is organized, and its twelve most important services.</li><li><a href="../terraform-clouds/">Terraform on Every Cloud: AWS, Azure, Google, Cloudflare, GitHub, Kubernetes</a>: Set up Terraform for AWS, Azure, Google Cloud, Cloudflare, GitHub and Kubernetes: login, state and a first app.</li><li><a href="../organizations/">Many Accounts: AWS Organizations</a>: Why companies use many accounts, and how to manage them together.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../azure-lab/"><div class="dir">Previous</div><div class="title">Azure Hands-On: Your First Hour</div></a><a class="next" href="../gcp-basics/"><div class="dir">Next</div><div class="title">Google Cloud: How It Works and the Basic Services</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

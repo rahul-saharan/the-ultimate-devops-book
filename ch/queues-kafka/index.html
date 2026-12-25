@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queues Without AWS: RabbitMQ and Kafka - The Ultimate DevOps Book</title>
+  <meta name="description" content="Workers, dead letters, partitions, consumer groups and lag, with RabbitMQ and Kafka on your computer." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Queues Without AWS: RabbitMQ and Kafka" />
+  <meta property="og:description" content="Workers, dead letters, partitions, consumer groups and lag, with RabbitMQ and Kafka on your computer." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/queues-kafka/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/queues-kafka/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Queues Without AWS: RabbitMQ and Kafka", "description": "Workers, dead letters, partitions, consumer groups and lag, with RabbitMQ and Kafka on your computer.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Serverless and Messaging", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/queues-kafka/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Queues Without AWS: RabbitMQ and Kafka</h1><p><a href="../sqs/">SQS</a> and <a href="../sns-eventbridge/">SNS</a> are good, but they exist only in AWS. Many companies use <strong>RabbitMQ</strong> or <strong>Apache Kafka</strong>, on their own servers or as a service, and both names are in many job ads. In this chapter you start both on your computer, kill a worker in the middle of its job, and see why the two tools are very different things.</p><h2 id="two-ideas-not-one">Two ideas, not one</h2><figure class="figure"><figcaption><strong>A queue forgets. A log remembers.</strong></figcaption><ol><li><strong>A queue</strong> holds jobs: "send this email". Each job is for <strong>one</strong> worker.</li><li>When the worker is done, the job is deleted. More workers means faster work.</li><li><strong>A log</strong> holds facts: "order 7 was paid". They stay for days, in the order in which they came.</li><li>Each reader has its own bookmark and reads <strong>everything</strong>.</li><li>A new reader can start tomorrow, and read from the beginning. Nothing was deleted.</li></ol></figure><div class="table-scroll"><table><thead><tr><th></th><th>RabbitMQ</th><th>Kafka</th></tr></thead><tbody><tr><td>It is</td><td>A post office</td><td>A diary that everybody can read</td></tr><tr><td>After reading</td><td>The message is gone</td><td>It stays, for example 7 days</td></tr><tr><td>Good for</td><td>Jobs: emails, photos, payments</td><td>Streams of events, many readers, very much data</td></tr><tr><td>Speed</td><td>Tens of thousands per second</td><td>Millions per second</td></tr><tr><td>To run it</td><td>Easy to medium</td><td>More work</td></tr><tr><td>In AWS</td><td>SQS, Amazon MQ</td><td>Kinesis, Amazon MSK</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Simple rule</span></p><p>"Somebody should <strong>do</strong> something, one time": a queue. "Something <strong>happened</strong>, and several systems want to know, maybe also later": a log.</p></div><h2 id="rabbitmq-a-queue-of-jobs">RabbitMQ: a queue of jobs</h2><div class="code-block"><pre><code>docker run -d --name mq -p 127.0.0.1:5673:5672 -p 127.0.0.1:15673:15672 \
+  rabbitmq:4-management
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install pika</code></pre></div><p>(The outside port is 5673, in case you already have a RabbitMQ on 5672.)</p><p>This program puts ten jobs into the queue:</p><div class="code-block"><div class="code-top"><span class="filename">send.py</span></div><pre><code>"""Put ten jobs into the queue."""
+import json
+
+import pika
+
+with pika.Connection(pika.ConnectionParameters("localhost", 5673)) as connection:
+    channel = connection.channel()
+    channel.queue_declare("emails.failed", durable=True, arguments={"x-queue-type": "quorum"})
+    channel.queue_declare("emails", durable=True, arguments={
+        "x-queue-type": "quorum",
+        "x-delivery-limit": 3,                           # after three more tries ...
+        "x-dead-letter-exchange": "",
+        "x-dead-letter-routing-key": "emails.failed",    # ... put it here
+    })
+    for order in range(1, 11):
+        channel.basic_publish(exchange="", routing_key="emails", body=json.dumps({"order": order}))
+print("10 jobs sent")</code></pre></div><p>And this one does the work. Order 7 is sick on purpose:</p><div class="code-block"><div class="code-top"><span class="filename">worker.py</span></div><pre><code>"""Take one job after the other. Order 7 always fails."""
+import json
+import sys
+import threading
+import time
+
+import pika
+
+name = sys.argv[1]
+
+
+def work(channel, method, properties, body):
+    order = json.loads(body)["order"]
+    if order == 7:
+        print(name, "cannot send the email for order 7", flush=True)
+        channel.basic_reject(method.delivery_tag, requeue=True)
+        return
+    time.sleep(0.5)
+    print(name, "sent the email for order", order, flush=True)
+    channel.basic_ack(method.delivery_tag)       # only now the job is deleted
+
+
+with pika.Connection(pika.ConnectionParameters("localhost", 5673)) as connection:
+    channel = connection.channel()
+    channel.basic_qos(prefetch_count=1)          # only one job at a time
+    channel.basic_consume("emails", work)
+    print(name, "waits for jobs", flush=True)
+    threading.Event().wait()                     # until Ctrl+C</code></pre></div><p>Start two workers in two terminals, and send the jobs in a third:</p><div class="code-block"><pre><code>python worker.py A
+python worker.py B
+python send.py</code></pre></div><div class="code-block"><pre><code>A sent the email for order 2
+B sent the email for order 1
+...
+B cannot send the email for order 7
+B cannot send the email for order 7
+B cannot send the email for order 7
+B cannot send the email for order 7
+A sent the email for order 8</code></pre></div><p>The two workers share the jobs. Order 7 is tried four times and then moved to the queue <code>emails.failed</code>. All others arrive.</p><h3 id="kill-a-worker">Kill a worker</h3><p>Send ten new jobs, and stop worker A hard while it works (<code>kill -9</code>, or close the terminal). In my test, A had finished orders 1 and 2 and was working on order 3. Worker B then did order 3 again. <strong>Nothing was lost.</strong></p><p>The reason is one line: <code>basic_ack</code> comes <strong>after</strong> the work. The queue deletes a job only when somebody says "done". If the connection breaks before that, the job goes back.</p><div class="callout bad"><p class="callout-title"><span>"At least once" means: sometimes two times</span></p><p>If a worker dies after the email was sent, but before the <code>ack</code>, the email is sent again. All queues work like this. So your worker must be able to do a job twice without damage, for example by checking "was order 3 already sent?". This is called <strong>idempotent</strong>.</p></div><div class="callout bad"><p class="callout-title"><span>A job that runs in circles for ever</span></p><p>Many old examples use <code>basic_nack(requeue=True)</code> for an error. Since RabbitMQ 4.3, this does <strong>not</strong> count for the limit. When I tried it, one sick job went around thousands of times in six seconds. Use <code>basic_reject</code>, set a limit, and have a queue for failed jobs. And put an alarm on this queue. A queue of failed jobs that nobody reads is a trash can.</p></div><h3 id="the-web-page">The web page</h3><p>Open <code>http://localhost:15673</code>, with the user <code>guest</code> and the password <code>guest</code>.</p><figure class="figure"><figcaption><strong>One queue in the RabbitMQ page</strong></figcaption><ol><li><strong>Ready.</strong> Jobs that wait. If this number goes up and up, you need more workers, or the workers are broken.</li><li><strong>Unacked.</strong> Jobs that somebody works on now.</li><li><strong>Consumers.</strong> How many workers are connected. <strong>0</strong> is an alarm.</li><li><strong>Get messages.</strong> Look at a message without a worker. Choose <em>Nack message requeue true</em>, so that it stays in the queue.</li><li><strong>Purge.</strong> Deletes all waiting jobs. Nobody asks a second time.</li></ol></figure><p>A <strong>quorum</strong> queue keeps copies on several servers. Use this type for everything that must not be lost.</p><h2 id="kafka-a-log-of-events">Kafka: a log of events</h2><div class="code-block"><pre><code>docker rm -f mq
+docker run -d --name kafka apache/kafka:4.4.0
+docker exec -it kafka bash
+cd /opt/kafka/bin</code></pre></div><p>A <strong>topic</strong> is one log. It is cut into <strong>partitions</strong>, so that several servers and readers can share the work:</p><div class="code-block"><pre><code>./kafka-topics.sh --bootstrap-server localhost:9092 --create --topic orders --partitions 3
+
+printf '%s\n' rina:order-1 omar:order-2 rina:order-3 lena:order-4 omar:order-5 rina:order-6 |
+  ./kafka-console-producer.sh --bootstrap-server localhost:9092 --topic orders \
+  --reader-property parse.key=true --reader-property key.separator=:
+
+./kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic orders \
+  --group emails --from-beginning --timeout-ms 5000 \
+  --formatter-property print.key=true --formatter-property print.partition=true</code></pre></div><div class="code-block"><pre><code>Partition:2  rina  order-1
+Partition:2  rina  order-3
+Partition:2  lena  order-4
+Partition:2  rina  order-6
+Partition:1  omar  order-2
+Partition:1  omar  order-5</code></pre></div><p>Look at the partition number. Each event has a <strong>key</strong>, here the name of the customer. The same key goes always into the same partition. And <strong>inside one partition, the order is safe</strong>. So Rina's events come in the right order. Between two customers, the order is not promised, and it does not matter.</p><h3 id="the-bookmark-and-the-lag">The bookmark and the lag</h3><div class="code-block"><pre><code>./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group emails</code></pre></div><div class="code-block"><pre><code>GROUP    TOPIC    PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+emails   orders   0          0               0               0
+emails   orders   1          2               2               0
+emails   orders   2          4               5               1</code></pre></div><ul><li><strong>Offset</strong> is the bookmark: up to here, the group <code>emails</code> has read.</li><li><strong>Lag</strong> is the difference to the end. Here, one event is not read yet. <strong>This is the most important number in Kafka.</strong> If it grows, the readers are too slow or dead.</li></ul><p>Start the same consumer with another group, <code>--group reports</code>, and it gets <strong>all</strong> events from the beginning. The first group does not notice.</p><p>And if there was a bug in the email program? Repair it, move the bookmark back, and read again:</p><div class="code-block"><pre><code>./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --group emails \
+  --topic orders --reset-offsets --to-earliest --execute</code></pre></div><p>With a queue, this is not possible. The messages would be gone.</p><div class="callout "><p class="callout-title"><span>Words around Kafka</span></p><p><strong>Broker</strong>: one Kafka server. <strong>Producer</strong> writes, <strong>consumer</strong> reads. <strong>Kafka Connect</strong> copies data between Kafka and databases without code. <strong>Schema Registry</strong> keeps the allowed form of the events. <strong>Debezium</strong> reads the changes of a database and makes events from them. <strong>ZooKeeper</strong> was needed in old versions. Since version 4, it is gone.</p></div><h3 id="three-things-to-decide">Three things to decide</h3><div class="table-scroll"><table><thead><tr><th>Question</th><th>Start with</th></tr></thead><tbody><tr><td>How many partitions?</td><td>6 to 12. A group can have as many working readers as partitions, not more. Adding some later is possible, but it changes which key goes where.</td></tr><tr><td>How long to keep?</td><td>7 days (<code>retention.ms</code>). Longer needs more disk.</td></tr><tr><td>How many copies?</td><td>3 copies (<code>replication-factor</code>), and <code>min.insync.replicas=2</code></td></tr></tbody></table></div><h2 id="what-must-you-watch">What must you watch?</h2><div class="table-scroll"><table><thead><tr><th></th><th>RabbitMQ</th><th>Kafka</th></tr></thead><tbody><tr><td>Work is late</td><td>Ready messages, age of the oldest</td><td>Consumer <strong>lag</strong></td></tr><tr><td>Something is sick</td><td>Messages in the queue of failed jobs</td><td>Under-replicated partitions</td></tr><tr><td>Danger for the server</td><td>Memory and disk alarm: it then stops all senders</td><td>Disk full: the server stops</td></tr><tr><td>Nobody works</td><td>Consumers = 0</td><td>Group has no active members</td></tr></tbody></table></div><h2 id="do-you-need-one-of-them">Do you need one of them?</h2><div class="callout cost"><p class="callout-title"><span>Start with the small thing</span></p><ul><li><strong>SQS</strong>: 1 million messages a month cost about $0.40, and the first million is free. Nobody gets up at night.</li><li><strong>A table in PostgreSQL</strong> with <code>SELECT … FOR UPDATE SKIP LOCKED</code> is a good queue for some hundred jobs a minute. You have the database already.</li><li><strong>RabbitMQ</strong> on your own: a small server. As Amazon MQ with three nodes: a few hundred dollars a month.</li><li><strong>Kafka</strong> on your own: three servers with fast disks, and a person who knows it. As a service: from about one hundred dollars a month to very much.</li></ul><p>Take Kafka when several teams need the same events, or when you must read them again. Not because a famous company uses it.</p></div><div class="callout plain"><p class="callout-title"><span>Queue or log?</span></p><ol><li>Make small pictures from uploaded photos.</li><li>Five systems want to know when a customer moves to a new address. A sixth one comes next year and needs the old changes too.</li><li>The lag of a group is 2 million and goes up. The topic has 4 partitions, and you have 4 readers. You start 4 more, and nothing changes. Why?</li><li>The number of ready jobs in RabbitMQ is zero, but customers get no emails. Where do you look?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">A queue. Each photo is one job for one worker.</li><li value="2">A log, with a long time to keep, or with <em>compaction</em>, which keeps the newest event for each key.</li><li value="3">One partition is read by only one member of a group. With 4 partitions, readers 5 to 8 have nothing to do. Make each reader faster, or add partitions.</li><li value="4">In <code>emails.failed</code>, then at the number of consumers and their logs, and then at the sender: do new jobs arrive at all?</li></ol></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker rm -f mq kafka</code></pre></div><h2 id="summary">Summary</h2><ul><li>A queue gives each job to one worker and deletes it. A log keeps events for many readers.</li><li><code>ack</code> after the work, never before. Then a dead worker loses nothing.</li><li>Jobs can come twice. Failed jobs need a limit, a separate queue and an alarm.</li><li>In Kafka, the key decides the partition, and only inside a partition is the order safe. Watch the lag.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A worker dies in the middle of a job. Why is the job not lost?</summary><p>The queue deletes it only after the ack. Without an ack, the job goes back and another worker takes it.</p></details><details><summary>What is consumer lag?</summary><p>How many events a group has not read yet. If it grows, the readers are too slow or broken.</p></details><details><summary>How do you make sure that all events of one customer are read in the right order in Kafka?</summary><p>Use the customer number as the key. Then all of them go into the same partition.</p></details></div><h2>Read more about this</h2><ul><li><a href="../sqs/">SQS: Queues</a>: Let work wait in line so nothing is lost.</li><li><a href="../sns-eventbridge/">SNS and EventBridge</a>: Tell many systems that something happened.</li><li><a href="../design-medium/">Eight Designs for a Growing Product</a>: Eight designs for a growing product: cache, CDN, read copies, queues, events, gateway, search and many customers.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../sns-eventbridge/"><div class="dir">Previous</div><div class="title">SNS and EventBridge</div></a><a class="next" href="../step-functions/"><div class="dir">Next</div><div class="title">Step Functions: Many Steps, One Flow</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

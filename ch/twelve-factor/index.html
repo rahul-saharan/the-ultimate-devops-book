@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Apps That Are Easy to Run - The Ultimate DevOps Book</title>
+  <meta name="description" content="Twelve rules that make an app easy to run in any cloud." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Build Apps That Are Easy to Run" />
+  <meta property="og:description" content="Twelve rules that make an app easy to run in any cloud." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/twelve-factor/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/twelve-factor/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Build Apps That Are Easy to Run", "description": "Twelve rules that make an app easy to run in any cloud.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/twelve-factor/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Build Apps That Are Easy to Run</h1><p>Some apps are easy to run: you can copy them, move them and update them at any time. Others need one special person who knows all the tricks. The difference is not the language. It is a few <strong>habits</strong>.</p><p>In 2011, people from Heroku looked at thousands of apps and wrote the habits down as <strong>The Twelve-Factor App</strong>. Containers, Kubernetes and every modern cloud are built around these ideas.</p><h2 id="the-twelve-habits">The twelve habits</h2><div class="table-scroll"><table><thead><tr><th></th><th>Habit</th><th>In simple words</th><th>If you ignore it</th></tr></thead><tbody><tr><td>1</td><td><strong>One codebase</strong></td><td>One app, one Git repository, many deploys</td><td>Nobody knows which version is online</td></tr><tr><td>2</td><td><strong>Dependencies</strong></td><td>A file lists every library, with versions</td><td>"It works on my computer"</td></tr><tr><td>3</td><td><strong>Config</strong></td><td>Settings come from outside, not from the code</td><td>A new build for every environment</td></tr><tr><td>4</td><td><strong>Backing services</strong></td><td>A database is only an address in the settings</td><td>You cannot move or replace it</td></tr><tr><td>5</td><td><strong>Build, release, run</strong></td><td>Three separate steps</td><td>Somebody repairs code on the server</td></tr><tr><td>6</td><td><strong>Processes</strong></td><td>The app keeps nothing in its own memory or disk</td><td>You cannot add a second copy</td></tr><tr><td>7</td><td><strong>Port binding</strong></td><td>The app opens a port by itself</td><td>It needs a special web server</td></tr><tr><td>8</td><td><strong>Concurrency</strong></td><td>Need more power? Start more copies</td><td>One huge, expensive server</td></tr><tr><td>9</td><td><strong>Disposability</strong></td><td>Start fast, stop cleanly</td><td>Lost requests at every update</td></tr><tr><td>10</td><td><strong>Same everywhere</strong></td><td>Test and production are alike</td><td>Surprises in production</td></tr><tr><td>11</td><td><strong>Logs</strong></td><td>Write lines to the screen, not to files</td><td>Full disks, and lost logs</td></tr><tr><td>12</td><td><strong>Admin tasks</strong></td><td>One-time jobs run with the same code</td><td>A strange script changes real data</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>An app that is easy to run</strong></figcaption><ol><li>One repository, one package. The same package goes everywhere.</li><li>Test and production get different <strong>settings</strong>, not different code.</li><li>The database is only an address in the settings. You can replace it.</li><li>Copy 1 dies? Copy 2 takes over, because nothing important was <strong>inside</strong> of copy 1.</li><li>Uploads and logins live outside of the app too, so every copy sees them.</li><li>The app only writes lines. Somebody else collects them.</li></ol></figure><p>Most of them are easy. Four of them cause most of the real trouble. Let us look at these.</p><h2 id="config-one-package-for-all-places">Config: one package for all places</h2><p>Bad, because production is written into the code:</p><div class="code-block"><pre><code>const db = connect('postgres://admin:secret@db-prod.example.com/shop');</code></pre></div><p>Good:</p><div class="code-block"><pre><code>const url = process.env.DATABASE_URL;
+if (!url) {
+  console.error('DATABASE_URL is missing');
+  process.exit(1);
+}
+const db = connect(url);</code></pre></div><div class="callout good"><p class="callout-title"><span>Fail early</span></p><p>Check all settings at the start, and stop with a clear message. It is much better than an app that starts and breaks two hours later at the first order.</p></div><p>A simple test: could you publish your code today without showing a password? If not, your settings are in the wrong place.</p><h2 id="processes-nothing-important-inside">Processes: nothing important inside</h2><p>Your app will be stopped. Because of an update, a broken server, or because it is night and you need fewer copies. What do you lose?</p><div class="table-scroll"><table><thead><tr><th>Kept inside the app</th><th>Better place</th></tr></thead><tbody><tr><td>Uploaded files on the disk</td><td>Object storage, such as S3</td></tr><tr><td>Login sessions in memory</td><td>Redis, or a signed cookie</td></tr><tr><td>A counter in a variable</td><td>The database or Redis</td></tr><tr><td>A job that runs for 10 minutes</td><td>A queue with a worker</td></tr></tbody></table></div><h2 id="disposability-stop-cleanly">Disposability: stop cleanly</h2><p>When a platform wants to stop your app, it first sends a polite signal, <strong>SIGTERM</strong>: "Please finish." After some seconds (30 in Kubernetes and Amazon ECS, 10 in Docker) comes <strong>SIGKILL</strong>: the end, at once.</p><p>Many apps ignore the first signal. Then every update cuts some users off in the middle of a request. This is how to do it right:</p><div class="code-block"><div class="code-top"><span class="filename">server.mjs</span></div><pre><code>import { createServer } from 'node:http';
+
+const server = createServer((req, res) =&gt; {
+  setTimeout(() =&gt; res.end('finished\n'), 2000);   // slow work: 2 seconds
+});
+server.listen(3000, () =&gt; console.log('ready'));
+
+process.on('SIGTERM', () =&gt; {
+  console.log('SIGTERM: no new requests, finish the open ones');
+  server.close(() =&gt; {
+    console.log('all done, good bye');
+    process.exit(0);
+  });
+  setTimeout(() =&gt; process.exit(1), 25000).unref();   // never wait forever
+});</code></pre></div><p>Test it. A user asks for the slow page, and in the middle of it you stop the app:</p><div class="code-block"><pre><code>node server.mjs &amp;
+sleep 1
+curl localhost:3000 &amp;
+sleep 1
+kill -TERM %1
+wait</code></pre></div><div class="code-block"><pre><code>ready
+SIGTERM: no new requests, finish the open ones
+finished
+all done, good bye</code></pre></div><p>The user still gets the answer. Now delete the <code>process.on</code> part and try again: <code>curl</code> reports <code>Empty reply from server</code>.</p><div class="callout bad"><p class="callout-title"><span>The signal never arrives</span></p><p>In a Dockerfile, write <code>CMD [&quot;node&quot;, &quot;server.mjs&quot;]</code> with brackets. If you write <code>CMD npm start</code>, the shell or <code>npm</code> gets the signal, and your app may never hear it.</p></div><h2 id="logs-just-write-lines">Logs: just write lines</h2><p>The app should not care where logs go. It writes each event as one line to the screen (<strong>standard output</strong>). The platform collects the lines: Docker, Kubernetes, CloudWatch or Loki.</p><p>The best form is JSON, one object in each line, because machines can search it:</p><div class="code-block"><pre><code>{"time":"2026-12-22T09:14:02Z","level":"error","msg":"payment failed","order":"A-1042","ms":812}</code></pre></div><div class="callout bad"><p class="callout-title"><span>Never log these</span></p><p>Passwords, tokens, card numbers and complete personal data. Logs are copied to many places, and many people read them.</p></div><h2 id="three-habits-that-came-later">Three habits that came later</h2><p>The list is from 2011. Today, most teams add three more:</p><ol><li><strong>Health checks.</strong> The app has an address such as <code>/health</code> that says "I am fine". Load balancers and Kubernetes ask it every few seconds.</li><li><strong>Telemetry.</strong> The app shows numbers and traces, not only logs. See <a href="../observability/">Observability</a>.</li><li><strong>Security from the start.</strong> No root user in the container, few permissions, and libraries that are up to date.</li></ol><h2 id="check-your-app-in-ten-minutes">Check your app in ten minutes</h2><ul><li>Can a new colleague start it with <strong>two commands</strong>?</li><li>Can you run <strong>two copies</strong> at the same time?</li><li>Can you <strong>delete</strong> one copy at noon, and no user notices?</li><li>Is the package in test <strong>exactly</strong> the one in production?</li><li>Do you know, without a search, <strong>where the logs are</strong>?</li><li>Could you change the database password <strong>without a new build</strong>?</li></ul><p>Six times yes: every platform in this book can run your app.</p><div class="callout plain"><p class="callout-title"><span>Repair one thing</span></p><p>Take an old project of yours and answer the six questions. Choose the first "no" and repair only this one.</p><details class="answers"><summary>The usual first "no"</summary><p>Passwords or addresses are in the code. Move them into environment variables, change the old password, and add the file <code>.env</code> to <code>.gitignore</code>. This takes one evening, and it makes every later step easier.</p></details></div><h2 id="summary">Summary</h2><ul><li>Good apps get settings from outside, keep nothing inside, and start and stop quickly.</li><li>Finish open requests when SIGTERM arrives.</li><li>Write logs as lines to the screen, best as JSON.</li><li>Add health checks, telemetry and security.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between SIGTERM and SIGKILL?</summary><p>SIGTERM asks the app to finish, and the app can react. SIGKILL ends it at once.</p></details><details><summary>Your app saves uploads in the folder ./uploads. What breaks with three copies?</summary><p>Each copy has its own folder, so a file is only found on one of three. Use object storage.</p></details><details><summary>Why should the app not write its own log files?</summary><p>The disk can fill up, and the files disappear together with the container. The platform should collect the output.</p></details></div><h2>Read more about this</h2><ul><li><a href="../k8s-config/">Kubernetes: Settings, Health and Scaling</a>: Settings, passwords, health checks, limits and automatic scaling in Kubernetes.</li><li><a href="../one-app-1/">One App 1: The App and Its Tests</a>: A small bookshop with a real database, tests, and everything it needs for production.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../system-ideas/"><div class="dir">Previous</div><div class="title">Twelve Ideas Behind Every System</div></a><a class="next" href="../regions-azs/"><div class="dir">Next</div><div class="title">Regions, Availability Zones and Edge</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

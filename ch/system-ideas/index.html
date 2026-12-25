@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twelve Ideas Behind Every System - The Ultimate DevOps Book</title>
+  <meta name="description" content="Twelve ideas that explain almost every system: bottlenecks, caches, queues, copies and failure." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Twelve Ideas Behind Every System" />
+  <meta property="og:description" content="Twelve ideas that explain almost every system: bottlenecks, caches, queues, copies and failure." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/system-ideas/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/system-ideas/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Twelve Ideas Behind Every System", "description": "Twelve ideas that explain almost every system: bottlenecks, caches, queues, copies and failure.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/system-ideas/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Twelve Ideas Behind Every System</h1><p>Tools change every year. The ideas below have been the same for 40 years. If you know them, you can read any architecture, on any cloud. This chapter has almost no commands. Take your time, and come back to it.</p><h2 id="1-latency-and-throughput">1. Latency and throughput</h2><ul><li><strong>Latency:</strong> how long does <strong>one</strong> request take?</li><li><strong>Throughput:</strong> how <strong>many</strong> requests can you do each second?</li></ul><p>A ship has a terrible latency and a huge throughput. A motorbike is the opposite. Ask which one your users need.</p><p>Some numbers to remember. They are rounded, and the size matters, not the digit:</p><div class="table-scroll"><table><thead><tr><th>Action</th><th>About</th></tr></thead><tbody><tr><td>Read from memory</td><td>0.0001 ms</td></tr><tr><td>Read from a fast disk (SSD)</td><td>0.1 ms</td></tr><tr><td>Ask a server in the same zone</td><td>0.5 ms</td></tr><tr><td>Ask a server in another zone of the Region</td><td>1 to 2 ms</td></tr><tr><td>A simple database query</td><td>1 to 5 ms</td></tr><tr><td>Europe to the USA and back</td><td>80 to 100 ms</td></tr><tr><td>Europe to Australia and back</td><td>250 to 300 ms</td></tr></tbody></table></div><p>So 50 small database queries in a row are slower than one big one. And no code can repair a server that is on the wrong side of the planet.</p><h2 id="2-there-is-always-one-bottleneck">2. There is always one bottleneck</h2><p>Water flows as fast as the <strong>narrowest</strong> part of the pipe allows. A system has one narrowest part too. If the database is the limit, ten more web servers do not help. They make it worse, because they ask even more.</p><p><strong>Measure first, then change the narrow part.</strong> Afterwards, another part is the narrowest. That is normal.</p><h2 id="3-busy-servers-are-slow-servers">3. Busy servers are slow servers</h2><p>This surprises almost everyone. When a server gets busy, waiting time does not grow slowly. It explodes. A simple model from the theory of queues:</p><div class="table-scroll"><table><thead><tr><th>Server is busy</th><th>A 100 ms request takes about</th></tr></thead><tbody><tr><td>50%</td><td>200 ms</td></tr><tr><td>80%</td><td>500 ms</td></tr><tr><td>90%</td><td>1,000 ms</td></tr><tr><td>95%</td><td>2,000 ms</td></tr></tbody></table></div><p>It is like a supermarket with one cash desk. This is why you scale at about 60 or 70%, and not at 95%.</p><h2 id="4-up-or-out">4. Up or out</h2><ul><li><strong>Scale up:</strong> a bigger machine. Easy, but there is a biggest one, and it is a single machine.</li><li><strong>Scale out:</strong> more machines. No clear limit, but your app must be <strong>stateless</strong>.</li></ul><p>A useful formula tells you how much you need. It is called <strong>Little's law</strong>:</p><blockquote><p>requests at the same time = requests per second × seconds per request</p></blockquote><p>200 requests per second that take 0.3 seconds each: 60 are open at any moment. If one copy of your app can do 10 at once, you need 6 copies, plus some reserve.</p><h2 id="5-no-single-point-of-failure">5. No single point of failure</h2><p>A <strong>single point of failure</strong> is a part that stops everything when it breaks. Two rules of simple math:</p><ul><li><strong>In a row, it gets worse.</strong> Five parts that each work 99.9% of the time, one behind the other: 0.999 × 0.999 × 0.999 × 0.999 × 0.999 = 99.5%. That is 3.6 hours of outage in a month.</li><li><strong>Side by side, it gets better.</strong> Two copies that each work 99%: both are broken only 0.01% of the time. So you have 99.99%.</li></ul><p>The second rule is only true if they do not break <strong>together</strong>. Two servers in one rack share the same power cable.</p><h2 id="6-cache-do-not-ask-twice">6. Cache: do not ask twice</h2><p>A <strong>cache</strong> keeps an answer close to the person who asks. The browser has one, the CDN has one, the app has one, and even the database.</p><p>A cache with a <strong>hit rate</strong> of 90% means that only one of ten questions reaches the database. The price: the copy can be <strong>old</strong>. So always ask: how old may this answer be? For a price list, 60 seconds is fine. For the balance of a bank account, zero.</p><h2 id="7-queue-do-it-later">7. Queue: do it later</h2><p>If the user does not need the result now, put the work in a <strong>queue</strong>. Then a rush of orders only makes the line longer, and nothing falls over. A queue changes a hard problem ("we must be fast enough for the worst second of the year") into an easy one ("we must catch up in an hour").</p><h2 id="8-loose-coupling">8. Loose coupling</h2><p>Two parts are <strong>tightly coupled</strong> if one cannot work without the other. Every connection is a rope: when one falls, it pulls the other down.</p><p>Loosen the ropes:</p><ul><li>Talk through a queue or an event, and not directly.</li><li>If the recommendations are down, show the shop <strong>without</strong> them.</li><li>Never wait forever. Every call needs a <strong>timeout</strong>.</li></ul><h2 id="9-try-again-but-carefully">9. Try again, but carefully</h2><p>Networks lose messages. So you <strong>retry</strong>. But there are two traps.</p><p><strong>Trap 1: double work.</strong> You send "pay $50" and get no answer. Did it happen? If you send it again, the customer may pay twice. The solution is <strong>idempotency</strong>: doing it twice has the same effect as once. Send a unique number with the payment, and the other side ignores a number that it already knows.</p><p><strong>Trap 2: the storm.</strong> A service is weak, and 1,000 clients retry at the same moment. Now it is dead. The solution is <strong>backoff with jitter</strong>: wait 1, 2, 4, 8 seconds, plus a random bit.</p><h2 id="10-copies-do-not-agree-at-once">10. Copies do not agree at once</h2><p>You keep the data in three places, so it is safe. A user changes the name. For a moment, one copy still has the old name.</p><ul><li><strong>Strong consistency:</strong> you always read the newest value. Slower, and it may refuse to answer when the network is broken.</li><li><strong>Eventual consistency:</strong> you may read an old value for a short time. Faster, and it nearly always answers.</li></ul><p>The <strong>CAP theorem</strong> says it exactly: when the network between the copies is broken, you must choose. Either stop answering, or answer with data that may be old. A bank transfer stops. A counter for likes goes on.</p><h2 id="11-everything-fails-so-make-it-small">11. Everything fails, so make it small</h2><p>Werner Vogels of Amazon says: "Everything fails, all the time." You cannot stop failure, but you can limit its <strong>blast radius</strong>: how much breaks together?</p><ul><li>Separate accounts for test and production.</li><li>A new version goes first to 1% of the users.</li><li>Customers are split into groups, and an error hits only one group.</li></ul><h2 id="12-you-cannot-repair-what-you-do-not-see">12. You cannot repair what you do not see</h2><p>Logs, metrics and traces are not a luxury for later. Without them, every outage begins with guessing. And one more thing belongs here: <strong>every solution costs something</strong>. Speed, money, simplicity, safety. If somebody shows you a design without a disadvantage, you have not found it yet.</p><h2 id="all-ideas-in-one-picture">All ideas in one picture</h2><figure class="figure"><figcaption><strong>One shop, and where the ideas live</strong></figcaption><ol><li><strong>Latency:</strong> pictures come from a place near the user.</li><li>Only questions that the <strong>cache</strong> cannot answer go on.</li><li>The load balancer sends work only to healthy copies. Two copies, no <strong>single point of failure</strong>.</li><li>Fast answers need the database. This is usually the <strong>bottleneck</strong>.</li><li>Emails and invoices go into the <strong>queue</strong>. <strong>Loose coupling:</strong> if the email service is down, you can still buy.</li><li><strong>Monitoring</strong> tells you which part is the narrow one today.</li></ol></figure><div class="callout plain"><p class="callout-title"><span>Explain a real outage</span></p><p>Read about one famous outage, for example the AWS outage in us-east-1 of October 2025, which began with an empty DNS record for DynamoDB. Which of the twelve ideas do you find in the story? Look for coupling, retries and blast radius.</p><details class="answers"><summary>One good answer for October 2025</summary><p><em>Coupling</em>: many other AWS services need DynamoDB, so they failed too. <em>Single point of failure</em>: one DNS name. <em>Blast radius</em>: the whole Region, but not other Regions. <em>Retries</em>: when DNS worked again, millions of waiting requests came at once, and some services needed many hours longer to recover.</p></details></div><h2 id="summary">Summary</h2><ul><li>Latency is the time of one request. Throughput is the number of requests.</li><li>Find the bottleneck, and keep servers below about 70%.</li><li>In a row, reliability gets worse. Side by side, it gets better.</li><li>Cache what you read often, queue what can wait, and set a timeout for everything else.</li><li>Make operations safe to repeat, and keep every failure small.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your database is at 100%. A colleague wants to double the web servers. Good idea?</summary><p>No. The database is the bottleneck, and more web servers ask it even more.</p></details><details><summary>500 requests per second, each takes 0.2 seconds. How many are open at the same time?</summary><p>100, because 500 times 0.2 is 100.</p></details><details><summary>Why must a payment be idempotent?</summary><p>Because the client retries when it gets no answer. The customer must still pay only once.</p></details></div><h2>Read more about this</h2><ul><li><a href="../design-basic/">Seven Basic Designs: From One Server to Three Layers</a>: Seven small designs, from one server to three layers, each with a picture, a price and its weak point.</li><li><a href="../scaling-story/">From 1 User to 1 Million</a>: One app grows step by step, with the monthly cost at each step.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cloud-building-blocks/"><div class="dir">Previous</div><div class="title">The Eight Building Blocks of Every Cloud</div></a><a class="next" href="../twelve-factor/"><div class="dir">Next</div><div class="title">Build Apps That Are Easy to Run</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

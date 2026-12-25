@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 4: A Robot That Watches Your Bill - The Ultimate DevOps Book</title>
+  <meta name="description" content="A budget, daily cost email, and servers that stop at night." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Project 4: A Robot That Watches Your Bill" />
+  <meta property="og:description" content="A budget, daily cost email, and servers that stop at night." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-cost-guard/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-cost-guard/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project 4: A Robot That Watches Your Bill", "description": "A budget, daily cost email, and servers that stop at night.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-cost-guard/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Project 4: A Robot That Watches Your Bill</h1><p>You build a small robot for your account. It does three jobs:</p><ol><li>A <strong>budget</strong> with alerts.</li><li>Every morning, an <strong>email with yesterday's cost</strong>, service by service.</li><li>Every evening, it <strong>stops servers and databases</strong> with the tag <code>auto-stop = true</code>, in all Regions.</li></ol><div class="table-scroll"><table><tbody><tr><td><strong>Time</strong></td><td>30 minutes</td></tr><tr><td><strong>Cost</strong></td><td>About <strong>$0.30 a month</strong> (one Cost Explorer request a day)</td></tr><tr><td><strong>You save</strong></td><td>About 70% of each test server</td></tr><tr><td><strong>You learn</strong></td><td>Budgets, SNS, Lambda, EventBridge Scheduler, IAM conditions</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>What you build</strong></figcaption><ol><li>Each morning, a clock starts the report function.</li><li>It asks Cost Explorer: what did yesterday cost?</li><li>It sends the result to a topic...</li><li>...and you get an email with your coffee.</li><li>The budget uses the same topic, if you pass your limit.</li><li>Each evening, the second function stops all servers and databases with the tag <code>auto-stop</code>.</li></ol></figure><p>Unlike the other projects, this one can <strong>stay</strong>.</p><h2 id="step-1-the-template">Step 1: the template</h2><p>Save it as <code>guard.yaml</code>:</p><div class="code-block"><div class="code-top"><span class="filename">guard.yaml</span></div><pre><code>AWSTemplateFormatVersion: "2010-09-09"
+Description: Cost guard - budget, daily cost email, evening stop
+
+Parameters:
+  Email:
+    Type: String
+  MonthlyLimit:
+    Type: Number
+    Default: 20
+    Description: Budget in US dollars
+  TimeZone:
+    Type: String
+    Default: Asia/Kolkata
+  ReportTime:
+    Type: String
+    Default: cron(0 9 * * ? *)
+  StopTime:
+    Type: String
+    Default: cron(0 20 * * ? *)
+
+Resources:
+  # ---------- Messages ----------
+  Topic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - { Protocol: email, Endpoint: !Ref Email }
+
+  BudgetCanSend:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref Topic]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: budgets.amazonaws.com }
+            Action: sns:Publish
+            Resource: !Ref Topic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+
+  # ---------- Job 1: budget ----------
+  Budget:
+    Type: AWS::Budgets::Budget
+    DependsOn: BudgetCanSend
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref MonthlyLimit, Unit: USD }
+        CostTypes: { IncludeCredit: false, IncludeRefund: false }
+      NotificationsWithSubscribers:
+        - Notification:
+            { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50 }
+          Subscribers: [{ SubscriptionType: SNS, Address: !Ref Topic }]
+        - Notification:
+            { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 80 }
+          Subscribers: [{ SubscriptionType: SNS, Address: !Ref Topic }]
+        - Notification:
+            { NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 100 }
+          Subscribers: [{ SubscriptionType: SNS, Address: !Ref Topic }]
+
+  # ---------- Job 2: daily report ----------
+  ReportLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { RetentionInDays: 14 }
+
+  ReportRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: report
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - { Effect: Allow, Action: "ce:GetCostAndUsage", Resource: "*" }
+              - { Effect: Allow, Action: "sns:Publish", Resource: !Ref Topic }
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt ReportLogs.Arn
+
+  Report:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.13
+      Architectures: [arm64]
+      Handler: index.handler
+      Timeout: 30
+      Role: !GetAtt ReportRole.Arn
+      LoggingConfig: { LogGroup: !Ref ReportLogs }
+      Environment:
+        Variables: { TOPIC: !Ref Topic, LIMIT: !Ref MonthlyLimit }
+      Code:
+        ZipFile: |
+          import os
+          from datetime import datetime, timedelta, timezone
+          import boto3
+
+          def handler(event, context):
+              today = datetime.now(timezone.utc).date()
+              yesterday = today - timedelta(days=1)
+              days = boto3.client("ce", region_name="us-east-1").get_cost_and_usage(
+                  TimePeriod={"Start": str(yesterday.replace(day=1)), "End": str(today)},
+                  Granularity="DAILY",
+                  Metrics=["UnblendedCost"],
+                  GroupBy=[{"Type": "DIMENSION", "Key": "SERVICE"}],
+                  Filter={"Not": {"Dimensions": {
+                      "Key": "RECORD_TYPE", "Values": ["Credit", "Refund"]}}},
+              )["ResultsByTime"]
+
+              month = 0.0
+              last_day = {}
+              for day in days:
+                  costs = {g["Keys"][0]: float(g["Metrics"]["UnblendedCost"]["Amount"])
+                           for g in day["Groups"]}
+                  month += sum(costs.values())
+                  if day["TimePeriod"]["Start"] == str(yesterday):
+                      last_day = costs
+
+              limit = float(os.environ["LIMIT"])
+              total = sum(last_day.values())
+              lines = [
+                  f"Yesterday ({yesterday}): ${total:.2f}  (can still grow, data is late)",
+                  f"This month so far: ${month:.2f} of ${limit:.2f}",
+                  f"At this speed: about ${month / yesterday.day * 30:.2f} per month",
+                  "", "Top services yesterday:",
+              ]
+              top = sorted(last_day.items(), key=lambda item: -item[1])[:8]
+              lines += [f"  ${cost:8.2f}  {name}" for name, cost in top if cost &gt;= 0.01]
+              text = "\n".join(lines)
+              boto3.client("sns").publish(
+                  TopicArn=os.environ["TOPIC"],
+                  Subject=f"AWS cost: ${total:.2f} yesterday, ${month:.2f} this month",
+                  Message=text,
+              )
+              return text
+
+  # ---------- Job 3: evening stop ----------
+  StopLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { RetentionInDays: 14 }
+
+  StopRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: stop
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [ec2:DescribeRegions, ec2:DescribeInstances, rds:DescribeDBInstances]
+                Resource: "*"
+              - Effect: Allow
+                Action: [ec2:StopInstances, rds:StopDBInstance]
+                Resource: "*"
+                Condition:
+                  StringEquals: { "aws:ResourceTag/auto-stop": "true" }
+              - { Effect: Allow, Action: "sns:Publish", Resource: !Ref Topic }
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt StopLogs.Arn
+
+  Stop:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.13
+      Architectures: [arm64]
+      Handler: index.handler
+      Timeout: 300
+      MemorySize: 256
+      Role: !GetAtt StopRole.Arn
+      LoggingConfig: { LogGroup: !Ref StopLogs }
+      Environment:
+        Variables: { TOPIC: !Ref Topic }
+      Code:
+        ZipFile: |
+          import os
+          import boto3
+
+          def stop_servers(region):
+              ec2 = boto3.client("ec2", region_name=region)
+              pages = ec2.get_paginator("describe_instances").paginate(Filters=[
+                  {"Name": "tag:auto-stop", "Values": ["true"]},
+                  {"Name": "instance-state-name", "Values": ["running"]}])
+              ids = [i["InstanceId"] for page in pages
+                     for r in page["Reservations"] for i in r["Instances"]]
+              for one in ids:
+                  yield one, lambda one=one: ec2.stop_instances(InstanceIds=[one])
+
+          def stop_databases(region):
+              rds = boto3.client("rds", region_name=region)
+              for page in rds.get_paginator("describe_db_instances").paginate():
+                  for db in page["DBInstances"]:
+                      tags = {t["Key"]: t["Value"] for t in db.get("TagList", [])}
+                      if (tags.get("auto-stop") == "true"
+                              and db["DBInstanceStatus"] == "available"
+                              and "DBClusterIdentifier" not in db):
+                          name = db["DBInstanceIdentifier"]
+                          yield name, lambda name=name: rds.stop_db_instance(DBInstanceIdentifier=name)
+
+          def handler(event, context):
+              regions = [r["RegionName"] for r in
+                         boto3.client("ec2").describe_regions()["Regions"]]
+              lines = []
+              for region in regions:
+                  for find in (stop_servers, stop_databases):
+                      try:
+                          for name, stop in find(region):
+                              try:
+                                  stop()
+                                  lines.append(f"stopped  {region}  {name}")
+                              except Exception as error:
+                                  lines.append(f"FAILED   {region}  {name}: {error}")
+                      except Exception as error:
+                          lines.append(f"FAILED   {region}  {find.__name__}: {error}")
+              text = "\n".join(lines)
+              print(text or "nothing to stop")
+              if lines:
+                  boto3.client("sns").publish(TopicArn=os.environ["TOPIC"],
+                      Subject="AWS evening stop", Message=text)
+              return lines
+
+  # ---------- The two clocks ----------
+  ClockRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: scheduler.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId }
+      Policies:
+        - PolicyName: start-functions
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: [!GetAtt Report.Arn, !GetAtt Stop.Arn]
+
+  MorningClock:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      ScheduleExpression: !Ref ReportTime
+      ScheduleExpressionTimezone: !Ref TimeZone
+      FlexibleTimeWindow: { Mode: "OFF" }
+      Target: { Arn: !GetAtt Report.Arn, RoleArn: !GetAtt ClockRole.Arn }
+
+  EveningClock:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      ScheduleExpression: !Ref StopTime
+      ScheduleExpressionTimezone: !Ref TimeZone
+      FlexibleTimeWindow: { Mode: "OFF" }
+      Target: { Arn: !GetAtt Stop.Arn, RoleArn: !GetAtt ClockRole.Arn }
+
+Outputs:
+  ReportFunction: { Value: !Ref Report }
+  StopFunction: { Value: !Ref Stop }</code></pre></div><h2 id="step-2-create-it">Step 2: create it</h2><p>Use your own email, limit and time zone:</p><div class="code-block"><pre><code>aws cloudformation deploy --template-file guard.yaml --stack-name cost-guard \
+  --capabilities CAPABILITY_IAM \
+  --parameter-overrides Email=you@example.com MonthlyLimit=20 TimeZone=Asia/Kolkata</code></pre></div><div class="callout plain"><p class="callout-title"><span>Confirm the email</span></p><p>You get an email with the title "AWS Notification - Subscription Confirmation". Click <strong>Confirm subscription</strong>. Without this, you never get a message.</p></div><h2 id="step-3-test-the-report">Step 3: test the report</h2><p>Do not wait until tomorrow:</p><div class="code-block"><pre><code>aws lambda invoke --function-name $(aws cloudformation describe-stacks \
+  --stack-name cost-guard --output text \
+  --query "Stacks[0].Outputs[?OutputKey=='ReportFunction'].OutputValue") answer.json
+cat answer.json</code></pre></div><p>You get an email like this:</p><div class="code-block"><pre><code>Yesterday (2026-12-21): $1.84  (can still grow, data is late)
+This month so far: $31.20 of $20.00
+At this speed: about $44.57 per month
+
+Top services yesterday:
+  $    1.08  EC2 - Other
+  $    0.61  Amazon Relational Database Service
+  $    0.15  Amazon Virtual Private Cloud</code></pre></div><p>If you see an error that Cost Explorer is not enabled, open <strong>Cost Explorer</strong> in the console once and try again tomorrow.</p><h2 id="step-4-choose-what-sleeps-at-night">Step 4: choose what sleeps at night</h2><p>Add the tag to a <strong>test</strong> server:</p><div class="code-block"><pre><code>aws ec2 create-tags --resources i-0abc1234 --tags Key=auto-stop,Value=true
+aws rds add-tags-to-resource \
+  --resource-name arn:aws:rds:us-east-1:111122223333:db:test-db \
+  --tags Key=auto-stop,Value=true</code></pre></div><p>Test it now (this really stops them):</p><div class="code-block"><pre><code>aws lambda invoke --function-name $(aws cloudformation describe-stacks \
+  --stack-name cost-guard --output text \
+  --query "Stacks[0].Outputs[?OutputKey=='StopFunction'].OutputValue") \
+  --cli-read-timeout 310 stopped.json
+cat stopped.json</code></pre></div><p>In the morning, people start their server when they need it. If nobody does, it stays off. <strong>This finds forgotten servers by itself.</strong></p><h2 id="is-it-safe">Is it safe?</h2><p>Yes, because of two locks:</p><ol><li>The <strong>code</strong> looks only for the tag <code>auto-stop = true</code>.</li><li>The <strong>IAM role</strong> has a condition. Even with a bug in the code, AWS refuses to stop anything without the tag.</li></ol><div class="callout bad"><p class="callout-title"><span>Things to know</span></p><ul><li>Never tag a production server.</li><li>A server in an Auto Scaling group will be <strong>replaced</strong> when it stops. For those, use a scheduled action that sets the size to 0.</li><li>Aurora is not included. Use its own pause function.</li><li>RDS starts a stopped database after 7 days. The robot stops it again in the evening.</li><li>Disks still cost money when a server is stopped.</li></ul></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="table-scroll"><table><thead><tr><th>Part</th><th>Per month</th></tr></thead><tbody><tr><td>Cost Explorer, 30 requests</td><td>$0.30</td></tr><tr><td>Lambda, Scheduler, budget, emails</td><td>$0.00 (inside the free amounts)</td></tr><tr><td><strong>Total</strong></td><td><strong>about $0.30</strong></td></tr></tbody></table></div><p>One <code>t3.medium</code> test server costs $30.37 a month. With 217 hours a month, it costs $9.03. <strong>The robot pays for itself on the first day.</strong></p><h2 id="ideas-to-make-it-better">Ideas to make it better</h2><ul><li>Send the message to <strong>Slack or Teams</strong> with Amazon Q Developer in chat applications.</li><li>Add a list of unused disks and IPs from the <a href="../surprise-bills/">waste script</a>.</li><li>Add the tag <code>delete-after</code>, and send a message when the date has passed.</li><li>In an organization, put it in the management account. Then the report shows all accounts.</li></ul><h2 id="clean-up">Clean up</h2><p>If you do not want it any more:</p><div class="code-block"><pre><code>aws cloudformation delete-stack --stack-name cost-guard</code></pre></div><div class="callout plain"><p class="callout-title"><span>Make the robot better</span></p><ol><li>Let it also stop RDS databases with the tag <code>auto-stop=true</code>.</li><li>Send the report to Slack or Telegram instead of an email.</li><li>Add a list of disks in the state <code>available</code>, with their price.</li><li>What could go wrong if somebody gives a production server the wrong tag? How do you protect it?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>rds.stop_db_instance</code>, and the permission <code>rds:StopDBInstance</code> with the same condition on the tag. Remember: after 7 days, it starts again.</li><li value="2">A webhook address. Keep it as a secret in Parameter Store.</li><li value="3"><code>describe_volumes</code> with the filter <code>status=available</code>. Size × $0.08.</li><li value="4">Production should be in another account, where the robot does not live. Or add a second condition: never touch things with <code>env=prod</code>. In IAM, a <strong>Deny</strong> is stronger than every mistake in the code.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>One small stack gives you a budget, a daily cost email and an evening stop.</li><li>The IAM condition protects everything without the tag.</li><li>It costs about 30 cents, and it can save you hundreds of dollars.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What stops the robot from switching off a production server?</summary><p>The code looks only for the tag, and the IAM role allows a stop only with the tag.</p></details><details><summary>Why is there no email after you create the stack?</summary><p>You must first click Confirm subscription in the first email.</p></details><details><summary>Why does the report say "can still grow"?</summary><p>Billing data is late, so yesterday's cost may not be complete yet.</p></details></div><h2>Read more about this</h2><ul><li><a href="../python-boto3/">Python with AWS: Small Tools That Save Hours</a>: Small Python programs that control AWS.</li><li><a href="../cost-routine/">Your Monthly Cost Routine</a>: A 5-minute weekly check, a monthly check, and a cost culture for teams.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../project-three-tier/"><div class="dir">Previous</div><div class="title">Project 3: A Web App in Three Layers</div></a><a class="next" href="../project-image-pipeline/"><div class="dir">Next</div><div class="title">Project 5: A Photo Machine That Works by Itself</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

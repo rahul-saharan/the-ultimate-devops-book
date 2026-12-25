@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SES: Send Emails That Arrive - The Ultimate DevOps Book</title>
+  <meta name="description" content="Send emails from your app that arrive in the inbox and not in spam." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="SES: Send Emails That Arrive" />
+  <meta property="og:description" content="Send emails from your app that arrive in the inbox and not in spam." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ses-email/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ses-email/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SES: Send Emails That Arrive", "description": "Send emails from your app that arrive in the inbox and not in spam.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Serverless and Messaging", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ses-email/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>SES: Send Emails That Arrive</h1><p>Almost every app sends emails: "Welcome!", "Your password", "Your invoice". <strong>Amazon SES</strong> (Simple Email Service) sends them for a very low price. The hard part is not the sending. It is to arrive in the <strong>inbox</strong> and not in the <strong>spam</strong> folder.</p><h2 id="two-kinds-of-email">Two kinds of email</h2><div class="table-scroll"><table><thead><tr><th>Kind</th><th>Example</th><th>Rule</th></tr></thead><tbody><tr><td><strong>Transactional</strong></td><td>Password reset, invoice, order</td><td>The user did something and waits for it</td></tr><tr><td><strong>Marketing</strong></td><td>News, offers</td><td>The user must say yes first, and must be able to unsubscribe</td></tr></tbody></table></div><p>Send them from different addresses, for example <code>mail.shop.com</code> and <code>news.shop.com</code>. If people mark your news as spam, your password emails still arrive.</p><h2 id="how-an-email-travels">How an email travels</h2><figure class="figure"><figcaption><strong>What happens between your app and the inbox</strong></figcaption><ol><li>Your code calls SES with the sender, the receiver and the text.</li><li>SES adds a digital signature and sends the email to the server of the receiver.</li><li>Gmail asks your <strong>DNS</strong>: "Is SES allowed to send for this domain? Is the signature right?"</li><li>Everything is right, and people like your emails: <strong>inbox</strong>.</li><li>A record is missing, or many people complained: <strong>spam</strong>.</li><li>Did the address not exist? SES tells you. You must stop writing to it.</li></ol></figure><h2 id="three-records-that-prove-it-is-really-me">Three records that prove "it is really me"</h2><div class="table-scroll"><table><thead><tr><th>Record</th><th>In simple words</th></tr></thead><tbody><tr><td><strong>SPF</strong></td><td>The list of servers that may send for my domain</td></tr><tr><td><strong>DKIM</strong></td><td>A signature on each email. Nobody can change the text on the way.</td></tr><tr><td><strong>DMARC</strong></td><td>What the receiver should do when SPF and DKIM fail: nothing, spam, or reject</td></tr></tbody></table></div><p>Since 2024, Google and Yahoo require these from everybody who sends many emails. In practice, always set all three.</p><h2 id="set-it-up">Set it up</h2><h3 id="1-tell-ses-your-domain">1. Tell SES your domain</h3><div class="code-block"><pre><code>aws sesv2 create-email-identity --email-identity shop.example.com</code></pre></div><div class="code-block"><pre><code>{
+    "IdentityType": "DOMAIN",
+    "VerifiedForSendingStatus": false,
+    "DkimAttributes": {
+        "Status": "NOT_STARTED",
+        "Tokens": ["abc123...", "def456...", "ghi789..."]
+    }
+}</code></pre></div><p>Now create three CNAME records in your DNS, one for each token:</p><div class="table-scroll"><table><thead><tr><th>Name</th><th>Value</th></tr></thead><tbody><tr><td><code>abc123._domainkey.shop.example.com</code></td><td><code>abc123.dkim.amazonses.com</code></td></tr></tbody></table></div><p>If your domain is in Route 53, the SES console can create them for you with one button.</p><h3 id="2-add-dmarc">2. Add DMARC</h3><p>A TXT record with the name <code>_dmarc.shop.example.com</code>:</p><div class="code-block"><pre><code>v=DMARC1; p=none; rua=mailto:dmarc@shop.example.com</code></pre></div><p>Start with <code>p=none</code> (only report). After some weeks without problems, change it to <code>p=quarantine</code>.</p><h3 id="3-leave-the-sandbox">3. Leave the sandbox</h3><p>New accounts are in the <strong>sandbox</strong>, a safe playground:</p><ul><li>You can send <strong>only to addresses that you verified</strong>.</li><li>200 emails in 24 hours, one per second.</li></ul><p>To leave it, open SES, then <strong>Account dashboard</strong>, then <strong>Request production access</strong>. Explain in simple words <strong>who</strong> gets your emails, <strong>why</strong>, and <strong>what you do with bounces</strong>. A person at AWS reads it, usually within a day.</p><div class="callout good"><p class="callout-title"><span>Write a good request</span></p><p>Bad: "We want to send emails." Good: "We run an online shop. Customers get an order confirmation and password emails after they ask for them. About 500 a day. Bounces and complaints go to an SNS topic, and our code blocks these addresses."</p></div><h2 id="send-from-code">Send from code</h2><div class="code-block"><div class="code-top"><span class="filename">send.py</span></div><pre><code>import boto3
+
+ses = boto3.client("sesv2")
+
+
+def send_welcome(to: str, name: str) -&gt; str:
+    answer = ses.send_email(
+        FromEmailAddress="Shop &lt;hello@shop.example.com&gt;",
+        Destination={"ToAddresses": [to]},
+        Content={
+            "Simple": {
+                "Subject": {"Data": "Welcome!"},
+                "Body": {
+                    "Text": {"Data": f"Hello {name},\nyour account is ready."},
+                    "Html": {"Data": f"&lt;p&gt;Hello {name},&lt;br&gt;your account is ready.&lt;/p&gt;"},
+                },
+            }
+        },
+    )
+    return answer["MessageId"]</code></pre></div><p>Always send a <strong>text</strong> version too. It helps old mail programs and the spam filters.</p><div class="callout bad"><p class="callout-title"><span>Names from users</span></p><p>In the example, <code>name</code> comes from a user and goes into HTML. In real code, use <code>html.escape(name)</code>, so nobody can put their own HTML into your emails.</p></div><p>Put a queue in front: your app writes a message to <a href="../sqs/">SQS</a>, and a Lambda function sends the email. If SES is slow, your user does not wait.</p><h2 id="bounces-and-complaints-the-most-important-part">Bounces and complaints: the most important part</h2><ul><li><strong>Bounce:</strong> the address does not exist.</li><li><strong>Complaint:</strong> a person pressed "This is spam".</li></ul><p>If too many of your emails bounce or get complaints, AWS <strong>stops</strong> your sending. Keep bounces under 5% and complaints under 0.1%.</p><ol><li>Turn on the <strong>suppression list</strong> of the account. SES then does not send again to an address that bounced.</li><li>Send bounce events to SNS, and mark these users in your database.</li><li>Never buy a list of addresses.</li></ol><p>SES has test addresses, so you can try this without damage:</p><div class="code-block"><pre><code>success@simulator.amazonses.com
+bounce@simulator.amazonses.com
+complaint@simulator.amazonses.com</code></pre></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="table-scroll"><table><thead><tr><th>Item</th><th>Price</th></tr></thead><tbody><tr><td>Sending</td><td>$0.10 per 1,000 emails</td></tr><tr><td>Attachments</td><td>$0.12 per GB</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Example</span></p><p>A shop sends 30,000 emails a month without attachments: 30 × $0.10 = <strong>$3</strong>. Other email companies take $15 to $35 for this, but they give you a nice editor and statistics.</p></div><h2 id="common-mistakes">Common mistakes</h2><div class="table-scroll"><table><thead><tr><th>Mistake</th><th>Result</th></tr></thead><tbody><tr><td>Still in the sandbox</td><td><code>Email address is not verified</code></td></tr><tr><td>Verified in one Region, sending from another</td><td>The same error. Identities belong to one Region.</td></tr><tr><td>No DKIM or DMARC</td><td>Spam folder</td></tr><tr><td>Sending from <code>@gmail.com</code></td><td>Spam folder, because Gmail does not allow SES to send for it</td></tr><tr><td>50,000 emails on the first day</td><td>Blocked. Start small and grow for some weeks.</td></tr></tbody></table></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws sesv2 delete-email-identity --email-identity shop.example.com</code></pre></div><p>Also delete the DNS records.</p><div class="callout plain"><p class="callout-title"><span>Why does nobody get my email?</span></p><ol><li><code>dig +short TXT my-shop.com</code> shows <code>v=spf1 include:_spf.google.com ~all</code>. You send with SES from <code>my-shop.com</code>. Is something missing?</li><li>Your emails arrive in the spam folder at Gmail. What do you check first?</li><li>After a big campaign, 8% of the emails bounce. What is the danger?</li><li>You send 50,000 emails a month at $0.10 for 1,000. What does it cost?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">For SES, the most important record is DKIM: three CNAME records from the console. The SPF record belongs to the <em>MAIL FROM</em> domain, for example <code>mail.my-shop.com</code>. The record that you see is for Gmail, leave it.</li><li value="2">Send one to yourself, choose <strong>Show original</strong>, and look for <code>SPF: PASS</code>, <code>DKIM: PASS</code> and <code>DMARC: PASS</code>.</li><li value="3">AWS looks at your account from about 5% and can stop it at about 10%. Delete bad addresses at once, and never buy a list.</li><li value="4">$5.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>SES is cheap. The real work is to be trusted.</li><li>Set SPF, DKIM and DMARC for your domain.</li><li>Leave the sandbox with a clear request.</li><li>Stop writing to addresses that bounce, or AWS stops you.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You get "Email address is not verified", but your domain is verified. What could it be?</summary><p>You are still in the sandbox and the receiver is not verified, or you use another Region.</p></details><details><summary>What does DKIM do?</summary><p>It signs each email, so the receiver can see that it is really from your domain and nobody changed it.</p></details><details><summary>Why should you react to bounces?</summary><p>Too many bounces hurt your reputation, and AWS can stop your sending.</p></details></div><h2>Read more about this</h2><ul><li><a href="../route53/">Route 53: Domain Names</a>: Buy a domain, point it to your app, and route users.</li><li><a href="../cognito/">Cognito: Login for Your App</a>: Add sign-up and sign-in to your app without building it yourself.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../step-functions/"><div class="dir">Previous</div><div class="title">Step Functions: Many Steps, One Flow</div></a><a class="next" href="../containers-basics/"><div class="dir">Next</div><div class="title">Containers and ECR</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

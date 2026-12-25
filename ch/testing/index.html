@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Tests: Know That It Works - The Ultimate DevOps Book</title>
+  <meta name="description" content="Unit, integration, end-to-end, load and smoke tests, each with a small example that runs." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Automatic Tests: Know That It Works" />
+  <meta property="og:description" content="Unit, integration, end-to-end, load and smoke tests, each with a small example that runs." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/testing/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/testing/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Automatic Tests: Know That It Works", "description": "Unit, integration, end-to-end, load and smoke tests, each with a small example that runs.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "CI/CD: From Code to Users", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/testing/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Automatic Tests: Know That It Works</h1><p>A pipeline without tests is a very fast way to bring bugs to your users. Tests are the reason why good teams dare to deploy ten times a day. This chapter shows the kinds of tests, one small example of each, and <strong>when</strong> to run which one.</p><div class="callout plain"><p class="callout-title"><span>What a test is</span></p><p>A small program that uses your program and checks the answer. If the answer is wrong, it ends with an error code, and the pipeline stops.</p></div><h2 id="the-kinds-of-tests">The kinds of tests</h2><div class="table-scroll"><table><thead><tr><th>Kind</th><th>Question</th><th>Speed</th><th>How many</th></tr></thead><tbody><tr><td><strong>Unit</strong></td><td>Is this one function right?</td><td>Milliseconds</td><td>Hundreds</td></tr><tr><td><strong>Integration</strong></td><td>Do my code and the real database work together?</td><td>Seconds</td><td>Dozens</td></tr><tr><td><strong>End-to-end</strong></td><td>Can a user buy something in a real browser?</td><td>Minutes</td><td>A few</td></tr><tr><td><strong>Load</strong></td><td>Is it still quick with 500 users?</td><td>Minutes</td><td>One or two</td></tr><tr><td><strong>Smoke</strong></td><td>Is the version that I just deployed alive?</td><td>Seconds</td><td>One</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>Where each test looks</strong></figcaption><ol><li><strong>Unit test:</strong> looks at one function. No network, no database. Milliseconds.</li><li><strong>Integration test:</strong> your code talks to a <strong>real</strong> database in a container. Seconds.</li><li><strong>End-to-end test:</strong> a robot opens the page like a user, and everything behind it must work. Minutes.</li></ol></figure><p>People draw this as a <strong>pyramid</strong>: many small tests at the bottom, few big ones at the top. Small tests are quick and tell you exactly where the error is. Big tests are slow, but they find problems <strong>between</strong> the parts.</p><h2 id="unit-test">Unit test</h2><p>A function that calculates the price of an order:</p><div class="code-block"><div class="code-top"><span class="filename">src/price.mjs</span></div><pre><code>export function total(items, coupon) {
+  if (items.some((i) =&gt; i.count &lt; 1)) throw new Error('count must be 1 or more');
+  const sum = items.reduce((s, i) =&gt; s + i.cents * i.count, 0);
+  const off = coupon === 'BOOK10' ? Math.round(sum * 0.1) : 0;
+  const shipping = sum - off &gt;= 5000 ? 0 : 490;
+  return sum - off + shipping;
+}</code></pre></div><p>Node.js has a test tool inside. You need no library:</p><div class="code-block"><div class="code-top"><span class="filename">test/price.test.mjs</span></div><pre><code>import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { total } from '../src/price.mjs';
+
+test('adds shipping to a small order', () =&gt; {
+  assert.equal(total([{ cents: 1000, count: 2 }]), 2490);
+});
+
+test('shipping is free from exactly 50 dollars', () =&gt; {
+  assert.equal(total([{ cents: 5000, count: 1 }]), 5000);
+  assert.equal(total([{ cents: 4999, count: 1 }]), 5489);
+});
+
+test('the coupon can bring shipping back', () =&gt; {
+  assert.equal(total([{ cents: 5000, count: 1 }], 'BOOK10'), 4990);
+});
+
+test('refuses a count of zero', () =&gt; {
+  assert.throws(() =&gt; total([{ cents: 1000, count: 0 }]), /count/);
+});</code></pre></div><div class="code-block"><pre><code>node --test</code></pre></div><div class="code-block"><pre><code>✔ adds shipping to a small order (0.63ms)
+✔ shipping is free from exactly 50 dollars (0.11ms)
+✔ the coupon can bring shipping back (0.08ms)
+✔ refuses a count of zero (0.21ms)
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0</code></pre></div><p>Look at the second test. Most errors live at the <strong>borders</strong>: exactly 50 dollars, zero items, an empty list, the last day of a month. Test these, and not ten normal cases.</p><div class="callout good"><p class="callout-title"><span>Money is a whole number</span></p><p>The code uses cents, not dollars. In many languages, <code>0.1 + 0.2</code> is <code>0.30000000000000004</code>.</p></div><p>The same idea in Python, with <code>pytest</code>:</p><div class="code-block"><div class="code-top"><span class="filename">test_price.py</span></div><pre><code>import pytest
+
+
+def total(items, coupon=None):
+    if any(count &lt; 1 for _, count in items):
+        raise ValueError("count must be 1 or more")
+    cents = sum(price * count for price, count in items)
+    off = round(cents * 0.1) if coupon == "BOOK10" else 0
+    return cents - off + (0 if cents - off &gt;= 5000 else 490)
+
+
+@pytest.mark.parametrize("cents, expected", [(1000, 1490), (4999, 5489), (5000, 5000)])
+def test_shipping(cents, expected):
+    assert total([(cents, 1)]) == expected
+
+
+def test_refuses_zero():
+    with pytest.raises(ValueError):
+        total([(1000, 0)])</code></pre></div><h2 id="integration-test-with-a-real-database">Integration test: with a real database</h2><p>Some people replace the database with a fake (a <strong>mock</strong>). It is quick, but the fake never says "column does not exist". For the code that talks to the database, use a real one. In a container, it starts in two seconds.</p><p>In a pipeline, the CI service starts it for you. In GitHub Actions this is called a <strong>service</strong>:</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/test.yaml</span></div><pre><code>name: test
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: &gt;-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s --health-retries 15
+    env:
+      DATABASE_URL: postgres://postgres:test@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test</code></pre></div><p><code>options</code> is important. Without the health check, the tests start before the database is ready, and fail in one of five runs.</p><p>A complete example, with code, is in <a href="../one-app-1/">One App 1: The App and Its Tests</a>.</p><h2 id="end-to-end-test-a-robot-uses-the-browser">End-to-end test: a robot uses the browser</h2><p><strong>Playwright</strong> opens a real browser and clicks like a user:</p><div class="code-block"><div class="code-top"><span class="filename">e2e/buy.spec.mjs</span></div><pre><code>import { test, expect } from '@playwright/test';
+
+test('a visitor can buy a book', async ({ page }) =&gt; {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'DevOps for Beginners' }).click();
+  await page.getByRole('button', { name: 'Buy' }).click();
+  await page.getByLabel('Email').fill('test@example.com');
+  await page.getByRole('button', { name: 'Order now' }).click();
+  await expect(page.getByText('Thank you')).toBeVisible();
+});</code></pre></div><p>Find buttons by the <strong>text</strong> that a user sees, and not by a technical name such as <code>#btn-3</code>. Then the test breaks only when the user would also have a problem.</p><p>Test only the paths that earn money: sign up, log in, search, buy. Five good ones are enough for most shops.</p><h2 id="load-test-many-users-at-once">Load test: many users at once</h2><p><strong>k6</strong> plays many users, and you say what is still acceptable:</p><div class="code-block"><div class="code-top"><span class="filename">load/shop.js</span></div><pre><code>import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+  stages: [
+    { duration: '20s', target: 50 },   // grow to 50 users
+    { duration: '30s', target: 50 },   // stay there
+    { duration: '10s', target: 0 },    // go home
+  ],
+  thresholds: {
+    http_req_failed: ['rate&lt;0.01'],      // less than 1% errors
+    http_req_duration: ['p(95)&lt;300'],    // 95% faster than 300 ms
+  },
+};
+
+export default function () {
+  const res = http.get(`${__ENV.URL}/`);
+  check(res, { 'status is 200': (r) =&gt; r.status === 200 });
+  sleep(1);
+}</code></pre></div><div class="code-block"><pre><code>docker run --rm -i --network host -e URL=http://localhost:3000 grafana/k6:2.4.0 run - &lt; load/shop.js</code></pre></div><p>If a <strong>threshold</strong> is broken, k6 ends with an error, so it can stop a pipeline.</p><div class="callout bad"><p class="callout-title"><span>Only your own systems, and watch the bill</span></p><p>A load test against a system that is not yours is an attack. Against your own Lambda or Auto Scaling group, it costs real money. Use a small test environment, and set an end.</p></div><h2 id="smoke-test-is-it-alive">Smoke test: is it alive?</h2><p>After each deploy, ask three simple questions. This finds most of the big accidents, because many of them are wrong settings and not wrong code:</p><div class="code-block"><div class="code-top"><span class="filename">smoke.sh</span></div><pre><code>#!/usr/bin/env bash
+set -euo pipefail
+url=${1:?usage: smoke.sh https://shop.example.com}
+
+curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "$url/health" &gt;/dev/null
+echo "ok: health"
+[[ $(curl -fsS "$url/") == *Welcome* ]] || { echo "the first page is wrong"; exit 1; }
+echo "ok: the first page has content"
+code=$(curl -s -o /dev/null -w '%{http_code}' "$url/this-page-does-not-exist")
+[ "$code" = 404 ] || { echo "expected 404, got $code"; exit 1; }
+echo "ok: unknown pages give 404"</code></pre></div><p>If it fails, the pipeline goes back to the last version by itself.</p><h2 id="when-do-i-run-which-test">When do I run which test?</h2><div class="table-scroll"><table><thead><tr><th>Moment</th><th>Run</th><th>Must be ready in</th></tr></thead><tbody><tr><td>While you type</td><td>Unit tests of this file</td><td>1 second</td></tr><tr><td>Before a commit</td><td>Format and lint</td><td>5 seconds</td></tr><tr><td><strong>Pull request</strong></td><td>Unit, integration, security scan</td><td><strong>10 minutes</strong></td></tr><tr><td>After the merge to <code>main</code></td><td>The same, plus end-to-end in the test environment</td><td>20 minutes</td></tr><tr><td>After each deploy</td><td>Smoke test</td><td>1 minute</td></tr><tr><td>Each night or week</td><td>Load test, the slow rest</td><td>–</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>The ten-minute rule</span></p><p>If the pull request waits longer than about ten minutes, people start something else, collect many changes, and skip tests. Run jobs in parallel, use caches, and move slow tests to the night.</p></div><h2 id="flaky-tests">Flaky tests</h2><p>A <strong>flaky</strong> test is sometimes green and sometimes red, without any change. It is worse than no test, because the team learns to press "run again" and to ignore red.</p><div class="table-scroll"><table><thead><tr><th>Reason</th><th>Repair</th></tr></thead><tbody><tr><td><code>sleep(2)</code> and hope</td><td>Wait for a <strong>condition</strong>: "until the text is visible"</td></tr><tr><td>Tests use the same data</td><td>Each test makes its own user and order</td></tr><tr><td>The order of the tests matters</td><td>Run them in random order, and find the guilty one</td></tr><tr><td>Time and dates</td><td>Give the time to the function, do not read the clock inside</td></tr><tr><td>A real service on the internet</td><td>Use a fake for <strong>foreign</strong> services, for example payment</td></tr></tbody></table></div><p>A rule for teams: a flaky test is removed from the pipeline <strong>the same day</strong>, and gets a ticket.</p><h2 id="how-much-is-enough">How much is enough?</h2><p><strong>Coverage</strong> tells you how many lines were executed by tests: <code>node --test --experimental-test-coverage</code>. A low number shows you what nobody tests. A high number proves nothing, because a line can run without a check of its result. Between 60% and 80% is fine for most apps. Test the parts that would wake you up at night.</p><div class="callout bad"><p class="callout-title"><span>When AI writes your tests</span></p><p>AI writes tests in seconds, but it often tests what the code <strong>does</strong>, and not what it <strong>should</strong> do. Then a bug becomes a rule. Write the names of the tests yourself, from the wishes of the customer. Let the AI fill them. Then break the code on purpose, and see if a test becomes red.</p></div><h2 id="setup-needs-tests-too">Setup needs tests too</h2><div class="table-scroll"><table><thead><tr><th>What</th><th>Tool</th></tr></thead><tbody><tr><td>Terraform</td><td><code>terraform validate</code>, <code>terraform test</code>, and Trivy for security. See <a href="../terraform-team/">Terraform in a Team</a>.</td></tr><tr><td>Kubernetes files</td><td><code>kubectl apply --dry-run=server</code>, <code>kubeconform</code></td></tr><tr><td>Dockerfile</td><td><code>hadolint</code></td></tr><tr><td>Shell scripts</td><td><code>shellcheck</code></td></tr><tr><td>Workflows</td><td><code>actionlint</code></td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Your first red test</span></p><ol><li>Make the two files <code>src/price.mjs</code> and <code>test/price.test.mjs</code>, and run <code>node --test</code>.</li><li>Change <code>&gt;= 5000</code> to <code>&gt; 5000</code>. Which test finds it?</li><li>Change <code>0.1</code> to <code>0.2</code>. Is a test red? What does that tell you?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="2">The test "shipping is free from exactly 50 dollars": expected 5000, but it got 5490. Without this test, only customers with exactly $50.00 would find the mistake.</li><li value="3">Yes: "the coupon can bring shipping back" is red, because it checks a price with the coupon. If you change a number and <strong>no</strong> test is red, this number is not protected.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Many unit tests, some integration tests, few end-to-end tests.</li><li>Test the borders, and use a real database in a container.</li><li>A pull request should have an answer in ten minutes.</li><li>After each deploy, a smoke test asks: are you alive?</li><li>Remove flaky tests at once, because they teach people to ignore red.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why is a test with a mock of the database not enough?</summary><p>The mock accepts everything. Only a real database tells you that a column or a table is missing.</p></details><details><summary>Which test is best after a deploy to production?</summary><p>A smoke test. It is quick, and it finds wrong settings, dead apps and missing routes.</p></details><details><summary>Your coverage is 95%. Is the app free of bugs?</summary><p>No. Coverage shows which lines were executed, not if the results were checked or right.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cicd-from-zero/">Build Your Own CI/CD From Zero</a>: Build your own small pipeline by hand, and understand what every CI/CD tool does.</li><li><a href="../one-app-1/">One App 1: The App and Its Tests</a>: A small bookshop with a real database, tests, and everything it needs for production.</li><li><a href="../python-tool/">Build a Real Tool in Python</a>: A command line tool with options, tests, linting, a package and a container.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cicd-from-zero/"><div class="dir">Previous</div><div class="title">Build Your Own CI/CD From Zero</div></a><a class="next" href="../cicd/"><div class="dir">Next</div><div class="title">CI/CD: Deploy Without Fear</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

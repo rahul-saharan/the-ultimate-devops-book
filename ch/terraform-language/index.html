@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Terraform Language: Lists, Loops and Checks - The Ultimate DevOps Book</title>
+  <meta name="description" content="Types, loops, functions, checks and secrets in Terraform, all on your own computer." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="The Terraform Language: Lists, Loops and Checks" />
+  <meta property="og:description" content="Types, loops, functions, checks and secrets in Terraform, all on your own computer." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-language/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-language/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Terraform Language: Lists, Loops and Checks", "description": "Types, loops, functions, checks and secrets in Terraform, all on your own computer.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Terraform and Setup as Code", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-language/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>The Terraform Language: Lists, Loops and Checks</h1><p>You can already write a resource, and you know <code>plan</code> and <code>apply</code>. Now you learn the language itself. With it, you write <strong>little code that builds many things</strong>.</p><p>The best part: you need <strong>no cloud account</strong> for this chapter. Everything runs on your own computer, costs nothing, and takes seconds. Terraform can also make files and passwords, and the language is the same.</p><h2 id="what-happens-when-you-type-apply">What happens when you type apply</h2><figure class="figure"><figcaption><strong>From your files to real things</strong></figcaption><ol><li><strong>You give values</strong>: which stage, how many copies.</li><li><strong>Terraform reads all .tf files</strong> in the folder. The order of the files does not matter.</li><li><strong>It compares</strong> your code with the state: what did I already make?</li><li><strong>It asks the provider</strong> to make, change or delete only what is different.</li><li><strong>The provider calls the API</strong> of the cloud. Then Terraform writes the result into the state.</li></ol></figure><p>A <strong>provider</strong> is a plugin. There is one for AWS, one for Azure, one for GitHub, and one for files on your computer. We use that last one now.</p><h2 id="the-practice-project">The practice project</h2><p>A shop has three apps. For each app we want a settings file, and one file for the web server in front. Make a new folder with two files:</p><div class="code-block"><div class="code-top"><span class="filename">main.tf</span></div><pre><code>terraform {
+  required_version = "&gt;= 1.9"
+  required_providers {
+    local  = { source = "hashicorp/local", version = "~&gt; 2.5" }
+    random = { source = "hashicorp/random", version = "~&gt; 3.6" }
+  }
+}
+
+variable "stage" {
+  type        = string
+  description = "Which environment: dev, test or prod"
+  default     = "dev"
+
+  validation {
+    condition     = contains(["dev", "test", "prod"], var.stage)
+    error_message = "stage must be dev, test or prod."
+  }
+}
+
+variable "apps" {
+  type = map(object({
+    port   = number
+    public = optional(bool, false)
+    tags   = optional(list(string), [])
+  }))
+  default = {
+    web  = { port = 8080, public = true, tags = ["front"] }
+    api  = { port = 8081, public = true }
+    jobs = { port = 9000 }
+  }
+}
+
+locals {
+  copies = { dev = 1, test = 1, prod = 3 }
+  public = { for name, app in var.apps : name =&gt; app if app.public }
+}
+
+resource "random_password" "db" {
+  length  = 20
+  special = false
+}
+
+resource "local_file" "app" {
+  for_each = var.apps
+
+  filename = "${path.module}/out/${var.stage}/${each.key}.json"
+  content = jsonencode({
+    name   = each.key
+    port   = each.value.port
+    copies = local.copies[var.stage]
+    tags   = concat([var.stage], each.value.tags)
+  })
+}
+
+resource "local_file" "proxy" {
+  filename = "${path.module}/out/${var.stage}/Caddyfile"
+  content = templatefile("${path.module}/Caddyfile.tftpl", {
+    apps = local.public
+  })
+}
+
+output "public_apps" {
+  value = keys(local.public)
+}
+
+output "ports" {
+  value = [for name, app in var.apps : "${name}:${app.port}"]
+}
+
+output "db_password" {
+  value     = random_password.db.result
+  sensitive = true
+}</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">Caddyfile.tftpl</span></div><pre><code>%{ for name, app in apps ~}
+${name}.example.com {
+    reverse_proxy ${name}:${app.port}
+}
+%{ endfor ~}</code></pre></div><p>Run it:</p><div class="code-block"><pre><code>terraform init
+terraform apply</code></pre></div><div class="code-block"><pre><code>Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+db_password = &lt;sensitive&gt;
+ports = [
+  "api:8081",
+  "jobs:9000",
+  "web:8080",
+]
+public_apps = [
+  "api",
+  "web",
+]</code></pre></div><p>Look into the folder <code>out/dev</code>. There are three JSON files and a <code>Caddyfile</code>. Now read the code again, part by part.</p><h2 id="types-what-kind-of-value-is-it">Types: what kind of value is it?</h2><div class="table-scroll"><table><thead><tr><th>Type</th><th>Example</th><th>Use it for</th></tr></thead><tbody><tr><td><code>string</code></td><td><code>&quot;dev&quot;</code></td><td>Text</td></tr><tr><td><code>number</code></td><td><code>8080</code></td><td>Numbers</td></tr><tr><td><code>bool</code></td><td><code>true</code></td><td>Yes or no</td></tr><tr><td><code>list(string)</code></td><td><code>[&quot;a&quot;, &quot;b&quot;]</code></td><td>Things in an <strong>order</strong></td></tr><tr><td><code>set(string)</code></td><td><code>toset([&quot;a&quot;, &quot;b&quot;])</code></td><td>Things <strong>without order</strong>, no doubles</td></tr><tr><td><code>map(number)</code></td><td><code>{ dev = 1, prod = 3 }</code></td><td>A <strong>name</strong> for each value</td></tr><tr><td><code>object({...})</code></td><td><code>{ port = 8080, public = true }</code></td><td>Several values that belong together</td></tr></tbody></table></div><p><code>map(object({...}))</code> is the most useful one: a list of named things, and each has its own settings. <code>optional(bool, false)</code> means: you may leave it out, and then it is <code>false</code>.</p><div class="callout good"><p class="callout-title"><span>Always write the type and a description</span></p><p>A variable without a type accepts anything. The mistake then shows up much later, with an error message that nobody understands.</p></div><h2 id="where-values-come-from">Where values come from</h2><p>You can give a value in many ways. If you use several, the <strong>lower line wins</strong>:</p><figure class="figure"><ul><li>default in the code</li><li>Environment variable TF_VAR_stage=test</li><li>File terraform.tfvars</li><li>Files *.auto.tfvars</li><li>On the command line -var or -var-file</li></ul></figure><p>A usual way in a team: one file for each environment.</p><div class="code-block"><pre><code>terraform plan -var-file=envs/prod.tfvars</code></pre></div><p>Now try a wrong value:</p><div class="code-block"><pre><code>terraform plan -var stage=pro</code></pre></div><div class="code-block"><pre><code>Error: Invalid value for variable
+
+  var.stage is "pro"
+
+stage must be dev, test or prod.</code></pre></div><p>This is the <code>validation</code> block. It stops the mistake <strong>before</strong> anything happens. Write one for each value that people type by hand.</p><h2 id="loops-one-block-many-things">Loops: one block, many things</h2><p><strong><code>for_each</code></strong> makes one resource for each item in a map:</p><figure class="figure"><figcaption><strong>for_each: one block, three files</strong></figcaption><ol><li>var.apps: web, api, jobs</li><li>One block: for_each</li><li>app[web]: port 8080</li><li>app[api]: port 8081</li><li>app[jobs]: port 9000</li></ol></figure><p>Inside the block, <code>each.key</code> is the name (<code>web</code>) and <code>each.value</code> is the rest (<code>port</code>, <code>public</code>, <code>tags</code>).</p><p>Take out one app and look what happens:</p><div class="code-block"><pre><code>terraform plan -var 'apps={web={port=8080,public=true}}'</code></pre></div><div class="code-block"><pre><code>  # local_file.app["api"] will be destroyed
+  # (because key ["api"] is not in for_each map)
+  # local_file.app["jobs"] will be destroyed
+  # (because key ["jobs"] is not in for_each map)</code></pre></div><p>Terraform tells you the reason. The names stay stable, so it never mixes up two apps.</p><p><strong><code>for</code></strong> makes a new list or map from another one:</p><div class="table-scroll"><table><thead><tr><th>You write</th><th>You get</th></tr></thead><tbody><tr><td><code>[for a in var.apps : a.port]</code></td><td><code>[8081, 9000, 8080]</code></td></tr><tr><td><code>{ for n, a in var.apps : n =&gt; a.port if a.public }</code></td><td><code>{ api = 8081, web = 8080 }</code></td></tr></tbody></table></div><p>Read it aloud: "for each name and app in apps, give me name and port, <strong>if</strong> the app is public".</p><p><strong><code>dynamic</code></strong> repeats a block <strong>inside</strong> a resource. You often see it in firewalls:</p><div class="code-block"><pre><code>resource "aws_security_group" "web" {
+  name = "web"
+
+  dynamic "ingress" {
+    for_each = toset([80, 443])
+    content {
+      from_port   = ingress.value
+      to_port     = ingress.value
+      protocol    = "tcp"
+      cidr_blocks = ["0.0.0.0/0"]
+    }
+  }
+}</code></pre></div><div class="callout bad"><p class="callout-title"><span>Too clever</span></p><p>Three loops inside each other save ten lines, and cost every reader ten minutes. If you must explain the line to a colleague, write it in a simpler way. Copying two lines is fine.</p></div><h2 id="yes-or-no">Yes or no</h2><div class="code-block"><pre><code>locals {
+  is_prod = var.stage == "prod"
+  size    = local.is_prod ? "m7g.large" : "t4g.micro"
+}
+
+resource "aws_cloudwatch_metric_alarm" "cpu" {
+  count = local.is_prod ? 1 : 0
+  # ...
+}</code></pre></div><p><code>condition ? a : b</code> means: if the condition is true, take <code>a</code>, otherwise <code>b</code>. With <code>count = 0</code>, the thing is not made at all. This is how the test environment stays cheap.</p><h2 id="functions-you-need">Functions you need</h2><p>You can try each line without building anything. Start <code>terraform console</code>, type a line, and press Enter. Leave with <code>exit</code>.</p><div class="table-scroll"><table><thead><tr><th>You type</th><th>Result</th><th>For what</th></tr></thead><tbody><tr><td><code>join(&quot;-&quot;, [&quot;shop&quot;, &quot;api&quot;, &quot;dev&quot;])</code></td><td><code>&quot;shop-api-dev&quot;</code></td><td>Names</td></tr><tr><td><code>merge({ a = 1 }, { b = 2 })</code></td><td><code>{ a = 1, b = 2 }</code></td><td>Common tags plus own tags</td></tr><tr><td><code>lookup(local.copies, &quot;demo&quot;, 1)</code></td><td><code>1</code></td><td>A value, or a default</td></tr><tr><td><code>try(var.apps[&quot;blog&quot;].port, 80)</code></td><td><code>80</code></td><td>If it fails, take the next</td></tr><tr><td><code>cidrsubnet(&quot;10.0.0.0/16&quot;, 8, 3)</code></td><td><code>&quot;10.0.3.0/24&quot;</code></td><td>Cut a network into pieces</td></tr><tr><td><code>toset([&quot;a&quot;, &quot;b&quot;, &quot;a&quot;])</code></td><td><code>[&quot;a&quot;, &quot;b&quot;]</code></td><td>Make a list ready for <code>for_each</code></td></tr><tr><td><code>jsonencode({...})</code></td><td>JSON text</td><td>Policies, settings</td></tr><tr><td><code>file(&quot;key.pub&quot;)</code></td><td>Text of a file</td><td>Keys, scripts</td></tr><tr><td><code>templatefile(&quot;x.tftpl&quot;, {...})</code></td><td>File with values filled in</td><td>Settings, start scripts</td></tr></tbody></table></div><p>There are about 120 functions. You cannot write your own in Terraform, but these are enough.</p><h2 id="which-one-comes-first">Which one comes first?</h2><p>You never write "do this first". Terraform finds out by itself. When one block <strong>uses a value</strong> from another block, it must wait for it:</p><div class="code-block"><pre><code>resource "aws_subnet" "a" {
+  vpc_id = aws_vpc.main.id   # waits for the VPC
+}</code></pre></div><p>Everything else runs <strong>at the same time</strong>, ten things at once. You need <code>depends_on</code> only when there is a hidden reason that Terraform cannot see. That is rare.</p><div class="code-block"><pre><code>terraform graph</code></pre></div><p>This prints the whole order as a graph.</p><h2 id="lifecycle-special-rules-for-one-thing">lifecycle: special rules for one thing</h2><div class="code-block"><pre><code>resource "aws_instance" "web" {
+  # ...
+  lifecycle {
+    create_before_destroy = true
+    prevent_destroy       = false
+    ignore_changes        = [tags["LastBackup"]]
+  }
+}</code></pre></div><div class="table-scroll"><table><thead><tr><th>Rule</th><th>Meaning</th><th>Use it when</th></tr></thead><tbody><tr><td><code>create_before_destroy</code></td><td>First the new one, then delete the old one</td><td>Users must not notice</td></tr><tr><td><code>prevent_destroy</code></td><td>Refuse a plan that deletes this</td><td>Databases, state buckets</td></tr><tr><td><code>ignore_changes</code></td><td>Do not touch this setting</td><td>Another program changes it, for example auto scaling</td></tr><tr><td><code>replace_triggered_by</code></td><td>Make this new when that changes</td><td>A new start script needs a new server</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>ignore_changes hides things</span></p><p>Use it only for a setting that another program really owns. With <code>ignore_changes = all</code>, Terraform no longer sees that somebody opened the firewall by hand.</p></div><h2 id="checks-tell-the-reader-what-must-be-true">Checks: tell the reader what must be true</h2><div class="table-scroll"><table><thead><tr><th>Check</th><th>When it runs</th><th>What it does</th></tr></thead><tbody><tr><td><code>validation</code> in a variable</td><td>Before the plan</td><td>Stops wrong input</td></tr><tr><td><code>precondition</code> in a resource</td><td>Before this thing is made</td><td>Stops</td></tr><tr><td><code>postcondition</code></td><td>After it is made</td><td>Stops</td></tr><tr><td><code>check</code> block</td><td>At the end of plan and apply</td><td>Only <strong>warns</strong></td></tr></tbody></table></div><div class="code-block"><pre><code>check "site_is_up" {
+  data "http" "home" {
+    url = "https://www.example.com"
+  }
+  assert {
+    condition     = data.http.home.status_code == 200
+    error_message = "The site does not answer with 200."
+  }
+}</code></pre></div><p>This one asks your real site after every <code>apply</code>. It needs the provider <code>hashicorp/http</code>.</p><h2 id="secrets">Secrets</h2><p><code>sensitive = true</code> hides a value on the screen. But look:</p><div class="code-block"><pre><code>terraform output -raw db_password
+grep '"result"' terraform.tfstate</code></pre></div><p>The password is there. <strong>The state file contains it as plain text.</strong></p><figure class="figure"><figcaption><strong>Where does the password end up?</strong></figcaption><ol><li>random_password: </li><li>State file: plain text</li><li>Database: </li><li>ephemeral: short life</li><li>Secret store: safe place</li><li>Database: </li></ol></figure><p>What to do, from best to worst:</p><ol><li><strong>Let the cloud make the password.</strong> For RDS, write <code>manage_master_user_password = true</code>. Terraform never sees it.</li><li><strong><code>ephemeral</code> values and <code>_wo</code> settings</strong> ("write only"). Terraform uses the value and forgets it. It is not in the state and not in the plan. You need Terraform 1.11 or newer.</li><li>If the secret must be in the state: lock the state. An encrypted bucket, and only a few people and the pipeline may read it.</li></ol><div class="code-block"><pre><code>ephemeral "random_password" "db" {
+  length = 24
+}
+
+resource "aws_secretsmanager_secret_version" "db" {
+  secret_id                = aws_secretsmanager_secret.db.id
+  secret_string_wo         = ephemeral.random_password.db.result
+  secret_string_wo_version = 1
+}</code></pre></div><p>To write a new password later, change the version from 1 to 2.</p><div class="callout bad"><p class="callout-title"><span>The state file in Git</span></p><p><code>terraform.tfstate</code> in a repository is one of the most common ways to lose passwords. Put these lines into <code>.gitignore</code>: <code>*.tfstate*</code>, <code>.terraform/</code>, and <code>*.tfvars</code> if you keep secrets there. The file <code>.terraform.lock.hcl</code> <strong>does</strong> belong in Git. It makes sure that everybody uses the same provider version.</p></div><h2 id="order-in-the-folder">Order in the folder</h2><p>Terraform reads all <code>.tf</code> files, so names are for people:</p><div class="table-scroll"><table><thead><tr><th>File</th><th>What is inside</th></tr></thead><tbody><tr><td><code>versions.tf</code></td><td>Versions of Terraform and the providers</td></tr><tr><td><code>variables.tf</code></td><td>All inputs</td></tr><tr><td><code>main.tf</code></td><td>The things you build. If it is long, split it: <code>network.tf</code>, <code>database.tf</code></td></tr><tr><td><code>outputs.tf</code></td><td>What you show at the end</td></tr><tr><td><code>envs/dev.tfvars</code></td><td>Values for one environment</td></tr></tbody></table></div><p>Two commands keep it clean. Run them before each commit:</p><div class="code-block"><pre><code>terraform fmt -recursive
+terraform validate</code></pre></div><div class="callout cost"><p class="callout-title"><span>The language saves money too</span></p><p>One map with sizes for each stage, like <code>copies = { dev = 1, prod = 3 }</code>, shows everybody at one place what each environment costs. In many companies, the test environment is as big as production only because nobody wrote this line.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>terraform destroy</code></pre></div><p>Terraform deletes the files. You can then delete the folder.</p><div class="callout plain"><p class="callout-title"><span>Try it yourself</span></p><ol><li>Add an app <code>blog</code> with port 3000 that is public. Before you run it: how many things will be added, and how many will be made new?</li><li>Run <code>terraform apply -var stage=prod</code>. What happens to the files in <code>out/dev</code>? Why?</li><li>Write a <code>validation</code> that refuses ports below 1024. Tip: <code>alltrue([for a in var.apps : a.port &gt;= 1024])</code>.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">One new file for the blog, and the <code>Caddyfile</code> is made new, because its text changes: 2 to add, 1 to destroy.</li><li value="2">They are deleted. This folder has only <strong>one</strong> state, so there is only one stage at a time. For real environments, you need one state for each, see <a href="../terraform-team/">Terraform in a Team</a>.</li><li value="3">This block belongs inside <code>variable &quot;apps&quot;</code>, after <code>default</code>:</li></ol><div class="code-block"><pre><code>validation {
+  condition     = alltrue([for a in var.apps : a.port &gt;= 1024])
+  error_message = "Ports below 1024 need special rights. Take 1024 or more."
+}</code></pre></div></details></div><h2 id="summary">Summary</h2><ul><li>A <code>map(object)</code> plus <code>for_each</code> is the most useful pair in Terraform.</li><li><code>validation</code> stops wrong values before anything happens.</li><li><code>terraform console</code> lets you try every function.</li><li>Terraform finds the order by itself, because one block uses values of another.</li><li><code>sensitive</code> only hides a value on the screen. The state still knows it. Use <code>ephemeral</code> or let the cloud make the secret.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You delete one name from the map in for_each. What happens?</summary><p>Terraform deletes only the thing with that name. The others are not touched, because each one has its own name in the state.</p></details><details><summary>What does sensitive = true do?</summary><p>It hides the value on the screen. The state file still contains it. So the state must be locked away, or the secret should never go through Terraform.</p></details><details><summary>How does Terraform know what to build first?</summary><p>It looks which block uses a value of another block. Things without a connection are built at the same time.</p></details></div><h2>Read more about this</h2><ul><li><a href="../terraform-clouds/">Terraform on Every Cloud: AWS, Azure, Google, Cloudflare, GitHub, Kubernetes</a>: Set up Terraform for AWS, Azure, Google Cloud, Cloudflare, GitHub and Kubernetes: login, state and a first app.</li><li><a href="../terraform-production/">Terraform for Years: Tests, Drift and Accidents</a>: Big projects: small states, tests without a cloud, drift, safe rebuilds and accidents.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../terraform-start/"><div class="dir">Previous</div><div class="title">Terraform: From the First File to a Web Server</div></a><a class="next" href="../terraform-clouds/"><div class="dir">Next</div><div class="title">Terraform on Every Cloud: AWS, Azure, Google, Cloudflare, GitHub, Kubernetes</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

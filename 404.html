@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found - The Ultimate DevOps Book</title>
+  <style>
+    body { margin: 0; padding: 12vh 24px; font: 18px/1.6 system-ui, sans-serif; color: #18222e; background: #fff; text-align: center; }
+    a { color: #0b5cad; }
+    @media (prefers-color-scheme: dark) { body { color: #e8ecf0; background: #11171e; } a { color: #7db8f5; } }
+  </style>
+</head>
+<body>
+  <h1>There is no page with this address</h1>
+  <p>The chapter may have a new name. <a id="home" href="/">Open the book</a> and use the search.</p>
+  <script>
+    // GitHub Pages shows this page for every unknown address. On github.io, the book lives in a folder: /<repository>/
+    var root = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
+    document.getElementById('home').href = root;
+  </script>
+</body>
+</html>

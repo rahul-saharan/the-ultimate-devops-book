@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes Security: Close the Doors - The Ultimate DevOps Book</title>
+  <meta name="description" content="Rights, safe Pods, network walls, policies and secrets, each tried with a real attack." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Kubernetes Security: Close the Doors" />
+  <meta property="og:description" content="Rights, safe Pods, network walls, policies and secrets, each tried with a real attack." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-security/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-security/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kubernetes Security: Close the Doors", "description": "Rights, safe Pods, network walls, policies and secrets, each tried with a real attack.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Kubernetes", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-security/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Kubernetes Security: Close the Doors</h1><p>A new cluster is friendly to everybody. Every Pod can talk to every other Pod, containers may run as root, and anybody who may create a Pod can often take over a whole server. We first <strong>break in</strong> ourselves, and then close door after door. Do this on your kind cluster.</p><h2 id="see-how-easy-it-is">See how easy it is</h2><p>This Pod looks harmless. It asks for the disk of the node:</p><div class="code-block"><div class="code-top"><span class="filename">attack.yaml</span></div><pre><code>apiVersion: v1
+kind: Pod
+metadata:
+  name: innocent
+spec:
+  containers:
+    - name: tool
+      image: busybox:1.37
+      command: [sleep, "3600"]
+      securityContext:
+        privileged: true
+      volumeMounts:
+        - { name: node, mountPath: /node }
+  volumes:
+    - name: node
+      hostPath: { path: / }</code></pre></div><div class="code-block"><pre><code>kubectl apply -f attack.yaml
+kubectl wait --for=condition=Ready pod/innocent
+kubectl exec innocent -- ls /node/etc/kubernetes /node/var/lib/kubelet/pods</code></pre></div><p>You are inside a container, and you read the files of the <strong>server</strong>, with the secrets of all other Pods on it. If somebody steals the password of a developer who may create Pods, this is what they do.</p><div class="code-block"><pre><code>kubectl delete pod innocent --now</code></pre></div><h2 id="the-doors-in-the-right-order">The doors, in the right order</h2><figure class="figure"><figcaption><strong>Six doors between an attacker and your data</strong></figcaption><ol><li><strong>Rights:</strong> people and programs may do only what they need.</li><li><strong>Pod rules:</strong> the cluster refuses dangerous Pods.</li><li><strong>Images:</strong> only from your registry, scanned, with a real version.</li><li><strong>Network:</strong> a Pod may talk only to the Pods that it needs.</li><li><strong>Secrets:</strong> they live in a secret store, and are encrypted.</li><li><strong>Watching:</strong> the audit log tells you who did what.</li></ol></figure><h2 id="door-1-rights">Door 1: rights</h2><p>Find out what an account can do. Start with yourself, and then with a program:</p><div class="code-block"><pre><code>kubectl auth can-i --list
+kubectl auth can-i create pods --as=system:serviceaccount:default:default
+kubectl get clusterrolebindings -o json \
+  | jq -r '.items[] | select(.roleRef.name=="cluster-admin") | .subjects[]? | "\(.kind) \(.name)"'</code></pre></div><p>The last command shows everybody who is <strong>cluster-admin</strong>, the king of the cluster. The list should be very short.</p><p>A pipeline that deploys only one app needs only this:</p><div class="code-block"><div class="code-top"><span class="filename">deployer.yaml</span></div><pre><code>apiVersion: v1
+kind: ServiceAccount
+metadata: { name: deployer, namespace: shop }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: deployer, namespace: shop }
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, watch, patch, update]
+  - apiGroups: [""]
+    resources: [pods, pods/log]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: deployer, namespace: shop }
+subjects:
+  - { kind: ServiceAccount, name: deployer, namespace: shop }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: deployer }</code></pre></div><div class="code-block"><pre><code>kubectl create namespace shop
+kubectl apply -f deployer.yaml
+kubectl auth can-i update deployments -n shop --as=system:serviceaccount:shop:deployer
+kubectl auth can-i get secrets -n shop --as=system:serviceaccount:shop:deployer
+kubectl create token deployer -n shop --duration=10m</code></pre></div><p>The answers are <code>yes</code> and <code>no</code>. The last command gives a token that lives only ten minutes.</p><div class="callout bad"><p class="callout-title"><span>Three rights that are stronger than they look</span></p><ul><li><strong>create pods</strong>: with it, you can use every Secret and every service account of this namespace.</li><li><strong>get secrets</strong>: <code>list</code> also shows the content of all of them.</li><li><code>verbs: [&quot;*&quot;]</code> or <code>resources: [&quot;*&quot;]</code>: nobody knows what it allows next year.</li></ul></div><p>And if an app does not talk to the Kubernetes API (almost none does), take its key away: <code>automountServiceAccountToken: false</code>.</p><h2 id="door-2-pod-rules">Door 2: Pod rules</h2><p>Kubernetes has three levels, the <strong>Pod Security Standards</strong>:</p><div class="table-scroll"><table><thead><tr><th>Level</th><th>Allows</th></tr></thead><tbody><tr><td><code>privileged</code></td><td>Everything. Only for system tools.</td></tr><tr><td><code>baseline</code></td><td>No obvious attacks: no privileged containers, no disk of the node</td></tr><tr><td><code>restricted</code></td><td>Also: no root, no extra rights. <strong>For your apps.</strong></td></tr></tbody></table></div><p>You switch it on with a label. First only warn, then enforce:</p><div class="code-block"><pre><code>kubectl label namespace shop pod-security.kubernetes.io/warn=restricted
+kubectl label namespace shop pod-security.kubernetes.io/enforce=baseline
+kubectl apply -n shop -f attack.yaml</code></pre></div><div class="code-block"><pre><code>Error from server (Forbidden): error when creating "attack.yaml": pods "innocent" is
+forbidden: violates PodSecurity "baseline:latest": hostPath volumes (volume "node"),
+privileged (container "tool" must not set securityContext.privileged=true)</code></pre></div><p>The attack is over, with one label. How to write a Pod that fits <code>restricted</code> is in <a href="../k8s-config/">Kubernetes Settings</a>.</p><h2 id="door-3-your-own-rules">Door 3: your own rules</h2><p>Your company has more wishes: no image with the tag <code>latest</code>, only images from your registry, always a memory limit. Kubernetes can check this itself, with a <strong>ValidatingAdmissionPolicy</strong>. You need no extra tool:</p><div class="code-block"><div class="code-top"><span class="filename">policy.yaml</span></div><pre><code>apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: good-containers
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [deployments]
+  validations:
+    - expression: &gt;-
+        object.spec.template.spec.containers.all(c,
+          c.image.contains('@sha256:') ||
+          (c.image.split('/').reverse()[0].contains(':') &amp;&amp; !c.image.endsWith(':latest')))
+      message: "Write a real version. The tag latest, or no tag, is not allowed."
+    - expression: &gt;-
+        object.spec.template.spec.containers.all(c,
+          has(c.resources) &amp;&amp; has(c.resources.limits) &amp;&amp; 'memory' in c.resources.limits)
+      message: "Every container needs a memory limit."
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: good-containers
+spec:
+  policyName: good-containers
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels: { rules: strict }</code></pre></div><div class="code-block"><pre><code>kubectl apply -f policy.yaml
+kubectl label namespace shop rules=strict
+sleep 5
+kubectl create deployment bad --image=nginx -n shop</code></pre></div><div class="code-block"><pre><code>error: failed to create deployment: deployments.apps "bad" is forbidden:
+ValidatingAdmissionPolicy 'good-containers' with binding 'good-containers' denied
+request: Write a real version. The tag latest, or no tag, is not allowed.</code></pre></div><div class="callout good"><p class="callout-title"><span>Start with a warning</span></p><p>Write <code>validationActions: [Warn, Audit]</code> first. You see what <strong>would</strong> break, and nobody is angry. Change it to <code>[Deny]</code> after a week.</p></div><p>For many rules, or rules that <strong>change</strong> objects, teams use <strong>Kyverno</strong> or <strong>OPA Gatekeeper</strong>. They have large libraries of ready policies, and they can check the signature of images.</p><h2 id="door-4-walls-in-the-network">Door 4: walls in the network</h2><p>By default, a stolen blog can talk to your payment database. First forbid everything, then open what is needed:</p><div class="code-block"><div class="code-top"><span class="filename">walls.yaml</span></div><pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: nothing-allowed, namespace: shop }
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: allow-dns, namespace: shop }
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: kube-system }
+      ports:
+        - { protocol: UDP, port: 53 }
+        - { protocol: TCP, port: 53 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: api-to-db, namespace: shop }
+spec:
+  podSelector:
+    matchLabels: { app: db }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: api }
+      ports:
+        - { protocol: TCP, port: 5432 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: api-goes-out-to-db, namespace: shop }
+spec:
+  podSelector:
+    matchLabels: { app: api }
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: { app: db }
+      ports:
+        - { protocol: TCP, port: 5432 }</code></pre></div><div class="callout bad"><p class="callout-title"><span>The two classic surprises</span></p><ol><li>After "nothing allowed", even <strong>names</strong> do not work. That is why <code>allow-dns</code> is there.</li><li>A connection needs <strong>two</strong> permissions: the exit of the API, and the entrance of the database. If one is missing, it ends with a timeout.</li></ol></div><p>In the cloud, close the way to <code>169.254.169.254</code> for normal Pods. At this address, a server gives its cloud rights to anybody who asks.</p><h2 id="door-5-secrets">Door 5: secrets</h2><p>A Kubernetes Secret is only <strong>encoded</strong>, not encrypted. Everybody who may read it can read it:</p><div class="code-block"><pre><code>kubectl create secret generic demo -n shop --from-literal=password=hunter2
+kubectl get secret demo -n shop -o jsonpath='{.data.password}' | base64 -d</code></pre></div><p>What good teams do:</p><div class="table-scroll"><table><thead><tr><th>Step</th><th>How</th></tr></thead><tbody><tr><td>Encrypt <code>etcd</code></td><td>EKS, AKS and GKE do it. You can bring your own key.</td></tr><tr><td>Not in Git</td><td>Keep the truth in a secret store: AWS Secrets Manager, Azure Key Vault, Google Secret Manager, Vault</td></tr><tr><td>Bring it into the cluster</td><td><strong>External Secrets Operator</strong> copies it from there, and updates it</td></tr><tr><td>Better: no password at all</td><td><strong>Pod Identity</strong> or <strong>Workload Identity</strong>: the Pod itself has cloud rights</td></tr></tbody></table></div><div class="code-block"><pre><code>apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata: { name: shop-db, namespace: shop }
+spec:
+  refreshInterval: 1h
+  secretStoreRef: { name: aws, kind: ClusterSecretStore }
+  target: { name: shop-db }
+  data:
+    - secretKey: password
+      remoteRef: { key: prod/shop/db, property: password }</code></pre></div><p>This file has no secret inside. You can put it in Git.</p><h2 id="door-6-watch">Door 6: watch</h2><ul><li>Switch on the <strong>audit log</strong> of the control plane. In EKS, it goes to CloudWatch, and it is <strong>off</strong> at the beginning.</li><li><strong>Falco</strong> reports strange behavior in containers, for example "somebody opened a shell in the payment Pod". GuardDuty does something similar for EKS.</li><li>Scan the running cluster each week: <code>trivy k8s --report summary</code>.</li><li>Alarm on three events: a new cluster-admin, a <code>kubectl exec</code> in production, and a denied Pod.</li></ul><h2 id="the-short-checklist">The short checklist</h2><ul><li>The API server is not open to the whole internet</li><li>Not more than two or three cluster-admins, all with MFA through the cloud login</li><li><code>enforce=baseline</code> everywhere, <code>restricted</code> for your own apps</li><li>No <code>latest</code>, only images from your registry, scanned in the pipeline</li><li>"Nothing allowed" as first network policy in each namespace</li><li>No secrets in Git, cloud rights through Pod Identity</li><li>The cluster version is not older than about one year</li></ul><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>kubectl delete -f policy.yaml
+kubectl delete namespace shop</code></pre></div><div class="callout plain"><p class="callout-title"><span>Repair the innocent Pod</span></p><p>Set <code>enforce=restricted</code> on a new namespace. Then change <code>attack.yaml</code>, step by step, until it is accepted. Which lines did you remove, and which did you add? The error messages tell you everything.</p><details class="answers"><summary>One good answer</summary><p>Removed: <code>privileged</code>, and the volume with <code>hostPath</code>. Added: who the program is, and what it may not do.</p><div class="code-block"><pre><code>spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    seccompProfile: { type: RuntimeDefault }
+  containers:
+    - name: tool
+      image: busybox:1.37
+      command: [sleep, "3600"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: { drop: [ALL] }</code></pre></div></details></div><h2 id="summary">Summary</h2><ul><li>Whoever may create Pods without rules can own the server.</li><li>One label (<code>enforce=baseline</code>) stops the most dangerous Pods.</li><li>ValidatingAdmissionPolicy checks your own rules, without an extra tool.</li><li>Close the network first, then open single ways. Do not forget DNS.</li><li>Secrets are only encoded. Keep the truth in a secret store.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the danger of a Pod with hostPath: / ?</summary><p>It can read and change the disk of the node, including the secrets of other Pods.</p></details><details><summary>After a "deny all" network policy, your app cannot find its database by name. Why?</summary><p>DNS is blocked too. Allow port 53 to kube-system.</p></details><details><summary>Is it safe to store a Kubernetes Secret file in a private Git repository?</summary><p>No. It is only base64. Everybody who can read the repository can read the password.</p></details></div><h2>Read more about this</h2><ul><li><a href="../devsecops/">Security in the Pipeline (DevSecOps)</a>: Security in the pipeline: scan code, images and setup before they reach production.</li><li><a href="../k8s-production/">Kubernetes in Production: The Second Day</a>: Updates, node repairs, autoscaling, quotas, certificates and backups for a cluster with real users.</li><li><a href="../ai-devops/">AI in DevOps</a>: Run AI models, and let AI help you in DevOps without giving it the keys.</li><li><a href="../secrets-vault/">Secrets Everywhere: SOPS, Vault and Kubernetes</a>: Passwords in Git, in pipelines and in Kubernetes: SOPS, Vault, OpenBao and External Secrets.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../k8s-debug/"><div class="dir">Previous</div><div class="title">Kubernetes: When Pods Do Not Start</div></a><a class="next" href="../helm-gitops/"><div class="dir">Next</div><div class="title">Helm and GitOps: Kubernetes for Teams</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

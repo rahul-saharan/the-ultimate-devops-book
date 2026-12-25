@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Run a Database: Speed, Locks and Backups - The Ultimate DevOps Book</title>
+  <meta name="description" content="Indexes, slow queries, connections, locks, changes without downtime, and tested backups." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Run a Database: Speed, Locks and Backups" />
+  <meta property="og:description" content="Indexes, slow queries, connections, locks, changes without downtime, and tested backups." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/db-operate/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/db-operate/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Run a Database: Speed, Locks and Backups", "description": "Indexes, slow queries, connections, locks, changes without downtime, and tested backups.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Databases", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/db-operate/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Run a Database: Speed, Locks and Backups</h1><p>When a web app is slow or down, the reason is very often the database. It is the one part that you cannot simply delete and start again. In this chapter you make a database slow, repair it, block it, fill it, and bring it back from a backup. All of it on your own computer, so that you have seen each problem before it happens at work.</p><p>You need the basics from <a href="../sql-basics/">SQL</a>. All numbers here were measured on a normal laptop with PostgreSQL 17.</p><h2 id="a-database-with-two-million-orders">A database with two million orders</h2><p>Start a fresh one. The last part of the command switches on a statistics module that you need later:</p><div class="code-block"><pre><code>docker run -d --name big-db -e POSTGRES_PASSWORD=learn -e POSTGRES_DB=shop \
+  -p 127.0.0.1:5434:5432 postgres:17 -c shared_preload_libraries=pg_stat_statements
+docker exec -it big-db psql -U postgres -d shop</code></pre></div><p>Create the two tables from <a href="../sql-basics/#tables-that-know-each-other">the last chapter</a>, and then fill them:</p><div class="code-block"><pre><code>CREATE EXTENSION pg_stat_statements;
+
+INSERT INTO customers (name, email)
+SELECT 'user ' || i, 'user' || i || '@example.com' FROM generate_series(1, 100000) i;
+
+INSERT INTO orders (customer_id, total, created_at)
+SELECT 1 + (random() * 99999)::int, round((random() * 200)::numeric, 2),
+       now() - random() * interval '365 days'
+FROM generate_series(1, 2000000);
+
+ANALYZE;</code></pre></div><p>This takes about half a minute. <code>ANALYZE</code> counts the data, so that the database can plan well.</p><h2 id="slow-queries">Slow queries</h2><p>A customer opens the page "My orders". The app asks:</p><div class="code-block"><pre><code>EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM orders WHERE customer_id = 4711 ORDER BY created_at DESC LIMIT 20;</code></pre></div><p><code>EXPLAIN</code> shows <strong>how</strong> the database finds the answer. With <code>ANALYZE</code>, it really runs the query and measures. (The output is made shorter here, and your numbers will be a little different.)</p><div class="code-block"><pre><code> Limit  (actual time=32.676..44.661 rows=17 loops=1)
+   -&gt;  Sort
+         -&gt;  Parallel Seq Scan on orders  (rows=6 loops=3)
+               Filter: (customer_id = 4711)
+               Rows Removed by Filter: 666662
+ Execution Time: 44.703 ms</code></pre></div><p>Two lines tell the whole story:</p><ul><li><strong><code>Seq Scan</code></strong>: it reads the <strong>complete</strong> table, from the first row to the last.</li><li><strong><code>Rows Removed by Filter: 666662</code></strong>, three times because three processes work: two million rows read, and 17 needed.</li></ul><h3 id="the-index">The index</h3><p>An <strong>index</strong> is like the index at the end of a book: sorted words, each with a page number. You do not read the whole book to find one word.</p><figure class="figure"><figcaption><strong>The same question, without and with an index</strong></figcaption><ol><li>Without an index, the database must look at every row. With more data, it becomes slower each month.</li><li>44.7 ms sounds fast. But three processes were busy the whole time.</li><li>With an index, it jumps to customer 4711.</li><li>0.19 ms. It reads only the rows that it needs, also when there are 200 million.</li></ol></figure><div class="code-block"><pre><code>CREATE INDEX CONCURRENTLY orders_customer_created
+  ON orders (customer_id, created_at DESC);</code></pre></div><p>Now the same <code>EXPLAIN</code> says:</p><div class="code-block"><pre><code> Limit  (actual time=0.044..0.167 rows=17 loops=1)
+   -&gt;  Index Scan using orders_customer_created on orders
+         Index Cond: (customer_id = 4711)
+ Execution Time: 0.194 ms</code></pre></div><p><strong>230 times faster.</strong> And with 20 users at the same time, the difference is this:</p><div class="table-scroll"><table><thead><tr><th></th><th>Without index</th><th>With index</th></tr></thead><tbody><tr><td>One query, 20 users at once</td><td>194 ms</td><td>1.3 ms</td></tr><tr><td>Queries per second</td><td><strong>103</strong></td><td><strong>15,213</strong></td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>An index or a bigger server?</span></p><p>Without the index, you would need a server about 150 times stronger. Going from <code>db.t4g.medium</code> ($47 a month) to <code>db.m7g.4xlarge</code> (about $980 a month) gives you 16 processors, and it would still be slow. The index costs 60 MB of disk, less than one cent a month. <strong>Before you pay for a bigger database, look at the five slowest queries.</strong></p></div><h3 id="which-index">Which index?</h3><ul><li>Put the columns from <code>WHERE</code> first, then the column from <code>ORDER BY</code>.</li><li>An index on <code>(customer_id, created_at)</code> helps for <code>customer_id</code> alone. It does not help for <code>created_at</code> alone. A phone book sorted by last name does not help you to find all people named Omar.</li><li>Each index makes writing a little slower, and needs space. So do not create one for each column. Create one for each important question.</li><li>If the answer is a large part of the table, for example 60% of all orders are paid, the database reads the whole table anyway. That is right.</li></ul><div class="callout bad"><p class="callout-title"><span>The index is there, but nobody uses it</span></p><p><code>WHERE lower(email) = &#x27;rina@example.com&#x27;</code> cannot use an index on <code>email</code>, because <code>lower(email)</code> is something else. Create the index on what you ask: <code>CREATE INDEX ON customers (lower(email));</code></p></div><h3 id="find-the-slow-ones">Find the slow ones</h3><p>You do not guess. The database keeps a list:</p><div class="code-block"><pre><code>SELECT calls, round(total_exec_time) AS total_ms,
+       round(mean_exec_time::numeric, 1) AS mean_ms, left(query, 60) AS query
+FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 5;</code></pre></div><div class="code-block"><pre><code> calls | total_ms | mean_ms |                            query
+-------+----------+---------+--------------------------------------------------------------
+ 72456 |   116936 |     1.6 | SELECT * FROM orders WHERE customer_id = $1 ORDER BY created
+     1 |    26385 | 26385.5 | INSERT INTO orders (customer_id,total,status,created_at) SEL</code></pre></div><p>Sort by the <strong>total</strong> time, not by the slowest one. A query of 1.6 ms that runs 72,000 times costs more than one slow report. On AWS, the same list is in <strong>CloudWatch Database Insights</strong> for RDS.</p><div class="callout "><p class="callout-title"><span>The N+1 problem</span></p><p>A page shows 50 orders. The code asks one time for the orders, and then 50 times for the name of each customer. Each query is fast, but the page makes 51 trips. In the list you see a very high number in <code>calls</code>. The solution is one query with a <code>JOIN</code>.</p></div><h2 id="locks-when-everybody-waits">Locks: when everybody waits</h2><p>Open <strong>two</strong> terminals with psql. In the first:</p><div class="code-block"><pre><code>BEGIN;
+UPDATE orders SET status = 'paid' WHERE id = 1;</code></pre></div><p>Do not finish it. In the second:</p><div class="code-block"><pre><code>UPDATE orders SET status = 'new' WHERE id = 1;</code></pre></div><p>The second one hangs. It waits for the first, because both want to change the same row. This is correct, but in production somebody has gone to lunch with an open <code>BEGIN</code>. Who blocks whom?</p><div class="code-block"><pre><code>SELECT pid, state, wait_event_type AS waits_for,
+       pg_blocking_pids(pid) AS blocked_by, left(query, 45) AS query
+FROM pg_stat_activity WHERE datname = 'shop' AND pid &lt;&gt; pg_backend_pid();</code></pre></div><div class="code-block"><pre><code> pid |        state        | waits_for | blocked_by |                    query
+-----+---------------------+-----------+------------+----------------------------------------------
+ 484 | idle in transaction | Client    | {}         | UPDATE orders SET status = 'paid' WHERE id =
+ 491 | active              | Lock      | {484}      | UPDATE orders SET status = 'new' WHERE id = 1</code></pre></div><p><code>idle in transaction</code> is the bad sign: somebody opened a transaction and does nothing. The two ways to end it:</p><div class="code-block"><pre><code>SELECT pg_cancel_backend(484);      -- stop only the running query
+SELECT pg_terminate_backend(484);   -- close the connection</code></pre></div><h3 id="protect-yourself">Protect yourself</h3><div class="code-block"><pre><code>ALTER DATABASE shop SET idle_in_transaction_session_timeout = '60s';
+ALTER DATABASE shop SET statement_timeout = '30s';</code></pre></div><p>And before each change to a table in production:</p><div class="code-block"><pre><code>SET lock_timeout = '2s';
+ALTER TABLE orders ADD COLUMN note text;</code></pre></div><p><code>ALTER TABLE</code> needs the whole table for a moment. If one long query is running, it waits, <strong>and everybody who comes after it waits too</strong>. The shop stands still because of a harmless new column. With <code>lock_timeout</code>, it gives up after two seconds, and you try again later.</p><p>For the same reason, write <code>CREATE INDEX CONCURRENTLY</code>. The normal form stops all writing until the index is ready.</p><h2 id="too-many-connections">Too many connections</h2><p>Each connection to PostgreSQL is a process of its own, with several MB of memory. The normal limit is 100. With 120 users directly:</p><div class="code-block"><pre><code>FATAL:  sorry, too many clients already</code></pre></div><p>This is a classic after "we scaled the app to 20 containers": 20 containers with 10 connections each are 200.</p><p>The solution is a <strong>pool</strong>. A small program stands in front of the database. The apps connect to it, and it uses a few real connections again and again.</p><figure class="figure"><figcaption><strong>400 users share 20 real connections</strong></figcaption><ol><li>The app thinks that it talks to the database.</li><li>Most connections do nothing most of the time. The pool gives a real one only for the moment of a transaction.</li></ol></figure><p>I tested this with <strong>PgBouncer</strong>: 400 clients, 20 real connections, <strong>11,679 queries per second</strong>, no errors. The settings are short:</p><div class="code-block"><div class="code-top"><span class="filename">pgbouncer.ini</span></div><pre><code>[databases]
+shop = host=big-db port=5432
+
+[pgbouncer]
+listen_addr = 0.0.0.0
+listen_port = 6432
+auth_type = scram-sha-256
+auth_file = /etc/pgbouncer/userlist.txt
+pool_mode = transaction
+max_client_conn = 1000
+default_pool_size = 20</code></pre></div><p>On AWS, <strong>RDS Proxy</strong> does this as a service. Lambda functions need it most, because hundreds can start at the same second. First, though, look at your app. Most database libraries have a pool inside, and a setting for its size.</p><div class="callout good"><p class="callout-title"><span>A smaller pool is often faster</span></p><p>A database with 4 processors can really work on about 10 to 20 queries at the same time. With 200 at once, they only push each other. Begin with a small pool, and measure.</p></div><h2 id="users-give-little">Users: give little</h2><p>The app should not be the administrator. Then a hole in the app cannot delete the tables.</p><div class="code-block"><pre><code>CREATE ROLE shop_app LOGIN PASSWORD 'change-me';
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO shop_app;
+
+CREATE ROLE reports LOGIN PASSWORD 'change-me-too';
+GRANT pg_read_all_data TO reports;
+ALTER ROLE reports SET statement_timeout = '30s';</code></pre></div><div class="code-block"><pre><code>shop=&gt; DROP TABLE orders;
+ERROR:  must be owner of table orders</code></pre></div><p>You need at least three roles: one for the <strong>migrations</strong>, which may change tables, one for the <strong>app</strong>, and one for <strong>people who only look</strong>. For big reports, use a <strong>read replica</strong>, a copy that follows the main database. Then a slow report cannot disturb the shop.</p><h2 id="backup-and-the-part-that-people-forget">Backup, and the part that people forget</h2><div class="code-block"><pre><code>docker exec big-db pg_dump -U postgres -Fc shop -f /tmp/shop.dump
+docker exec big-db createdb -U postgres shop_test
+docker exec big-db pg_restore -U postgres -d shop_test -j 4 /tmp/shop.dump
+docker exec big-db psql -U postgres -d shop_test -tc "SELECT count(*) FROM orders"</code></pre></div><p>The dump of two million orders needs 4 seconds and 39 MB. The restore needs 3 seconds. The last line is the most important one: <strong>is the data really there?</strong></p><div class="table-scroll"><table><thead><tr><th>Kind of backup</th><th>You can go back to</th><th>Good for</th></tr></thead><tbody><tr><td><strong>Dump</strong> (<code>pg_dump</code>)</td><td>The moment of the dump</td><td>Small databases, moving to another place</td></tr><tr><td><strong>Snapshot</strong> of the disk</td><td>The moment of the snapshot</td><td>Fast, also for large ones</td></tr><tr><td><strong>Point in time</strong> (snapshot, plus a log of each change)</td><td><strong>Any second</strong></td><td>Production. RDS does this for you.</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>A backup that you never restored is only a hope</span></p><p>Put a restore test into your calendar, one time each month. Better: let a pipeline do it, and let it count the rows. Write down how long it takes. This is the real answer to "how long are we down if the database is gone?".</p></div><p>Two questions decide how much you need: <strong>How much data may we lose?</strong> (RPO) and <strong>how long may we be down?</strong> (RTO). See <a href="../high-availability/">High Availability</a>.</p><div class="callout bad"><p class="callout-title"><span>A replica is not a backup</span></p><p>If somebody deletes all orders, the replica deletes them too, one second later. You need both.</p></div><h2 id="the-cleaner-vacuum">The cleaner: vacuum</h2><p>When PostgreSQL changes a row, it writes a new one, and the old one stays as rubbish. <strong>Autovacuum</strong> cleans it in the background. Mostly you do not see it. Two situations need your help:</p><ul><li><strong>One very old open transaction</strong> stops the cleaning in the whole database. Tables grow and grow. This is one more reason for the timeout from above.</li><li><strong>You delete millions of old rows.</strong> Do it in small parts, for example 10,000 at a time, and not in one night with one command.</li></ul><h2 id="what-to-watch">What to watch</h2><div class="table-scroll"><table><thead><tr><th>Number</th><th>Alarm when</th><th>Why</th></tr></thead><tbody><tr><td>Free disk space</td><td>Less than 20%</td><td>A full disk stops the database completely</td></tr><tr><td>Connections</td><td>More than 80% of the limit</td><td>The next deploy can be too much</td></tr><tr><td>Processor</td><td>More than 80% for 15 minutes</td><td>Look at the slow queries</td></tr><tr><td>Oldest transaction</td><td>Older than 10 minutes</td><td>Locks, and no cleaning</td></tr><tr><td>Delay of the replica</td><td>More than 30 seconds</td><td>People see old data</td></tr><tr><td>Age of the last good backup</td><td>More than 25 hours</td><td>You know why</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Four calls at night</span></p><p>What do you look at first?</p><ol><li>"Since the new version at 14:00, the shop is slow. The processor of the database is at 95%."</li><li>"Nothing works any more. A colleague is just adding a column."</li><li>"We doubled the containers for Black Friday. Now we see <code>too many clients</code>."</li><li>"Somebody deleted all orders from today at 16:42."</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>pg_stat_statements</code>, sorted by total time. A new query without an index is probable. Go back to the old version first, then add the index.</li><li value="2"><code>pg_blocking_pids</code>. The <code>ALTER TABLE</code> waits for a long query, and all others wait behind it. End the <code>ALTER TABLE</code>, and repeat it later with <code>lock_timeout</code>.</li><li value="3">Fewer connections for each container now, a pool such as PgBouncer or RDS Proxy after that.</li><li value="4">Stop the app from writing more wrong data. Restore to a <strong>new</strong> database at 16:41, and copy the missing orders back. Never write over the old one.</li></ol></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker rm -f big-db</code></pre></div><h2 id="summary">Summary</h2><ul><li><code>EXPLAIN ANALYZE</code> shows how a query works. <code>Seq Scan</code> on a big table with few results means: an index is missing.</li><li>One index made this query 230 times faster. Look there before you pay for a bigger server.</li><li>Set <code>lock_timeout</code>, <code>statement_timeout</code> and <code>idle_in_transaction_session_timeout</code>.</li><li>Use a pool, small roles, and a backup that you really restore.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What does "Rows Removed by Filter: 666662" tell you?</summary><p>The database read many rows that it did not need. An index on the column of the WHERE would help.</p></details><details><summary>Why is CREATE INDEX CONCURRENTLY better in production?</summary><p>The normal form blocks all writing to the table until it is ready. CONCURRENTLY needs longer, but the app can go on.</p></details><details><summary>You have a read replica. Do you still need backups?</summary><p>Yes. A wrong delete arrives at the replica too, about one second later.</p></details></div><h2>Read more about this</h2><ul><li><a href="../sql-basics/">SQL: Talk to a Database</a>: Tables, SELECT, JOIN, GROUP BY, transactions and safe changes, with a real PostgreSQL.</li><li><a href="../rds/">RDS: Managed SQL Databases</a>: Run PostgreSQL or MySQL without managing the server.</li><li><a href="../high-availability/">High Availability and Disaster Recovery</a>: Plan for failure, and choose a recovery plan you can afford.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../elasticache/"><div class="dir">Previous</div><div class="title">ElastiCache: A Fast Memory Layer</div></a><a class="next" href="../python-start/"><div class="dir">Next</div><div class="title">Python From Zero, for DevOps</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python with AWS: Small Tools That Save Hours - The Ultimate DevOps Book</title>
+  <meta name="description" content="Small Python programs that control AWS." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Python with AWS: Small Tools That Save Hours" />
+  <meta property="og:description" content="Small Python programs that control AWS." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-boto3/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-boto3/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python with AWS: Small Tools That Save Hours", "description": "Small Python programs that control AWS.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Python for DevOps", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-boto3/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Python with AWS: Small Tools That Save Hours</h1><p>Bash is good for starting programs. For lists, JSON and decisions, use <strong>Python</strong>. The library <strong>boto3</strong> can do everything that the AWS console can do. In this chapter you write four small tools that are useful in a real job.</p><p>You need the basics from <a href="../python-start/">Python From Zero</a> and <a href="../python-files-apis/">Files, APIs and Errors</a>, and an <a href="../aws-account/">AWS account</a>.</p><h2 id="set-up">Set up</h2><div class="code-block"><pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install boto3
+aws login</code></pre></div><p>A <strong>virtual environment</strong> (<code>.venv</code>) is a private folder for the libraries of one project.</p><p>boto3 finds your login by itself: from <code>aws login</code>, from environment variables, or from the role of the server. <strong>Never write a key into the code.</strong></p><h2 id="the-first-call">The first call</h2><div class="code-block"><div class="code-top"><span class="filename">whoami.py</span></div><pre><code>import boto3
+
+sts = boto3.client("sts")
+me = sts.get_caller_identity()
+print(me["Account"], me["Arn"])</code></pre></div><p>You make a <strong>client</strong> for a service, call a function, and get a <strong>dictionary</strong> back. That is the pattern for all services.</p><div class="table-scroll"><table><thead><tr><th>CLI</th><th>boto3</th></tr></thead><tbody><tr><td><code>aws s3api list-buckets</code></td><td><code>boto3.client(&quot;s3&quot;).list_buckets()</code></td></tr><tr><td><code>aws ec2 describe-instances</code></td><td><code>boto3.client(&quot;ec2&quot;).describe_instances()</code></td></tr><tr><td><code>aws sqs send-message</code></td><td><code>boto3.client(&quot;sqs&quot;).send_message(...)</code></td></tr></tbody></table></div><h2 id="the-mistake-that-everybody-makes-once-pages">The mistake that everybody makes once: pages</h2><p>AWS gives long lists in <strong>pages</strong>, for example 1,000 files at a time. If you call the function once, you see only the first page, and your report is wrong without any error.</p><p>Use a <strong>paginator</strong>:</p><div class="code-block"><div class="code-top"><span class="filename">bucket_size.py</span></div><pre><code>"""How big is a bucket, and which folder uses the space?"""
+import sys
+from collections import Counter
+
+import boto3
+
+
+def sizes(bucket: str) -&gt; Counter:
+    s3 = boto3.client("s3")
+    total: Counter = Counter()
+    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket):
+        for item in page.get("Contents", []):
+            folder = item["Key"].split("/")[0] if "/" in item["Key"] else "(top)"
+            total[folder] += item["Size"]
+    return total
+
+
+if __name__ == "__main__":
+    for folder, size in sizes(sys.argv[1]).most_common(10):
+        print(f"{size / 1024**3:8.2f} GB  {folder}")</code></pre></div><h2 id="tool-1-servers-without-an-owner">Tool 1: servers without an owner</h2><p>Every server should have the tag <code>owner</code>. Which ones do not?</p><div class="code-block"><div class="code-top"><span class="filename">no_owner.py</span></div><pre><code>"""List running servers in all Regions that have no 'owner' tag."""
+import boto3
+
+
+def servers_without_tag(tag: str = "owner"):
+    regions = boto3.client("ec2", region_name="us-east-1").describe_regions()["Regions"]
+    for region in (r["RegionName"] for r in regions):
+        ec2 = boto3.client("ec2", region_name=region)
+        pages = ec2.get_paginator("describe_instances").paginate(
+            Filters=[{"Name": "instance-state-name", "Values": ["running"]}]
+        )
+        for page in pages:
+            for group in page["Reservations"]:
+                for server in group["Instances"]:
+                    tags = {t["Key"]: t["Value"] for t in server.get("Tags", [])}
+                    if tag not in tags:
+                        yield region, server["InstanceId"], server["InstanceType"], tags.get("Name", "-")
+
+
+if __name__ == "__main__":
+    for row in servers_without_tag():
+        print("  ".join(row))</code></pre></div><h2 id="tool-2-forgotten-disks">Tool 2: forgotten disks</h2><p>Disks that no server uses still cost $0.08 per GB each month:</p><div class="code-block"><div class="code-top"><span class="filename">lost_disks.py</span></div><pre><code>"""Find EBS volumes that no server uses, and what they cost."""
+import boto3
+
+PRICE = {"gp3": 0.08, "gp2": 0.10, "io1": 0.125, "io2": 0.125, "st1": 0.045, "sc1": 0.015}
+
+
+def lost_disks(region: str):
+    ec2 = boto3.client("ec2", region_name=region)
+    pages = ec2.get_paginator("describe_volumes").paginate(
+        Filters=[{"Name": "status", "Values": ["available"]}]
+    )
+    for page in pages:
+        for disk in page["Volumes"]:
+            cost = disk["Size"] * PRICE.get(disk["VolumeType"], 0.10)
+            yield disk["VolumeId"], disk["Size"], disk["CreateTime"].date(), cost
+
+
+if __name__ == "__main__":
+    total = 0.0
+    for volume, size, created, cost in lost_disks("us-east-1"):
+        print(f"{volume}  {size:5} GB  since {created}  ${cost:.2f} a month")
+        total += cost
+    print(f"Together: ${total:.2f} a month")</code></pre></div><div class="callout plain"><p class="callout-title"><span>First only look, then act</span></p><p>The first version of a tool should <strong>only print</strong>. Let it run for a week. When you trust it, add an option <code>--delete</code>, and never make deleting the default.</p></div><h2 id="tool-3-a-safe-delete-with-a-dry-run">Tool 3: a safe delete with a dry run</h2><div class="code-block"><div class="code-top"><span class="filename">clean_snapshots.py</span></div><pre><code>"""Delete own snapshots older than N days. Without --delete it only prints."""
+import argparse
+from datetime import datetime, timedelta, timezone
+
+import boto3
+from botocore.exceptions import ClientError
+
+
+def old_snapshots(ec2, days: int):
+    limit = datetime.now(timezone.utc) - timedelta(days=days)
+    for page in ec2.get_paginator("describe_snapshots").paginate(OwnerIds=["self"]):
+        for snap in page["Snapshots"]:
+            keep = any(t["Key"] == "keep" for t in snap.get("Tags", []))
+            if snap["StartTime"] &lt; limit and not keep:
+                yield snap
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--days", type=int, default=90)
+    parser.add_argument("--region", default="us-east-1")
+    parser.add_argument("--delete", action="store_true", help="really delete")
+    args = parser.parse_args()
+
+    ec2 = boto3.client("ec2", region_name=args.region)
+    for snap in old_snapshots(ec2, args.days):
+        name = f"{snap['SnapshotId']} from {snap['StartTime'].date()}, {snap['VolumeSize']} GB"
+        if not args.delete:
+            print("would delete", name)
+            continue
+        try:
+            ec2.delete_snapshot(SnapshotId=snap["SnapshotId"])
+            print("deleted", name)
+        except ClientError as error:
+            print("skipped", name, error.response["Error"]["Code"])
+
+
+if __name__ == "__main__":
+    main()</code></pre></div><p>What is good here:</p><ul><li>It is safe by default. You must write <code>--delete</code>.</li><li>A snapshot with the tag <code>keep</code> is never touched.</li><li>An error with one snapshot does not stop the rest. For example, a snapshot that belongs to an image cannot be deleted: <code>InvalidSnapshot.InUse</code>.</li></ul><h2 id="errors">Errors</h2><div class="code-block"><div class="code-top"><span class="filename">errors.py</span></div><pre><code>import boto3
+from botocore.exceptions import ClientError
+
+s3 = boto3.client("s3")
+
+try:
+    s3.head_bucket(Bucket="my-bucket-name")
+except ClientError as error:
+    code = error.response["Error"]["Code"]
+    if code == "404":
+        print("The bucket does not exist")
+    elif code == "403":
+        print("It exists, but you may not see it")
+    else:
+        raise</code></pre></div><p>Look at the <strong>code</strong>, not at the text. The text can change.</p><h2 id="test-without-aws">Test without AWS</h2><p>The library <strong>moto</strong> plays AWS on your computer. Your tests are fast and free, and they cannot delete anything real:</p><div class="code-block"><div class="code-top"><span class="filename">test_lost_disks.py</span></div><pre><code>import boto3
+from moto import mock_aws
+
+from lost_disks import lost_disks
+
+
+@mock_aws
+def test_finds_unused_disk():
+    ec2 = boto3.client("ec2", region_name="us-east-1")
+    ec2.create_volume(AvailabilityZone="us-east-1a", Size=100, VolumeType="gp3")
+
+    found = list(lost_disks("us-east-1"))
+
+    assert len(found) == 1
+    assert found[0][3] == 8.0</code></pre></div><div class="code-block"><pre><code>pip install pytest "moto[ec2]"
+AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test pytest -q</code></pre></div><h2 id="let-it-run-by-itself">Let it run by itself</h2><p>A good tool can run every Monday in Lambda, and send the result to Slack or email. Change <code>main()</code> into a <code>handler(event, context)</code>, and start it with <a href="../sns-eventbridge/">EventBridge Scheduler</a>. <a href="../project-cost-guard/">Project 4</a> does exactly this.</p><div class="callout cost"><p class="callout-title"><span>Calls cost almost nothing, with one exception</span></p><p>Most <code>describe</code> and <code>list</code> calls are free. S3 list calls cost $0.005 per 1,000. The <strong>Cost Explorer</strong> API costs <strong>$0.01 for each request</strong>. A script that asks every minute costs $432 a month!</p></div><div class="callout plain"><p class="callout-title"><span>Write your own tool</span></p><p>List all Elastic IP addresses that are not connected to anything. They cost $3.65 a month each. Use <code>describe_addresses()</code>. An address without an <code>AssociationId</code> is free to go. This call has no pages.</p><details class="answers"><summary>One good answer</summary><div class="code-block"><pre><code>import boto3
+
+ec2 = boto3.client("ec2")
+free = [a for a in ec2.describe_addresses()["Addresses"] if "AssociationId" not in a]
+for address in free:
+    print(address["PublicIp"], address["AllocationId"])
+print(f"{len(free)} addresses, ${len(free) * 3.65:.2f} a month")</code></pre></div><p>Ask before you delete. Somebody may have written this address into the firewall of a customer. Tags help: who made it, and for what?</p></details></div><h2 id="summary">Summary</h2><ul><li><code>boto3.client(&quot;service&quot;)</code> gives you everything that the console can do.</li><li>Use a paginator for lists, or your report is wrong.</li><li>First only print. Delete only with an extra option.</li><li>Look at the error code. Test with moto.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your script says that a bucket has 1,000 files, but there are 50,000. Why?</summary><p>You read only the first page. Use a paginator.</p></details><details><summary>Where do you put the access key in a boto3 script?</summary><p>Nowhere. boto3 finds the login from aws login, environment variables or the role.</p></details><details><summary>Why should a cleaning script only print by default?</summary><p>A mistake in the filter could delete important things. You look first, and then you delete on purpose.</p></details></div><h2>Read more about this</h2><ul><li><a href="../lambda/">Lambda: Run Code Without Servers</a>: Write a function, run it on events, and pay per use.</li><li><a href="../project-cost-guard/">Project 4: A Robot That Watches Your Bill</a>: A budget, daily cost email, and servers that stop at night.</li><li><a href="../python-tool/">Build a Real Tool in Python</a>: A command line tool with options, tests, linting, a package and a container.</li><li><a href="../python-files-apis/">Python at Work: Files, APIs and Errors</a>: Read files, JSON and YAML, talk to APIs, handle errors, timeouts and retries.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../python-tool/"><div class="dir">Previous</div><div class="title">Build a Real Tool in Python</div></a><a class="next" href="../lambda/"><div class="dir">Next</div><div class="title">Lambda: Run Code Without Servers</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

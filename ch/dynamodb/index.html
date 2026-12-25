@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DynamoDB: Fast NoSQL - The Ultimate DevOps Book</title>
+  <meta name="description" content="Tables, keys, indexes, and designing for your questions." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="DynamoDB: Fast NoSQL" />
+  <meta property="og:description" content="Tables, keys, indexes, and designing for your questions." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/dynamodb/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/dynamodb/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DynamoDB: Fast NoSQL", "description": "Tables, keys, indexes, and designing for your questions.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Databases", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/dynamodb/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>DynamoDB: Fast NoSQL</h1><p><strong>DynamoDB</strong> is a serverless NoSQL database. You create a table and use it. There is no server, no size to choose and no updates to install. It answers in a few milliseconds, with ten users or ten million.</p><h2 id="tables-items-and-keys">Tables, items and keys</h2><div class="table-scroll"><table><thead><tr><th>Word</th><th>Meaning</th><th>In Excel</th></tr></thead><tbody><tr><td><strong>Table</strong></td><td>All the data of one kind</td><td>A sheet</td></tr><tr><td><strong>Item</strong></td><td>One record, up to 400 KB</td><td>A row</td></tr><tr><td><strong>Attribute</strong></td><td>One piece of data</td><td>A cell</td></tr><tr><td><strong>Primary key</strong></td><td>How to find an item</td><td>The row label</td></tr></tbody></table></div><p>The key can have one part or two:</p><ul><li><strong>Partition key</strong> only: <code>userId</code>. One item per user.</li><li><strong>Partition key + sort key</strong>: <code>userId</code> + <code>createdAt</code>. Many items per user, in order.</li></ul><figure class="figure"><ul><li>userId = asha (partition key)</li><li>2026-12-01 : Buy milk</li><li>2026-12-05 : Call bank</li><li>userId = ravi (partition key)</li><li>2026-12-02 : Pay rent</li></ul></figure><p>Now "all notes of Asha, newest first" is one fast request.</p><div class="callout plain"><p class="callout-title"><span>Think about questions first</span></p><p>In SQL you design tables first and ask questions later. In DynamoDB, <strong>write down your questions first</strong>, then choose the keys that answer them.</p></div><h2 id="hands-on">Hands-on</h2><figure class="figure"><figcaption><strong>Create a table</strong></figcaption><ol><li><strong>Table name.</strong> Used in your code and in the policies.</li><li><strong>Partition key.</strong> The most important decision. You <strong>cannot change</strong> it later. Choose what you search for: a user ID, an order ID.</li><li><strong>Sort key.</strong> Puts the items of one user in order, for example by time. Without it, each partition key can exist only once.</li><li><strong>Customize settings.</strong> For indexes, reserved capacity and your own encryption key.</li><li><strong>On-demand.</strong> You pay for each read and write, and nothing when nobody comes. Right for almost everybody at the start.</li><li><strong>Deletion protection.</strong> Turn it on for real data.</li><li><strong>Create table.</strong> Ready in some seconds. An empty table costs nothing.</li></ol></figure><p>With commands:</p><div class="code-block"><pre><code>aws dynamodb create-table --table-name Notes \
+  --attribute-definitions \
+    AttributeName=userId,AttributeType=S \
+    AttributeName=createdAt,AttributeType=S \
+  --key-schema \
+    AttributeName=userId,KeyType=HASH \
+    AttributeName=createdAt,KeyType=RANGE \
+  --billing-mode PAY_PER_REQUEST
+
+aws dynamodb wait table-exists --table-name Notes
+
+aws dynamodb put-item --table-name Notes --item '{
+  "userId":    {"S": "asha"},
+  "createdAt": {"S": "2026-12-05T09:00:00Z"},
+  "text":      {"S": "Call bank"}
+}'
+
+aws dynamodb query --table-name Notes \
+  --key-condition-expression "userId = :u" \
+  --expression-attribute-values '{":u": {"S": "asha"}}' \
+  --no-scan-index-forward</code></pre></div><p><code>HASH</code> means partition key, <code>RANGE</code> means sort key, and <code>S</code> means string (text).</p><p>In Python it is shorter:</p><div class="code-block"><div class="code-top"><span class="filename">notes.py</span></div><pre><code>import boto3
+from boto3.dynamodb.conditions import Key
+
+table = boto3.resource("dynamodb").Table("Notes")
+
+table.put_item(Item={
+    "userId": "asha",
+    "createdAt": "2026-12-06T10:00:00Z",
+    "text": "Learn DynamoDB",
+})
+
+answer = table.query(KeyConditionExpression=Key("userId").eq("asha"))
+for note in answer["Items"]:
+    print(note["createdAt"], note["text"])</code></pre></div><h2 id="query-or-scan">Query or Scan?</h2><div class="table-scroll"><table><thead><tr><th></th><th><strong>Query</strong></th><th><strong>Scan</strong></th></tr></thead><tbody><tr><td>What it does</td><td>Goes straight to one partition key</td><td>Reads the <strong>whole table</strong></td></tr><tr><td>Cost</td><td>Small</td><td>Every item, every time</td></tr><tr><td>Use</td><td>Always, if you can</td><td>Small tables, or one-time jobs</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Using Scan with a filter</span></p><p>A filter runs <strong>after</strong> the reading. If you scan 1 million items to find 5, you pay for 1 million. Change the keys or add an index.</p></div><h2 id="indexes-another-way-to-look">Indexes: another way to look</h2><p>Your key is <code>userId</code>, but you also need "find notes by tag". Create a <strong>global secondary index</strong> (GSI) with <code>tag</code> as its key. DynamoDB keeps a second copy, ordered in the other way.</p><p>Each index costs storage and writes, like one more table. Add only the ones you use.</p><h2 id="on-demand-or-provisioned">On-demand or provisioned?</h2><div class="table-scroll"><table><thead><tr><th></th><th><strong>On-demand</strong></th><th><strong>Provisioned</strong></th></tr></thead><tbody><tr><td>You pay for</td><td>Each request</td><td>Capacity per hour, used or not</td></tr><tr><td>Good for</td><td>New apps, changing traffic, quiet apps</td><td>Steady, known traffic</td></tr><tr><td>Work for you</td><td>None</td><td>Set the numbers and auto scaling</td></tr></tbody></table></div><p>Start with on-demand. Look at provisioned only when your bill is large and steady.</p><h2 id="what-does-it-cost">What does it cost?</h2><p>On-demand, Virginia:</p><div class="table-scroll"><table><thead><tr><th>Item</th><th>Price</th></tr></thead><tbody><tr><td>Write (up to 1 KB each)</td><td><strong>$0.625</strong> per million</td></tr><tr><td>Read (up to 4 KB each)</td><td><strong>$0.125</strong> per million. The default read type costs half of this.</td></tr><tr><td>Storage</td><td>$0.25 per GB-month. First 25 GB free.</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Two kinds of read</span></p><p><strong>Strongly consistent</strong> always gives the newest data. <strong>Eventually consistent</strong> (the default) may be a moment old and costs <strong>half</strong>. For most screens, the default is fine.</p></div><div class="callout cost"><p class="callout-title"><span>How to pay less</span></p><ul><li>Keep items small. A 1.1 KB write is charged as 2 KB.</li><li>Put big files in S3 and save only the link.</li><li>Use <strong>TTL</strong> to delete old items by themselves. This is free.</li><li>For data you rarely open, use the <strong>Standard-IA</strong> table class. Storage costs $0.10 instead of $0.25, and requests cost a little more.</li></ul></div><div class="code-block"><pre><code>aws dynamodb update-time-to-live --table-name Notes \
+  --time-to-live-specification "Enabled=true, AttributeName=expiresAt"</code></pre></div><p><code>expiresAt</code> must be a number: seconds since 1970. DynamoDB deletes the item some time after that moment, often within a few days.</p><h2 id="turn-on-backups">Turn on backups</h2><div class="code-block"><pre><code>aws dynamodb update-continuous-backups --table-name Notes \
+  --point-in-time-recovery-specification PointInTimeRecoveryEnabled=true</code></pre></div><p>You can then go back to any second of the last 35 days. It costs extra per GB, and it is worth it for real data.</p><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws dynamodb delete-table --table-name Notes</code></pre></div><div class="callout plain"><p class="callout-title"><span>Design the keys</span></p><p>An app for a pizza service. The questions are: "Show all orders of a customer, newest first" and "Show one order".</p><ol><li>What are the partition key and the sort key?</li><li>A new question comes: "Show all open orders." How do you answer it without a Scan?</li><li>All orders of one day have the partition key <code>2026-12-24</code>. Why is this a problem at Christmas?</li><li>An old cart should disappear after 7 days, without a program.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Partition key <code>customer</code>, sort key with date and order number, for example <code>2026-12-24T18:03#4711</code>. A Query with <em>ScanIndexForward=false</em> gives the newest first.</li><li value="2">A global index on an attribute <code>open</code>, which exists only for open orders. Remove the attribute when the order is done, and it leaves the index.</li><li value="3">All writes hit one partition, and it has a limit (1,000 writes a second). This is a <em>hot partition</em>.</li><li value="4">TTL. It costs nothing.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>DynamoDB is serverless and very fast when you know the key.</li><li>Write your questions first, then choose the keys.</li><li>Use Query, and avoid Scan.</li><li>On-demand is the best start. An idle table costs almost nothing.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between a partition key and a sort key?</summary><p>The partition key groups items together. The sort key orders the items inside that group.</p></details><details><summary>Why is a Scan expensive?</summary><p>It reads every item in the table, and you pay for every item it reads.</p></details><details><summary>A user's cart should disappear after 7 days. What do you use?</summary><p>TTL, with an attribute that holds the expiry time.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-serverless-api/">Project 2: An API Without Servers</a>: Build an API with Lambda, API Gateway and DynamoDB.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../aurora/"><div class="dir">Previous</div><div class="title">Aurora: SQL That Scales</div></a><a class="next" href="../elasticache/"><div class="dir">Next</div><div class="title">ElastiCache: A Fast Memory Layer</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Many Accounts: AWS Organizations - The Ultimate DevOps Book</title>
+  <meta name="description" content="Why companies use many accounts, and how to manage them together." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Many Accounts: AWS Organizations" />
+  <meta property="og:description" content="Why companies use many accounts, and how to manage them together." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/organizations/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/organizations/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Many Accounts: AWS Organizations", "description": "Why companies use many accounts, and how to manage them together.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Users and Permissions (IAM)", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/organizations/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Many Accounts: AWS Organizations</h1><p>A beginner uses one AWS account. A company usually has many: one for testing, one for production, one for each team. <strong>AWS Organizations</strong> joins them together. It is free.</p><h2 id="why-use-many-accounts">Why use many accounts?</h2><p>Think of separate rooms with separate doors. A fire in one room does not burn the others.</p><div class="table-scroll"><table><thead><tr><th>Reason</th><th>Example</th></tr></thead><tbody><tr><td><strong>Safety</strong></td><td>A mistake in the test account cannot delete the production database</td></tr><tr><td><strong>Clear cost</strong></td><td>Each account has its own cost line</td></tr><tr><td><strong>Limits</strong></td><td>AWS limits apply per account, so teams do not block each other</td></tr><tr><td><strong>Simple permissions</strong></td><td>Give a developer full access to test and no access to production</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>The strongest wall in AWS</span></p><p>An account is the strongest wall between two things. Tags and permissions can be set wrongly. Two accounts are separate from the start.</p></div><h2 id="the-shape-of-an-organization">The shape of an organization</h2><figure class="figure"><figcaption><strong>Accounts in groups</strong></figcaption><ol><li>The <strong>management account</strong> pays the bill and makes the rules. No apps run here.</li><li>Production has its own account. A mistake in the test account cannot hurt it.</li><li>In the <strong>sandbox</strong>, everybody may try things, with a small budget.</li></ol></figure><div class="callout "><p class="callout-title"><span>New words</span></p><p><strong>Management account:</strong> the main account. It pays the bill. Do not run apps in it. <strong>Member account:</strong> every other account. <strong>OU</strong> (organizational unit): a folder for accounts. <strong>SCP</strong> (service control policy): a rule that sets the maximum allowed for accounts in a folder.</p></div><h2 id="one-bill-for-all-accounts">One bill for all accounts</h2><p>This is called <strong>consolidated billing</strong>, and it has three benefits:</p><ol><li>You pay one invoice.</li><li>Usage is added together. If a price gets lower with more use, all accounts reach the lower price sooner.</li><li>Savings Plans and Reserved Instances can be shared between accounts.</li></ol><p>You can still see the cost of every account separately.</p><h2 id="create-accounts">Create accounts</h2><div class="code-block"><pre><code>aws organizations create-organization --feature-set ALL
+
+aws organizations create-account \
+  --email aws-test@example.com \
+  --account-name "Test"</code></pre></div><p>Each account needs its own email address. With Gmail you can use <code>yourname+awstest@gmail.com</code>. The mail comes to your normal inbox.</p><div class="callout bad"><p class="callout-title"><span>Free plan accounts</span></p><p>If an account on the free plan creates or joins an organization, AWS upgrades it to the paid plan and it can no longer earn new free credits. Finish your free learning first.</p></div><h2 id="scp-a-rule-nobody-can-break">SCP: a rule nobody can break</h2><p>An SCP does not <strong>give</strong> permission. It sets the outer limit. Even an administrator inside the account cannot do what the SCP blocks.</p><p>This SCP blocks all work outside two Regions. It stops forgotten servers and attackers in Regions you never look at:</p><div class="code-block"><div class="code-top"><span class="filename">only-two-regions.json</span></div><pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OnlyOurRegions",
+      "Effect": "Deny",
+      "NotAction": [
+        "iam:*", "organizations:*", "route53:*", "cloudfront:*",
+        "support:*", "sts:*", "budgets:*", "ce:*", "billing:*", "health:*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:RequestedRegion": ["us-east-1", "ap-south-1"]
+        }
+      }
+    }
+  ]
+}</code></pre></div><p><code>NotAction</code> means "everything <strong>except</strong> these". The list holds global services that must keep working.</p><div class="callout bad"><p class="callout-title"><span>Testing an SCP on production first</span></p><p>A wrong SCP can block your whole company. Attach it to one test account, wait a day, and then move it up.</p></div><h2 id="login-for-many-accounts">Login for many accounts</h2><p>Turn on <strong>IAM Identity Center</strong>. Each person gets <strong>one</strong> login page and sees the accounts they can open. When a person leaves, you turn off one user and they lose access everywhere.</p><h2 id="control-tower">Control Tower</h2><p><strong>AWS Control Tower</strong> builds a good organization for you: folders, a log account, a security account and safety rules. Control Tower itself is free, but it turns on services such as AWS Config and CloudTrail, which can cost money. Small teams can start with Organizations only.</p><h2 id="a-simple-start-for-a-small-company">A simple start for a small company</h2><div class="table-scroll"><table><thead><tr><th>Account</th><th>Use</th><th>Rule</th></tr></thead><tbody><tr><td>Management</td><td>Billing and logins only</td><td>Two people have access</td></tr><tr><td>Production</td><td>The real app</td><td>Changes only through automation</td></tr><tr><td>Test</td><td>Trying changes</td><td>A monthly budget</td></tr><tr><td>Sandbox</td><td>Learning and playing</td><td>A small budget, and delete everything each Friday</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Design the accounts</span></p><p>A company has 12 people, one product, and wants to do it right without too much work.</p><ol><li>Which accounts do you create?</li><li>An SCP says "only the Region <code>eu-central-1</code>". An admin in the test account starts a server in Tokyo. What happens?</li><li>The SCP allows EC2. A new user without policies tries to start a server. What happens?</li><li>The company deletes a test project completely. What is the easiest way?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Four are enough: management (only bills and logins), production, test, and one for security and logs.</li><li value="2">It is refused, also for an admin and even for the root user of this account.</li><li value="3">Refused. An SCP is only a limit. The user still needs a permission.</li><li value="4">If the project had its own account: close the account. Everything goes with it, and nothing can be forgotten.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Use separate accounts for production and testing.</li><li>Organizations is free, gives one bill, and can share discounts.</li><li>SCPs set the outer limit that nobody inside can break.</li><li>Identity Center gives one login for every account.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Does an SCP that allows EC2 give a user permission to use EC2?</summary><p>No. An SCP only sets the maximum. The user still needs an IAM policy that allows it.</p></details><details><summary>Name two billing benefits of an organization.</summary><p>One bill for all accounts, and shared discounts such as Savings Plans. Combined usage can also reach lower prices sooner.</p></details><details><summary>What should run in the management account?</summary><p>Almost nothing. Use it for billing and account management.</p></details></div><h2>Read more about this</h2><ul><li><a href="../iam-basics/">IAM in Simple Words</a>: Users, groups, roles and policies: who can do what in your account.</li><li><a href="../cost-routine/">Your Monthly Cost Routine</a>: A 5-minute weekly check, a monthly check, and a cost culture for teams.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../iam-roles/"><div class="dir">Previous</div><div class="title">Roles and Temporary Access</div></a><a class="next" href="../networking-basics/"><div class="dir">Next</div><div class="title">Networking in Simple Words</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

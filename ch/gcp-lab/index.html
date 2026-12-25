@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Cloud Hands-On: Your First Hour - The Ultimate DevOps Book</title>
+  <meta name="description" content="Deploy a container, a bucket and a virtual machine with the console and gcloud." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Google Cloud Hands-On: Your First Hour" />
+  <meta property="og:description" content="Deploy a container, a bucket and a virtual machine with the console and gcloud." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/gcp-lab/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/gcp-lab/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Google Cloud Hands-On: Your First Hour", "description": "Deploy a container, a bucket and a virtual machine with the console and gcloud.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Azure, Google Cloud and Others", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/gcp-lab/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Google Cloud Hands-On: Your First Hour</h1><p>You will put a container online, store a file, create a server, and then delete the whole project. With the free trial this costs nothing.</p><h2 id="what-you-build">What you build</h2><figure class="figure"><figcaption><strong>One project with three things in it</strong></figcaption><ol><li>You</li><li>Cloud Run: a web app</li><li>Cloud Storage: a file</li><li>Compute Engine: a server</li></ol></figure><h2 id="step-1-a-project-and-cloud-shell">Step 1: a project and Cloud Shell</h2><ol><li>Go to <code>console.cloud.google.com</code>.</li><li>Click the project picker at the top, then <strong>New project</strong>. Name: <code>book-lab</code>.</li><li>Select the new project.</li><li>Press the icon <strong>Activate Cloud Shell</strong> at the top right.</li></ol><p>Now set some values. Use your own project ID:</p><div class="code-block"><pre><code>PROJECT=book-lab-4821
+REGION=us-central1
+gcloud config set project $PROJECT
+gcloud config set run/region $REGION</code></pre></div><p><code>gcloud</code> commands have this form:</p><div class="code-block"><pre><code>gcloud  run      deploy    hello --region us-central1
+        what?    do what?  details</code></pre></div><h2 id="step-2-a-budget">Step 2: a budget</h2><p>Open <strong>Billing</strong>, then <strong>Budgets &amp; alerts</strong>, then <strong>Create budget</strong>:</p><figure class="figure"><figcaption><strong>A budget with email alerts</strong></figcaption><ol><li><strong>Projects.</strong> Watch only this project, or leave all projects selected.</li><li><strong>Specified amount.</strong> A fixed number. The other choice compares with last month.</li><li><strong>Actual.</strong> Email when you really spent $5.</li><li><strong>Forecasted.</strong> Email when Google thinks that you will reach $10 this month.</li><li><strong>Email alerts.</strong> Without this check mark, nobody gets an email.</li></ol></figure><h2 id="step-3-a-container-online-in-one-minute">Step 3: a container online in one minute</h2><p>First turn on the service. Then deploy a sample container from Google:</p><div class="code-block"><pre><code>gcloud services enable run.googleapis.com
+
+gcloud run deploy hello \
+  --image us-docker.pkg.dev/cloudrun/container/hello \
+  --region $REGION \
+  --allow-unauthenticated</code></pre></div><div class="code-block"><pre><code>Service [hello] revision [hello-00001-abc] has been deployed and is serving 100 percent of traffic.
+Service URL: https://hello-123456789012.us-central1.run.app</code></pre></div><p>Open the address. It has HTTPS, it grows by itself, and when nobody visits it runs zero containers and costs nothing.</p><p><code>--allow-unauthenticated</code> means that everybody may open it. Leave it out for a private service.</p><div class="callout good"><p class="callout-title"><span>Your own code, without a Dockerfile</span></p><p>Go to the folder of a Node.js, Python, Go or Java app and run <code>gcloud run deploy my-app --source .</code>. Google builds the container for you.</p></div><p>In the console, the same form looks like this:</p><figure class="figure"><figcaption><strong>Deploy a container in the console</strong></figcaption><ol><li><strong>Existing container image.</strong> You already have an image. Google only runs it.</li><li><strong>From a repository.</strong> Connect GitHub. Each push builds and deploys a new version.</li><li><strong>Allow public access.</strong> Everybody on the internet can open it. Right for a website, wrong for an internal tool.</li><li><strong>Minimum 0.</strong> Costs nothing when idle, but the first visitor waits a moment. With 1, there is no waiting, and you pay all day.</li><li><strong>Maximum.</strong> A limit for your bill. If a robot sends a million requests, only 3 containers run.</li><li><strong>Create.</strong> The service is online after about a minute.</li></ol></figure><h2 id="step-4-store-a-file">Step 4: store a file</h2><div class="code-block"><pre><code>gcloud storage buckets create gs://$PROJECT-photos \
+  --location $REGION --uniform-bucket-level-access
+
+echo "hello google" &gt; hello.txt
+gcloud storage cp hello.txt gs://$PROJECT-photos/
+gcloud storage ls gs://$PROJECT-photos/</code></pre></div><p>Old guides use a command named <code>gsutil</code>. <code>gcloud storage</code> is newer and faster.</p><h2 id="step-5-a-small-server">Step 5: a small server</h2><div class="code-block"><pre><code>gcloud services enable compute.googleapis.com
+
+gcloud compute instances create web-1 \
+  --zone $REGION-a \
+  --machine-type e2-micro \
+  --image-family debian-12 --image-project debian-cloud</code></pre></div><p>Connect to it. Google makes the SSH key for you:</p><div class="code-block"><pre><code>gcloud compute ssh web-1 --zone $REGION-a</code></pre></div><div class="callout "><p class="callout-title"><span>Zone, not only region</span></p><p>In Google Cloud you say the <strong>zone</strong> (<code>us-central1-a</code>) when you create a server. In AWS you choose a subnet, and the subnet decides the zone.</p></div><h2 id="step-6-clean-up">Step 6: clean up</h2><p>Delete the whole project:</p><div class="code-block"><pre><code>gcloud projects delete $PROJECT</code></pre></div><p>Everything stops now. For 30 days you can change your mind with <code>gcloud projects undelete</code>.</p><p>If you want to keep the project, delete the parts:</p><div class="code-block"><pre><code>gcloud run services delete hello --region $REGION
+gcloud compute instances delete web-1 --zone $REGION-a
+gcloud storage rm --recursive gs://$PROJECT-photos</code></pre></div><h2 id="compare-the-three-clouds">Compare the three clouds</h2><div class="table-scroll"><table><thead><tr><th>Task</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Command</td><td><code>aws</code></td><td><code>az</code></td><td><code>gcloud</code></td></tr><tr><td>Log in</td><td><code>aws login</code></td><td><code>az login</code></td><td><code>gcloud auth login</code></td></tr><tr><td>Folder for a lab</td><td>A separate account, or tags</td><td>Resource group</td><td>Project</td></tr><tr><td>Easiest way for a container</td><td>ECS Express Mode</td><td>Container Apps</td><td>Cloud Run</td></tr><tr><td>Delete all</td><td>Delete the stacks one by one</td><td><code>az group delete</code></td><td><code>gcloud projects delete</code></td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Same thing, new name</span></p><p>Deploy a second Cloud Run service with your own image. Then write down which AWS services you would need for the same result. Look at <a href="../service-map/">Same Service, Three Names</a>.</p><details class="answers"><summary>Answers</summary><p>Cloud Run is closest to ECS with Fargate and a load balancer, or to Lambda with a container image. The image is in Artifact Registry, in AWS in ECR. The logs are in Cloud Logging, in AWS in CloudWatch Logs. The big difference: Cloud Run gives you an HTTPS address at once and goes down to zero. Fargate does not do this by itself.</p></details></div><h2 id="summary">Summary</h2><ul><li>Make a project for each experiment, and delete the project after.</li><li>Enable the API of a service first.</li><li>Cloud Run puts a container online with one command and costs nothing when idle.</li><li>Set a maximum number of instances to protect your bill.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What does minimum instances = 0 mean in Cloud Run?</summary><p>When nobody uses the app, no container runs and you pay nothing. The first request waits a little.</p></details><details><summary>A command says "API not enabled". What do you do?</summary><p>Turn it on with gcloud services enable and the name of the service.</p></details><details><summary>How do you delete everything from a lab in Google Cloud?</summary><p>Delete the project.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-three-clouds/">Project 10: One App on Three Clouds</a>: Put the same small app online in AWS, Azure and Google Cloud, and compare.</li><li><a href="../k8s-basics/">Kubernetes From Zero, on Your Own Laptop</a>: Kubernetes from zero on your own computer: pods, deployments and services.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../gcp-basics/"><div class="dir">Previous</div><div class="title">Google Cloud: How It Works and the Basic Services</div></a><a class="next" href="../other-clouds/"><div class="dir">Next</div><div class="title">Smaller Clouds and When They Are Better</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How AWS Charges You - The Ultimate DevOps Book</title>
+  <meta name="description" content="The four things you pay for, with real prices and a first bill." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="How AWS Charges You" />
+  <meta property="og:description" content="The four things you pay for, with real prices and a first bill." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/billing-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/billing-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How AWS Charges You", "description": "The four things you pay for, with real prices and a first bill.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/billing-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>How AWS Charges You</h1><p>This is the start of the biggest part of the book. Its goal is simple: <strong>you should never be afraid of your AWS bill</strong>. To control a bill, you must first understand how it is made.</p><h2 id="the-electricity-meter">The electricity meter</h2><p>At home, an electricity meter runs while a lamp is on. The company does not ask whether you are in the room. If the lamp is on, you pay.</p><p>AWS is the same. There are thousands of small meters. When you create something, a meter starts. It stops only when you <strong>delete</strong> the thing. AWS does not know that you forgot it.</p><div class="callout plain"><p class="callout-title"><span>The most important sentence in this part</span></p><p><strong>AWS charges for what you turned on, not for what you used.</strong> A server that does nothing for a month costs the same as a busy one.</p></div><h2 id="the-four-things-you-pay-for">The four things you pay for</h2><p>Almost every line on an AWS bill is one of these four:</p><figure class="figure"><ul><li>1. Time servers, databases, load balancers</li><li>2. Space files, disks, backups, logs</li><li>3. Requests API calls, messages, function runs</li><li>4. Data moving out to the internet, between zones</li></ul></figure><div class="table-scroll"><table><thead><tr><th>Type</th><th>How it is counted</th><th>Example</th><th>Price in Virginia</th></tr></thead><tbody><tr><td><strong>Time</strong></td><td>Per hour or second while it exists</td><td><code>t4g.micro</code> server</td><td>$0.0084 per hour</td></tr><tr><td><strong>Space</strong></td><td>GB × part of the month</td><td>S3 Standard</td><td>$0.023 per GB-month</td></tr><tr><td><strong>Requests</strong></td><td>Per million</td><td>Lambda</td><td>$0.20 per million</td></tr><tr><td><strong>Data moving</strong></td><td>Per GB</td><td>Out to the internet</td><td>$0.09 per GB</td></tr></tbody></table></div><p>When you meet a new service, ask: <strong>which of these four does it charge for?</strong> Then you know how it can surprise you.</p><h2 id="1-time-the-biggest-group">1. Time: the biggest group</h2><p>These run a meter every hour, even when nobody uses them:</p><div class="table-scroll"><table><thead><tr><th>Resource</th><th>Per hour</th><th>Per month (730 hours)</th></tr></thead><tbody><tr><td>Public IPv4 address</td><td>$0.005</td><td>$3.65</td></tr><tr><td><code>t4g.micro</code> server</td><td>$0.0084</td><td>$6.13</td></tr><tr><td><code>db.t4g.micro</code> database</td><td>$0.016</td><td>$11.68</td></tr><tr><td>Load balancer (ALB), idle</td><td>$0.0225</td><td>$16.43</td></tr><tr><td>NAT gateway, idle</td><td>$0.045</td><td>$32.85</td></tr><tr><td><code>m7i.large</code> server</td><td>$0.1008</td><td>$73.58</td></tr><tr><td>EKS cluster</td><td>$0.10</td><td>$73.00</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>730 hours</span></p><p>A month has between 672 and 744 hours. AWS uses the average, <strong>730</strong>, for estimates. Remember this number. Price per hour × 730 = price per month.</p></div><p>A quick trick for your head: <strong>multiply the hourly price by 700</strong> and add a little. $0.10 per hour is about $73 a month.</p><h2 id="2-space-small-but-it-grows">2. Space: small, but it grows</h2><p>Storage looks cheap. The danger is that it <strong>never goes down by itself</strong>. Every day adds more logs, backups and files.</p><p>100 GB of new logs each month, kept forever, at $0.03 per GB-month:</p><div class="table-scroll"><table><thead><tr><th>After</th><th>Stored</th><th>Cost per month</th></tr></thead><tbody><tr><td>1 month</td><td>100 GB</td><td>$3</td></tr><tr><td>1 year</td><td>1,200 GB</td><td>$36</td></tr><tr><td>3 years</td><td>3,600 GB</td><td>$108</td></tr></tbody></table></div><p>Nobody did anything wrong in one day. The cost grew slowly. The answer is always the same: <strong>set an end date</strong> for logs, backups and old files.</p><h2 id="3-requests-tiny-prices-huge-numbers">3. Requests: tiny prices, huge numbers</h2><p>One Lambda request costs $0.0000002. That is nothing. But computers can do something a billion times by mistake. A function that calls itself in a loop can make a large bill in one night.</p><p>The answer: <strong>set limits</strong>. Concurrency limits, throttling and timeouts are also cost protection.</p><h2 id="4-data-moving-the-hidden-one">4. Data moving: the hidden one</h2><div class="table-scroll"><table><thead><tr><th>From → to</th><th>Price per GB</th></tr></thead><tbody><tr><td>Internet → AWS</td><td>Free</td></tr><tr><td>Inside one zone, private IP</td><td>Free</td></tr><tr><td>Between zones in one Region</td><td>$0.01 out <strong>and</strong> $0.01 in = $0.02</td></tr><tr><td>To another US Region</td><td>$0.01 to $0.02</td></tr><tr><td>AWS → internet</td><td>$0.09, after 100 GB free each month</td></tr><tr><td>Through a NAT gateway</td><td>$0.045 extra</td></tr><tr><td>S3 or load balancer → CloudFront</td><td>Free</td></tr></tbody></table></div><p>This is the hardest group to see, because you never "create" data transfer. The chapter <a href="../save-network/">Save on Network and Data Transfer</a> is only about this.</p><h2 id="let-us-read-one-small-bill">Let us read one small bill</h2><p>You start one <code>t4g.small</code> server with a 30 GB disk, for a website. It runs all month and sends 150 GB to visitors.</p><div class="table-scroll"><table><thead><tr><th>Line</th><th>How it is counted</th><th>Cost</th></tr></thead><tbody><tr><td>Server</td><td>730 h × $0.0168</td><td>$12.26</td></tr><tr><td>Disk</td><td>30 GB × $0.08</td><td>$2.40</td></tr><tr><td>Public IPv4</td><td>730 h × $0.005</td><td>$3.65</td></tr><tr><td>Data out</td><td>(150 − 100) GB × $0.09</td><td>$4.50</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>$22.81</strong></td></tr></tbody></table></div><p>You thought "a server for $12". The real cost is almost <strong>double</strong>. This is normal. The server is only one of the meters.</p><div class="callout bad"><p class="callout-title"><span>Looking only at the server price</span></p><p>Always ask, "What comes with it?" A server brings a disk, an IP address, data transfer, backups and logs.</p></div><h2 id="why-the-same-thing-costs-different-amounts">Why the same thing costs different amounts</h2><ul><li><strong>Region.</strong> The same server costs more in Mumbai or São Paulo than in Virginia.</li><li><strong>Size.</strong> Each step up costs double.</li><li><strong>Processor.</strong> ARM (Graviton) is usually about 20% cheaper.</li><li><strong>System.</strong> Windows and some Linux versions add a license price.</li><li><strong>How you pay.</strong> A promise to use it for a year gives a discount. See <a href="../ways-to-pay/">On-Demand, Savings Plans, Reserved and Spot</a>.</li><li><strong>How much you use.</strong> Some prices go down at high volume.</li></ul><h2 id="when-do-you-pay">When do you pay?</h2><ol><li>You use services during the month.</li><li>After the month ends, AWS closes the bill. This takes some days.</li><li>AWS charges your card, usually in the first days of the next month.</li></ol><p>So the bill for March arrives in April. A mistake on 2 March can grow for four weeks before a card is charged. This is why you need <a href="../budgets-alerts/">alerts</a>, and not only the monthly email.</p><h2 id="the-plan-for-this-part">The plan for this part</h2><div class="table-scroll"><table><thead><tr><th>Step</th><th>Chapters</th></tr></thead><tbody><tr><td><strong>Understand</strong></td><td>This one, <a href="../free-tier/">Free Tier</a>, <a href="../read-bill/">Read Your Bill</a></td></tr><tr><td><strong>Watch</strong></td><td><a href="../budgets-alerts/">Budgets and alerts</a>, <a href="../cost-explorer/">Cost Explorer</a>, <a href="../tags-allocation/">Tags</a></td></tr><tr><td><strong>Pay less</strong></td><td><a href="../ways-to-pay/">Ways to pay</a>, <a href="../save-compute/">Compute</a>, <a href="../save-storage-db/">Storage and databases</a>, <a href="../save-network/">Network</a></td></tr><tr><td><strong>Stay safe</strong></td><td><a href="../surprise-bills/">Surprise charges</a>, <a href="../bill-emergency/">Emergency steps</a></td></tr><tr><td><strong>Make it a habit</strong></td><td><a href="../cost-estimate/">Estimate</a>, <a href="../cost-routine/">Monthly routine</a></td></tr></tbody></table></div><p>If you have only one hour, read <a href="../budgets-alerts/">Budgets and alerts</a> and <a href="../surprise-bills/">25 Surprise Charges</a>.</p><div class="callout plain"><p class="callout-title"><span>Guess the group</span></p><p>Which of the four is it: time, space, requests or data?</p><ol><li>An RDS database that nobody uses</li><li>A bucket with 3 TB of old videos</li><li>A Lambda function that starts 50 million times</li><li>A website that sends large pictures to many visitors</li><li>One small server costs $0.0084 an hour. It has a 20 GB disk ($0.08 a GB) and a public address ($0.005 an hour). What does everything cost in a month?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Time.</li><li value="2">Space.</li><li value="3">Requests (and also time, in GB-seconds).</li><li value="4">Data.</li><li value="5">$6.13 + $1.60 + $3.65 = <strong>$11.38</strong>. The server itself is only a bit more than half of it. This is the normal picture: count what comes with it.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>You pay for time, space, requests and data moving.</li><li>You pay for what is <strong>turned on</strong>, even if nobody uses it.</li><li>Price per hour × 730 = price per month.</li><li>A server is never only a server. Count what comes with it.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What are the four things you pay for?</summary><p>Time, space, requests, and data moving.</p></details><details><summary>Something costs $0.045 per hour. How much is that per month?</summary><p>0.045 × 730 = about $32.85.</p></details><details><summary>Why is a monthly bill email not enough to protect you?</summary><p>It comes after the month ends. A mistake can cost money for weeks before you see it.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cost-routine/">Your Monthly Cost Routine</a>: A 5-minute weekly check, a monthly check, and a cost culture for teams.</li><li><a href="../budgets-alerts/">Budgets, Alerts and Spend Limits</a>: Get a warning early, and stop spending automatically.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../security-checklist/"><div class="dir">Previous</div><div class="title">Security Checklist: 20 Things To Do Today</div></a><a class="next" href="../free-tier/"><div class="dir">Next</div><div class="title">The Free Tier, Explained</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

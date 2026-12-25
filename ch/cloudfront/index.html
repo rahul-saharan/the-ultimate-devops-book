@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudFront: Fast Everywhere - The Ultimate DevOps Book</title>
+  <meta name="description" content="Keep copies of your files near users, and pay less for data transfer." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="CloudFront: Fast Everywhere" />
+  <meta property="og:description" content="Keep copies of your files near users, and pay less for data transfer." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloudfront/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloudfront/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CloudFront: Fast Everywhere", "description": "Keep copies of your files near users, and pay less for data transfer.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Networking", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloudfront/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>CloudFront: Fast Everywhere</h1><p>If your server is in Virginia and your user is in Delhi, every picture travels around the world. That is slow. <strong>CloudFront</strong> keeps copies in hundreds of cities, so users get files from nearby.</p><div class="callout "><p class="callout-title"><span>CDN and cache</span></p><p>A <strong>CDN</strong> (content delivery network) is a group of servers around the world that keep copies of your files. A <strong>cache</strong> is a place for those copies.</p></div><h2 id="how-it-works">How it works</h2><figure class="figure"><figcaption><strong>The first visitor waits, all others do not</strong></figcaption><ol><li>Asha wants <code>logo.png</code>. Her request goes to the nearest CloudFront place, in Delhi.</li><li>Delhi does not have it yet. It gets it from your bucket in Virginia, <strong>one time</strong>. About 250 ms.</li><li>Ravi wants the same file. Delhi has a copy now. About 10 ms, and your bucket has no work.</li></ol></figure><ul><li><strong>Origin:</strong> where the real files are. It can be an S3 bucket, a load balancer or any web server.</li><li><strong>Distribution:</strong> your CloudFront setup. It gets an address such as <code>d1234.cloudfront.net</code>.</li><li><strong>Edge location:</strong> the city with the copies.</li></ul><h2 id="three-reasons-to-use-it">Three reasons to use it</h2><ol><li><strong>Speed.</strong> Files come from nearby.</li><li><strong>Cost.</strong> Moving data from AWS services such as S3 or a load balancer <strong>to CloudFront is free</strong>. CloudFront then has its own free allowance.</li><li><strong>Safety.</strong> Basic DDoS protection is included. You can hide your bucket so that only CloudFront can read it.</li></ol><h2 id="what-does-it-cost">What does it cost?</h2><p>There are two ways to pay.</p><p><strong>Pay as you go:</strong></p><div class="table-scroll"><table><thead><tr><th>Item</th><th>Price (US and Europe)</th></tr></thead><tbody><tr><td>First <strong>1 TB</strong> out per month</td><td>Free, always</td></tr><tr><td>First <strong>10 million</strong> requests per month</td><td>Free, always</td></tr><tr><td>Data after that</td><td>$0.085 per GB (India: $0.109)</td></tr><tr><td>HTTPS requests</td><td>$0.01 per 10,000 (India: $0.012)</td></tr></tbody></table></div><p><strong>Flat-rate plans:</strong> one fixed price per month with no extra charges if you go over. They include CloudFront, a firewall (WAF), DDoS protection and more, for one website.</p><div class="table-scroll"><table><thead><tr><th>Plan</th><th>Price per month</th><th>Included requests</th><th>Included data</th></tr></thead><tbody><tr><td>Free</td><td>$0</td><td>1 million</td><td>100 GB</td></tr><tr><td>Pro</td><td>$15</td><td>10 million</td><td>50 TB</td></tr><tr><td>Business</td><td>$200</td><td>125 million</td><td>50 TB</td></tr><tr><td>Premium</td><td>from $1,000</td><td>500 million</td><td>50 TB</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>No surprise bills for websites</span></p><p>With a flat-rate plan, a sudden attack or a viral post does <strong>not</strong> create a big bill. If you go far over your plan, AWS may slow your site or ask you to move up, but it does not charge extra. For small sites this is the safest choice.</p></div><div class="callout plain"><p class="callout-title"><span>Compare the two</span></p><p>Sending 1 TB from an EC2 server costs about <strong>$83</strong>. Sending the same 1 TB through CloudFront pay-as-you-go costs <strong>$0</strong>, if you are inside the free allowance.</p></div><h2 id="hands-on-s3-and-cloudfront">Hands-on: S3 and CloudFront</h2><p>The console is easiest for the first time:</p><figure class="figure"><figcaption><strong>A website in front of a private bucket</strong></figcaption><ol><li><strong>Free plan.</strong> A fixed price of $0, with limits. No surprise on the bill. Good for small sites.</li><li><strong>Pay as you go.</strong> You pay for data and requests. The first 1 TB each month is free.</li><li><strong>Multi-tenant.</strong> For companies that host websites for hundreds of customers.</li><li><strong>Origin.</strong> Where CloudFront gets the files when they are not in its cache.</li><li><strong>Private access.</strong> Only CloudFront can read the bucket. It changes the bucket policy for you.</li><li><strong>Cache settings.</strong> The recommended ones keep files for up to one day.</li><li><strong>Security protections.</strong> The firewall AWS WAF. It is included in the plans. With <strong>pay as you go</strong>, it costs from about $8 a month, plus a little for requests.</li><li><strong>Create distribution.</strong> It takes some minutes until all places in the world know it.</li></ol></figure><p>The steps:</p><ol><li>Open <strong>CloudFront</strong>, then <strong>Create distribution</strong>.</li><li>Choose a plan. The free plan is fine for learning.</li><li>Choose your S3 bucket as the origin.</li><li>Keep <strong>private bucket access</strong> on. CloudFront updates the bucket policy so only it can read the files. This is called <strong>origin access control</strong>.</li><li>Set the default root object to <code>index.html</code>.</li></ol><p>The full version with every command is <a href="../project-static-site/">Project 1</a>.</p><h2 id="when-you-change-a-file">When you change a file</h2><p>CloudFront keeps the old copy until its time ends. You have two choices.</p><p><strong>Best: change the file name.</strong> Use <code>app.3f2a1.js</code>. A new name is a new file, so there is no wait. Most web build tools do this.</p><p><strong>Or: tell CloudFront to forget it.</strong> This is called an <strong>invalidation</strong>.</p><div class="code-block"><pre><code>aws cloudfront create-invalidation \
+  --distribution-id E1ABCDEF2GHIJ \
+  --paths "/index.html"</code></pre></div><p>The first 1,000 paths each month are free. After that, each path costs $0.005. <code>/*</code> counts as one path.</p><div class="callout bad"><p class="callout-title"><span>Caching private pages</span></p><p>Never cache pages that show one user's data, such as <code>/account</code>. Another user could see them. Set the header <code>Cache-Control: private, no-store</code> on those pages.</p></div><h2 id="can-cloudfront-run-code">Can CloudFront run code?</h2><p>Yes, small pieces. <strong>CloudFront Functions</strong> can change a web address or add a header, at $0.10 per million runs. <strong>Lambda@Edge</strong> can do bigger work and costs more.</p><div class="callout plain"><p class="callout-title"><span>Cache or not?</span></p><p>For each file: how long would you keep it at the edge?</p><ol><li><code>logo.3f9a1c.svg</code>, with a number from its content in the name</li><li><code>index.html</code></li><li><code>/api/cart</code>, the shopping cart of a user</li><li><code>/api/products</code>, the same list for everybody</li><li>A website sends 3 TB a month to visitors directly from EC2. What does this cost, and what with CloudFront?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">One year. If the picture changes, the name changes too.</li><li value="2">Very short, for example 60 seconds, or always ask the origin. It holds the names of all other files.</li><li value="3">Never. Another user could see it.</li><li value="4">One minute already helps very much: 1,000 visitors make one request to your server.</li><li value="5">(3,000 − 100) × $0.09 = $261. With CloudFront: 1 TB is free, and 2 TB cost about $170. The way from EC2 to CloudFront is free. A flat-rate plan can be cheaper still.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>CloudFront keeps copies near your users.</li><li>1 TB and 10 million requests are free each month on pay-as-you-go.</li><li>Flat-rate plans remove the risk of a surprise bill.</li><li>Change file names to update files, and never cache private pages.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is an origin?</summary><p>The place where the real files are, such as an S3 bucket or a load balancer.</p></details><details><summary>Why can CloudFront make your bill smaller?</summary><p>Data from AWS to CloudFront is free, and CloudFront gives 1 TB of free data out each month.</p></details><details><summary>You updated style.css, but users see the old one. Name two fixes.</summary><p>Use a new file name, or create an invalidation for that path.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-static-site/">Project 1: A Website for Almost Zero Dollars</a>: Put a fast, secure website online for a few cents a month.</li><li><a href="../threat-protection/">WAF, Shield, GuardDuty, Inspector and Macie</a>: Which security service does what, and which to turn on first.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../load-balancers/"><div class="dir">Previous</div><div class="title">Load Balancers</div></a><a class="next" href="../ec2-basics/"><div class="dir">Next</div><div class="title">EC2: Virtual Servers</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

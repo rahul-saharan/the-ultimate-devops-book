@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From 1 User to 1 Million - The Ultimate DevOps Book</title>
+  <meta name="description" content="One app grows step by step, with the monthly cost at each step." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="From 1 User to 1 Million" />
+  <meta property="og:description" content="One app grows step by step, with the monthly cost at each step." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/scaling-story/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/scaling-story/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "From 1 User to 1 Million", "description": "One app grows step by step, with the monthly cost at each step.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Good Architecture", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/scaling-story/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>From 1 User to 1 Million</h1><p>One app, five steps. In each step the app grows, something breaks, and you fix <strong>only that</strong>. You also see the monthly cost.</p><div class="callout plain"><p class="callout-title"><span>Do not build step 5 on day one</span></p><p>Most apps never need step 4. A design for a million users is slow to build and expensive to run. Build for today, and know the next step.</p></div><p>The app: a shop where people look at products and order. Costs are rounded, for Virginia.</p><h2 id="step-1-the-first-100-users-about-11-a-month">Step 1: the first 100 users, about $11 a month</h2><figure class="figure"><figcaption><strong>100 users: one server</strong></figcaption><ol><li>Users</li><li>t4g.micro: app and database</li></ol></figure><p>One small server with everything on it. Server $6.13, IP $3.65, disk $1.60.</p><p><strong>Good:</strong> simple and cheap. <strong>Risk:</strong> if the server dies, the data is gone.</p><p><strong>Do from the first day:</strong> daily backups to S3, a budget, and code in Git.</p><p><em>The serverless version of this step costs about $1.</em></p><h2 id="step-2-1000-users-about-32-a-month">Step 2: 1,000 users, about $32 a month</h2><p><strong>What broke:</strong> the database and the app fight for memory. A deploy stops the shop. You are afraid to lose the data.</p><figure class="figure"><figcaption><strong>1,000 users: move the data out</strong></figcaption><ol><li>Users</li><li>CloudFront</li><li>t4g.small: only the app</li><li>RDS: db.t4g.micro</li><li>S3: images</li></ol></figure><p><strong>What you change:</strong></p><ol><li>The database moves to <strong>RDS</strong>. You get automatic backups.</li><li>Images move to <strong>S3</strong>.</li><li><strong>CloudFront</strong> goes in front. The first TB is free.</li></ol><h2 id="step-3-10000-users-about-175-a-month">Step 3: 10,000 users, about $175 a month</h2><p><strong>What broke:</strong> the server restarts at noon, and the shop is down for four minutes. You lose orders.</p><figure class="figure"><figcaption><strong>10,000 users: two of everything</strong></figcaption><ol><li>Users</li><li>CloudFront</li><li>Load balancer</li><li>t4g.small</li><li>t4g.small</li><li>RDS Multi-AZ: db.t4g.medium</li><li>Standby</li></ol></figure><p><strong>What you change:</strong></p><ol><li><strong>Two servers</strong> in two zones, behind a <strong>load balancer</strong>.</li><li><strong>Multi-AZ</strong> for the database.</li><li>Login sessions move <strong>out</strong> of the server, for example to DynamoDB.</li><li>Logs, alarms, and CI/CD.</li></ol><div class="callout "><p class="callout-title"><span>The biggest jump</span></p><p>From $32 to $175. You do not pay for speed here. You pay for <strong>sleeping well</strong>. Do it when one hour of downtime costs you more than this.</p></div><p>More than half of it is the Multi-AZ database ($94.90 + $11.50 storage).</p><h2 id="step-4-100000-users-about-1100-a-month">Step 4: 100,000 users, about $1,100 a month</h2><p><strong>What broke:</strong> on Friday evening, pages take 6 seconds. The database is at 95%. Order emails make the checkout slow.</p><figure class="figure"><figcaption><strong>100,000 users: cache, copies and a queue</strong></figcaption><ol><li>First ask the <strong>cache</strong>. Most answers are there, and the database rests.</li><li>The rest goes to the database. Reports and lists read from the <strong>replica</strong>.</li><li>Slow work, such as emails and invoices, goes into a <strong>queue</strong>.</li><li>Workers do it in the background.</li></ol></figure><p><strong>What you change, in this order:</strong></p><ol><li><strong>Find the slow queries</strong> and add indexes. This is free and often enough for months.</li><li><strong>A cache</strong> (ElastiCache) for products that everyone looks at.</li><li><strong>Auto Scaling</strong> for busy hours.</li><li><strong>A read replica</strong> for lists and search.</li><li><strong>A queue</strong>: the checkout only saves the order. Emails and invoices are done later by Lambda.</li></ol><div class="table-scroll"><table><thead><tr><th>Part</th><th>About</th></tr></thead><tbody><tr><td>Database, Multi-AZ, 200 GB</td><td>$292</td></tr><tr><td>4 servers <code>m7g.large</code></td><td>$238</td></tr><tr><td>CloudFront, 3 TB</td><td>$174</td></tr><tr><td>Read replica</td><td>$146</td></tr><tr><td>2 NAT gateways</td><td>$82</td></tr><tr><td>Load balancer</td><td>$53</td></tr><tr><td>WAF, cache, logs, files, disks</td><td>$124</td></tr><tr><td><strong>Total</strong></td><td><strong>$1,109</strong></td></tr></tbody></table></div><p>After three months with steady use, a Savings Plan takes away about $60 from the servers.</p><h2 id="step-5-1-million-users-about-6100-a-month">Step 5: 1 million users, about $6,100 a month</h2><p><strong>What broke:</strong> writes are now the problem. One database can only take so much. Also, 30 developers stand in each other's way.</p><figure class="figure"><figcaption><strong>1 million users: several services, each with its own data</strong></figcaption><ol><li>Each service belongs to one team. The products are read very often, so they have a cache.</li><li>Orders need exact data: a relational database.</li><li>The basket changes all the time, and is always looked up by the user: DynamoDB.</li><li>When an order is placed, the service sends an <strong>event</strong> to EventBridge. Invoices, emails and statistics listen to it.</li></ol></figure><p><strong>What you change:</strong></p><ol><li><strong>Aurora</strong>, with several readers.</li><li>The basket and sessions use <strong>DynamoDB</strong>.</li><li>The app is split into a few <strong>services</strong>, each with its own team and data.</li><li>Services talk through <strong>events</strong>.</li><li>Separate accounts for each team, and cost reports for each service.</li></ol><div class="table-scroll"><table><thead><tr><th>Part</th><th>About</th></tr></thead><tbody><tr><td>CloudFront, 30 TB</td><td>$2,422</td></tr><tr><td>Aurora, 3 × <code>db.r8g.xlarge</code>, 1 TB</td><td>$1,409</td></tr><tr><td>16 servers <code>m7g.large</code>, with Savings Plan</td><td>$700</td></tr><tr><td>WAF, 500 million requests</td><td>$308</td></tr><tr><td>Cache</td><td>$277</td></tr><tr><td>Load balancer</td><td>$250</td></tr><tr><td>Logs, files, NAT, workers</td><td>$780</td></tr><tr><td><strong>Total</strong></td><td><strong>$6,146</strong></td></tr></tbody></table></div><p>Two lines are special now: <strong>data out</strong> and <strong>database</strong>. At this size, talk to AWS about a private price for CloudFront, or look at the flat-rate plans. Smaller images alone could save $1,000.</p><h2 id="the-full-picture">The full picture</h2><div class="table-scroll"><table><thead><tr><th>Step</th><th>Users</th><th>Per month</th><th>Per 1,000 users</th></tr></thead><tbody><tr><td>1</td><td>100</td><td>$11</td><td>$110</td></tr><tr><td>2</td><td>1,000</td><td>$32</td><td>$32</td></tr><tr><td>3</td><td>10,000</td><td>$175</td><td>$17.50</td></tr><tr><td>4</td><td>100,000</td><td>$1,109</td><td>$11.09</td></tr><tr><td>5</td><td>1,000,000</td><td>$6,146</td><td>$6.15</td></tr></tbody></table></div><p>The bill goes up, but each user becomes <strong>cheaper</strong>. This is what you want to see.</p><div class="callout bad"><p class="callout-title"><span>Your numbers will be different</span></p><p>A video app sends far more data. A chat app writes far more. Use this for the <strong>order of the steps</strong>, not for the exact cost.</p></div><h2 id="the-rules-behind-the-story">The rules behind the story</h2><ol><li><strong>Measure first.</strong> Fix the slowest part, not the most interesting one.</li><li><strong>Index → cache → replica → bigger → split.</strong> In this order.</li><li><strong>Keep servers stateless.</strong> Then you can add and remove them freely.</li><li><strong>Do slow work later</strong>, with a queue.</li><li><strong>Managed services</strong> buy you time.</li><li><strong>Services (microservices) are for many teams</strong>, not for many users. With five developers, one app is better.</li></ol><h2 id="the-same-story-serverless">The same story, serverless</h2><div class="table-scroll"><table><thead><tr><th>Step</th><th>Servers</th><th>Serverless</th></tr></thead><tbody><tr><td>100 users</td><td>$11</td><td>about $1</td></tr><tr><td>10,000 users</td><td>$175</td><td>about $20 to $50</td></tr><tr><td>1,000,000 users</td><td>$6,146</td><td>Depends on the app. Compare again.</td></tr></tbody></table></div><p>With Lambda, DynamoDB and CloudFront, steps 2, 3 and part of 4 need almost no work. For a <strong>new</strong> app with a small team, look at this first.</p><div class="callout plain"><p class="callout-title"><span>Which step are you on?</span></p><ol><li>A shop with 800 users runs on one server, with the database on it. The server dies. What is lost, and which step repairs this?</li><li>The site is slow at 5,000 users. The boss wants a server that is four times bigger. What do you do before?</li><li>A startup with 300 users builds 14 microservices on Kubernetes. What do you think?</li><li>Calculate the cost for each user at step 3 ($175, 10,000 users) and at step 5 ($6,100, 1 million).</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Everything since the last backup. Step 2 puts the database on RDS with automatic backups.</li><li value="2">Look for the slowest query. One index often helps more than a server for four times the price. See <a href="../db-operate/">Run a Database</a>.</li><li value="3">They built step 5 for the traffic of step 1. They pay with time, which is their most valuable thing.</li><li value="4">1.75 cents and 0.6 cents. If your cost per user goes <strong>up</strong> while you grow, something is wrong.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Build for today, and know the next step.</li><li>Step 3 is about not failing. Step 4 is about speed. Step 5 is about teams and writes.</li><li>Find slow queries before you buy bigger servers.</li><li>The cost per user should go down as you grow.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>The site is slow and the database is at 95%. What do you try first?</summary><p>Find slow queries and add indexes. It is free.</p></details><details><summary>Why does step 3 cost so much more than step 2?</summary><p>You pay for a second copy of everything: servers, database and a load balancer.</p></details><details><summary>When do microservices make sense?</summary><p>When many teams get in each other's way, not just because there are many users.</p></details></div><h2>Read more about this</h2><ul><li><a href="../system-design/">System Design: Draw a System in 45 Minutes</a>: Design a system on a whiteboard, step by step, with three full examples.</li><li><a href="../design-basic/">Seven Basic Designs: From One Server to Three Layers</a>: Seven small designs, from one server to three layers, each with a picture, a price and its weak point.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../high-availability/"><div class="dir">Previous</div><div class="title">High Availability and Disaster Recovery</div></a><a class="next" href="../quotas-limits/"><div class="dir">Next</div><div class="title">Quotas and Limits: Know Them Before Your Users Do</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The AWS Map: The 25 Services That Matter - The Ultimate DevOps Book</title>
+  <meta name="description" content="The AWS services you really need, on one page, with a picture of how they connect." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="The AWS Map: The 25 Services That Matter" />
+  <meta property="og:description" content="The AWS services you really need, on one page, with a picture of how they connect." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aws-map/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aws-map/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The AWS Map: The 25 Services That Matter", "description": "The AWS services you really need, on one page, with a picture of how they connect.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Start With AWS", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aws-map/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>The AWS Map: The 25 Services That Matter</h1><p>AWS has more than 200 services. A normal company uses 15 to 30 of them. This chapter shows the ones you will meet in almost every job, and how they fit together.</p><h2 id="the-map">The map</h2><figure class="figure"><figcaption><strong>A complete modern app on AWS, on one page</strong></figcaption><ol><li>A visitor types your address. <strong>Route 53</strong> knows where it goes.</li><li><strong>CloudFront</strong> answers from a place near the visitor.</li><li>Pictures, styles and scripts come from <strong>S3</strong>.</li><li>Everything else goes to the <strong>load balancer</strong> in your network.</li><li>It chooses one healthy copy of your app, which runs on <strong>ECS</strong>, EC2 or Lambda.</li><li>The app reads and writes the <strong>database</strong>.</li><li>Things that many people ask for come from <strong>fast memory</strong>.</li><li>Slow work, such as an email, goes into a <strong>queue</strong>.</li><li>A <strong>Lambda</strong> function takes it from the queue and does it.</li></ol></figure><p>The five boxes around the app work for everything: <strong>IAM</strong> (permissions), <strong>CloudWatch</strong> (watching), <strong>CloudFormation</strong> (building), <strong>Budgets</strong> (money) and <strong>Secrets Manager</strong> (passwords).</p><h2 id="learn-them-in-this-order">Learn them in this order</h2><div class="table-scroll"><table><thead><tr><th>Step</th><th>Services</th><th>Why now</th><th>Chapter</th></tr></thead><tbody><tr><td>1</td><td><strong>IAM</strong>, <strong>Budgets</strong></td><td>Safety and money first</td><td><a href="../iam-basics/">IAM</a>, <a href="../budgets-alerts/">Budgets</a></td></tr><tr><td>2</td><td><strong>S3</strong></td><td>Easy, useful and almost free</td><td><a href="../s3-basics/">S3</a></td></tr><tr><td>3</td><td><strong>EC2</strong>, <strong>EBS</strong></td><td>You see what a server is</td><td><a href="../ec2-basics/">EC2</a></td></tr><tr><td>4</td><td><strong>VPC</strong>, security groups</td><td>You understand why things can or cannot connect</td><td><a href="../vpc/">VPC</a></td></tr><tr><td>5</td><td><strong>RDS</strong>, <strong>DynamoDB</strong></td><td>Every app needs data</td><td><a href="../db-choose/">Databases</a></td></tr><tr><td>6</td><td><strong>Lambda</strong>, <strong>API Gateway</strong></td><td>Build an API without servers</td><td><a href="../lambda/">Lambda</a></td></tr><tr><td>7</td><td><strong>CloudWatch</strong></td><td>See what happens inside</td><td><a href="../cloudwatch/">CloudWatch</a></td></tr><tr><td>8</td><td><strong>ELB</strong>, <strong>Auto Scaling</strong></td><td>More users</td><td><a href="../load-balancers/">Load balancers</a></td></tr><tr><td>9</td><td><strong>Route 53</strong>, <strong>CloudFront</strong>, <strong>ACM</strong></td><td>A real address with HTTPS</td><td><a href="../cloudfront/">CloudFront</a></td></tr><tr><td>10</td><td><strong>SQS</strong>, <strong>SNS</strong>, <strong>EventBridge</strong></td><td>Parts that do not wait for each other</td><td><a href="../sqs/">SQS</a></td></tr><tr><td>11</td><td><strong>ECR</strong>, <strong>ECS</strong></td><td>Containers</td><td><a href="../ecs-fargate/">ECS</a></td></tr><tr><td>12</td><td><strong>CloudFormation</strong> or Terraform</td><td>Everything as code</td><td><a href="../terraform-start/">Terraform</a></td></tr></tbody></table></div><p>After step 7 you can build real things. After step 12 you know enough for a junior cloud job.</p><h2 id="where-does-each-service-live">Where does each service live?</h2><p>Beginners often ask: "Do I put Lambda in my VPC?" This table helps.</p><div class="table-scroll"><table><thead><tr><th>Place</th><th>Services</th><th>What it means</th></tr></thead><tbody><tr><td><strong>Global</strong></td><td>IAM, Route 53, CloudFront, Organizations</td><td>You see the same thing in every Region</td></tr><tr><td><strong>In a Region, outside your VPC</strong></td><td>S3, DynamoDB, SQS, SNS, Lambda (normally), CloudWatch</td><td>You reach them through the AWS API. No subnet needed.</td></tr><tr><td><strong>Inside your VPC</strong></td><td>EC2, RDS, ElastiCache, load balancers, ECS tasks</td><td>They have a private IP address, a subnet and a security group</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Two kinds of doors</span></p><p>Things <strong>inside</strong> the VPC are protected by the <strong>network</strong> (security groups) <strong>and</strong> by IAM. Things <strong>outside</strong> it are protected mostly by <strong>IAM</strong>. That is why IAM is so important in the cloud.</p></div><h2 id="which-ones-cost-money-while-you-sleep">Which ones cost money while you sleep?</h2><figure class="figure"><figcaption><strong>Turn these off after practice (red), and relax about these (green)</strong></figcaption><ol><li>EC2</li><li>RDS</li><li>Load balancer</li><li>NAT gateway</li><li>EKS</li><li>ElastiCache</li><li>S3</li><li>Lambda</li><li>DynamoDB</li><li>SQS</li><li>SNS</li><li>API Gateway</li></ol></figure><p>DynamoDB is green when you use <strong>on-demand</strong> mode. S3 costs for the files that you store, so a few files cost almost nothing.</p><h2 id="what-can-you-ignore-for-now">What can you ignore for now?</h2><p>You will see names like Outposts, Ground Station, Braket (quantum computers), RoboMaker or Managed Blockchain. Most engineers never touch them. If a job needs one, you will learn it in a week, because you know the basics.</p><div class="callout plain"><p class="callout-title"><span>Draw your own map</span></p><p>Think of an app that you use every day, for example a food delivery app. Draw boxes for: login, list of restaurants, photos, orders, message to the driver, payment. Write one AWS service next to each box.</p><details class="answers"><summary>One possible answer</summary><p>Cognito, DynamoDB, S3 with CloudFront, RDS, SQS and SNS, Lambda that calls a payment company.</p></details></div><h2 id="summary">Summary</h2><ul><li>25 services are enough for most jobs. Learn them in the order of the table.</li><li>Some services are global, some live in a Region, and some live inside your VPC.</li><li>Servers, databases, load balancers and NAT gateways cost money every hour.</li><li>S3, Lambda, DynamoDB, SQS and SNS cost almost nothing when you do not use them.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Which services should you learn first, before you create anything big?</summary><p>IAM and Budgets: safety and money.</p></details><details><summary>Does S3 live inside your VPC?</summary><p>No. It is a Region service that you reach through the AWS API.</p></details><details><summary>You finished practicing with an RDS database and a Lambda function. Which one must you delete today?</summary><p>The RDS database. It costs money every hour. Lambda costs only when it runs.</p></details></div><h2>Read more about this</h2><ul><li><a href="../architecture-patterns/">Seven Common Designs You Can Copy</a>: Seven designs you will see everywhere, and when to use each.</li><li><a href="../appendix-services/">Appendix A: Every Important Service in One Line</a>: A quick list of the services you will hear about.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../console-cli/"><div class="dir">Previous</div><div class="title">The Console, the CLI and SDKs</div></a><a class="next" href="../iam-basics/"><div class="dir">Next</div><div class="title">IAM in Simple Words</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

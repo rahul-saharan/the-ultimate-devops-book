@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connecting Networks: Endpoints, Peering, VPN - The Ultimate DevOps Book</title>
+  <meta name="description" content="Private ways to reach AWS services, other VPCs and your office." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Connecting Networks: Endpoints, Peering, VPN" />
+  <meta property="og:description" content="Private ways to reach AWS services, other VPCs and your office." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/vpc-connect/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/vpc-connect/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Connecting Networks: Endpoints, Peering, VPN", "description": "Private ways to reach AWS services, other VPCs and your office.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Networking", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/vpc-connect/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Connecting Networks: Endpoints, Peering, VPN</h1><p>Your VPC is a closed island. This chapter shows four kinds of bridges, and the price of each.</p><h2 id="1-vpc-endpoints-a-private-road-to-aws-services">1. VPC endpoints: a private road to AWS services</h2><p>S3 and DynamoDB live outside your VPC. Without an endpoint, a private server reaches them through the NAT gateway, and you pay $0.045 for each GB. An <strong>endpoint</strong> is a private road that skips the NAT gateway.</p><div class="table-scroll"><table><thead><tr><th>Type</th><th>Works with</th><th>Price</th></tr></thead><tbody><tr><td><strong>Gateway endpoint</strong></td><td>Only S3 and DynamoDB</td><td><strong>Free</strong></td></tr><tr><td><strong>Interface endpoint</strong> (PrivateLink)</td><td>Most other services, such as ECR, Secrets Manager, CloudWatch</td><td>$0.01 per hour <strong>per zone</strong>, plus $0.01 per GB</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>Two ways to S3: one is free</strong></figcaption><ol><li>Without an endpoint, every gigabyte goes through the NAT gateway. 1 TB costs $46.</li><li>With a <strong>gateway endpoint</strong>, the same data goes on a private road. It is free, and it needs only one route.</li></ol></figure><p>Create the free one:</p><div class="code-block"><pre><code>aws ec2 create-vpc-endpoint \
+  --vpc-id vpc-0abc1234 \
+  --service-name com.amazonaws.us-east-1.s3 \
+  --route-table-ids rtb-0abc1234</code></pre></div><div class="callout cost"><p class="callout-title"><span>Do this today</span></p><p>If you have private servers that use S3, a gateway endpoint takes two minutes and is free. If 1 TB of S3 traffic goes through your NAT gateway each month, it saves about <strong>$46 a month</strong>.</p></div><p>Interface endpoints are different. One endpoint in two zones costs about $14.60 a month. Ten of them cost about $146 a month. Sometimes the NAT gateway is cheaper. Count before you create.</p><h2 id="2-vpc-peering-connect-two-vpcs">2. VPC peering: connect two VPCs</h2><p><strong>Peering</strong> joins two VPCs so they can talk with private IPs. It works between accounts and Regions.</p><ul><li>There is no hourly price. You pay normal data transfer.</li><li>Their IP ranges must not overlap.</li><li>It is not a chain. If A connects to B, and B connects to C, A still <strong>cannot</strong> reach C.</li></ul><p>Good for two or three VPCs.</p><h2 id="3-transit-gateway-a-central-station">3. Transit Gateway: a central station</h2><p>With many VPCs, peering becomes a mess of lines. A <strong>Transit Gateway</strong> is one hub, and every VPC connects to it.</p><figure class="figure"><figcaption><strong>A transit gateway is a roundabout</strong></figcaption><ol><li>VPC A: shop</li><li>VPC B: tools</li><li>Transit gateway</li><li>VPC C: data</li><li>Office: VPN</li></ol></figure><p>Price: <strong>$0.05 per hour for each connection</strong> (about $36.50 a month each), plus <strong>$0.02 per GB</strong>. Five VPCs cost about $183 a month before traffic.</p><h2 id="4-connect-your-office">4. Connect your office</h2><div class="table-scroll"><table><thead><tr><th></th><th><strong>Site-to-Site VPN</strong></th><th><strong>Direct Connect</strong></th></tr></thead><tbody><tr><td>What it is</td><td>An encrypted tunnel over the internet</td><td>A private cable to AWS</td></tr><tr><td>Setup time</td><td>Under an hour</td><td>Weeks or months</td></tr><tr><td>Price</td><td>$0.05 per hour (about $36.50 a month) plus data out</td><td>Port per hour, plus lower data-out prices</td></tr><tr><td>Best for</td><td>Most companies</td><td>Very large or steady data</td></tr></tbody></table></div><h2 id="which-one-should-i-use">Which one should I use?</h2><div class="table-scroll"><table><thead><tr><th>You want to</th><th>Use</th></tr></thead><tbody><tr><td>Reach S3 or DynamoDB from private servers</td><td>Gateway endpoint (free)</td></tr><tr><td>Reach another AWS service with no internet at all</td><td>Interface endpoint</td></tr><tr><td>Connect 2 or 3 VPCs</td><td>Peering</td></tr><tr><td>Connect many VPCs</td><td>Transit Gateway</td></tr><tr><td>Connect your office</td><td>VPN first, Direct Connect later</td></tr><tr><td>Let one person reach a private server</td><td>Session Manager (no VPN needed)</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Building a big network too early</span></p><p>A small company often needs one VPC per account, a free S3 endpoint, and nothing else. A Transit Gateway on day one is only a monthly bill.</p></div><div class="callout plain"><p class="callout-title"><span>Find the cheapest way</span></p><ol><li>Servers in private subnets read 5 TB a month from S3, through a NAT gateway. What does this cost, and what do you change?</li><li>Two VPCs must talk to each other. Both have the range <code>10.0.0.0/16</code>. Peering does not work. Why?</li><li>A company has 14 VPCs, and each must reach each. Peering or Transit Gateway?</li><li>The office needs a safe connection to AWS next week. What do you take?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">About 5,000 GB × $0.045 = $225, only for the processing. A gateway endpoint for S3 is free, and the $225 are gone.</li><li value="2">The addresses overlap. No router can know which <code>10.0.1.5</code> you mean. Plan different ranges from the beginning.</li><li value="3">Transit Gateway. With peering, you would need 91 connections.</li><li value="4">A VPN. It is ready in an hour. Direct Connect takes weeks.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Gateway endpoints for S3 and DynamoDB are free. Always add them.</li><li>Interface endpoints cost money per zone and per GB.</li><li>Peering is simple and cheap for a few VPCs. Transit Gateway is for many.</li><li>VPN is fast to set up. Direct Connect is for heavy, steady traffic.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Which two services have a free gateway endpoint?</summary><p>S3 and DynamoDB.</p></details><details><summary>VPC A is peered with B, and B with C. Can A talk to C?</summary><p>No. Peering is not a chain. You need a direct peering, or a Transit Gateway.</p></details><details><summary>Roughly how much do ten interface endpoints in two zones cost each month?</summary><p>About $146, plus data. 10 × 2 × $0.01 × 730 hours.</p></details></div><h2>Read more about this</h2><ul><li><a href="../save-network/">Save on Network and Data Transfer</a>: NAT gateways, cross-zone traffic, IPv4 addresses and CloudFront.</li><li><a href="../multi-cloud/">Multi-Cloud: One Cloud or More?</a>: When two clouds make sense, when they do not, and how to stay free to move.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../security-groups/"><div class="dir">Previous</div><div class="title">Security Groups and Network ACLs</div></a><a class="next" href="../route53/"><div class="dir">Next</div><div class="title">Route 53: Domain Names</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

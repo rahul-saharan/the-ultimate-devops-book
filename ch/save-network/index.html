@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save on Network and Data Transfer - The Ultimate DevOps Book</title>
+  <meta name="description" content="NAT gateways, cross-zone traffic, IPv4 addresses and CloudFront." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Save on Network and Data Transfer" />
+  <meta property="og:description" content="NAT gateways, cross-zone traffic, IPv4 addresses and CloudFront." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/save-network/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/save-network/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Save on Network and Data Transfer", "description": "NAT gateways, cross-zone traffic, IPv4 addresses and CloudFront.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/save-network/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Save on Network and Data Transfer</h1><p>Network cost is the part that surprises even experts. You never press a button called "create data transfer". It just appears on the bill. In this chapter you learn the few rules that you need.</p><h2 id="the-price-map">The price map</h2><figure class="figure"><figcaption><strong>What a gigabyte costs</strong></figcaption><ol><li>Data that comes <strong>in</strong> is free.</li><li>Data that goes <strong>out</strong> costs $0.09 for each GB, after the first 100 GB.</li><li>Through a NAT gateway: $0.045 for each GB, and this is <strong>on top</strong>.</li><li>To another zone: $0.01 in each direction.</li><li>To S3 in the same Region: free with a gateway endpoint.</li></ol></figure><p>Remember five rules:</p><ol><li><strong>Into AWS is free.</strong> Out of AWS costs money.</li><li><strong>Same zone with private IPs is free.</strong> Between zones, you pay on both sides.</li><li><strong>A NAT gateway charges for each GB</strong>, in both directions.</li><li><strong>A public IP makes even close traffic cost money.</strong> Use private IPs inside AWS.</li><li><strong>AWS to CloudFront is free.</strong> CloudFront to people is cheaper than direct.</li></ol><h2 id="1-nat-gateway-the-number-one-surprise">1. NAT gateway: the number one surprise</h2><p>One NAT gateway costs $32.85 a month with zero traffic, plus $3.65 for its public IP. Many example templates create <strong>three</strong>, one per zone: <strong>$109.50 a month</strong> before any traffic. Then each GB adds $0.045.</p><h3 id="fix-a-free-endpoints-for-s3-and-dynamodb">Fix A: free endpoints for S3 and DynamoDB</h3><p>Much NAT traffic goes to S3. A <strong>gateway endpoint</strong> sends it on a private road, for <strong>$0</strong>.</p><div class="code-block"><pre><code>aws ec2 create-vpc-endpoint \
+  --vpc-id vpc-0abc1234 \
+  --service-name com.amazonaws.us-east-1.s3 \
+  --route-table-ids rtb-0abc1234</code></pre></div><p>Do the same with <code>com.amazonaws.us-east-1.dynamodb</code>. There is no reason not to do this in every VPC. For 1 TB a month to S3, it saves <strong>$46.08</strong>.</p><h3 id="fix-b-fewer-nat-gateways">Fix B: fewer NAT gateways</h3><ul><li><strong>Test environments:</strong> one NAT gateway for all zones, or none.</li><li><strong>Production:</strong> one per zone is safer. AWS now also has a <strong>Regional NAT gateway</strong> that you manage as one thing. It charges for each zone that it works in.</li></ul><h3 id="fix-c-do-you-need-nat-at-all">Fix C: do you need NAT at all?</h3><ul><li>Servers that only need AWS services can use endpoints.</li><li>A small hobby server can be in a public subnet, with a strict <a href="../security-groups/">security group</a>.</li><li>Lambda functions that do not use a private database should <strong>not</strong> be in a VPC. Then they reach the internet with no NAT.</li><li>IPv6 with an <strong>egress-only internet gateway</strong> has no hourly price and no NAT price per GB. The other side must support IPv6.</li></ul><h3 id="who-is-using-it">Who is using it?</h3><p>Turn on <a href="../vpc-connect/">VPC Flow Logs</a> for one day, and look for the largest numbers. Common answers: container images, system updates, S3 files and log tools outside AWS.</p><h2 id="2-data-out-to-the-internet">2. Data out to the internet</h2><p>The first 100 GB a month is free. Then:</p><div class="table-scroll"><table><thead><tr><th>Data out per month</th><th>Direct from EC2, S3 or ALB</th><th>CloudFront, pay as you go</th></tr></thead><tbody><tr><td>100 GB</td><td>$0</td><td>$0</td></tr><tr><td>1 TB</td><td>$83.16</td><td>$0 (first TB is free)</td></tr><tr><td>5 TB</td><td>$451.80</td><td>$348.16</td></tr></tbody></table></div><p>And CloudFront also makes your website faster. <strong>Put CloudFront in front of everything public.</strong> It also has flat-rate plans with one fixed monthly price. See <a href="../cloudfront/">CloudFront</a>.</p><p>Make the data smaller too:</p><ul><li>Turn on <strong>compression</strong> (gzip or Brotli). Text becomes up to 80% smaller.</li><li>Use <strong>WebP</strong> or <strong>AVIF</strong> for images. Do not send a 4 MB photo to a phone.</li><li>Set <strong>cache headers</strong>, so that a browser does not download the same file again.</li><li>Do not send full lists from an API. Send 20 rows, not 20,000.</li></ul><h2 id="3-between-zones">3. Between zones</h2><p>Each GB costs $0.01 on one side and $0.01 on the other. So <strong>$0.02 per GB</strong>. For small apps this is nothing. For big ones, it is real money: 10 TB a month is about <strong>$205</strong>.</p><p>You pay it when:</p><ul><li>Your server in zone A uses the database in zone B</li><li>Kafka, Elasticsearch or a cache copies data between zones</li><li>Services in Kubernetes call each other in other zones</li></ul><p>What you do <strong>not</strong> pay for: the copy between the two sides of an RDS Multi-AZ database, and the traffic between an Application Load Balancer and its targets.</p><div class="callout plain"><p class="callout-title"><span>Do not remove zones to save this money</span></p><p>Two zones keep your website alive when one fails. Pay the small price. Only reduce <strong>unnecessary</strong> traffic: compress it, cache it, and let services prefer partners in their own zone.</p></div><h2 id="4-public-ipv4-addresses">4. Public IPv4 addresses</h2><p>Each one costs <strong>$3.65 a month</strong>, used or not. A load balancer uses at least two. Ten small servers with public IPs cost $36.50 a month only for addresses.</p><div class="code-block"><pre><code>aws ec2 describe-addresses \
+  --query "Addresses[?!not_null(AssociationId)].[PublicIp,AllocationId]" --output table
+aws ec2 release-address --allocation-id eipalloc-0abc1234</code></pre></div><p>The first command lists Elastic IPs that nobody uses. The free <strong>Public IP insights</strong> page (in VPC IP Address Manager) shows all public IPs in your account.</p><p>How to need fewer: put servers in private subnets behind one load balancer, connect with <strong>Session Manager</strong> instead of public SSH, and use IPv6.</p><h2 id="5-load-balancers">5. Load balancers</h2><p>Each ALB costs at least $16.43 a month, plus its IP addresses. One ALB can serve <strong>many</strong> websites, with rules for host names and paths. You do not need one per app.</p><div class="code-block"><pre><code>aws elbv2 describe-load-balancers \
+  --query "LoadBalancers[].[LoadBalancerName,Type,CreatedTime]" --output table</code></pre></div><p>If a load balancer has no healthy targets for weeks, delete it.</p><h2 id="6-interface-endpoints-can-be-too-many">6. Interface endpoints can be too many</h2><p>An interface endpoint costs $0.01 per hour <strong>in each zone</strong>. Ten endpoints in three zones = 30 × $7.30 = <strong>$219 a month</strong>. If you have little traffic, one NAT gateway is cheaper than many endpoints.</p><div class="table-scroll"><table><thead><tr><th>Traffic to AWS services</th><th>Cheaper</th></tr></thead><tbody><tr><td>S3 or DynamoDB</td><td>Gateway endpoint, always free</td></tr><tr><td>One or two services, a lot of data</td><td>Interface endpoints</td></tr><tr><td>Many services, little data</td><td>One NAT gateway</td></tr></tbody></table></div><h2 id="7-between-regions">7. Between Regions</h2><p>Mostly $0.02 per GB from Virginia. Do not copy data to another Region without a reason. If you copy backups for safety, copy only the important ones.</p><h2 id="an-example-from-259-to-53">An example: from $259 to $53</h2><p>A team has a small app in three zones:</p><div class="table-scroll"><table><thead><tr><th>Before</th><th>Cost</th><th>After</th><th>Cost</th></tr></thead><tbody><tr><td>3 NAT gateways with IPs</td><td>$109.50</td><td>1 NAT gateway with IP</td><td>$36.50</td></tr><tr><td>1 TB to S3 through NAT</td><td>$46.08</td><td>Gateway endpoint</td><td>$0</td></tr><tr><td>3 load balancers, idle price</td><td>$49.28</td><td>1 load balancer</td><td>$16.43</td></tr><tr><td>700 GB out, direct (600 paid)</td><td>$54.00</td><td>Through CloudFront</td><td>$0</td></tr><tr><td><strong>Total</strong></td><td><strong>$258.86</strong></td><td></td><td><strong>$52.93</strong></td></tr></tbody></table></div><p>They save about <strong>$206 a month</strong>, and the site is faster. The price of the change: if the zone with the NAT gateway fails, servers in the other zones cannot reach the internet for some time. This was fine for them. Decide if it is fine for you.</p><div class="callout plain"><p class="callout-title"><span>Draw the way of the data</span></p><ol><li>Servers in private subnets load 3 TB a month from S3, and 500 GB from Docker Hub. Which part can you make free?</li><li>Two services in different zones send 2 TB a month to each other. What does it cost?</li><li>Six interface endpoints in three zones, at $0.01 an hour each. Is this cheaper than one NAT gateway?</li><li>A page with 4 MB of pictures has 500,000 visits a month, directly from EC2. What does this cost, and what are two solutions?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">The 3 TB: a gateway endpoint for S3 saves about $135. The 500 GB stay at the NAT, or you keep a copy of the images in ECR.</li><li value="2">$0.01 in each direction: 2,000 × $0.02 = $40.</li><li value="3">No: 6 × 3 × $7.30 = $131. One NAT gateway costs $33. Endpoints are worth it for very much traffic, or when security asks for them.</li><li value="4">2,000 GB: (2,000 − 100) × $0.09 = $171. CloudFront makes 1 TB free, and smaller pictures (WebP, right size) can cut the 4 MB to 1 MB. With both, you pay nothing.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>In is free. Out costs money. NAT adds to the price.</li><li>Create the free S3 and DynamoDB endpoints in every VPC.</li><li>Put CloudFront in front of everything public.</li><li>Release unused IP addresses, and share one load balancer.</li><li>Do not give up a second zone only to save a few dollars.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Servers in a private subnet download 1 TB from S3 every month. What is the cheapest fix?</summary><p>A gateway endpoint for S3. It is free and avoids the NAT gateway price.</p></details><details><summary>What does 1 GB between two zones cost?</summary><p>$0.02 in total: $0.01 out of one zone and $0.01 into the other.</p></details><details><summary>How can one load balancer serve five websites?</summary><p>With listener rules for host names and paths.</p></details></div><h2>Read more about this</h2><ul><li><a href="../vpc-connect/">Connecting Networks: Endpoints, Peering, VPN</a>: Private ways to reach AWS services, other VPCs and your office.</li><li><a href="../cloudfront/">CloudFront: Fast Everywhere</a>: Keep copies of your files near users, and pay less for data transfer.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../save-storage-db/"><div class="dir">Previous</div><div class="title">Save on Storage and Databases</div></a><a class="next" href="../surprise-bills/"><div class="dir">Next</div><div class="title">25 Surprise Charges and How to Avoid Them</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

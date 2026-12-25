@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roles and Temporary Access - The Ultimate DevOps Book</title>
+  <meta name="description" content="How servers, functions and people get access without saved passwords." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Roles and Temporary Access" />
+  <meta property="og:description" content="How servers, functions and people get access without saved passwords." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/iam-roles/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/iam-roles/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roles and Temporary Access", "description": "How servers, functions and people get access without saved passwords.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Users and Permissions (IAM)", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/iam-roles/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Roles and Temporary Access</h1><p>A <strong>role</strong> is a set of permissions that someone can use <strong>for a short time</strong>. It has no password. When you use a role, AWS gives you temporary keys that expire by themselves.</p><h2 id="why-roles-are-better-than-keys">Why roles are better than keys</h2><div class="table-scroll"><table><thead><tr><th></th><th>Access key</th><th>Role</th></tr></thead><tbody><tr><td>How long it works</td><td>Until someone deletes it</td><td>From 15 minutes to 12 hours</td></tr><tr><td>Where it lives</td><td>In a file, a chat, or on GitHub by mistake</td><td>In memory only</td></tr><tr><td>If it is stolen</td><td>Works for months</td><td>Stops working soon</td></tr><tr><td>Who changes it</td><td>You must remember</td><td>AWS does it for you</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>The rule</span></p><p>If your code runs <strong>inside</strong> AWS, it never needs an access key. Give it a role.</p></div><h2 id="every-role-has-two-parts">Every role has two parts</h2><ol><li><strong>Trust policy:</strong> who is allowed to use this role?</li><li><strong>Permission policy:</strong> what can the role do?</li></ol><figure class="figure"><figcaption><strong>How a function gets its rights</strong></figcaption><ol><li>The function asks: "May I use this role?" The <strong>trust policy</strong> of the role answers: "Lambda may."</li><li>AWS gives keys that work only for a short time. They change by themselves.</li><li>With these keys, the function reads the file.</li><li>The <strong>permissions policy</strong> says what the role may do: read this bucket, and nothing else.</li></ol></figure><p>This trust policy lets Lambda use the role:</p><div class="code-block"><div class="code-top"><span class="filename">trust.json</span></div><pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "Service": "lambda.amazonaws.com" },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}</code></pre></div><div class="callout "><p class="callout-title"><span>Assume a role</span></p><p><strong>Assume</strong> means "start using". The service that gives out the temporary keys is <strong>STS</strong>, the Security Token Service.</p></div><h2 id="the-three-pages-in-the-console">The three pages in the console</h2><figure class="figure"><figcaption><strong>Create a role</strong></figcaption><ol><li><strong>AWS service.</strong> A service, such as Lambda or EC2, will use the role. This is the normal case.</li><li><strong>AWS account.</strong> Somebody from another account may use the role. Ask for an <strong>external ID</strong> if it is another company.</li><li><strong>Web identity.</strong> For GitHub Actions and other logins with OIDC.</li><li><strong>Use case.</strong> AWS writes the trust policy for you.</li><li><strong>Policies.</strong> What the role may do. Start with the smallest one.</li><li><strong>AdministratorAccess.</strong> "It works now!" Yes, and a small bug in your function can now delete your whole account.</li><li><strong>Permissions boundary.</strong> A fence: the role can never do more than this, whatever policies it gets.</li><li><strong>Role name.</strong> You cannot change it later.</li></ol></figure><h2 id="hands-on-a-role-for-a-lambda-function">Hands-on: a role for a Lambda function</h2><div class="code-block"><pre><code>aws iam create-role \
+  --role-name photo-reader \
+  --assume-role-policy-document file://trust.json
+
+aws iam attach-role-policy \
+  --role-name photo-reader \
+  --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+aws iam put-role-policy \
+  --role-name photo-reader \
+  --policy-name read-photos \
+  --policy-document '{
+    "Version": "2012-10-17",
+    "Statement": [{
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::my-photos/*"
+    }]
+  }'</code></pre></div><p>The first attached policy lets the function write logs. The second lets it read one bucket. Nothing else.</p><h2 id="where-you-will-meet-roles">Where you will meet roles</h2><div class="table-scroll"><table><thead><tr><th>Who uses the role</th><th>Trusted service or person</th><th>Special name</th></tr></thead><tbody><tr><td>An EC2 server</td><td><code>ec2.amazonaws.com</code></td><td><strong>Instance profile</strong> (a box that holds the role)</td></tr><tr><td>A Lambda function</td><td><code>lambda.amazonaws.com</code></td><td>Execution role</td></tr><tr><td>An ECS container</td><td><code>ecs-tasks.amazonaws.com</code></td><td>Task role</td></tr><tr><td>A person</td><td>An IAM user, or Identity Center</td><td>Permission set</td></tr><tr><td>Another AWS account</td><td>That account's number</td><td>Cross-account role</td></tr><tr><td>GitHub Actions</td><td>GitHub, through OIDC</td><td>Web identity role</td></tr></tbody></table></div><h2 id="using-a-role-as-a-person">Using a role as a person</h2><div class="code-block"><pre><code>aws sts assume-role \
+  --role-arn arn:aws:iam::444455556666:role/ReadOnlyVisitor \
+  --role-session-name asha-check</code></pre></div><div class="code-block"><pre><code>{
+    "Credentials": {
+        "AccessKeyId": "ASIAEXAMPLE",
+        "SecretAccessKey": "...",
+        "SessionToken": "...",
+        "Expiration": "2026-12-22T11:00:00Z"
+    }
+}</code></pre></div><p>It is easier to save this in the file <code>~/.aws/config</code> and let the CLI do the work:</p><div class="code-block"><pre><code>[profile visitor]
+role_arn = arn:aws:iam::444455556666:role/ReadOnlyVisitor
+source_profile = default</code></pre></div><div class="code-block"><pre><code>aws s3 ls --profile visitor</code></pre></div><h2 id="the-confused-helper-problem">The confused helper problem</h2><p>Suppose an outside company needs access to your account, for example a cost-checking tool. They ask you to create a role that trusts <strong>their</strong> account. Another customer of that company could try to trick the tool into opening <strong>your</strong> account.</p><p>The fix is a secret-like number called an <strong>external ID</strong>. The company gives you one, and you add it to the trust policy:</p><div class="code-block"><pre><code>"Condition": { "StringEquals": { "sts:ExternalId": "abc-12345" } }</code></pre></div><div class="callout bad"><p class="callout-title"><span><code>iam:PassRole</code> with a star</span></p><p>To give a role to a server, a person needs the permission <code>iam:PassRole</code>. If you allow it on <code>*</code>, that person can attach an admin role to a server and become an admin. Always write the exact role ARN.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws iam delete-role-policy --role-name photo-reader --policy-name read-photos
+aws iam detach-role-policy --role-name photo-reader \
+  --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+aws iam delete-role --role-name photo-reader</code></pre></div><div class="callout cost"><p class="callout-title"><span>Cost note</span></p><p>Roles are free. There is no reason to save money by skipping them.</p></div><div class="callout plain"><p class="callout-title"><span>Read the two papers of a role</span></p><ol><li>A Lambda function says: <code>The role defined for the function cannot be assumed by Lambda</code>. Which of the two policies is wrong?</li><li>Another function starts, but says <code>AccessDenied</code> for <code>dynamodb:PutItem</code>. Which policy now?</li><li>A backup company wants an access key with admin rights. What do you offer?</li><li>The trust policy of a role has <code>&quot;Principal&quot;: {&quot;AWS&quot;: &quot;*&quot;}</code> and no condition. Why is this dangerous?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">The trust policy. <code>lambda.amazonaws.com</code> must be allowed to use the role.</li><li value="2">The permission policy.</li><li value="3">A role that only their account may use, with an external ID and only the permissions for backups. You can delete it at any time.</li><li value="4">Every AWS account in the world may use the role. This is an open door.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A role gives temporary access. Its keys expire by themselves.</li><li>The trust policy says who can use it. The permission policy says what it can do.</li><li>Inside AWS, always use roles and never access keys.</li><li>For outside companies, use an external ID.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What are the two policies of a role?</summary><p>The trust policy (who can use the role) and the permission policy (what the role can do).</p></details><details><summary>Your app on EC2 needs DynamoDB. A teammate wants to put an access key in the config file. What do you say?</summary><p>Attach a role to the EC2 instance. The SDK finds temporary keys by itself, and nothing can leak.</p></details><details><summary>Why is a stolen role key less dangerous than a stolen access key?</summary><p>It expires after a short time. An access key works until someone deletes it.</p></details></div><h2>Read more about this</h2><ul><li><a href="../github-actions/">GitHub Actions: A Pipeline From Zero</a>: Build, test, scan and deploy with GitHub Actions: jobs, caches, environments and approvals.</li><li><a href="../kms-secrets/">KMS and Secrets Manager: Keys and Passwords</a>: Lock your data with KMS and keep passwords out of code.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../iam-policies/"><div class="dir">Previous</div><div class="title">Reading and Writing IAM Policies</div></a><a class="next" href="../organizations/"><div class="dir">Next</div><div class="title">Many Accounts: AWS Organizations</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

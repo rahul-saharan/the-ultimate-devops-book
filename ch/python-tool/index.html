@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build a Real Tool in Python - The Ultimate DevOps Book</title>
+  <meta name="description" content="A command line tool with options, tests, linting, a package and a container." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Build a Real Tool in Python" />
+  <meta property="og:description" content="A command line tool with options, tests, linting, a package and a container." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-tool/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-tool/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Build a Real Tool in Python", "description": "A command line tool with options, tests, linting, a package and a container.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Python for DevOps", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-tool/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Build a Real Tool in Python</h1><p>A script on your laptop helps you. A <strong>tool</strong> helps the whole team: everybody can install it, it has tests, and a pipeline checks each change. The way from one to the other is short, and it is always the same. In this chapter you go it one time, with a log report that you can use at work.</p><p>You need <a href="../python-start/">Python From Zero</a> and <a href="../python-files-apis/">Files, APIs and Errors</a>.</p><h2 id="what-we-build">What we build</h2><p>In <a href="../text-tools/">Text Tools</a> you found out with <code>awk</code> that one page of the shop makes the most errors. Now it becomes a command:</p><div class="code-block"><pre><code>logreport access.log --max-errors 5</code></pre></div><div class="code-block"><pre><code>path           requests  errors  p95 ms
+/api/orders          54      22    4828
+/login               61       7    3306
+/shop                65       5      88
+...
+
+11.5% errors
+too many errors: the limit is 5.0%</code></pre></div><p>With exit code 1 at the end, a pipeline can use it after a deploy: too many errors, so go back.</p><figure class="figure"><figcaption><strong>From your folder to every colleague</strong></figcaption><ol><li>You write code and tests together. Two tools check them in one second.</li><li>The pipeline does the same checks, so nobody can forget them.</li><li>The result is a <strong>wheel</strong>, one file that everybody can install.</li><li>For servers and Kubernetes, the wheel goes into a container <strong>image</strong>.</li><li>Colleagues install the wheel with one command.</li></ol></figure><h2 id="one-tool-for-everything-uv">One tool for everything: uv</h2><p><strong>uv</strong> is a fast program that replaces <code>venv</code>, <code>pip</code> and some others. It also installs Python itself. Most new projects use it.</p><div class="code-block"><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh
+uv --version</code></pre></div><p>(On a Mac: <code>brew install uv</code>.) If your company uses <code>pip</code> or <strong>Poetry</strong>, the ideas are the same.</p><h2 id="the-folder">The folder</h2><div class="code-block"><pre><code>logreport/
+├── pyproject.toml          who am I, what do I need
+├── README.md
+├── src/logreport/
+│   ├── __init__.py         empty, says "this is a package"
+│   ├── report.py           the thinking
+│   └── cli.py              the outside: options, files, printing
+└── tests/
+    └── test_report.py</code></pre></div><div class="code-block"><pre><code>mkdir -p logreport/src/logreport logreport/tests &amp;&amp; cd logreport
+touch src/logreport/__init__.py
+echo "# logreport" &gt; README.md</code></pre></div><p><code>pyproject.toml</code> is the identity card of the project:</p><div class="code-block"><div class="code-top"><span class="filename">pyproject.toml</span></div><pre><code>[project]
+name = "logreport"
+version = "0.1.0"
+description = "Short report about a web server log"
+readme = "README.md"
+requires-python = "&gt;=3.10"
+dependencies = []
+
+[project.scripts]
+logreport = "logreport.cli:main"
+
+[dependency-groups]
+dev = ["pytest&gt;=9", "ruff&gt;=0.17"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP"]</code></pre></div><ul><li><code>[project.scripts]</code> creates the command <code>logreport</code>. It starts the function <code>main</code> in <code>cli.py</code>.</li><li><code>dependencies</code> is empty. Each package that you do not need is one less to update.</li><li><code>dev</code> are tools that only developers need.</li></ul><h2 id="the-thinking-and-the-outside">The thinking and the outside</h2><div class="callout plain"><p class="callout-title"><span>Keep them apart</span></p><p>One file <strong>thinks</strong>: it gets data and gives back data. The other file knows about files, options and printing. Then you can test the thinking without any file, in milliseconds.</p></div><div class="code-block"><div class="code-top"><span class="filename">src/logreport/report.py</span></div><pre><code>"""The thinking part: no files, no printing. This makes it easy to test."""
+
+import re
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+
+LINE = re.compile(r'"(?P&lt;method&gt;[A-Z]+) (?P&lt;path&gt;\S+) [^"]+" (?P&lt;status&gt;\d{3}) \S+ (?P&lt;ms&gt;\d+)$')
+
+
+@dataclass
+class Page:
+    path: str
+    errors: int = 0
+    times: list[int] = field(default_factory=list)
+
+    @property
+    def p95(self) -&gt; int:
+        ordered = sorted(self.times)
+        return ordered[int((len(ordered) - 1) * 0.95)]
+
+
+def read(lines: Iterable[str]) -&gt; tuple[dict[str, Page], int]:
+    """Return the pages, and how many lines could not be read."""
+    pages: dict[str, Page] = {}
+    strange = 0
+    for line in lines:
+        match = LINE.search(line.strip())
+        if not match:
+            strange += 1
+            continue
+        page = pages.setdefault(match["path"], Page(match["path"]))
+        page.times.append(int(match["ms"]))
+        if match["status"].startswith("5"):
+            page.errors += 1
+    return pages, strange
+
+
+def error_rate(pages: dict[str, Page]) -&gt; float:
+    """Errors in percent of all requests."""
+    requests = sum(len(p.times) for p in pages.values())
+    return 100 * sum(p.errors for p in pages.values()) / requests if requests else 0.0</code></pre></div><p>What is new here?</p><ul><li><code>(?P&lt;path&gt;\S+)</code> is a piece of a regular expression <strong>with a name</strong>. Later you read it with <code>match[&quot;path&quot;]</code>.</li><li><code>@dataclass</code> makes a small box with names: a page has a path, errors and times.</li><li><code>read</code> returns also the number of <strong>strange lines</strong>. A tool that silently ignores what it does not understand gives you wrong numbers one day.</li></ul><div class="code-block"><div class="code-top"><span class="filename">src/logreport/cli.py</span></div><pre><code>"""The outside: options, files, printing, exit code."""
+
+import argparse
+import sys
+
+from logreport.report import error_rate, read
+
+
+def main(argv: list[str] | None = None) -&gt; int:
+    parser = argparse.ArgumentParser(
+        prog="logreport", description="Short report about a web server log."
+    )
+    parser.add_argument("file", help="log file, or - for standard input")
+    parser.add_argument(
+        "--max-errors",
+        type=float,
+        metavar="PERCENT",
+        help="exit with code 1 if more requests failed",
+    )
+    args = parser.parse_args(argv)
+
+    try:
+        with sys.stdin if args.file == "-" else open(args.file) as lines:
+            pages, strange = read(lines)
+    except OSError as error:
+        print(f"cannot read the log: {error}", file=sys.stderr)
+        return 2
+
+    print(f"{'path':&lt;14}{'requests':&gt;9}{'errors':&gt;8}{'p95 ms':&gt;8}")
+    for page in sorted(pages.values(), key=lambda p: p.errors, reverse=True):
+        print(f"{page.path:&lt;14}{len(page.times):&gt;9}{page.errors:&gt;8}{page.p95:&gt;8}")
+
+    rate = error_rate(pages)
+    print(f"\n{rate:.1f}% errors")
+    if strange:
+        print(f"{strange} line(s) not understood", file=sys.stderr)
+    if args.max_errors is not None and rate &gt; args.max_errors:
+        print(f"too many errors: the limit is {args.max_errors}%", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())</code></pre></div><p>A minus <code>-</code> as the file name means "read from the pipe". This is a custom on Linux, and it makes your tool a good neighbor: <code>kubectl logs web | logreport -</code>.</p><h2 id="the-tests">The tests</h2><div class="code-block"><div class="code-top"><span class="filename">tests/test_report.py</span></div><pre><code>import pytest
+
+from logreport.cli import main
+from logreport.report import error_rate, read
+
+
+def line(path="/shop", status=200, ms=20):
+    return f'203.0.113.7 - - [21/Dec/2026:10:00:00 +0000] "GET {path} HTTP/1.1" {status} 512 {ms}'
+
+
+def test_counts_requests_and_errors():
+    pages, strange = read([line(), line(status=502), line(path="/cart")])
+    assert len(pages["/shop"].times) == 2
+    assert pages["/shop"].errors == 1
+    assert strange == 0
+
+
+def test_strange_lines_do_not_stop_the_report():
+    pages, strange = read(["", "hello", line()])
+    assert strange == 2
+    assert len(pages) == 1
+
+
+@pytest.mark.parametrize("status, expected", [(200, 0), (404, 0), (500, 100), (503, 100)])
+def test_only_5xx_is_an_error(status, expected):
+    pages, _ = read([line(status=status)])
+    assert error_rate(pages) == expected
+
+
+def test_empty_log():
+    pages, _ = read([])
+    assert error_rate(pages) == 0
+
+
+def test_exit_code(tmp_path):
+    log = tmp_path / "access.log"
+    log.write_text("\n".join([line(), line(status=500)]))
+    assert main([str(log)]) == 0
+    assert main([str(log), "--max-errors", "10"]) == 1</code></pre></div><p>Read only the <strong>names</strong> of the tests. They tell you what the tool promises. A good name is a sentence.</p><ul><li><code>line()</code> makes a log line with good defaults. Each test shows only what is important for it.</li><li><code>parametrize</code> runs one test with several values.</li><li><code>tmp_path</code> is an empty folder that pytest makes for each test, and removes later.</li></ul><h2 id="run-the-checks">Run the checks</h2><div class="code-block"><pre><code>uv sync
+uv run pytest -q
+uv run ruff check .
+uv run ruff format .</code></pre></div><div class="code-block"><pre><code>........                                                                 [100%]
+8 passed in 0.01s
+All checks passed!
+5 files left unchanged</code></pre></div><div class="table-scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>uv sync</code></td><td>Makes <code>.venv</code>, installs everything, writes <code>uv.lock</code></td></tr><tr><td><code>uv run X</code></td><td>Runs X inside the environment. No <code>activate</code> needed.</td></tr><tr><td><code>ruff check</code></td><td>Finds mistakes: unused imports, dangerous code</td></tr><tr><td><code>ruff format</code></td><td>Makes the code look the same for everybody. No more discussions in reviews.</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>What the checks found in this book</span></p><p>In my first version, the option used <code>argparse.FileType</code>. It worked. But pytest showed a warning: this function will disappear from Python. Warnings in tests are news from the future. Read them.</p></div><p>Now try the real thing with the log from <a href="../text-tools/">Text Tools</a>:</p><div class="code-block"><pre><code>uv run logreport ~/book/text/access.log --max-errors 5
+echo $?</code></pre></div><h2 id="the-pipeline">The pipeline</h2><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/test.yml</span></div><pre><code>name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q</code></pre></div><p><code>matrix</code> starts two jobs: the oldest Python that you support, and the newest. <code>--locked</code> stops if somebody forgot to update <code>uv.lock</code>. More about pipelines comes in <a href="../github-actions/">GitHub Actions</a>.</p><h2 id="give-it-to-others">Give it to others</h2><div class="table-scroll"><table><thead><tr><th>Way</th><th>Command</th><th>For</th></tr></thead><tbody><tr><td>From Git</td><td><code>uv tool install git+https://github.com/my-name/logreport</code></td><td>A small team. Start with this.</td></tr><tr><td>As a file</td><td><code>uv build</code> makes <code>dist/logreport-0.1.0-py3-none-any.whl</code></td><td>Send it, or attach it to a release</td></tr><tr><td>Package store</td><td><code>uv publish</code>, to PyPI or your company registry</td><td>Many users</td></tr><tr><td>Container</td><td>see below</td><td>Servers, Kubernetes, pipelines</td></tr></tbody></table></div><div class="code-block"><div class="code-top"><span class="filename">Dockerfile</span></div><pre><code>FROM python:3.14-slim AS build
+RUN pip install --no-cache-dir uv
+WORKDIR /src
+COPY . .
+RUN uv build --wheel --out-dir /dist
+
+FROM python:3.14-slim
+COPY --from=build /dist /dist
+RUN pip install --no-cache-dir /dist/*.whl &amp;&amp; useradd --system app
+USER app
+ENTRYPOINT ["logreport"]</code></pre></div><div class="code-block"><pre><code>printf '.venv\ndist\n__pycache__\n' | tee .gitignore &gt; .dockerignore
+docker build -t logreport .
+docker run --rm -i logreport - &lt; ~/book/text/access.log</code></pre></div><p>The first part of the Dockerfile builds the package. The second takes only the result. The tool does not run as root. <a href="../docker-deep/">Docker in Practice</a> explains each line.</p><h2 id="run-it-every-day">Run it every day</h2><p>A tool that nobody starts does not help. Three places to start it:</p><ul><li><strong>cron</strong> or a systemd timer on a server. See <a href="../linux-admin/">Linux: Users, Services, Disks</a>.</li><li>A <strong>pipeline</strong> with <code>on: schedule</code>, if it needs only Git and the internet.</li><li><strong>Lambda</strong> with a schedule for AWS tasks, or a <strong>CronJob</strong> in Kubernetes.</li></ul><div class="callout cost"><p class="callout-title"><span>What does a small tool cost?</span></p><p>A Lambda function that runs once a day for 10 seconds is inside the free limit. A server that exists only for a nightly script costs $7 or more a month. Do not start a server for a cron job.</p></div><div class="callout bad"><p class="callout-title"><span>The tool that only one person understands</span></p><p>Before you share it, let a colleague use it with only the README. Where they get stuck, your text is missing something. Three things must be in it: what it does, how to install it, and one example with its output.</p></div><div class="callout plain"><p class="callout-title"><span>Add an option</span></p><p>Add <code>--top N</code>, which shows only the N pages with the most errors. Write the <strong>test first</strong>, see it fail, and then write the code.</p><details class="answers"><summary>Answers</summary><p>The test can use <code>capsys</code>, which catches the printed text:</p><div class="code-block"><pre><code>def test_top_shows_only_some_pages(tmp_path, capsys):
+    log = tmp_path / "access.log"
+    log.write_text("\n".join([line("/a", 500), line("/b"), line("/c")]))
+    main([str(log), "--top", "1"])
+    out = capsys.readouterr().out
+    assert "/a" in out
+    assert "/b" not in out</code></pre></div><p>In <code>main</code>, add <code>parser.add_argument(&quot;--top&quot;, type=int, help=&quot;show only the first N pages&quot;)</code>. In the loop, put the sorted list into a name, and use <code>for page in ordered[: args.top]:</code>. If <code>--top</code> is missing, <code>args.top</code> is <code>None</code>, and <code>[:None]</code> gives the whole list.</p></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker image rm logreport</code></pre></div><h2 id="summary">Summary</h2><ul><li>Keep the thinking apart from files and printing. Then tests are easy.</li><li><code>pyproject.toml</code> describes the project, <code>uv.lock</code> fixes the versions.</li><li><code>ruff</code> and <code>pytest</code> run on your laptop and in the pipeline.</li><li>Share it from Git first. Use a container for servers.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why does the tool count lines that it does not understand?</summary><p>So that you notice when the log has another form. Otherwise the report looks fine, but the numbers are wrong.</p></details><details><summary>Why are report.py and cli.py two files?</summary><p>report.py works only with data, so it is easy to test. cli.py knows about files, options and printing.</p></details><details><summary>What does uv sync --locked do in the pipeline?</summary><p>It installs exactly the versions from uv.lock, and it stops if the lock file is not up to date.</p></details></div><h2>Read more about this</h2><ul><li><a href="../python-files-apis/">Python at Work: Files, APIs and Errors</a>: Read files, JSON and YAML, talk to APIs, handle errors, timeouts and retries.</li><li><a href="../testing/">Automatic Tests: Know That It Works</a>: Unit, integration, end-to-end, load and smoke tests, each with a small example that runs.</li><li><a href="../cicd-from-zero/">Build Your Own CI/CD From Zero</a>: Build your own small pipeline by hand, and understand what every CI/CD tool does.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../python-files-apis/"><div class="dir">Previous</div><div class="title">Python at Work: Files, APIs and Errors</div></a><a class="next" href="../python-boto3/"><div class="dir">Next</div><div class="title">Python with AWS: Small Tools That Save Hours</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

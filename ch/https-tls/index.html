@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTTPS and Certificates in Simple Words - The Ultimate DevOps Book</title>
+  <meta name="description" content="What the lock in the browser means, how certificates work, and how to get one for free." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="HTTPS and Certificates in Simple Words" />
+  <meta property="og:description" content="What the lock in the browser means, how certificates work, and how to get one for free." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/https-tls/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/https-tls/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "HTTPS and Certificates in Simple Words", "description": "What the lock in the browser means, how certificates work, and how to get one for free.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Domains, DNS and HTTPS", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/https-tls/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>HTTPS and Certificates in Simple Words</h1><p>The small <strong>S</strong> in <code>https://</code> means that nobody between you and the server can read or change your data. The technology is called <strong>TLS</strong>. Older people, and many buttons, still say <strong>SSL</strong>. It is the same idea.</p><p>An expired certificate is one of the most common reasons for an outage, even at very big companies. After this chapter, it will not happen to you.</p><h2 id="what-does-tls-give-you">What does TLS give you?</h2><div class="table-scroll"><table><thead><tr><th>Promise</th><th>Without it</th></tr></thead><tbody><tr><td><strong>Secret:</strong> nobody can read it</td><td>The Wi-Fi in the café sees your password</td></tr><tr><td><strong>Not changed:</strong> nobody can edit it</td><td>Somebody puts advertising, or worse, into your page</td></tr><tr><td><strong>Real:</strong> you talk to the right server</td><td>A copy of your bank takes your money</td></tr></tbody></table></div><p>For the third promise you need a <strong>certificate</strong>.</p><div class="callout "><p class="callout-title"><span>Certificate</span></p><p>A small file that says: "The owner of this key controls the name <code>shop.example.com</code>." A company that browsers trust, a <strong>certificate authority</strong> (CA), has signed it.</p></div><p>A certificate does <strong>not</strong> say that the owner is honest. A thief can also have a certificate for the domain of the thief.</p><h2 id="the-two-keys">The two keys</h2><p>Each server has a pair of keys:</p><ul><li>The <strong>public key</strong> is inside the certificate. Everybody may have it.</li><li>The <strong>private key</strong> stays on the server. Whoever has it can pretend to be you.</li></ul><h2 id="what-happens-in-the-first-milliseconds">What happens in the first milliseconds</h2><figure class="figure"><figcaption><strong>The TLS handshake: from "hello" to a secret line</strong></figcaption><ol><li>Some weeks ago: the authority checked that the owner really controls the domain. Then it signed the certificate.</li><li>The browser says hello, and says <strong>which name</strong> it wants. One server can have hundreds of names.</li><li>The server sends its certificate, and proves that it has the private key.</li><li>The browser checks three things: Is it signed by an authority that I trust? Is the name right? Is the date right?</li><li>Both make a new secret key together, only for this visit. From now on, everything is encrypted.</li></ol></figure><p>This costs one extra trip to the server. That is one more reason to be close to your users.</p><h2 id="how-do-you-get-a-certificate">How do you get a certificate?</h2><p>Free and automatic. That is the only good way today.</p><div class="table-scroll"><table><thead><tr><th>Where your app runs</th><th>What you do</th></tr></thead><tbody><tr><td>Vercel, Netlify, GitHub Pages, Render, Cloudflare</td><td>Nothing. Add the domain, and they make it.</td></tr><tr><td>AWS load balancer, CloudFront, API Gateway</td><td>Ask <strong>ACM</strong> (Certificate Manager). It renews itself.</td></tr><tr><td>Azure and Google Cloud</td><td>"Managed certificate"</td></tr><tr><td>Your own server</td><td><strong>Caddy</strong> does it alone. Nginx needs <strong>Certbot</strong>. See <a href="../reverse-proxy/">Reverse Proxy</a>.</td></tr><tr><td>Kubernetes</td><td><strong>cert-manager</strong></td></tr></tbody></table></div><p>Most of these use <strong>Let's Encrypt</strong>, a free authority that is run by a non-profit organization. A program talks to it with a protocol called <strong>ACME</strong>.</p><h3 id="how-do-they-know-that-the-domain-is-yours">How do they know that the domain is yours?</h3><div class="table-scroll"><table><thead><tr><th>Test</th><th>You must show</th><th>Good for</th></tr></thead><tbody><tr><td><strong>HTTP-01</strong></td><td>A special file on port 80 of your server</td><td>One normal website</td></tr><tr><td><strong>DNS-01</strong></td><td>A special TXT record in your DNS</td><td>Wildcards such as <code>*.example.com</code>, and servers that are not public</td></tr></tbody></table></div><h2 id="certificates-live-shorter-and-shorter">Certificates live shorter and shorter</h2><p>The browser makers decided that certificates must be renewed more often, so that a stolen key is useful for less time:</p><div class="table-scroll"><table><thead><tr><th>From</th><th>Longest life of a public certificate</th></tr></thead><tbody><tr><td>Until March 2026</td><td>398 days</td></tr><tr><td>15 March 2026</td><td>200 days</td></tr><tr><td>15 March 2027</td><td>100 days</td></tr><tr><td>15 March 2029</td><td>47 days</td></tr></tbody></table></div><p>Let's Encrypt goes faster: 90 days today, 64 days from February 2027, and 45 days from February 2028.</p><div class="callout plain"><p class="callout-title"><span>By hand is over</span></p><p>Nobody can renew 50 certificates every six weeks by hand. If one of your certificates is still in a calendar ("renew in May!"), automate it this month. And do not write "every 60 days" in a script. Let the tool decide.</p></div><h2 id="look-at-a-certificate">Look at a certificate</h2><div class="code-block"><pre><code>echo | openssl s_client -connect github.com:443 -servername github.com 2&gt;/dev/null \
+  | openssl x509 -noout -subject -issuer -dates</code></pre></div><div class="code-block"><pre><code>subject=CN=github.com
+issuer=C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36
+notBefore=Nov 10 00:00:00 2026 GMT
+notAfter=Feb  8 23:59:59 2027 GMT</code></pre></div><p>Will it live 14 more days? This is a useful check for a script, because it gives an error code:</p><div class="code-block"><pre><code>echo | openssl s_client -connect github.com:443 -servername github.com 2&gt;/dev/null \
+  | openssl x509 -noout -checkend $((14 * 86400)) \
+  &amp;&amp; echo "fine" || echo "RENEW NOW"</code></pre></div><div class="callout good"><p class="callout-title"><span>Watch it from outside</span></p><p>Let a monitoring tool test the date of every certificate each day, and warn you 14 days before the end. Automatic renewal sometimes breaks silently. The blackbox exporter in <a href="../project-monitoring/">Project 9</a> and tools such as Uptime Kuma can do it.</p></div><h2 id="where-does-the-encryption-end">Where does the encryption end?</h2><p>The question is simple: which machine has the private key?</p><ol><li><strong>At the edge.</strong> The load balancer or CDN opens the encryption, and talks to your app inside the private network with plain HTTP. Easy and very common.</li><li><strong>All the way.</strong> The load balancer encrypts again for the way to your app. Banks and hospitals often need this.</li><li><strong>Both sides show a certificate.</strong> This is <strong>mTLS</strong> (mutual TLS). The server also checks who the client is. Services inside a big company use it with each other.</li></ol><div class="callout bad"><p class="callout-title"><span>Endless redirects</span></p><p>Your app says "use HTTPS!" and sends the user away. But the load balancer talks to your app with HTTP, so the app says it again, forever. Let the app read the header <code>X-Forwarded-Proto</code>. It tells you what the <strong>user</strong> used. With Cloudflare, set the encryption mode to <strong>Full (strict)</strong>, and not to <strong>Flexible</strong>.</p></div><h2 id="errors-and-what-they-mean">Errors and what they mean</h2><div class="table-scroll"><table><thead><tr><th>The browser says</th><th>Reason</th><th>Solution</th></tr></thead><tbody><tr><td><code>NET::ERR_CERT_DATE_INVALID</code></td><td>It is too old, or the clock of your computer is wrong</td><td>Renew it, and repair the automation</td></tr><tr><td><code>NET::ERR_CERT_COMMON_NAME_INVALID</code></td><td>The certificate is for another name</td><td>Add the name. <code>*.example.com</code> does <strong>not</strong> include <code>example.com</code> or <code>a.b.example.com</code>.</td></tr><tr><td><code>NET::ERR_CERT_AUTHORITY_INVALID</code></td><td>Nobody known has signed it, or a middle certificate is missing</td><td>Send the <strong>full chain</strong>, not only your own certificate</td></tr><tr><td><code>ERR_SSL_PROTOCOL_ERROR</code></td><td>Port 443 answers, but not with TLS</td><td>Your app speaks HTTP on the HTTPS port</td></tr><tr><td>"Mixed content"</td><td>The page is HTTPS, but one picture is <code>http://</code></td><td>Change the link to <code>https://</code></td></tr></tbody></table></div><p>The second error in the middle row is tricky: it works in your browser, but <code>curl</code> or an app fails. The reason is almost always the missing middle certificate. Browsers can find it alone. Other programs cannot.</p><h2 id="three-small-settings-with-a-big-effect">Three small settings with a big effect</h2><ul><li><strong>Redirect</strong> port 80 to 443. People still type names without <code>https</code>.</li><li><strong>HSTS:</strong> a header that tells browsers "use only HTTPS with me for the next year". Start with a short time, because you cannot take it back quickly.</li><li><strong>CAA record</strong> in DNS: only the authorities on this list may make certificates for your domain.</li></ul><h2 id="http-1-2-and-3">HTTP 1, 2 and 3</h2><div class="table-scroll"><table><thead><tr><th>Version</th><th>What is new</th><th>You need</th></tr></thead><tbody><tr><td>HTTP/1.1</td><td>One question after the other on each line</td><td>–</td></tr><tr><td>HTTP/2</td><td>Many questions at the same time on one line</td><td>HTTPS</td></tr><tr><td>HTTP/3</td><td>Works over UDP, and is better on bad mobile networks</td><td>UDP port 443 must be open</td></tr></tbody></table></div><p>CDNs and modern web servers switch these on for you.</p><div class="callout plain"><p class="callout-title"><span>Be your own authority</span></p><p>Make a certificate for your laptop and look inside. The browser will warn you, because no authority has signed it:</p><div class="code-block"><pre><code>openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=localhost" \
+  -addext "subjectAltName=DNS:localhost" -keyout key.pem -out cert.pem
+openssl x509 -in cert.pem -noout -text | head -15</code></pre></div><details class="answers"><summary>What you should see</summary><p><code>Issuer: CN = localhost</code> and <code>Subject: CN = localhost</code>. Both are the same: you signed for yourself. In a real certificate, the issuer is an authority such as Let's Encrypt. You also see the dates <em>Not Before</em> and <em>Not After</em>, 30 days apart. <code>curl</code> refuses such a certificate with "self-signed certificate". For a test, tell it whom to trust: <code>curl --cacert cert.pem https://localhost:8443</code>.</p></details></div><h2 id="summary">Summary</h2><ul><li>TLS makes the line secret, protects it from changes, and proves the name of the server.</li><li>Certificates are free and automatic today. By hand is a future outage.</li><li>Their life becomes shorter each year: 47 days from 2029.</li><li>Watch the end date from outside.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Does a valid certificate mean that a website is honest?</summary><p>No. It only proves that the owner controls this name, and that the line is encrypted.</p></details><details><summary>You need one certificate for all names under example.com. Which test do you use with Let's Encrypt?</summary><p>DNS-01, because wildcard certificates need a TXT record in DNS.</p></details><details><summary>The site opens in the browser, but curl reports a certificate problem. What is likely missing?</summary><p>The middle certificate. The server must send the full chain.</p></details></div><h2>Read more about this</h2><ul><li><a href="../reverse-proxy/">Reverse Proxy: One Door for All Your Apps</a>: One server, many apps: Nginx, Caddy and Traefik as the front door, with HTTPS.</li><li><a href="../k8s-security/">Kubernetes Security: Close the Doors</a>: Rights, safe Pods, network walls, policies and secrets, each tried with a real attack.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../connect-domain/"><div class="dir">Previous</div><div class="title">Connect Your Domain: A Guide for Every Famous Platform</div></a><a class="next" href="../aws-azure-gcp/"><div class="dir">Next</div><div class="title">AWS, Azure and Google Cloud Compared</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Free Tier, Explained - The Ultimate DevOps Book</title>
+  <meta name="description" content="Free plan, credits, always-free services, and the traps." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="The Free Tier, Explained" />
+  <meta property="og:description" content="Free plan, credits, always-free services, and the traps." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/free-tier/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/free-tier/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Free Tier, Explained", "description": "Free plan, credits, always-free services, and the traps.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/free-tier/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>The Free Tier, Explained</h1><p>"AWS is free for beginners" is half true. This chapter explains exactly what is free, for how long, and where the traps are.</p><div class="callout bad"><p class="callout-title"><span>Old videos are wrong now</span></p><p>AWS changed the Free Tier in <strong>July 2025</strong>. Old videos say "12 months free, 750 hours of t2.micro". That applies only to accounts opened <strong>before 15 July 2025</strong>. New accounts use <strong>credits</strong>.</p></div><h2 id="what-new-accounts-get-today">What new accounts get today</h2><figure class="figure"><ul><li>$100 credit at sign-up</li><li>Up to $100 more for 5 small tasks, $20 each</li><li>Free plan cannot be charged</li><li>Paid plan charged after credits</li></ul></figure><h3 id="1-credits">1. Credits</h3><p>Credits are like a gift card. AWS subtracts your usage from the card first.</p><ul><li><strong>$100</strong> when you create the account.</li><li><strong>$20</strong> for each of five tasks, up to <strong>$100</strong> more. Look for the <strong>Explore AWS</strong> box on the console home page. One task, for example, is to launch an EC2 server and then terminate it.</li><li>Credits <strong>expire</strong>. AWS pages say 6 or 12 months in different places, so check the real date: <strong>Billing</strong>, then <strong>Credits</strong>.</li></ul><h3 id="2-free-plan-or-paid-plan">2. Free plan or paid plan</h3><div class="table-scroll"><table><thead><tr><th></th><th><strong>Free plan</strong></th><th><strong>Paid plan</strong></th></tr></thead><tbody><tr><td>Can AWS charge your card?</td><td><strong>No</strong></td><td>Yes, when credits are used up</td></tr><tr><td>How long</td><td>6 months, or until credits are used</td><td>No end</td></tr><tr><td>All services?</td><td>No. Some that could use up credits fast are blocked.</td><td>Yes</td></tr><tr><td>At the end</td><td>Account closes. You have <strong>90 days</strong> to upgrade and get your data back.</td><td>Nothing happens</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>For learning, stay on the free plan</span></p><p>On the free plan, a mistake costs you <strong>credits</strong>, not money. It is the safest way to learn AWS. Upgrade only when you have a real project.</p></div><h3 id="3-always-free">3. Always free</h3><p>Some services have a free amount <strong>every month, forever</strong>, on both plans:</p><div class="table-scroll"><table><thead><tr><th>Service</th><th>Free every month</th></tr></thead><tbody><tr><td>Lambda</td><td>1 million requests and 400,000 GB-seconds</td></tr><tr><td>DynamoDB</td><td>25 GB of storage</td></tr><tr><td>CloudFront</td><td>1 TB out and 10 million requests (pay as you go)</td></tr><tr><td>Data out to the internet</td><td>100 GB</td></tr><tr><td>SQS</td><td>1 million requests</td></tr><tr><td>SNS</td><td>1 million publishes</td></tr><tr><td>CloudWatch</td><td>10 custom metrics, 10 alarms, 5 GB of logs</td></tr><tr><td>Step Functions</td><td>4,000 steps (standard)</td></tr><tr><td>Cognito</td><td>10,000 active users with direct or social login</td></tr><tr><td>CodeBuild</td><td>100 build minutes</td></tr><tr><td>EventBridge Scheduler</td><td>14 million runs</td></tr></tbody></table></div><p>This list is why a <strong>serverless</strong> project can really cost $0 for a small number of users.</p><h3 id="4-free-trials">4. Free trials</h3><p>Some services give a short trial, for example GuardDuty for 30 days. After the trial, normal prices start <strong>without asking you</strong>. Write the end date in your calendar.</p><h2 id="what-does-100-of-credits-buy">What does $100 of credits buy?</h2><div class="table-scroll"><table><thead><tr><th>What you run all month</th><th>Uses per month</th><th>$100 lasts</th></tr></thead><tbody><tr><td>One <code>t4g.micro</code> with 20 GB disk and public IP</td><td>$11.38</td><td>About 8 months, but the free plan ends at 6</td></tr><tr><td>The same plus a <code>db.t4g.micro</code> database</td><td>$25.36</td><td>About 4 months</td></tr><tr><td>The same plus a NAT gateway</td><td>$61.86</td><td>About 7 weeks</td></tr><tr><td>An EKS cluster with two <code>t3.medium</code> servers</td><td>about $140</td><td>About 3 weeks</td></tr></tbody></table></div><p>Look at the third line. <strong>One NAT gateway eats more than the server and the database together.</strong></p><h2 id="if-you-have-an-older-account">If you have an older account</h2><p>Accounts opened before 15 July 2025 had the old 12-month offer: 750 hours a month of a small EC2 server, 750 hours of a small RDS database, 5 GB of S3 and more. These 12 months are over now. Only the always-free amounts are left. If your old account still has a "free" server running, <strong>you are paying for it</strong>.</p><h2 id="watch-your-usage">Watch your usage</h2><figure class="figure"><figcaption><strong>How much is left?</strong></figcaption><ol><li><strong>Upgrade plan.</strong> Change to the paid plan. Your credits stay, but after them, your card pays. Set a budget first.</li><li><strong>Credits.</strong> They end after 12 months at the latest, also when something is left.</li><li><strong>Services with a limit.</strong> Click one to see the details.</li><li><strong>Forecast.</strong> Over 100% means: before the end of the month, you leave the free part. Look at what writes so many logs.</li></ol></figure><ul><li><strong>Console home:</strong> the <strong>Cost and usage</strong> box shows credits and days left.</li><li><strong>Billing</strong>, then <strong>Free Tier:</strong> shows how much of each free amount you used.</li><li><strong>By command:</strong></li></ul><div class="code-block"><pre><code>aws freetier get-account-plan-state</code></pre></div><div class="code-block"><pre><code>{
+    "accountPlanType": "FREE",
+    "accountPlanStatus": "ACTIVE",
+    "accountPlanRemainingCredits": { "amount": 87.4, "unit": "USD" },
+    "accountPlanExpirationDate": "2027-06-21T00:00:00Z"
+}</code></pre></div><h2 id="seven-free-tier-traps">Seven free tier traps</h2><ol><li><strong>Free amounts are per account or organization, not per server.</strong> Ten functions share the same 1 million requests.</li><li><strong>"Always free" has a limit.</strong> Above it, you pay the normal price.</li><li><strong>Credits do not cover everything.</strong> Domain names and most Marketplace products are not covered.</li><li><strong>Joining an organization</strong> changes a free plan account to a paid plan and stops new credits.</li><li><strong>You cannot go back</strong> from the paid plan to the free plan.</li><li><strong>Trials end silently.</strong></li><li><strong>A second account does not give new credits.</strong> The offer is for new customers. If you had an account before, you get no credits.</li></ol><h2 id="before-the-free-plan-ends">Before the free plan ends</h2><p>Do this in month five:</p><ol><li>Decide: keep or delete?</li><li><strong>To delete:</strong> download your data and let the account close.</li><li><strong>To keep:</strong> first remove everything you do not need. Then set a <a href="../budgets-alerts/">budget</a>, or a spend limit if your account has it. <strong>Then</strong> upgrade.</li></ol><div class="callout bad"><p class="callout-title"><span>Upgrading with old practice things still running</span></p><p>On the free plan you did not feel the cost. After the upgrade, those servers use the last credits and then your card. Clean up <strong>before</strong> you upgrade.</p></div><div class="callout plain"><p class="callout-title"><span>Is it free?</span></p><p>You have a new account with the free plan and $100 of credits.</p><ol><li>A <code>t4g.micro</code> server for a whole month</li><li>A NAT gateway "only to try", forgotten for two months</li><li>500,000 Lambda requests a month, very short</li><li>The credits are finished after four months. What happens?</li><li>You move to the paid plan. An old test database is still running. What happens?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">It uses credits, about $11 with disk and address.</li><li value="2">$66 of your $100 are gone.</li><li value="3">Free for ever, also without credits.</li><li value="4">Your things stop, but no bill comes. You have some time to move to the paid plan and keep your data.</li><li value="5">From now on, it costs real money. Clean up <strong>before</strong> you change the plan.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>New accounts get up to $200 in credits, not 12 free months.</li><li>The free plan cannot charge you. It ends after 6 months or when credits are used.</li><li>Always-free amounts stay forever, and serverless projects can live inside them.</li><li>Clean up before you upgrade.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A video from 2023 says you get 750 free hours of EC2 for a year. Is it true for a new account?</summary><p>No. New accounts get credits. The 12-month offer was for accounts opened before 15 July 2025.</p></details><details><summary>What happens on the free plan when your credits are finished?</summary><p>Your account closes and you are not charged. You have 90 days to upgrade and get your data back.</p></details><details><summary>Which resource can eat $100 of credits very fast?</summary><p>A NAT gateway, an EKS cluster, or a large server or database.</p></details></div><h2>Read more about this</h2><ul><li><a href="../surprise-bills/">25 Surprise Charges and How to Avoid Them</a>: The small things that make big bills, with a fix for each.</li><li><a href="../aws-account/">Open Your AWS Account Safely</a>: Create an account, protect it, and set a cost alert before anything else.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../billing-basics/"><div class="dir">Previous</div><div class="title">How AWS Charges You</div></a><a class="next" href="../read-bill/"><div class="dir">Next</div><div class="title">Read Your Bill Line by Line</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

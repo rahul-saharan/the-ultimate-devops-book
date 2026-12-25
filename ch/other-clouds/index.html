@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smaller Clouds and When They Are Better - The Ultimate DevOps Book</title>
+  <meta name="description" content="Oracle, DigitalOcean, Hetzner, Cloudflare, Vercel and more: when a small cloud is better." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Smaller Clouds and When They Are Better" />
+  <meta property="og:description" content="Oracle, DigitalOcean, Hetzner, Cloudflare, Vercel and more: when a small cloud is better." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/other-clouds/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/other-clouds/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Smaller Clouds and When They Are Better", "description": "Oracle, DigitalOcean, Hetzner, Cloudflare, Vercel and more: when a small cloud is better.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Azure, Google Cloud and Others", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/other-clouds/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Smaller Clouds and When They Are Better</h1><p>AWS, Azure and Google Cloud are not the only ones. For a small website, a smaller company can be <strong>cheaper and simpler</strong>. A good engineer knows them.</p><h2 id="four-families">Four families</h2><figure class="figure"><figcaption><strong>Four families of cloud companies</strong></figcaption><ol><li>DigitalOcean</li><li>Hetzner</li><li>OVHcloud</li><li>Oracle Cloud</li><li>IBM Cloud</li><li>Alibaba Cloud</li><li>Cloudflare</li><li>Fastly</li><li>Bunny</li><li>Vercel</li><li>Netlify</li><li>Render, Fly.io</li></ol></figure><h3 id="simple-servers">Simple servers</h3><p><strong>DigitalOcean, Hetzner, OVHcloud, Akamai (Linode), Vultr.</strong> You rent a Linux server for a <strong>fixed price per month</strong>. Traffic is included up to a large amount. The website is easy to understand.</p><div class="table-scroll"><table><thead><tr><th>Example (December 2026)</th><th>What you get</th><th>Price</th></tr></thead><tbody><tr><td>DigitalOcean Droplet</td><td>1 vCPU, 1 GiB memory, 25 GiB disk, 1 TB traffic</td><td>$6 a month</td></tr><tr><td>DigitalOcean Droplet</td><td>2 vCPUs, 4 GiB memory, 80 GiB disk, 4 TB traffic</td><td>$24 a month</td></tr><tr><td>Hetzner Cloud, smallest shared server</td><td>Shared vCPUs, in Europe with a lot of traffic</td><td>From €5.49 a month, plus tax</td></tr><tr><td>AWS Lightsail</td><td>2 vCPUs, 1 GB memory, 40 GB disk, 2 TB traffic</td><td>$7 a month</td></tr></tbody></table></div><p>Yes, AWS also has a simple product. You meet Lightsail in <a href="../simple-hosting/">Simple Hosting</a>.</p><h3 id="big-and-special">Big and special</h3><ul><li><strong>Oracle Cloud:</strong> strong with Oracle databases. It has a generous <strong>Always Free</strong> offer: Arm servers with up to 2 CPUs and 12 GB of memory in total, for an unlimited time. Oracle can take back free servers that do nothing.</li><li><strong>IBM Cloud:</strong> large companies, banks, mainframes.</li><li><strong>Alibaba Cloud, Tencent Cloud:</strong> the largest in China.</li></ul><h3 id="edge-and-network">Edge and network</h3><p><strong>Cloudflare</strong> began as a shield and accelerator for websites. Now it also runs code (<strong>Workers</strong>) and stores files (<strong>R2</strong>).</p><div class="callout cost"><p class="callout-title"><span>R2 has no price for outgoing data</span></p><p>When users download files from S3, you pay up to $0.09 per GB for the traffic, after 100 GB free. From Cloudflare R2, the outgoing traffic is <strong>free</strong>. You pay for storage: $0.015 per GB a month for older subscriptions, and $0.0185 for new ones from January 2027. For a site with a lot of downloads, this is a big difference.</p></div><h3 id="only-bring-your-code">Only bring your code</h3><p><strong>Vercel, Netlify, Render, Railway, Fly.io.</strong> You connect your GitHub repository. Each push puts a new version online. You never see a server.</p><p>Good for a frontend, a prototype or a small startup. Vercel, for example, has a free plan for hobby projects and a plan for $20 a month for teams. With many visitors, these products can become more expensive than the big clouds, so set limits.</p><h2 id="compare-honestly">Compare honestly</h2><div class="table-scroll"><table><thead><tr><th></th><th>Big three</th><th>Small server company</th><th>"Bring your code"</th></tr></thead><tbody><tr><td>Price for one small website</td><td>Medium</td><td><strong>Low and fixed</strong></td><td>Free or low</td></tr><tr><td>Easy to start</td><td>No</td><td>Yes</td><td><strong>Very easy</strong></td></tr><tr><td>Surprise bills</td><td>Possible</td><td>Almost never</td><td>Possible with high traffic</td></tr><tr><td>Managed databases, queues, AI</td><td><strong>Everything</strong></td><td>A few</td><td>A few</td></tr><tr><td>Fine permissions, audits, many teams</td><td><strong>Yes</strong></td><td>Basic</td><td>Basic</td></tr><tr><td>Useful for a job</td><td><strong>Yes</strong></td><td>A little</td><td>A little</td></tr></tbody></table></div><h2 id="which-one-for-which-job">Which one for which job?</h2><div class="table-scroll"><table><thead><tr><th>You want</th><th>Good choice</th></tr></thead><tbody><tr><td>A personal blog or portfolio</td><td>Cloudflare Pages, Netlify, GitHub Pages, or <a href="../project-static-site/">S3 with CloudFront</a></td></tr><tr><td>One server for hobby projects, fixed price</td><td>Hetzner, DigitalOcean, Lightsail</td></tr><tr><td>A Next.js app, today</td><td>Vercel or Netlify</td></tr><tr><td>Free practice with Linux</td><td>Oracle Always Free, or your own computer</td></tr><tr><td>An app that must grow, with many parts</td><td>AWS, Azure or Google Cloud</td></tr><tr><td>To learn for a cloud job</td><td>AWS, Azure or Google Cloud</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>It is fine to mix a little</span></p><p>Many teams use AWS for the app and Cloudflare in front of it. Choose with care, but do not collect clouds like stamps. Each one is another login, another bill and another thing that can break.</p></div><h2 id="one-server-for-ten-dollars-what-do-you-give-up">One server for ten dollars: what do you give up?</h2><p>A single server is cheap. But <strong>you</strong> must do this work yourself:</p><ul><li>Install security updates</li><li>Make backups, and test them</li><li>Notice when it is down, and repair it</li><li>Accept that the site is offline during a repair</li></ul><p>For a hobby this is fine. For a shop, the managed services of a big cloud can be cheaper than your sleepless nights.</p><div class="callout plain"><p class="callout-title"><span>Price a real case</span></p><p>A website needs 2 vCPUs, 4 GB of memory, 50 GB of disk, and sends 1 TB of data to visitors each month.</p><ol><li>DigitalOcean: $24, everything included.</li><li>AWS: <code>t4g.medium</code> $24.53 + disk 50 GB $4 + IPv4 address $3.65 + traffic (1,000 − 100 GB) × $0.09 = $81. Together about <strong>$113</strong>.</li></ol><p>Now you see: on AWS the <strong>traffic</strong> is expensive, not the server. With CloudFront in front, 1 TB a month is free, and the total falls to about $32.</p></div><h2 id="summary">Summary</h2><ul><li>Small clouds sell simple servers for a fixed price. This is great for small sites.</li><li>Cloudflare is strong at the edge, and R2 has no fee for outgoing data.</li><li>Vercel and Netlify are the fastest way to put a frontend online.</li><li>For jobs and for large systems, learn one of the big three.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why can a website with many downloads be cheaper on Cloudflare R2 than on S3?</summary><p>R2 does not charge for data that goes out to the internet.</p></details><details><summary>You rent one cheap server. Name two jobs that are now yours.</summary><p>For example security updates, backups, watching it, and repairing it.</p></details><details><summary>A friend wants to put a small Next.js site online today. What do you suggest?</summary><p>Vercel or Netlify. Connect the repository and it is online.</p></details></div><h2>Read more about this</h2><ul><li><a href="../simple-hosting/">Simple Hosting: Lightsail, Beanstalk, Amplify and ECS Express</a>: Lightsail, Elastic Beanstalk, Amplify and ECS Express Mode: put an app online with little work.</li><li><a href="../cicd-deploy/">Deploy to Every Cloud From CI</a>: Deploy from a pipeline to a server, AWS, Azure, Google Cloud, Cloudflare and Kubernetes, without stored passwords.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../gcp-lab/"><div class="dir">Previous</div><div class="title">Google Cloud Hands-On: Your First Hour</div></a><a class="next" href="../multi-cloud/"><div class="dir">Next</div><div class="title">Multi-Cloud: One Cloud or More?</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

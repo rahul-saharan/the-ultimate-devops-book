@@ -1,0 +1,25 @@
+{
+  "region": "US East (N. Virginia), us-east-1",
+  "checked": "22 December 2026",
+  "source": "AWS public price list files",
+  "ec2": {
+    "t4g.nano": 0.0042, "t4g.micro": 0.0084, "t3.micro": 0.0104, "t4g.small": 0.0168, "t3.small": 0.0208,
+    "t4g.medium": 0.0336, "t3.medium": 0.0416, "t4g.large": 0.0672, "t3.large": 0.0832,
+    "m7g.large": 0.0816, "m7i.large": 0.1008, "c7g.large": 0.0725, "r7g.large": 0.1071,
+    "m7g.xlarge": 0.1632, "m7i.xlarge": 0.2016
+  },
+  "rds": { "db.t4g.micro": 0.016, "db.t4g.small": 0.032, "db.t4g.medium": 0.065, "db.t4g.large": 0.129, "db.m7g.large": 0.168, "db.r7g.large": 0.239 },
+  "rdsGp3": 0.115,
+  "ebsGp3": 0.08, "ebsSnapshot": 0.05,
+  "publicIpv4Hour": 0.005,
+  "natHour": 0.045, "natGb": 0.045,
+  "albHour": 0.0225, "lcuHour": 0.008,
+  "dataOutGb": [[10240, 0.09], [40960, 0.085], [102400, 0.07], [null, 0.05]], "dataOutFreeGb": 100,
+  "s3Gb": 0.023, "s3PutPer1000": 0.005, "s3GetPer1000": 0.0004,
+  "lambdaReqM": 0.20, "lambdaGbSec": 0.0000166667, "lambdaFreeReqM": 1, "lambdaFreeGbSec": 400000,
+  "httpApiM": 1.00,
+  "ddbWriteM": 0.625, "ddbReadM": 0.125, "ddbGb": 0.25, "ddbFreeGb": 25,
+  "logsGb": 0.50, "logsFreeGb": 5,
+  "fargateVcpuHour": 0.04048, "fargateGbHour": 0.004445,
+  "eksHour": 0.10
+}

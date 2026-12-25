@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troubleshooting: A Method, and 15 Common Problems - The Ultimate DevOps Book</title>
+  <meta name="description" content="A method for any problem, and the 15 most common AWS problems with their fix." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Troubleshooting: A Method, and 15 Common Problems" />
+  <meta property="og:description" content="A method for any problem, and the 15 most common AWS problems with their fix." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/troubleshooting/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/troubleshooting/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Troubleshooting: A Method, and 15 Common Problems", "description": "A method for any problem, and the 15 most common AWS problems with their fix.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Monitoring and Reliability", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/troubleshooting/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Troubleshooting: A Method, and 15 Common Problems</h1><p>Good engineers do not know every answer. They have a <strong>method</strong>. This chapter gives you one, and then the 15 AWS problems that everybody has.</p><h2 id="the-method">The method</h2><ol><li><strong>Read the error message.</strong> Completely. Aloud. This solves one problem in three.</li><li><strong>What changed?</strong> Look at deploys, at <code>git log</code>, and at <a href="../cloudtrail-config/">CloudTrail</a>.</li><li><strong>Make it smaller.</strong> Cut the way in half, and test in the middle. Then again.</li><li><strong>One idea, one test.</strong> "I think it is the security group. If I am right, <code>nc</code> will hang."</li><li><strong>Write down</strong> what you tried.</li><li><strong>After 30 minutes without progress, ask.</strong> Say what you want, what you see and what you tried.</li></ol><figure class="figure"><figcaption><strong>Cut the way in half</strong></figcaption><ol><li>Start in the <strong>middle</strong>. Does the app answer when you ask it directly, from inside? <code>curl localhost:8080/health</code></li><li>Yes, but it has errors: the problem is to the right. Test the database next.</li><li>The app is fine: the problem is to the left. Test the load balancer, then DNS.</li></ol></figure><h2 id="what-the-error-tells-you">What the error tells you</h2><div class="table-scroll"><table><thead><tr><th>You see</th><th>It means</th><th>Look at</th></tr></thead><tbody><tr><td><strong>Timeout</strong> (it hangs)</td><td>A packet is thrown away silently</td><td>Security group, route, NACL, wrong subnet</td></tr><tr><td><strong>Connection refused</strong> (at once)</td><td>The server is there, but nobody listens on this port</td><td>Is the app running? Which port? Does it listen on <code>0.0.0.0</code>?</td></tr><tr><td><strong>Could not resolve host</strong></td><td>DNS</td><td>Name wrong? Private zone?</td></tr><tr><td><strong>Certificate error</strong></td><td>TLS</td><td>Wrong name, expired, no HTTPS listener</td></tr><tr><td><strong>403 / AccessDenied</strong></td><td>You are known, but not allowed</td><td>IAM, bucket policy, SCP</td></tr><tr><td><strong>401</strong></td><td>Nobody knows who you are</td><td>Token missing or expired</td></tr><tr><td><strong>429 / Throttling</strong></td><td>Too many calls</td><td>Quota, retry with waiting</td></tr><tr><td><strong>500</strong></td><td>The app has a bug</td><td>The app's log</td></tr><tr><td><strong>502 / 503 / 504</strong></td><td>The load balancer and your app do not understand each other</td><td>See below</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Hangs or refuses?</span></p><p>This one question saves hours. <strong>Hangs</strong> = network (security group, route). <strong>Refuses</strong> = the program is not running or uses another port.</p></div><h2 id="502-503-or-504">502, 503 or 504?</h2><p>These three come from the load balancer:</p><div class="table-scroll"><table><thead><tr><th>Code</th><th>Meaning</th><th>Usual reasons</th></tr></thead><tbody><tr><td><strong>502</strong> Bad gateway</td><td>The app gave a broken answer or hung up</td><td>The app crashed. Or its keep-alive time is <strong>shorter</strong> than the 60 seconds of the load balancer.</td></tr><tr><td><strong>503</strong> Unavailable</td><td>There is no healthy target</td><td>Health check fails, service has 0 copies</td></tr><tr><td><strong>504</strong> Timeout</td><td>The app did not answer in 60 seconds</td><td>Slow database, security group between load balancer and app</td></tr></tbody></table></div><h2 id="the-15-problems">The 15 problems</h2><h3 id="1-i-cannot-open-my-website-on-ec2">1. I cannot open my website on EC2</h3><p>Check in this order: Is the instance running, with a <strong>public</strong> IP? Does the security group allow port 80? You typed <code>https://</code>, but there is only <code>http://</code>? Is the app running: <code>curl localhost</code>? Does it listen on <code>0.0.0.0</code>, not on <code>127.0.0.1</code> (<code>sudo ss -ltnp</code>)?</p><h3 id="2-ssh-connection-timed-out">2. SSH: "Connection timed out"</h3><p>Your IP address changed, and the security group has the old one. Better: use <strong>Session Manager</strong>, and forget port 22.</p><h3 id="3-ssh-permission-denied-publickey">3. SSH: "Permission denied (publickey)"</h3><p>Wrong user name. Amazon Linux: <code>ec2-user</code>, Ubuntu: <code>ubuntu</code>. Or the wrong key.</p><h3 id="4-the-app-cannot-reach-the-database">4. The app cannot reach the database</h3><p>It hangs: the security group of the database must allow port 5432 <strong>from the security group of the app</strong>. "Password failed": the network is okay, look at the secret.</p><h3 id="5-a-private-server-has-no-internet">5. A private server has no internet</h3><p>The route table of the private subnet needs <code>0.0.0.0/0</code> to a <strong>NAT gateway</strong>, and the NAT gateway must be in a <strong>public</strong> subnet.</p><h3 id="6-s3-says-access-denied-but-my-policy-is-right">6. S3 says "Access Denied", but my policy is right</h3><p>Look for: an explicit Deny in the bucket policy. The object is encrypted with a KMS key that you may not use. <code>ListBucket</code> needs the ARN of the <strong>bucket</strong>, <code>GetObject</code> needs the ARN with <code>/*</code>. The file does not exist, and you may not list: then S3 says 403, not 404.</p><h3 id="7-i-do-not-understand-the-accessdenied">7. I do not understand the AccessDenied</h3><div class="code-block"><pre><code>aws sts get-caller-identity</code></pre></div><p>You are often a different person than you think. Then read the message: "with an explicit deny in a service control policy" tells you exactly where.</p><h3 id="8-lambda-task-timed-out-after-300-seconds">8. Lambda: "Task timed out after 3.00 seconds"</h3><p>The default is 3 seconds. Set it higher. If it is in a VPC and calls the internet, it has no way out: it needs a NAT gateway or an endpoint.</p><h3 id="9-lambda-works-in-the-test-but-not-from-s3-or-api-gateway">9. Lambda works in the test, but not from S3 or API Gateway</h3><p>The <strong>permission</strong> is missing: who may call the function? Look at <em>Configuration, Permissions, Resource-based policy</em>.</p><h3 id="10-ecs-the-task-starts-and-stops-again-and-again">10. ECS: the task starts and stops, again and again</h3><p>Open the stopped task, and read <strong>Stopped reason</strong>:</p><div class="table-scroll"><table><thead><tr><th>Reason</th><th>Fix</th></tr></thead><tbody><tr><td><code>CannotPullContainerError</code></td><td>No way to ECR (NAT or endpoint), or a wrong tag</td></tr><tr><td><code>ResourceInitializationError ... secrets</code></td><td>The <strong>execution role</strong> may not read the secret</td></tr><tr><td><code>Essential container exited (1)</code></td><td>A bug or a missing variable. Read the log.</td></tr><tr><td><code>Task failed ELB health checks</code></td><td>Wrong path or port, or the app starts slowly: longer grace period</td></tr><tr><td><code>exec format error</code></td><td>Image for Intel on Arm, or the other way</td></tr><tr><td><code>OutOfMemory</code> (137)</td><td>Give it more memory</td></tr></tbody></table></div><h3 id="11-cors-error-in-the-browser">11. CORS error in the browser</h3><p>The browser protects the user. Your API must send the header <code>Access-Control-Allow-Origin</code> with your website. Test with <code>curl</code>: if it works there, it is CORS. Also check: your API sends the header on <strong>errors</strong> too? Often the real problem is a 500.</p><h3 id="12-cloudfront-shows-the-old-file">12. CloudFront shows the old file</h3><p>It is in the cache. Create an <strong>invalidation</strong> for <code>/*</code>, and next time use file names with a hash: <code>app.3f9a1.js</code>.</p><h3 id="13-dns-does-not-work-after-a-change">13. DNS does not work after a change</h3><p>Ask directly: <code>dig +short shop.example.com @1.1.1.1</code>. Old answers live until the TTL is over. Is the domain using the <strong>name servers</strong> of your hosted zone? Two hosted zones with the same name are a classic mistake.</p><h3 id="14-cloudformation-is-stuck-in-rollback_complete">14. CloudFormation is stuck in ROLLBACK_COMPLETE</h3><p>This stack was never created correctly. You can only delete it. Then read the <strong>first</strong> red event from the bottom, not the last one.</p><h3 id="15-it-worked-yesterday">15. "It worked yesterday"</h3><p>A certificate expired. A key was changed. A disk is full (<code>df -h</code>). A quota is reached. The free credit is used up. A package without a fixed version was updated.</p><h2 id="useful-commands">Useful commands</h2><div class="code-block"><pre><code># Who am I, and where?
+aws sts get-caller-identity
+aws configure list
+
+# What happened in the last hour?
+aws cloudtrail lookup-events --max-results 20 \
+  --lookup-attributes AttributeKey=ReadOnly,AttributeValue=false \
+  --query 'Events[].[EventTime,Username,EventName]' --output table
+
+# Follow a log
+aws logs tail /ecs/shop-api --since 15m --follow --filter-pattern ERROR
+
+# Is the way open?
+nc -zv -w 3 shop.abc123.us-east-1.rds.amazonaws.com 5432
+
+# Why are my targets not healthy?
+aws elbv2 describe-target-health \
+  --target-group-arn arn:aws:elasticloadbalancing:us-east-1:111122223333:targetgroup/shop/abc123 \
+  --query 'TargetHealthDescriptions[].[Target.Id,TargetHealth.State,TargetHealth.Description]' \
+  --output table</code></pre></div><p>For network problems, there is also <strong>VPC Reachability Analyzer</strong>. You give a start and an end, and it says which rule blocks. One check costs $0.10. That is cheap for an hour of your life.</p><h2 id="how-to-ask-for-help">How to ask for help</h2><p>Bad: "Hi, S3 does not work."</p><p>Good:</p><div class="code-block"><pre><code>I want:    upload a file to s3://shop-photos/in/ from Lambda "resize"
+I see:     AccessDenied on PutObject, since the deploy at 14:10
+I tried:   - the same upload with my own user: works
+           - role "resize-role" has s3:PutObject on shop-photos/*
+Question:  Can the bucket policy or KMS block it? How can I see that?</code></pre></div><p>Often you find the answer while you write this. Programmers call it <strong>rubber duck debugging</strong>: explain the problem to a rubber duck.</p><div class="callout good"><p class="callout-title"><span>AI as a helper</span></p><p>Give an AI the exact error, the setup and what you tried. It is good at ideas. Check each idea with a test. Never paste passwords, keys or customer data. And never run a command that you do not understand, most of all not one with <code>delete</code>.</p></div><div class="callout plain"><p class="callout-title"><span>Name the cause</span></p><ol><li><code>curl</code> to your server hangs for two minutes.</li><li><code>curl</code> says "Connection refused" at once.</li><li>The load balancer shows 503 after a deploy.</li><li><code>aws s3 ls</code> works on your laptop, but not on the server.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Security group or route.</li><li value="2">The app is not running, or listens on another port or only on 127.0.0.1.</li><li value="3">No healthy target: the health check fails with the new version.</li><li value="4">The server has no role, or a role without S3 rights.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Read, ask what changed, cut in half, one idea and one test.</li><li>Hangs = network. Refuses = the program.</li><li>502 broken answer, 503 no healthy target, 504 too slow.</li><li><code>aws sts get-caller-identity</code> first when access is denied.</li><li>Ask for help after 30 minutes, with a good question.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A connection hangs and then times out. What do you check first?</summary><p>The security group, then the route table.</p></details><details><summary>The load balancer answers 503. What does it mean?</summary><p>It has no healthy target. Look at the health checks.</p></details><details><summary>S3 gives 403 for a file that does not exist. Why?</summary><p>You are not allowed to list the bucket, so S3 does not tell you that the file is missing.</p></details><details><summary>What is the first command for any AccessDenied?</summary><p>aws sts get-caller-identity</p></details></div><h2>Read more about this</h2><ul><li><a href="../k8s-debug/">Kubernetes: When Pods Do Not Start</a>: Pods that do not start: read the status, find the reason, repair it.</li><li><a href="../interview-scenarios/">Interview: Twelve Situations</a>: &quot;The site is down. What do you do?&quot; Twelve situations with good answers.</li><li><a href="../debug-linux/">When a Server Is Slow: Look Inside Linux</a>: Find the reason for a slow server: CPU, memory, disk, network and system calls.</li><li><a href="../repair-lab/">Repair Lab 1: Eight Broken Systems</a>: Eight broken Linux and Docker systems. Find the reason, repair them, and let a script check you.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../debug-linux/"><div class="dir">Previous</div><div class="title">When a Server Is Slow: Look Inside Linux</div></a><a class="next" href="../cloudtrail-config/"><div class="dir">Next</div><div class="title">CloudTrail and Config: Who Did What?</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

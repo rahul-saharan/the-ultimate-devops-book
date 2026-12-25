@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secrets Everywhere: SOPS, Vault and Kubernetes - The Ultimate DevOps Book</title>
+  <meta name="description" content="Passwords in Git, in pipelines and in Kubernetes: SOPS, Vault, OpenBao and External Secrets." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Secrets Everywhere: SOPS, Vault and Kubernetes" />
+  <meta property="og:description" content="Passwords in Git, in pipelines and in Kubernetes: SOPS, Vault, OpenBao and External Secrets." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/secrets-vault/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/secrets-vault/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Secrets Everywhere: SOPS, Vault and Kubernetes", "description": "Passwords in Git, in pipelines and in Kubernetes: SOPS, Vault, OpenBao and External Secrets.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Security", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/secrets-vault/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Secrets Everywhere: SOPS, Vault and Kubernetes</h1><p>A <strong>secret</strong> is a value that opens a door: a database password, an API key, a private certificate. Most break-ins do not need a genius. Somebody found a key in a Git repository, a chat, or an old log. In this chapter you learn three tools that solve this, on your own computer: encrypted files with <strong>SOPS</strong>, a central store with <strong>Vault</strong>, and the way into <strong>Kubernetes</strong>.</p><p>The AWS way, with Secrets Manager and Parameter Store, is in <a href="../kms-secrets/">KMS and Secrets Manager</a>.</p><h2 id="four-steps-from-bad-to-very-good">Four steps, from bad to very good</h2><figure class="figure"><figcaption><strong>Each step makes a stolen secret less useful</strong></figcaption><ol><li>A password in the code is in every copy, in every backup, and in the history of Git.</li><li>Encrypted, it can stay in Git. Only people and machines with the key can read it.</li><li>In a central store, each program gets only its own secrets. A log shows who read what.</li><li>The best secret is made only when it is needed, and dies soon after. If somebody steals it, it does not work any more.</li></ol></figure><p>And step zero is even better: <strong>no secret at all</strong>. If your program runs in AWS and talks to AWS, use a role. See <a href="../iam-roles/">IAM roles</a>.</p><h2 id="sops-encrypted-files-in-git">SOPS: encrypted files in Git</h2><p><strong>SOPS</strong> encrypts only the <strong>values</strong> of a YAML or JSON file. The names stay readable, so a pull request still makes sense. It needs a key, for example from <strong>age</strong>, a small modern encryption tool.</p><div class="code-block"><pre><code>sudo apt install -y age      # macOS: brew install age sops
+curl -fsSLo sops https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64
+sudo install -m 755 sops /usr/local/bin/sops</code></pre></div><p>Make a key pair, one time for each person or machine:</p><div class="code-block"><pre><code>mkdir -p ~/.config/sops/age
+age-keygen -o ~/.config/sops/age/keys.txt</code></pre></div><div class="code-block"><pre><code>Public key: age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p</code></pre></div><p>The <strong>public</strong> key may be seen by everybody. It can only lock. The file <code>keys.txt</code> is the <strong>private</strong> key. It opens. It never goes into Git. (New versions of age make a very long key that starts with <code>age1pq</code>. It is also safe against future quantum computers, and works the same.)</p><p>Tell SOPS which files to encrypt, and for whom:</p><div class="code-block"><div class="code-top"><span class="filename">.sops.yaml</span></div><pre><code>creation_rules:
+  - path_regex: secrets\.yaml$
+    age: &gt;-
+      age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p</code></pre></div><div class="code-block"><pre><code>cat &gt; secrets.yaml &lt;&lt;'EOF'
+db_user: shop_app
+db_password: correct-horse-battery
+EOF
+sops encrypt -i secrets.yaml
+cat secrets.yaml</code></pre></div><div class="code-block"><pre><code>db_user: ENC[AES256_GCM,data:vSqgZLfuZWo=,iv:TXou9D2vfhd4sgaWMZGhxF7QTZP8qp...
+db_password: ENC[AES256_GCM,data:pW2ek4UA5RuEE7TUYUu1YuliMPPP,iv:9MC3AgAH4y...
+sops:
+    age:
+        - enc: ...</code></pre></div><p>This file can go into Git. The work with it is easy:</p><div class="table-scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>sops edit secrets.yaml</code></td><td>Opens your editor with the readable text, and encrypts again when you save</td></tr><tr><td><code>sops decrypt secrets.yaml</code></td><td>Shows everything</td></tr><tr><td><code>sops decrypt --extract &#x27;[&quot;db_password&quot;]&#x27; secrets.yaml</code></td><td>Shows one value</td></tr><tr><td><code>sops exec-env secrets.yaml &#x27;./start.sh&#x27;</code></td><td>Starts a program with the values as environment variables. Nothing is written to the disk.</td></tr><tr><td><code>sops updatekeys secrets.yaml</code></td><td>A new person came, or one left: encrypt for the new list</td></tr></tbody></table></div><p>In a company, take a <strong>KMS key</strong> instead of age: <code>kms: arn:aws:kms:...</code> in <code>.sops.yaml</code>. Then IAM decides who can open the file, and CloudTrail writes it down. Argo CD and Flux can read SOPS files too, so it fits well with <a href="../helm-gitops/">GitOps</a>.</p><div class="callout bad"><p class="callout-title"><span>The person left, but still knows the password</span></p><p><code>updatekeys</code> closes the file for them from today. But they could have copied the values yesterday, and the old version is in the Git history. So when somebody leaves, <strong>change the passwords</strong>, not only the keys.</p></div><h2 id="vault-a-central-store">Vault: a central store</h2><p>SOPS is good for one team. With 30 teams and 500 services, you want one place with rules and a log. The most famous tool is <strong>HashiCorp Vault</strong>. It is in many job ads.</p><div class="callout "><p class="callout-title"><span>Vault and OpenBao</span></p><p>In 2023, HashiCorp changed the licence of Vault. It is not open source any more, but free for normal use inside a company. <strong>OpenBao</strong> is the open source copy, from the Linux Foundation. The commands are the same: <code>bao</code> here, <code>vault</code> there. This book uses OpenBao.</p></div><p>Start one for practice, together with a database:</p><div class="code-block"><pre><code>docker network create lab
+docker run -d --name shop-db --network lab \
+  -e POSTGRES_PASSWORD=learn -e POSTGRES_DB=shop postgres:17
+docker run -d --name bao --network lab --cap-add IPC_LOCK \
+  -e BAO_DEV_ROOT_TOKEN_ID=root -e BAO_ADDR=http://127.0.0.1:8200 \
+  openbao/openbao:2.7 server -dev -dev-listen-address=0.0.0.0:8200
+docker exec -it -e BAO_TOKEN=root bao sh</code></pre></div><div class="callout bad"><p class="callout-title"><span>-dev is only for practice</span></p><p>The development mode keeps everything in memory and has the password <code>root</code>. When it stops, all is gone.</p></div><h3 id="write-and-read">Write and read</h3><p>You are now in the shell of the container:</p><div class="code-block"><pre><code>bao kv put secret/shop/prod payment_key=test_123
+bao kv get -field=payment_key secret/shop/prod
+bao kv put secret/shop/prod payment_key=test_456
+bao kv get -version=1 -field=payment_key secret/shop/prod</code></pre></div><div class="code-block"><pre><code>test_123
+test_123</code></pre></div><p>The store keeps old versions. If a new key was wrong, you can go back.</p><h3 id="rules-who-may-read-what">Rules: who may read what</h3><div class="code-block"><pre><code>bao policy write shop-read - &lt;&lt;'EOF'
+path "secret/data/shop/prod" {
+  capabilities = ["read"]
+}
+EOF
+TOKEN="$(bao token create -policy=shop-read -ttl=1h -field=token)"
+BAO_TOKEN="$TOKEN" bao kv get -field=payment_key secret/shop/prod
+BAO_TOKEN="$TOKEN" bao kv put secret/shop/prod payment_key=x</code></pre></div><div class="code-block"><pre><code>test_456
+Error writing data to secret/data/shop/prod: Error making API request.
+Code: 403. Errors:
+	* permission denied</code></pre></div><p>This token can read one path, for one hour, and nothing else. In real life, programs do not get a token by hand. They prove who they are: with their Kubernetes service account, their AWS role, or OIDC from the pipeline.</p><h3 id="the-best-part-passwords-that-live-for-one-hour">The best part: passwords that live for one hour</h3><p>Now the store gets the right to create database users:</p><div class="code-block"><pre><code>bao secrets enable database
+bao write database/config/shop \
+  plugin_name=postgresql-database-plugin allowed_roles=reader \
+  connection_url='postgresql://{{username}}:{{password}}@shop-db:5432/shop?sslmode=disable' \
+  username=postgres password=learn
+
+bao write database/roles/reader db_name=shop default_ttl=1m max_ttl=5m \
+  creation_statements="CREATE ROLE \"{{name}}\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'; GRANT pg_read_all_data TO \"{{name}}\";"
+
+bao read database/creds/reader</code></pre></div><div class="code-block"><pre><code>Key                Value
+---                -----
+lease_id           database/creds/reader/1fpHoCV9kLc4CUPCAQWjbUIc
+lease_duration     1m
+password           gY8hGdX2HVTNOb-02hUB
+username           v-token-reader-pSNgoqYjEiZ1sDLjOm0e-1798196957</code></pre></div><p>This user did not exist one second ago. Look into the database now, and again after one minute (from your normal terminal):</p><div class="code-block"><pre><code>docker exec shop-db psql -U postgres -d shop -c '\du'</code></pre></div><p>After one minute, the user is <strong>gone</strong>. In my test it was exactly 60 seconds. Think about what this means:</p><ul><li>Every program has its <strong>own</strong> user. The log of the database shows who did what.</li><li>A stolen password in an old log is worthless.</li><li>Nobody must "rotate" passwords any more. They end by themselves.</li></ul><figure class="figure"><figcaption><strong>A user that exists only for one hour</strong></figcaption><ol><li>The app proves who it is, for example with its Kubernetes identity.</li><li>The store creates a new user with small rights, and gives the name and the password to the app.</li><li>Each request is written down. You can answer "who read this?" later.</li><li>After the time ends, the store deletes the user.</li></ol></figure><h3 id="running-it-for-real">Running it for real</h3><p>Vault is a system that everybody needs all the time. In production it needs at least three copies, backups, and an answer for the <strong>unseal</strong>: after a restart it is locked, and needs a key, best from a cloud KMS. Also turn on the <strong>audit log</strong>. This is work for a platform team. For a small team, the secret service of your cloud is the better choice.</p><h2 id="secrets-in-kubernetes">Secrets in Kubernetes</h2><p>A Kubernetes <code>Secret</code> is only base64, not a safe. So you do not write it by hand. The <strong>External Secrets Operator</strong> copies it from your store into the cluster, and keeps it up to date:</p><div class="code-block"><div class="code-top"><span class="filename">external-secret.yaml</span></div><pre><code>apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: shop-store
+spec:
+  provider:
+    aws:
+      service: SecretsManager
+      region: us-east-1
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: shop-db
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: shop-store
+    kind: SecretStore
+  target:
+    name: shop-db
+  data:
+    - secretKey: password
+      remoteRef:
+        key: shop/prod/db
+        property: password</code></pre></div><ul><li><strong><code>SecretStore</code></strong> says where the real store is. On EKS, the operator gets its rights from an IAM role, without a key.</li><li><strong><code>ExternalSecret</code></strong> says what to copy. Only this text is in Git, and it has no secret in it.</li><li>For Vault or OpenBao, only the block <code>provider</code> changes:</li></ul><div class="code-block"><pre><code>  provider:
+    vault:
+      server: https://vault.example.com
+      path: secret
+      version: v2
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: shop</code></pre></div><div class="callout good"><p class="callout-title"><span>The app must notice the change</span></p><p>The operator updates the Secret, but a running Pod keeps its old environment variables. Mount the Secret as a <strong>file</strong>, because files are updated after about a minute. Or restart the Pods when it changes: the small tool <em>Reloader</em> does this.</p></div><h2 id="which-one-should-i-take">Which one should I take?</h2><div class="table-scroll"><table><thead><tr><th>Situation</th><th>Take</th></tr></thead><tbody><tr><td>Your program runs in the cloud and uses the cloud</td><td>A <strong>role</strong>. No secret.</td></tr><tr><td>Small team, GitOps, few secrets</td><td><strong>SOPS</strong> with KMS</td></tr><tr><td>Everything in one cloud</td><td><strong>Secrets Manager</strong>, Azure <strong>Key Vault</strong>, Google <strong>Secret Manager</strong></td></tr><tr><td>Many teams, several clouds, own data center</td><td><strong>Vault</strong> or <strong>OpenBao</strong></td></tr><tr><td>Passwords of people</td><td>A <strong>password manager</strong> such as Bitwarden or 1Password, not a tool from this table</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Prices</span></p><p>SOPS and age are free. A KMS key for SOPS is $1 a month. AWS Secrets Manager is $0.40 for each secret and month: 200 secrets are $80. Vault costs nothing as a program, but three servers, backups and the time of a person are quickly $500 or more a month.</p></div><h2 id="a-secret-was-in-git-what-now">A secret was in Git. What now?</h2><p>It happens to everybody once. The order is important:</p><ol><li><strong>Make it worthless.</strong> Create a new key and disable the old one. Now, before everything else. Robots find keys on GitHub in less than a minute.</li><li><strong>Look at the logs.</strong> Was the old key used by somebody else? In AWS: CloudTrail.</li><li><strong>Clean the repository</strong>, if you want. This is the least important step, because copies exist.</li><li><strong>Stop the next one.</strong> Turn on <em>push protection</em> in GitHub, and use <code>gitleaks</code> before each commit. See <a href="../devsecops/">Security in the Pipeline</a>.</li><li>Write a short postmortem <strong>without blame</strong>. Otherwise the next person hides it.</li></ol><div class="callout plain"><p class="callout-title"><span>Choose and explain</span></p><ol><li>A colleague deletes the file with the password, makes a new commit and says: "Fixed." Is it?</li><li>Your GitHub Actions workflow deploys to AWS with an access key from the repository secrets. What is better?</li><li>An app reads its database user from Vault, valid for one hour. After 61 minutes, all requests fail. What was forgotten?</li><li>Why is it useful that SOPS does not encrypt the names?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">No. The old commit still has it, and somebody may have copied it already. Change the password first.</li><li value="2">OIDC with a role. Then there is no key that can be stolen.</li><li value="3">The app must renew the lease, or get a new user and open new connections before the time ends. Test this with a very short time, such as one minute.</li><li value="4">In a pull request, you see <strong>which</strong> value changed, for example <code>db_password</code>, without seeing the value itself.</li></ol></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker rm -f bao shop-db
+docker network rm lab</code></pre></div><h2 id="summary">Summary</h2><ul><li>Best is no secret (a role), then a short-lived one, then a store, then an encrypted file.</li><li>SOPS encrypts values in files, so they can live in Git.</li><li>Vault and OpenBao give each program its own short-lived user, and write a log.</li><li>In Kubernetes, the External Secrets Operator copies from the store. Git has only the names.</li><li>A leaked secret: first make it worthless, then clean up.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the first thing to do when a key was pushed to GitHub?</summary><p>Make it worthless: create a new one and disable the old one. Cleaning the Git history comes later.</p></details><details><summary>What is a dynamic secret?</summary><p>A user or key that the store creates at the moment when somebody needs it, and deletes after a short time.</p></details><details><summary>Is a Kubernetes Secret encrypted?</summary><p>Its value is only base64, which everybody can read. Limit the access, encrypt etcd with KMS, and keep the real value in a store.</p></details></div><h2>Read more about this</h2><ul><li><a href="../kms-secrets/">KMS and Secrets Manager: Keys and Passwords</a>: Lock your data with KMS and keep passwords out of code.</li><li><a href="../k8s-security/">Kubernetes Security: Close the Doors</a>: Rights, safe Pods, network walls, policies and secrets, each tried with a real attack.</li><li><a href="../devsecops/">Security in the Pipeline (DevSecOps)</a>: Security in the pipeline: scan code, images and setup before they reach production.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../kms-secrets/"><div class="dir">Previous</div><div class="title">KMS and Secrets Manager: Keys and Passwords</div></a><a class="next" href="../threat-protection/"><div class="dir">Next</div><div class="title">WAF, Shield, GuardDuty, Inspector and Macie</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

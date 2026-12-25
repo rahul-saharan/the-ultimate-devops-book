@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git and Teamwork: From First Commit to Pull Request - The Ultimate DevOps Book</title>
+  <meta name="description" content="Git from the first commit to pull requests in a team." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Git and Teamwork: From First Commit to Pull Request" />
+  <meta property="og:description" content="Git from the first commit to pull requests in a team." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/git-teamwork/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/git-teamwork/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Git and Teamwork: From First Commit to Pull Request", "description": "Git from the first commit to pull requests in a team.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Daily Tools and Teamwork", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/git-teamwork/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Git and Teamwork: From First Commit to Pull Request</h1><p><strong>Git</strong> remembers every version of your files. You can go back, you can see who changed what and why, and many people can work at the same time. In DevOps, <strong>everything</strong> is in Git: code, server setup, pipelines and documents.</p><div class="callout "><p class="callout-title"><span>Git and GitHub</span></p><p><strong>Git</strong> is the tool on your computer. <strong>GitHub</strong>, <strong>GitLab</strong> and <strong>Bitbucket</strong> are websites that keep a copy and add teamwork: pull requests, issues, pipelines.</p></div><h2 id="four-places">Four places</h2><p>This picture explains 90% of Git:</p><figure class="figure"><figcaption><strong>Where your change is, and how it moves</strong></figcaption><ol><li><code>git add</code> says: "This change should be in the next version." You can choose only some files.</li><li><code>git commit</code> saves a version with a message. It is only on <strong>your</strong> computer.</li><li><code>git push</code> sends your versions to GitHub. Now the team can see them.</li></ol></figure><p><code>git pull</code> goes the other way: it brings the changes of the others to you.</p><h2 id="the-first-ten-minutes">The first ten minutes</h2><div class="code-block"><pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+
+mkdir notes &amp;&amp; cd notes
+git init
+echo "# My notes" &gt; README.md
+git add README.md
+git commit -m "Add a README"
+git log --oneline</code></pre></div><div class="code-block"><pre><code>3f2a91c (HEAD -&gt; main) Add a README</code></pre></div><p><code>3f2a91c</code> is the ID of this version.</p><p>The command that you will type most is:</p><div class="code-block"><pre><code>git status</code></pre></div><p>It tells you where you are, what changed and what you can do next. When you are confused, type this first.</p><h2 id="branches-work-without-disturbing-others">Branches: work without disturbing others</h2><p>A <strong>branch</strong> is your own line of work. <code>main</code> is the version that runs in production.</p><figure class="figure"><ul><li>shop v1</li><li>fix price</li><li>search box</li><li>search tests</li><li>fix footer</li><li>merge search</li></ul></figure><div class="code-block"><pre><code>git switch -c add-search
+# edit files
+git add -A
+git commit -m "Add a search box to the product page"
+git push -u origin add-search</code></pre></div><h2 id="the-pull-request">The pull request</h2><p>You do not change <code>main</code> directly. You ask: "Please take my change." This is a <strong>pull request</strong> (PR). In GitLab it is called a <em>merge request</em>.</p><figure class="figure"><figcaption><strong>A pull request</strong></figcaption><ol><li><strong>Conversation.</strong> Explain <strong>what</strong> changes and <strong>why</strong>. A good text saves questions.</li><li><strong>Checks.</strong> The pipeline tests your branch automatically. Red means: repair it first.</li><li><strong>Files changed.</strong> Read your own change here before you ask others. You will find your own mistakes.</li><li><strong>Review.</strong> A second person reads the change. They can approve it, or ask for changes.</li><li><strong>Merge.</strong> Grey until all checks are green and somebody approved. After it, your change is in <code>main</code>, and in many teams it goes to production at once.</li></ol></figure><div class="callout good"><p class="callout-title"><span>How to review kindly</span></p><p>Ask questions and do not give orders: "What happens when the list is empty?" is better than "This is wrong." Praise good ideas too. A review should be short, and it should be the same day.</p></div><h2 id="protect-the-main-branch">Protect the main branch</h2><p>In GitHub, open <strong>Settings</strong>, then <strong>Rules</strong>, then <strong>Rulesets</strong>. For <code>main</code>, choose:</p><ul><li>Changes only through a pull request</li><li>At least one approval</li><li>All checks must be green</li><li>Nobody may force push</li></ul><p>Do this on the first day of every project.</p><h2 id="conflicts">Conflicts</h2><p>Two people changed the same line. Git cannot decide, and it asks you:</p><div class="code-block"><pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+price = 39
+=======
+price = 35
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; add-sale</code></pre></div><ol><li>Open the file. The part above is your version, the part below is the other.</li><li>Keep what is right, and delete the three lines with the signs.</li><li><code>git add</code> the file, and <code>git commit</code>.</li></ol><p>A conflict is not a mistake. It is a question. Small branches that live for one or two days have few conflicts.</p><h2 id="oh-no-how-to-go-back">Oh no! How to go back</h2><div class="table-scroll"><table><thead><tr><th>Problem</th><th>Command</th></tr></thead><tbody><tr><td>I changed a file and want the old one back</td><td><code>git restore file.txt</code></td></tr><tr><td>I added a file to the next commit by mistake</td><td><code>git restore --staged file.txt</code></td></tr><tr><td>The message of my last commit is wrong (not pushed yet)</td><td><code>git commit --amend</code></td></tr><tr><td>A commit that is already on <code>main</code> broke something</td><td><code>git revert 3f2a91c</code></td></tr><tr><td>I lost a commit</td><td><code>git reflog</code> shows everything of the last weeks</td></tr><tr><td>I am in the middle of work and need to change the branch</td><td><code>git stash</code>, later <code>git stash pop</code></td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>revert is safe, force push is not</span></p><p><code>git revert</code> makes a <strong>new</strong> commit that undoes the old one. History stays. <code>git push --force</code> on a shared branch deletes the work of others. If you must do it on your own branch, use <code>--force-with-lease</code>.</p></div><h2 id="what-must-never-go-into-git">What must never go into Git</h2><ul><li>Passwords, access keys, <code>.env</code> files</li><li>The Terraform state</li><li>Large files, <code>node_modules</code>, build results</li></ul><p>Write their names into <code>.gitignore</code>:</p><div class="code-block"><pre><code>.env
+*.pem
+node_modules/
+dist/
+.terraform/
+*.tfstate*</code></pre></div><div class="callout bad"><p class="callout-title"><span>"I deleted the key in the next commit"</span></p><p>Git remembers <strong>everything</strong>. The key is still in the history, and robots read public repositories within minutes. If a key was pushed, it is lost: <strong>turn it off at once</strong> and make a new one. Then clean the history.</p></div><h2 id="good-commit-messages">Good commit messages</h2><div class="table-scroll"><table><thead><tr><th>Bad</th><th>Good</th></tr></thead><tbody><tr><td><code>fix</code></td><td><code>Fix wrong tax for orders from Norway</code></td></tr><tr><td><code>changes</code></td><td><code>Raise the timeout of the payment call to 10 seconds</code></td></tr><tr><td><code>asdf</code></td><td><code>Delete unused NAT gateway in test</code></td></tr></tbody></table></div><p>Say what the change does, in one line. If the <strong>why</strong> is not clear, add it below. In one year, at 3 in the morning, somebody will thank you. It will be you.</p><h2 id="how-teams-use-branches">How teams use branches</h2><div class="table-scroll"><table><thead><tr><th>Way</th><th>How</th><th>Good for</th></tr></thead><tbody><tr><td><strong>Trunk-based</strong></td><td>Very short branches, many merges into <code>main</code> each day</td><td>Teams with good tests</td></tr><tr><td><strong>GitHub Flow</strong></td><td>One branch for each change, a pull request, deploy after the merge</td><td>Most teams. Start here.</td></tr><tr><td><strong>GitFlow</strong></td><td>Extra branches for develop, release and hotfix</td><td>Products with fixed versions, for example a desktop app</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Practice alone as if you were two people</span></p><ol><li>Create a repository on GitHub, and protect <code>main</code>.</li><li>Make a branch, change the README, push, and open a pull request.</li><li>Make a second branch from the old <code>main</code>, and change the <strong>same line</strong>.</li><li>Merge the first. Solve the conflict in the second.</li></ol><details class="answers"><summary>What you should see</summary><p>In step 1, a direct push to <code>main</code> is refused. In step 4, GitHub says "This branch has conflicts that must be resolved". On your computer, <code>git merge origin/main</code> puts the signs <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> into the file. Your version is above the middle line, the other one below. Keep what is right, delete the three signs, then <code>git add</code> and <code>git commit</code>.</p></details></div><h2 id="summary">Summary</h2><ul><li>A change moves from the folder to staging, to local history, to GitHub: <code>add</code>, <code>commit</code>, <code>push</code>.</li><li>Work in small branches and open pull requests. Protect <code>main</code>.</li><li><code>git status</code> when you are confused. <code>git revert</code> to go back safely.</li><li>Never put secrets into Git. If it happens, turn the key off.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between commit and push?</summary><p>Commit saves a version on your computer. Push sends it to GitHub.</p></details><details><summary>A bad commit is already on main. How do you undo it safely?</summary><p>git revert with its ID. It makes a new commit and keeps the history.</p></details><details><summary>You pushed an AWS key by mistake and deleted it in the next commit. Are you safe?</summary><p>No. It is still in the history. Turn the key off and create a new one.</p></details><details><summary>What is a pull request?</summary><p>A question to the team to take your branch into main, with checks and a review.</p></details></div><h2>Read more about this</h2><ul><li><a href="../github-actions/">GitHub Actions: A Pipeline From Zero</a>: Build, test, scan and deploy with GitHub Actions: jobs, caches, environments and approvals.</li><li><a href="../appendix-devops/">Appendix F: DevOps Commands on One Page</a>: Linux, Git, Docker, kubectl, Terraform, az and gcloud commands on one page.</li><li><a href="../cicd-from-zero/">Build Your Own CI/CD From Zero</a>: Build your own small pipeline by hand, and understand what every CI/CD tool does.</li><li><a href="../teamwork/">How a Team Works: Tickets, Scrum and Kanban</a>: Tickets, Scrum, Kanban, estimates, meetings and good written messages.</li><li><a href="../versions-releases/">Versions, Releases and Package Stores</a>: Version numbers, changelogs, tags, release pipelines, registries and monorepos.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../yaml-json/"><div class="dir">Previous</div><div class="title">YAML and JSON: The Two Languages of Settings</div></a><a class="next" href="../teamwork/"><div class="dir">Next</div><div class="title">How a Team Works: Tickets, Scrum and Kanban</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

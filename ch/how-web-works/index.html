@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Happens When You Open a Website - The Ultimate DevOps Book</title>
+  <meta name="description" content="Follow one click from the browser to the database: DNS, IP, ports, HTTP and APIs." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="What Happens When You Open a Website" />
+  <meta property="og:description" content="Follow one click from the browser to the database: DNS, IP, ports, HTTP and APIs." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/how-web-works/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/how-web-works/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What Happens When You Open a Website", "description": "Follow one click from the browser to the database: DNS, IP, ports, HTTP and APIs.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/how-web-works/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>What Happens When You Open a Website</h1><p>Almost everything in the cloud exists for one reason: <strong>a person opens an app or a website, and it must answer.</strong> If you understand this one trip, all other chapters become easier.</p><p>So before we talk about the cloud, let us follow one click.</p><h2 id="the-trip-of-one-click">The trip of one click</h2><p>You type <code>shop.com</code> in your browser and press Enter. About half a second later, you see the shop. This happened:</p><figure class="figure"><figcaption><strong>One click, from your browser to the database and back</strong></figcaption><ol><li>The browser knows only the name <code>shop.com</code>. Computers need a number. So it asks <strong>DNS</strong>, the phone book of the internet, and gets an address such as <code>203.0.113.10</code>.</li><li>The browser connects to that address and sends a <strong>request</strong>: "Please give me the home page." The connection is locked with <strong>HTTPS</strong>, so nobody on the way can read it.</li><li>The web server passes the request to your <strong>app code</strong>. The code decides what to show. Is this user logged in? What is in the cart?</li><li>The code asks the <strong>database</strong>: "Give me the 20 newest products." The database finds them in a few milliseconds.</li><li>Pictures and videos are large, so they are kept in <strong>file storage</strong>, not in the database.</li><li>The server sends back a <strong>response</strong>: text, style, code and pictures. The browser paints the page.</li></ol></figure><p>That is all. Every website and every mobile app works like this. The cloud only gives you good versions of these boxes.</p><h2 id="the-words-one-by-one">The words, one by one</h2><h3 id="client-and-server">Client and server</h3><p>The <strong>client</strong> asks. The <strong>server</strong> answers. Your browser is a client. A mobile app is also a client.</p><p>In a restaurant, you are the client. The waiter takes your order to the kitchen and brings the food back.</p><h3 id="ip-address">IP address</h3><p>Every computer on the internet has a number, called an <strong>IP address</strong>, for example <code>203.0.113.10</code>. It works like a street address for a house.</p><h3 id="dns">DNS</h3><p>People remember names. Computers need numbers. <strong>DNS</strong> (Domain Name System) changes <code>shop.com</code> into <code>203.0.113.10</code>.</p><h3 id="port">Port</h3><p>One computer can run many programs. A <strong>port</strong> is a number that says which program you want. The IP address is the building, and the port is the door.</p><div class="table-scroll"><table><thead><tr><th>Port</th><th>Used for</th></tr></thead><tbody><tr><td>80</td><td>Normal web pages (HTTP)</td></tr><tr><td>443</td><td>Safe web pages (HTTPS)</td></tr><tr><td>22</td><td>Control a Linux server (SSH)</td></tr><tr><td>5432</td><td>PostgreSQL database</td></tr><tr><td>3306</td><td>MySQL database</td></tr></tbody></table></div><h3 id="http-and-https">HTTP and HTTPS</h3><p><strong>HTTP</strong> is the language that browsers and servers speak. <strong>HTTPS</strong> is the same language, but locked with encryption. Today every site should use HTTPS.</p><h3 id="request-response-and-status-code">Request, response and status code</h3><p>Every answer has a number that says how it went:</p><div class="table-scroll"><table><thead><tr><th>Code</th><th>Meaning</th><th>Whose problem?</th></tr></thead><tbody><tr><td><strong>200</strong></td><td>OK</td><td>Nobody's</td></tr><tr><td><strong>301</strong> / <strong>302</strong></td><td>The page moved, look there</td><td>Nobody's</td></tr><tr><td><strong>400</strong></td><td>The request is wrong</td><td>The client</td></tr><tr><td><strong>401</strong> / <strong>403</strong></td><td>Who are you? / You may not do this</td><td>The client, or your permissions</td></tr><tr><td><strong>404</strong></td><td>Not found</td><td>The client, or a missing file</td></tr><tr><td><strong>500</strong></td><td>The app crashed</td><td>Your code</td></tr><tr><td><strong>502</strong> / <strong>504</strong></td><td>The server behind did not answer well, or was too slow</td><td>Your servers</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>Learn these numbers now</span></p><p>When something breaks in the cloud, the status code tells you where to look first. 4xx: look at the request. 5xx: look at your side.</p></div><h3 id="api">API</h3><p>An <strong>API</strong> is a door for programs, not for people. A mobile app asks an API: <code>GET /products</code>. The answer is data, usually in <strong>JSON</strong>:</p><div class="code-block"><pre><code>{ "id": 7, "name": "Blue shoes", "price": 39.0, "in_stock": true }</code></pre></div><p>JSON is only text with names and values. You will see it everywhere in this book.</p><h2 id="see-it-yourself">See it yourself</h2><p>You can watch this trip from your own computer. Open <a href="../your-computer/">a terminal</a> and type:</p><div class="code-block"><pre><code>curl -I https://example.com</code></pre></div><div class="code-block"><pre><code>HTTP/2 200
+content-type: text/html</code></pre></div><p><code>curl</code> is a small browser without pictures. <code>200</code> means OK.</p><p>And this asks the phone book:</p><div class="code-block"><pre><code>nslookup example.com</code></pre></div><div class="callout plain"><p class="callout-title"><span>Look inside your browser</span></p><ol><li>Open any website and press <kbd>F12</kbd>.</li><li>Open the tab <strong>Network</strong> and load the page again.</li><li>Each line is one request. Look at the status, the type and the time.</li><li>Find the slowest one. Is it a picture, or data from an API?</li></ol><details class="answers"><summary>What you will see</summary><p>The first line is the page itself, normally with the status <code>200</code>. After it come many more lines: styles, scripts, pictures, fonts. On a news page, there can be more than 100 requests. The slowest is often a large picture or an answer from an API. If you load the page again, many files come from the browser cache and are much faster.</p></details></div><h2 id="now-look-at-it-as-an-engineer">Now look at it as an engineer</h2><p>For each box, somebody must answer these questions. This is the real work of a cloud engineer:</p><div class="table-scroll"><table><thead><tr><th>Box</th><th>What can go wrong?</th><th>What the cloud gives you</th></tr></thead><tbody><tr><td>DNS</td><td>The name points to the wrong place</td><td>A managed DNS service</td></tr><tr><td>Web server</td><td>It crashes, or 10,000 people come at once</td><td>Many servers, and a load balancer that shares the work</td></tr><tr><td>App code</td><td>A new version has a bug</td><td>Automatic tests, and a fast way back</td></tr><tr><td>Database</td><td>The disk breaks and the data is lost</td><td>Automatic copies and backups</td></tr><tr><td>File storage</td><td>It fills up</td><td>Storage without a limit</td></tr><tr><td>All of it</td><td>Somebody attacks it</td><td>Firewalls and permissions</td></tr><tr><td>All of it</td><td>The bill is too high</td><td>Budgets and alerts</td></tr></tbody></table></div><p>Keep this table in mind. The rest of the book explains the right column.</p><h2 id="summary">Summary</h2><ul><li>A <strong>client</strong> asks and a <strong>server</strong> answers.</li><li><strong>DNS</strong> changes a name into an <strong>IP address</strong>. A <strong>port</strong> says which program.</li><li><strong>HTTPS</strong> is the locked version of HTTP.</li><li>Most apps have the same parts: web server, app code, database, file storage.</li><li>Status codes: 2xx is good, 4xx is a problem with the request, 5xx is a problem on the server side.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What does DNS do?</summary><p>It changes a name such as shop.com into an IP address.</p></details><details><summary>You see error 502. Is it the visitor's fault?</summary><p>No. A server behind the first one did not answer correctly. Look at your own servers.</p></details><details><summary>Which port does HTTPS use?</summary><p>443.</p></details><details><summary>Why are pictures not kept in the database?</summary><p>They are large. File storage is cheaper and better for them, and the database stays small and fast.</p></details></div><h2>Read more about this</h2><ul><li><a href="../network-tools/">Network Tools: Why Can I Not Connect?</a>: Find out why a connection does not work, with six commands.</li><li><a href="../route53/">Route 53: Domain Names</a>: Buy a domain, point it to your app, and route users.</li><li><a href="../dns-deep/">DNS in Detail: Names, Records and Waiting</a>: How a name becomes an address: records, TTL, name servers, mistakes and how to find them.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../your-computer/"><div class="dir">Previous</div><div class="title">Prepare Your Computer</div></a><a class="next" href="../app-parts/"><div class="dir">Next</div><div class="title">What Is an App Made Of?</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

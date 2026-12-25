@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Tools: Why Can I Not Connect? - The Ultimate DevOps Book</title>
+  <meta name="description" content="Find out why a connection does not work, with six commands." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Network Tools: Why Can I Not Connect?" />
+  <meta property="og:description" content="Find out why a connection does not work, with six commands." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/network-tools/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/network-tools/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Network Tools: Why Can I Not Connect?", "description": "Find out why a connection does not work, with six commands.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Daily Tools and Teamwork", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/network-tools/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Network Tools: Why Can I Not Connect?</h1><p>"It does not connect." This is the most common problem in the cloud. Good engineers do not guess. They test one step after the other with small tools, and after five minutes they know where it stops.</p><h2 id="the-five-steps-of-a-connection">The five steps of a connection</h2><figure class="figure"><figcaption><strong>Each step can fail, and each has its own test</strong></figcaption><ol><li><strong>Name:</strong> does <code>shop.example.com</code> give an IP address? Test: <code>dig +short shop.example.com</code></li><li><strong>Way:</strong> is there a route to this address? In AWS: route tables, internet gateway, NAT gateway.</li><li><strong>Door:</strong> is the port open, and does a program listen? Test: <code>nc -zv shop.example.com 443</code></li><li><strong>Lock:</strong> is the certificate right? Test: <code>curl -v https://shop.example.com</code></li><li><strong>App:</strong> what does the program answer? Test: <code>curl -i https://shop.example.com/health</code></li></ol></figure><p>Start at step 1. If a step works, go to the next. The first step that fails is your problem.</p><h2 id="step-1-the-name-with-dig">Step 1: the name, with dig</h2><div class="code-block"><pre><code>dig +short shop.example.com</code></pre></div><div class="code-block"><pre><code>203.0.113.10</code></pre></div><div class="table-scroll"><table><thead><tr><th>You see</th><th>Meaning</th></tr></thead><tbody><tr><td>An IP address</td><td>Good. Is it the <strong>right</strong> one?</td></tr><tr><td>Nothing</td><td>The record is missing, or you made a typing mistake</td></tr><tr><td>An old address</td><td>The old answer is still remembered. Wait for the TTL.</td></tr><tr><td><code>10.0.3.15</code></td><td>A private address. You can reach it only from inside the VPC.</td></tr></tbody></table></div><p>Ask another DNS server, to see whether only yours has an old answer:</p><div class="code-block"><pre><code>dig +short shop.example.com @1.1.1.1</code></pre></div><p>If <code>dig</code> is not installed, use <code>nslookup</code> or <code>getent hosts shop.example.com</code>.</p><h2 id="step-3-the-door-with-nc">Step 3: the door, with nc</h2><p><code>nc</code> (netcat) knocks on a port:</p><div class="code-block"><pre><code>nc -zv -w 3 10.0.3.15 5432</code></pre></div><p>There are only three possible answers, and the difference between the last two is <strong>the most useful thing in this chapter</strong>:</p><div class="table-scroll"><table><thead><tr><th>Answer</th><th>Meaning</th><th>Look at</th></tr></thead><tbody><tr><td><strong>succeeded</strong> / open</td><td>The door is open, and a program listens</td><td>Go to step 4</td></tr><tr><td><strong>Connection refused</strong> (at once)</td><td>The computer answered: "Nobody is here." The network is fine.</td><td>Is the program running? Does it listen on this port, and on the right address?</td></tr><tr><td><strong>Timed out</strong> (after waiting)</td><td>Nobody answered at all. A firewall throws your request away, or there is no way.</td><td>Security group, network ACL, route table, wrong IP</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Refused or timeout?</span></p><p><strong>Refused</strong> is fast: look at the <strong>program</strong>. <strong>Timeout</strong> is slow: look at the <strong>network</strong>, and in AWS almost always at the <strong>security group</strong> first.</p></div><p>No <code>nc</code> on the server? Bash can do it alone:</p><div class="code-block"><pre><code>timeout 3 bash -c '&lt;/dev/tcp/10.0.3.15/5432' &amp;&amp; echo open || echo closed</code></pre></div><h2 id="on-the-server-who-listens">On the server: who listens?</h2><div class="code-block"><pre><code>sudo ss -tlnp</code></pre></div><div class="code-block"><pre><code>State   Local Address:Port   Process
+LISTEN  127.0.0.1:8080       users:(("node",pid=4121))
+LISTEN  0.0.0.0:22           users:(("sshd",pid=801))</code></pre></div><p>Here is a classic mistake. The app listens on <code>127.0.0.1:8080</code>. This address means <strong>"only from this same computer"</strong>. From outside you get <em>refused</em>. The app must listen on <code>0.0.0.0:8080</code>, which means "from everywhere".</p><div class="callout bad"><p class="callout-title"><span>127.0.0.1 in a container</span></p><p>In a container, <code>127.0.0.1</code> is the container itself, not your laptop. If an app in a container listens only on <code>127.0.0.1</code>, nobody can reach it, not even with <code>-p 8080:8080</code>.</p></div><h2 id="steps-4-and-5-curl">Steps 4 and 5: curl</h2><div class="code-block"><pre><code>curl -v https://shop.example.com/health</code></pre></div><p><code>-v</code> shows everything: the address, the certificate, the request, the answer.</p><div class="table-scroll"><table><thead><tr><th>Command</th><th>What it shows</th></tr></thead><tbody><tr><td><code>curl -I url</code></td><td>Only the headers and the status code</td></tr><tr><td><code>curl -sS -o /dev/null -w &#x27;%{http_code} %{time_total}s\n&#x27; url</code></td><td>Status and time in one line</td></tr><tr><td><code>curl --max-time 5 url</code></td><td>Give up after 5 seconds</td></tr><tr><td><code>curl -H &#x27;Host: shop.example.com&#x27; http://10.0.1.20/</code></td><td>Ask one server directly, behind the load balancer</td></tr><tr><td><code>curl --resolve shop.example.com:443:203.0.113.10 https://shop.example.com/</code></td><td>Test a new server <strong>before</strong> you change the DNS</td></tr></tbody></table></div><p>Where does the time go?</p><div class="code-block"><pre><code>curl -sS -o /dev/null https://example.com \
+  -w 'dns %{time_namelookup}  connect %{time_connect}  tls %{time_appconnect}  first byte %{time_starttransfer}  total %{time_total}\n'</code></pre></div><p>If <em>connect</em> is fast and <em>first byte</em> is slow, your <strong>app</strong> or its database is slow, not the network.</p><p>When does the certificate end?</p><div class="code-block"><pre><code>echo | openssl s_client -connect example.com:443 -servername example.com 2&gt;/dev/null \
+  | openssl x509 -noout -dates -subject</code></pre></div><h2 id="ping-and-traceroute">ping and traceroute</h2><p><code>ping</code> is famous, but not so useful in the cloud. Security groups block it by default. <strong>No answer to a ping does not mean that the server is down.</strong> Test the port with <code>nc</code> instead.</p><p><code>traceroute</code> (or <code>mtr</code>) shows the stations on the way. It is good for finding slow connections between an office and AWS.</p><h2 id="the-same-in-aws">The same in AWS</h2><p>Inside a VPC, AWS gives you two more tools:</p><p><strong>Reachability Analyzer</strong> reads your settings and tells you exactly what blocks the way. It costs $0.10 for each check.</p><figure class="figure"><figcaption><strong>Let AWS find what blocks the way</strong></figcaption><ol><li><strong>Source.</strong> Where the connection starts, for example your web server.</li><li><strong>Port.</strong> Without the port, the check only looks at the way, and not at the door.</li><li><strong>Create and analyze.</strong> Costs $0.10 for each analysis. It sends no real traffic. It only reads your settings.</li><li><strong>Result.</strong> It names the exact thing that blocks. This saves hours.</li></ol></figure><p><strong>VPC Flow Logs</strong> write down each connection with <code>ACCEPT</code> or <code>REJECT</code>. See <a href="../security-groups/">Security Groups</a>.</p><h2 id="a-full-example">A full example</h2><p>The web server cannot reach the database. You are on the web server:</p><div class="code-block"><pre><code>dig +short db.shop.internal
+nc -zv -w 3 db.shop.internal 5432</code></pre></div><ol><li><code>dig</code> gives <code>10.0.21.7</code>. The name is fine.</li><li><code>nc</code> waits 3 seconds: <strong>timeout</strong>. So it is the network.</li><li>The security group of the database allows port 5432 from <code>sg-0old</code>. But the new web server uses <code>sg-0web</code>.</li><li>Change the rule: allow 5432 from <code>sg-0web</code>.</li><li><code>nc</code> says <strong>succeeded</strong>. The app works.</li></ol><p>Five minutes, no guessing.</p><div class="callout plain"><p class="callout-title"><span>Feel the difference</span></p><p>On your own computer:</p><ol><li><code>nc -zv -w 3 localhost 9999</code>. Nothing listens there. You get <strong>refused</strong>, at once.</li><li><code>nc -zv -w 3 10.255.255.1 80</code>. This address does not exist. You get a <strong>timeout</strong>.</li><li>Start a small server with <code>python3 -m http.server 9999</code>, and do number 1 again. Now it <strong>succeeds</strong>.</li></ol><details class="answers"><summary>What it teaches</summary><p><em>Refused</em> comes back in milliseconds: the computer is there, but no program listens. So look at the program. <em>Timeout</em> takes the full 3 seconds: nobody answers at all. So look at the firewall, the security group or the route. This one difference saves you hours.</p></details></div><h2 id="summary">Summary</h2><ul><li>Test in order: name, way, door, lock, app.</li><li><strong>Refused</strong> means that the program does not listen. <strong>Timeout</strong> means that the network blocks.</li><li><code>127.0.0.1</code> can be reached only from the same computer. Use <code>0.0.0.0</code> in servers and containers.</li><li><code>curl -v</code> shows the certificate and the answer. Reachability Analyzer finds the block in a VPC.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>nc says "Connection refused" immediately. Is it the security group?</summary><p>Probably not. A security group causes a timeout. The program does not run, or listens on another port or address.</p></details><details><summary>The app listens on 127.0.0.1:8080. Who can connect?</summary><p>Only programs on the same computer.</p></details><details><summary>ping gives no answer. Is the server down?</summary><p>Not necessarily. Many firewalls block ping. Test the real port with nc or curl.</p></details><details><summary>How can you test a new server with HTTPS before you change the DNS?</summary><p>With curl --resolve, which uses the IP address that you give it.</p></details></div><h2>Read more about this</h2><ul><li><a href="../troubleshooting/">Troubleshooting: A Method, and 15 Common Problems</a>: A method for any problem, and the 15 most common AWS problems with their fix.</li><li><a href="../security-groups/">Security Groups and Network ACLs</a>: The two firewalls of AWS, and which one to use.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../shell-scripts/"><div class="dir">Previous</div><div class="title">Shell Scripts: Automate Small Jobs</div></a><a class="next" href="../dns-deep/"><div class="dir">Next</div><div class="title">DNS in Detail: Names, Records and Waiting</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

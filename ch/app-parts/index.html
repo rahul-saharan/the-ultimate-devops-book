@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Is an App Made Of? - The Ultimate DevOps Book</title>
+  <meta name="description" content="Browser, server, database, cache, queue and worker: see each part of an app run on your own computer." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="What Is an App Made Of?" />
+  <meta property="og:description" content="Browser, server, database, cache, queue and worker: see each part of an app run on your own computer." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/app-parts/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/app-parts/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What Is an App Made Of?", "description": "Browser, server, database, cache, queue and worker: see each part of an app run on your own computer.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/app-parts/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>What Is an App Made Of?</h1><p>You cannot run something well if you do not know its parts. This chapter opens a normal web app and shows you each part. Developers know many of them. DevOps engineers must know <strong>all</strong> of them, because each part can break in its own way.</p><h2 id="the-parts">The parts</h2><figure class="figure"><figcaption><strong>The parts of a normal web app</strong></figcaption><ol><li>The <strong>frontend</strong> is what you see: buttons, text and forms. It is HTML, CSS and JavaScript, and it runs in the browser of the user.</li><li>The frontend asks the <strong>backend</strong> for data. The list of allowed questions is the <strong>API</strong>.</li><li>The <strong>database</strong> keeps the data that must never be lost: users, orders, prices.</li><li>The <strong>cache</strong> keeps copies of popular answers in memory. If it is empty, the app is slow but still right.</li><li>Big files go to <strong>file storage</strong>, not to the database.</li><li>Slow work goes to a <strong>queue</strong>. The user gets an answer now, and the work happens later.</li><li>A <strong>worker</strong> takes the jobs, for example "make this photo smaller".</li><li>Some work is done by <strong>other companies</strong>: payment, email, maps, login.</li></ol></figure><p>A small app has only three parts: frontend, backend and database. Add the others when you need them, not before.</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Common tools</th><th>If it is down</th></tr></thead><tbody><tr><td>Frontend</td><td>React, Vue, Angular, plain HTML</td><td>Nobody sees anything</td></tr><tr><td>Backend</td><td>Node.js, Python, Java, Go, PHP, C#</td><td>The page opens, but shows an error</td></tr><tr><td>Database</td><td>PostgreSQL, MySQL, MongoDB</td><td>Almost nothing works</td></tr><tr><td>Cache</td><td>Redis, Valkey</td><td>Slow, or too much work for the database</td></tr><tr><td>File storage</td><td>S3, Azure Blob, Cloud Storage</td><td>Images are missing</td></tr><tr><td>Queue</td><td>SQS, RabbitMQ, Kafka</td><td>Emails and jobs come late</td></tr></tbody></table></div><h2 id="how-code-becomes-a-running-program">How code becomes a running program</h2><p>Code is only text. This is the way to a running app:</p><figure class="figure"><figcaption><strong>From your text to a running program</strong></figcaption><ol><li>You write text. Your code uses code from other people.</li><li>The build puts all of it together.</li><li>The result is <strong>one</strong> finished package.</li><li>On each computer you add the settings: which database, which password.</li><li>Now it runs, and it waits for requests.</li></ol></figure><ul><li><strong>Dependencies</strong> are libraries that other people wrote. A file lists them: <code>package.json</code>, <code>requirements.txt</code>, <code>pom.xml</code> or <code>go.mod</code>. A <strong>lock file</strong> saves the exact versions, so that everybody gets the same.</li><li><strong>Build</strong> changes your code into something that a computer runs well. TypeScript becomes JavaScript, and Go becomes one program file.</li><li>An <strong>artifact</strong> is the result of a build: a folder, a <code>.jar</code> file or a container image. Build it <strong>once</strong>, then use the same one everywhere.</li><li>A <strong>process</strong> is a program that is running. A web app is a process that waits for requests on a <strong>port</strong>.</li></ul><h3 id="see-it-yourself">See it yourself</h3><p>Save this file. It needs only Node.js (<a href="../your-computer/">how to install it</a>), no libraries:</p><div class="code-block"><div class="code-top"><span class="filename">server.mjs</span></div><pre><code>import { createServer } from 'node:http';
+
+const port = process.env.PORT ?? 3000;
+const name = process.env.SHOP_NAME ?? 'no name';
+
+createServer((req, res) =&gt; {
+  console.log(new Date().toISOString(), req.method, req.url);
+  if (req.url === '/health') return res.end('ok\n');
+  res.end(`Welcome to ${name}\n`);
+}).listen(port, () =&gt; console.log(`listening on port ${port}`));</code></pre></div><p>Start it two times, with different settings. The <code>&amp;</code> starts a program in the background:</p><div class="code-block"><pre><code>PORT=3001 SHOP_NAME="Test shop" node server.mjs &amp;
+PORT=3002 SHOP_NAME="Real shop" node server.mjs &amp;
+sleep 1
+curl localhost:3001
+curl localhost:3002
+kill %1 %2</code></pre></div><div class="code-block"><pre><code>listening on port 3001
+listening on port 3002
+2026-12-22T09:12:40.120Z GET /
+Welcome to Test shop
+2026-12-22T09:12:40.131Z GET /
+Welcome to Real shop</code></pre></div><p>One code, two processes, two behaviors. This is one of the most important ideas in DevOps: <strong>the code stays the same, and the settings change.</strong></p><h2 id="environments-practice-first">Environments: practice first</h2><p>An <strong>environment</strong> is one complete copy of the app, with its own settings and its own data.</p><div class="table-scroll"><table><thead><tr><th>Environment</th><th>Who uses it</th><th>Data</th></tr></thead><tbody><tr><td><strong>Local</strong></td><td>One developer, on the laptop</td><td>Invented</td></tr><tr><td><strong>Test</strong> or <strong>dev</strong></td><td>The team, and automatic tests</td><td>Invented</td></tr><tr><td><strong>Staging</strong></td><td>The team, for a last look</td><td>Similar to real</td></tr><tr><td><strong>Production</strong> or <strong>prod</strong></td><td>Real users</td><td>Real</td></tr></tbody></table></div><p>A change moves from left to right. If staging is very different from production, your last look tells you nothing. So build both with the same code and the same tools.</p><div class="callout bad"><p class="callout-title"><span>Test and production share a database</span></p><p>Then one wrong test deletes real orders. Give each environment its own database, its own passwords and, in the cloud, its own account.</p></div><h2 id="settings-and-secrets">Settings and secrets</h2><p><strong>Settings</strong> are values that change between environments: a database address, a log level, a feature that is on or off. The normal way is <strong>environment variables</strong>, as with <code>PORT</code> above.</p><p><strong>Secrets</strong> are settings that must stay hidden: passwords, API keys, tokens.</p><ul><li>Never write a secret in the code, and never put it in Git. Robots search GitHub for keys all day.</li><li>On your laptop, use a file <code>.env</code>, and write <code>.env</code> into <code>.gitignore</code>.</li><li>In the cloud, use a secret store. See <a href="../kms-secrets/">Secrets and Encryption</a>.</li></ul><h2 id="stateless-and-stateful">Stateless and stateful</h2><p>A part is <strong>stateless</strong> if it remembers nothing between two requests. You can delete it, and a new one does the same job. A part is <strong>stateful</strong> if it keeps data that matters.</p><div class="table-scroll"><table><thead><tr><th>Stateless</th><th>Stateful</th></tr></thead><tbody><tr><td>Backend, worker, frontend</td><td>Database, file storage, queue</td></tr><tr><td>Easy to copy, replace and update</td><td>Needs backups and care</td></tr></tbody></table></div><p>So the rule is: <strong>make as many parts stateless as possible, and put the state in a few safe places.</strong> A login that lives in the memory of one server is a classic mistake. With two servers, the user is logged out on every second click.</p><h2 id="one-big-app-or-many-small-ones">One big app or many small ones?</h2><p>A <strong>monolith</strong> is one app with all functions. <strong>Microservices</strong> are many small apps that talk over the network.</p><div class="table-scroll"><table><thead><tr><th></th><th>Monolith</th><th>Microservices</th></tr></thead><tbody><tr><td>Start</td><td>Fast</td><td>Slow, a lot to set up</td></tr><tr><td>Deploy</td><td>Everything together</td><td>Each part alone</td></tr><tr><td>Find an error</td><td>One log</td><td>Many logs, over the network</td></tr><tr><td>Good for</td><td>Small teams, new products</td><td>Many teams that wait for each other</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Start with one app</span></p><p>Keep it well ordered inside, with clear modules. Split it when <strong>teams</strong> block each other, not because a famous company does it.</p></div><div class="callout plain"><p class="callout-title"><span>Draw your own app</span></p><p>Take an app that you use or build. Draw its parts on paper. Write next to each one: stateless or stateful? What does the user see if it stops? This drawing is the first thing that a good DevOps engineer asks for in a new job.</p><details class="answers"><summary>Example, a food delivery app</summary><p>The website and the API are stateless: if one copy stops, another one works on. The database is stateful: if it stops, nobody can order, and if it is lost, the company has a big problem. The photos are stateful too, but the shop still works without them. The queue for emails: orders work, the emails come later. So the database needs the best backup, and the API needs a second copy.</p></details></div><h2 id="summary">Summary</h2><ul><li>A web app is a frontend, a backend and a database. Cache, storage, queue and worker come later.</li><li>Build one artifact, and run it everywhere with different settings.</li><li>Test, staging and production are separate copies with separate data.</li><li>Keep the state in a few safe places, and everything else stateless.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why should you not build the app again for production?</summary><p>A second build can contain other library versions. Then you run something that nobody tested.</p></details><details><summary>Users are logged out all the time since you added a second server. Why?</summary><p>The login is kept in the memory of one server. Put it into a cache or a database that both servers use.</p></details><details><summary>Where does the database password belong?</summary><p>In a secret store or an environment variable. Never in the code or in Git.</p></details></div><h2>Read more about this</h2><ul><li><a href="../system-ideas/">Twelve Ideas Behind Every System</a>: Twelve ideas that explain almost every system: bottlenecks, caches, queues, copies and failure.</li><li><a href="../testing/">Automatic Tests: Know That It Works</a>: Unit, integration, end-to-end, load and smoke tests, each with a small example that runs.</li><li><a href="../one-app-1/">One App 1: The App and Its Tests</a>: A small bookshop with a real database, tests, and everything it needs for production.</li><li><a href="../your-computer/">Prepare Your Computer</a>: Install the terminal, Git, Node.js, Docker and an editor on Windows, macOS or Linux, step by step.</li><li><a href="../sql-basics/">SQL: Talk to a Database</a>: Tables, SELECT, JOIN, GROUP BY, transactions and safe changes, with a real PostgreSQL.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../how-web-works/"><div class="dir">Previous</div><div class="title">What Happens When You Open a Website</div></a><a class="next" href="../what-is-a-server/"><div class="dir">Next</div><div class="title">Servers, Virtual Machines, Containers and Serverless</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

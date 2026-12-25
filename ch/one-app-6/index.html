@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One App 6: Into the Real Cloud - The Ultimate DevOps Book</title>
+  <meta name="description" content="The same shop on EKS and RDS with Terraform, for one dollar an afternoon." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="One App 6: Into the Real Cloud" />
+  <meta property="og:description" content="The same shop on EKS and RDS with Terraform, for one dollar an afternoon." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-6/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-6/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "One App 6: Into the Real Cloud", "description": "The same shop on EKS and RDS with Terraform, for one dollar an afternoon.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "One App, From Code to Production", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-6/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>One App 6: Into the Real Cloud</h1><p>Until now, everything ran on your computer. Now the same shop goes to AWS: a real cluster, a real database, an address on the internet. For <strong>a few hours</strong>, and then you delete it all.</p><p>The surprise of this chapter: you change <strong>almost nothing</strong>. That is the reward for the work before.</p><div class="callout bad"><p class="callout-title"><span>This chapter costs money</span></p><p>About <strong>$0.30 an hour</strong>. For an afternoon, that is one dollar. Forgotten for a month: more than $200. Set a <a href="../budgets-alerts/">budget alert</a> first, and put a reminder into your phone: "delete the cluster". Only do this chapter on a day when you can finish it.</p></div><h2 id="what-stays-what-changes">What stays, what changes</h2><figure class="figure"><figcaption><strong>The same shop on AWS</strong></figcaption><ol><li><strong>Customers</strong> come over a real load balancer.</li><li><strong>The same image</strong> as on your computer. Nobody builds it again.</li><li><strong>RDS</strong> replaces the database in the cluster: backups and updates come from AWS.</li><li><strong>Argo CD</strong> reads the same repository, only another folder.</li></ol></figure><div class="table-scroll"><table><thead><tr><th>Part</th><th>On your computer</th><th>On AWS</th><th>Changed?</th></tr></thead><tbody><tr><td>Image</td><td><code>ghcr.io/.../bookshop:v8</code></td><td>The same</td><td>No</td></tr><tr><td>Pipeline</td><td>GitHub Actions</td><td>The same</td><td>No</td></tr><tr><td>Argo CD</td><td>In kind</td><td>In EKS</td><td>No</td></tr><tr><td>Cluster</td><td>kind</td><td>EKS with Auto Mode</td><td><strong>Yes</strong></td></tr><tr><td>Database</td><td>Pod with PostgreSQL</td><td>RDS</td><td><strong>Yes</strong></td></tr><tr><td>Way in</td><td>Port 8080</td><td>Load balancer</td><td><strong>Yes</strong></td></tr></tbody></table></div><h2 id="step-1-the-cloud-as-code">Step 1: The cloud as code</h2><p>Make a new folder, for example <code>bookshop-cloud</code>. You need <a href="../terraform-start/">Terraform</a>, and the AWS command line with <a href="../aws-account/">login</a>.</p><div class="code-block"><div class="code-top"><span class="filename">cloud/main.tf</span></div><pre><code>terraform {
+  required_version = "&gt;= 1.11"
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "~&gt; 6.0" }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+  default_tags {
+    tags = { project = "bookshop", delete = "today" }
+  }
+}
+
+data "aws_availability_zones" "ok" {
+  state = "available"
+}
+
+module "vpc" {
+  source  = "terraform-aws-modules/vpc/aws"
+  version = "6.9.0"
+
+  name            = "bookshop"
+  cidr            = "10.0.0.0/16"
+  azs             = slice(data.aws_availability_zones.ok.names, 0, 2)
+  public_subnets  = ["10.0.1.0/24", "10.0.2.0/24"]
+  private_subnets = ["10.0.11.0/24", "10.0.12.0/24"]
+
+  enable_nat_gateway = true
+  single_nat_gateway = true # one is enough for today
+
+  public_subnet_tags  = { "kubernetes.io/role/elb" = 1 }
+  private_subnet_tags = { "kubernetes.io/role/internal-elb" = 1 }
+}
+
+module "eks" {
+  source  = "terraform-aws-modules/eks/aws"
+  version = "21.30.2"
+
+  name               = "bookshop"
+  kubernetes_version = "1.37"
+  vpc_id             = module.vpc.vpc_id
+  subnet_ids         = module.vpc.private_subnets
+
+  endpoint_public_access                   = true
+  enable_cluster_creator_admin_permissions = true
+
+  compute_config = {
+    enabled    = true # Auto Mode: AWS brings the servers
+    node_pools = ["general-purpose", "system"]
+  }
+}
+
+resource "aws_db_subnet_group" "db" {
+  name       = "bookshop"
+  subnet_ids = module.vpc.private_subnets
+}
+
+resource "aws_security_group" "db" {
+  name   = "bookshop-db"
+  vpc_id = module.vpc.vpc_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "db" {
+  security_group_id            = aws_security_group.db.id
+  referenced_security_group_id = module.eks.cluster_primary_security_group_id
+  ip_protocol                  = "tcp"
+  from_port                    = 5432
+  to_port                      = 5432
+}
+
+resource "aws_db_instance" "db" {
+  identifier                  = "bookshop"
+  engine                      = "postgres"
+  engine_version              = "17"
+  instance_class              = "db.t4g.micro"
+  allocated_storage           = 20
+  storage_type                = "gp3"
+  storage_encrypted           = true
+  db_name                     = "bookshop"
+  username                    = "bookshop"
+  manage_master_user_password = true
+  db_subnet_group_name        = aws_db_subnet_group.db.name
+  vpc_security_group_ids      = [aws_security_group.db.id]
+  backup_retention_period     = 1
+  skip_final_snapshot         = true # only for a test!
+}
+
+output "connect" {
+  value = "aws eks update-kubeconfig --region us-east-1 --name ${module.eks.cluster_name}"
+}
+
+output "db_host" {
+  value = aws_db_instance.db.address
+}
+
+output "db_secret" {
+  value = aws_db_instance.db.master_user_secret[0].secret_arn
+}</code></pre></div><div class="table-scroll"><table><thead><tr><th>Block</th><th>What it does</th></tr></thead><tbody><tr><td><code>module &quot;vpc&quot;</code></td><td>A network with two zones. Servers and database are in the private part.</td></tr><tr><td><code>single_nat_gateway</code></td><td>One way out for both zones. In production you take one for each.</td></tr><tr><td><code>module &quot;eks&quot;</code></td><td>The cluster. <code>Auto Mode</code> brings servers when Pods need them, and takes them away.</td></tr><tr><td><code>aws_vpc_security_group_ingress_rule</code></td><td>Only the cluster may speak to the database. Nobody else.</td></tr><tr><td><code>manage_master_user_password</code></td><td>AWS makes the password and keeps it in Secrets Manager. It is not in your state file.</td></tr><tr><td><code>delete = &quot;today&quot;</code></td><td>A tag on everything. If something is left over, you find it.</td></tr></tbody></table></div><div class="code-block"><pre><code>terraform init
+terraform plan
+terraform apply</code></pre></div><p>The cluster and the database need about 15 minutes. Then:</p><div class="code-block"><pre><code>$(terraform output -raw connect)
+kubectl get nodes</code></pre></div><p><code>No resources found</code> is right! With Auto Mode, a server comes only when a Pod needs it.</p><div class="callout "><p class="callout-title"><span>Checked, but not run by me</span></p><p>The Terraform files passed <code>terraform validate</code> with the real modules, the Kubernetes files passed their check, and I tested the encrypted database connection on my computer with a certificate of the same kind. I did not start this cluster in a real AWS account. If a message looks different, trust the message.</p></div><h2 id="step-2-give-the-cluster-its-secrets">Step 2: Give the cluster its secrets</h2><p>RDS accepts only encrypted connections. The app must also check that it speaks to the <strong>real</strong> database. For this it needs the certificate of AWS, a public file:</p><div class="code-block"><pre><code>kubectl create namespace bookshop
+curl -sSo rds.pem https://truststore.pki.rds.amazonaws.com/us-east-1/us-east-1-bundle.pem
+kubectl -n bookshop create configmap rds-certs --from-file=rds.pem</code></pre></div><p>Now the address with the password. It goes from Secrets Manager into the cluster, and you never see it:</p><div class="code-block"><pre><code>HOST=$(terraform output -raw db_host)
+URL=$(aws secretsmanager get-secret-value \
+  --secret-id "$(terraform output -raw db_secret)" \
+  --query SecretString --output text |
+  jq -r --arg host "$HOST" '"postgres://\(.username):\(.password|@uri)@\($host):5432/bookshop?sslmode=verify-full"')
+kubectl -n bookshop create secret generic bookshop-db --from-literal=url="$URL"</code></pre></div><p><code>@uri</code> is important: the password has characters like <code>/</code> and <code>?</code>, and they would break the address.</p><div class="callout bad"><p class="callout-title"><span>Good for an afternoon, not for a year</span></p><p>AWS changes this password every seven days. Your copy would then be wrong. In a real company, the <a href="../k8s-security/">External Secrets Operator</a> copies it all the time.</p></div><h2 id="step-3-a-folder-for-aws">Step 3: A folder for AWS</h2><p>In the repository <code>bookshop-deploy</code>, make a folder <code>aws</code> <strong>next to</strong> <code>envs</code>. Not inside, or the cluster on your computer would take it too.</p><div class="code-block"><div class="code-top"><span class="filename">aws/kustomization.yaml</span></div><pre><code>apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bookshop
+resources: [../base]
+images:
+  - name: ghcr.io/my-name/bookshop
+    newTag: v8
+replicas:
+  - { name: bookshop, count: 2 }
+patches:
+  # RDS replaces the database in the cluster
+  - patch: |
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata: { name: db }
+      $patch: delete
+  - patch: |
+      apiVersion: v1
+      kind: Service
+      metadata: { name: db }
+      $patch: delete
+  # No Prometheus in this small test
+  - patch: |
+      apiVersion: monitoring.coreos.com/v1
+      kind: ServiceMonitor
+      metadata: { name: bookshop }
+      $patch: delete
+  # The whole address of the database is in the Secret now
+  - patch: &amp;db |
+      - op: replace
+        path: /spec/template/spec/containers/0/env
+        value:
+          - name: DATABASE_URL
+            valueFrom: { secretKeyRef: { name: bookshop-db, key: url } }
+          - { name: NODE_EXTRA_CA_CERTS, value: /certs/rds.pem }
+      - op: add
+        path: /spec/template/spec/containers/0/volumeMounts
+        value: [{ name: certs, mountPath: /certs }]
+      - op: add
+        path: /spec/template/spec/volumes
+        value: [{ name: certs, configMap: { name: rds-certs } }]
+    target: { kind: Deployment, name: bookshop }
+  - patch: *db
+    target: { kind: Job, name: migrate }
+  # A door to the internet
+  - patch: |
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: bookshop
+        annotations:
+          service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+      spec:
+        type: LoadBalancer
+        loadBalancerClass: eks.amazonaws.com/nlb</code></pre></div><p>This file says only what is <strong>different</strong>: no own database, no Prometheus, another way to the password, and a real load balancer. Everything else comes from <code>base</code>.</p><p>Look at the result before you push:</p><div class="code-block"><pre><code>kubectl kustomize aws</code></pre></div><h2 id="step-4-argo-cd-again">Step 4: Argo CD again</h2><p>The same three commands as at home:</p><div class="code-block"><pre><code>kubectl create namespace argocd
+kubectl apply -n argocd --server-side --force-conflicts \
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl -n argocd wait --for=condition=Available deploy --all --timeout=10m</code></pre></div><p>It takes longer than at home. The first server must start.</p><div class="code-block"><div class="code-top"><span class="filename">bookshop-aws.yaml</span></div><pre><code>apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bookshop
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/my-name/bookshop-deploy.git
+    targetRevision: main
+    path: aws
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: bookshop
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    retry: { limit: 2, refresh: true }</code></pre></div><div class="code-block"><pre><code>kubectl apply -f bookshop-aws.yaml
+kubectl -n argocd get application bookshop -w</code></pre></div><h2 id="step-5-open-your-shop">Step 5: Open your shop</h2><div class="code-block"><pre><code>kubectl -n bookshop get service bookshop
+ADDRESS=$(kubectl -n bookshop get service bookshop \
+  -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+curl "http://$ADDRESS"
+curl "http://$ADDRESS/books"</code></pre></div><p>The load balancer needs two or three minutes. Then your shop is on the internet. Send the address to a friend.</p><p>Now release something: merge a small change, put the new number into <code>aws/kustomization.yaml</code>, push. The cloud follows Git, exactly as your computer did.</p><h2 id="step-6-delete-everything">Step 6: Delete everything</h2><p>The order is important. <strong>First</strong> the things that Kubernetes made, <strong>then</strong> the rest. Terraform does not know the load balancer and the servers, because the cluster made them. If you start with <code>terraform destroy</code>, the load balancer stays, and the network cannot be deleted.</p><div class="code-block"><pre><code>kubectl -n argocd patch application bookshop --type merge \
+  -p '{"spec":{"syncPolicy":null}}'
+kubectl -n bookshop delete service bookshop --wait
+kubectl delete namespace bookshop argocd
+terraform destroy</code></pre></div><p>The first command switches off Argo CD's automatic sync. Otherwise it makes the load balancer again.</p><p>Then look if something is left:</p><div class="code-block"><pre><code>aws resourcegroupstaggingapi get-resources \
+  --tag-filters Key=delete,Values=today \
+  --query 'ResourceTagMappingList[].ResourceARN'
+aws elbv2 describe-load-balancers --query 'LoadBalancers[].LoadBalancerName'
+aws ec2 describe-nat-gateways --filter Name=state,Values=available \
+  --query 'NatGateways[].NatGatewayId'</code></pre></div><p>Some deleted things stay in the first list for a while. The other two lists must be empty.</p><div class="callout cost"><p class="callout-title"><span>The bill, for each hour</span></p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Price an hour</th></tr></thead><tbody><tr><td>EKS control plane</td><td>$0.10</td></tr><tr><td>One server (2 CPU, 4 GB) with Auto Mode</td><td>about $0.09</td></tr><tr><td>NAT gateway</td><td>$0.045</td></tr><tr><td>Load balancer</td><td>$0.023</td></tr><tr><td>Three public IP addresses</td><td>$0.015</td></tr><tr><td>RDS <code>db.t4g.micro</code> with disk</td><td>$0.02</td></tr><tr><td><strong>Together</strong></td><td><strong>about $0.29</strong></td></tr></tbody></table></div><p>An afternoon of four hours: about $1.20. A month: about $212. For a small real shop, this is too much. One small server or <a href="../ecs-fargate/">ECS</a> does the same for $15 to $40. Kubernetes is worth it when you have many apps and several teams.</p></div><h2 id="the-same-on-another-cloud">The same on another cloud</h2><p>Only the first part changes. Image, pipeline, <code>base</code> and Argo CD stay the same:</p><div class="table-scroll"><table><thead><tr><th></th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Cluster</td><td>EKS Auto Mode</td><td>AKS Automatic</td><td>GKE Autopilot</td></tr><tr><td>Database</td><td>RDS</td><td>Azure Database for PostgreSQL</td><td>Cloud SQL</td></tr><tr><td>Password store</td><td>Secrets Manager</td><td>Key Vault</td><td>Secret Manager</td></tr><tr><td>Load balancer</td><td><code>loadBalancerClass</code> line</td><td><code>type: LoadBalancer</code> is enough</td><td><code>type: LoadBalancer</code> is enough</td></tr></tbody></table></div><p>How to create these clusters: <a href="../k8s-clusters/">Create a Cluster</a>. This is the real strength of Kubernetes: you learn it once.</p><h2 id="what-is-missing-for-a-real-company">What is missing for a real company?</h2><p>You have a very good base. Before real customers and real money, add:</p><ul><li><strong>A domain and HTTPS</strong>: <a href="../connect-domain/">Connect a Domain</a></li><li><strong>State in a bucket</strong>, and a pipeline for Terraform: <a href="../terraform-team/">Terraform in a Team</a></li><li><strong>Two NAT gateways and RDS Multi-AZ</strong>, so that one zone can fail</li><li><strong>External Secrets</strong>, so that passwords change by themselves</li><li><strong>Alarms and logs</strong> outside of the cluster: <a href="../monitoring-tools/">Monitoring Tools</a></li><li><strong>A backup that you have restored once</strong>: <a href="../efs-backup/">Backups</a></li><li><strong>Policies</strong> in the cluster: <a href="../k8s-security/">Kubernetes Security</a></li><li><strong>An account of its own</strong> for production: <a href="../organizations/">Many Accounts</a></li></ul><div class="callout plain"><p class="callout-title"><span>Show it to the world</span></p><p>This is your best project for a job. Write a README with one picture (the first one of this part), three sentences about why, and the numbers that <strong>you</strong> measured: "Release without lost orders, alarm after 90 seconds, back in 20 seconds." Few people can show that. See <a href="../cv-portfolio/">CV and Portfolio</a>.</p></div><h2 id="summary">Summary</h2><ul><li>The same image and the same files run on your laptop and in the cloud.</li><li>Terraform makes the network, the cluster and the database. Argo CD brings the app.</li><li>Only differences are in the folder <code>aws</code>.</li><li>Delete in the right order: first what Kubernetes made, then <code>terraform destroy</code>.</li><li>About $0.29 an hour. Never forget it overnight.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why must you delete the load balancer before terraform destroy?</summary><p>The cluster made it, so Terraform does not know it. It would stay, cost money, and block the deletion of the network.</p></details><details><summary>What must you change in the image for AWS?</summary><p>Nothing. Only settings from outside are different: the address of the database and the certificate.</p></details><details><summary>Why is the database not in the cluster any more?</summary><p>RDS makes backups, updates and restores by itself. The cluster can then be deleted and made new at any time, and no data is lost.</p></details></div><h2>Read more about this</h2><ul><li><a href="../terraform-production/">Terraform for Years: Tests, Drift and Accidents</a>: Big projects: small states, tests without a cloud, drift, safe rebuilds and accidents.</li><li><a href="../eks/">EKS: Kubernetes on AWS</a>: What Kubernetes is, what EKS manages, and when you need it.</li><li><a href="../cv-portfolio/">Your Portfolio and Your CV</a>: Show your projects so that a company wants to talk to you.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../one-app-5/"><div class="dir">Previous</div><div class="title">One App 5: Change the Database While People Buy</div></a><a class="next" href="../analytics/"><div class="dir">Next</div><div class="title">Data Analytics: Athena, Glue, Kinesis and Redshift</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

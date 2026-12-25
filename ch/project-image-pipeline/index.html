@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 5: A Photo Machine That Works by Itself - The Ultimate DevOps Book</title>
+  <meta name="description" content="Users upload photos, and small versions appear automatically." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Project 5: A Photo Machine That Works by Itself" />
+  <meta property="og:description" content="Users upload photos, and small versions appear automatically." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-image-pipeline/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-image-pipeline/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project 5: A Photo Machine That Works by Itself", "description": "Users upload photos, and small versions appear automatically.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-image-pipeline/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Project 5: A Photo Machine That Works by Itself</h1><p>A user uploads a photo of 8 MB from the phone. A few seconds later, a small and a medium version are ready for your website. Nobody waits, no server runs, and if 10,000 photos come at once, nothing breaks.</p><div class="table-scroll"><table><tbody><tr><td><strong>Time</strong></td><td>45 minutes</td></tr><tr><td><strong>Cost</strong></td><td>About $0 for practice. About <strong>$2 for 10,000 photos</strong>.</td></tr><tr><td><strong>You learn</strong></td><td>S3 events, SQS, a dead-letter queue, Lambda with a library, safe retries</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>From one large photo to two small ones</strong></figcaption><ol><li>You put <code>cat.jpg</code> into the first bucket.</li><li>S3 writes a message: "There is a new file <code>cat.jpg</code>."</li><li>Lambda takes up to 5 messages, and reads the photos.</li><li>It writes <code>small/cat.webp</code> and <code>medium/cat.webp</code> into the <strong>second</strong> bucket.</li><li>A broken file fails three times. Then it moves to the side, and the others go on.</li></ol></figure><div class="callout bad"><p class="callout-title"><span>Two buckets, never one</span></p><p>If Lambda writes into the <strong>same</strong> bucket that starts it, each new file starts it again, for ever. This loop has cost people thousands of dollars in one night. AWS stops some of these loops today, but do not trust in it. Use two buckets.</p></div><h2 id="step-1-the-code">Step 1: the code</h2><div class="code-block"><pre><code>photos/
+  template.yaml
+  src/
+    app.py
+    requirements.txt</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">photos/src/requirements.txt</span></div><pre><code>pillow&gt;=12,&lt;13</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">photos/src/app.py</span></div><pre><code>"""Make small versions of new photos."""
+import io
+import json
+import os
+import urllib.parse
+
+import boto3
+from PIL import Image, ImageOps
+
+s3 = boto3.client("s3")
+SIZES = {"small": 200, "medium": 800}
+Image.MAX_IMAGE_PIXELS = 50_000_000  # protects against giant "bomb" images
+
+
+def shrink(data: bytes, size: int) -&gt; bytes:
+    image = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
+    image = image.convert("RGB")
+    image.thumbnail((size, size))
+    out = io.BytesIO()
+    image.save(out, "WEBP", quality=80)
+    return out.getvalue()
+
+
+def work_on(bucket: str, key: str) -&gt; None:
+    data = s3.get_object(Bucket=bucket, Key=key)["Body"].read()
+    name = os.path.splitext(key)[0]
+    for folder, size in SIZES.items():
+        s3.put_object(
+            Bucket=os.environ["OUT_BUCKET"],
+            Key=f"{folder}/{name}.webp",
+            Body=shrink(data, size),
+            ContentType="image/webp",
+            CacheControl="public, max-age=31536000",
+        )
+    print(json.dumps({"msg": "done", "key": key, "bytes": len(data)}))
+
+
+def handler(event, context):
+    failed = []
+    for message in event["Records"]:
+        try:
+            for record in json.loads(message["body"]).get("Records", []):
+                work_on(
+                    record["s3"]["bucket"]["name"],
+                    urllib.parse.unquote_plus(record["s3"]["object"]["key"]),
+                )
+        except Exception as error:
+            print(json.dumps({"msg": "failed", "id": message["messageId"], "error": str(error)}))
+            failed.append({"itemIdentifier": message["messageId"]})
+    return {"batchItemFailures": failed}</code></pre></div><p>Four things that beginners forget:</p><div class="table-scroll"><table><thead><tr><th>Line</th><th>Why</th></tr></thead><tbody><tr><td><code>unquote_plus</code></td><td>S3 sends <code>my cat.jpg</code> as <code>my+cat.jpg</code>. Without this line, you get "NoSuchKey".</td></tr><tr><td><code>exif_transpose</code></td><td>Phones save photos lying down, with a note "please turn". Without it, people lie on their side.</td></tr><tr><td><code>batchItemFailures</code></td><td>One bad photo of five fails. Only <strong>this one</strong> is tried again.</td></tr><tr><td><code>.get(&quot;Records&quot;, [])</code></td><td>When you connect the bucket, S3 sends one test message without records</td></tr></tbody></table></div><p>If the same message comes two times, we write the same files again. The result is the same. So this function is <strong>idempotent</strong>, and we need no extra work.</p><h2 id="step-2-the-template">Step 2: the template</h2><div class="code-block"><div class="code-top"><span class="filename">photos/template.yaml</span></div><pre><code>AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Photo machine - S3, SQS, Lambda
+
+Resources:
+  PhotosIn:
+    Type: AWS::S3::Bucket
+    DependsOn: QueuePolicy
+    Properties:
+      NotificationConfiguration:
+        QueueConfigurations:
+          - Event: s3:ObjectCreated:*
+            Queue: !GetAtt Queue.Arn
+      LifecycleConfiguration:
+        Rules:
+          - Id: delete-originals
+            Status: Enabled
+            ExpirationInDays: 30
+            AbortIncompleteMultipartUpload: { DaysAfterInitiation: 1 }
+
+  PhotosOut:
+    Type: AWS::S3::Bucket
+
+  Queue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 180
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DeadQueue.Arn
+        maxReceiveCount: 3
+
+  DeadQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600
+
+  QueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref Queue]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: s3.amazonaws.com }
+            Action: sqs:SendMessage
+            Resource: !GetAtt Queue.Arn
+            Condition:
+              StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId }
+
+  Shrink:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Runtime: python3.14
+      Architectures: [arm64]
+      MemorySize: 1024
+      Timeout: 30
+      LoggingConfig: { LogFormat: JSON }
+      Environment:
+        Variables: { OUT_BUCKET: !Ref PhotosOut }
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub ${PhotosIn.Arn}/*
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource: !Sub ${PhotosOut.Arn}/*
+      Events:
+        Photos:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt Queue.Arn
+            BatchSize: 5
+            FunctionResponseTypes: [ReportBatchItemFailures]
+            ScalingConfig: { MaximumConcurrency: 5 }
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${Shrink}
+      RetentionInDays: 14
+
+  SomethingIsBroken:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: At least one photo could not be made small
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions: [{ Name: QueueName, Value: !GetAtt DeadQueue.QueueName }]
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+
+Outputs:
+  In: { Value: !Ref PhotosIn }
+  Out: { Value: !Ref PhotosOut }
+  Dead: { Value: !Ref DeadQueue }</code></pre></div><div class="callout plain"><p class="callout-title"><span>Why these numbers?</span></p><ul><li><strong>VisibilityTimeout 180</strong> = 6 × the timeout of the function (30 seconds). AWS recommends this. Otherwise the same photo is given to two functions.</li><li><strong>Memory 1024 MB:</strong> more memory also means more CPU. The function is faster, and often not more expensive.</li><li><strong>MaximumConcurrency 5:</strong> with 10,000 photos, only 5 functions work at once. Your bill and your account limits stay safe.</li></ul></div><h2 id="step-3-put-it-online">Step 3: put it online</h2><div class="code-block"><pre><code>cd photos
+sam build --use-container
+sam deploy --guided --stack-name photos</code></pre></div><p><code>--use-container</code> builds in a container that looks like Lambda. This matters, because Pillow contains compiled code for one kind of computer.</p><p>Say yes to all questions. At the end you see the names of the buckets.</p><h2 id="step-4-try-it">Step 4: try it</h2><div class="code-block"><pre><code>IN=$(aws cloudformation describe-stacks --stack-name photos \
+  --query "Stacks[0].Outputs[?OutputKey=='In'].OutputValue" --output text)
+OUT=$(aws cloudformation describe-stacks --stack-name photos \
+  --query "Stacks[0].Outputs[?OutputKey=='Out'].OutputValue" --output text)
+
+aws s3 cp "my cat.jpg" "s3://$IN/pets/my cat.jpg"
+sleep 10
+aws s3 ls "s3://$OUT" --recursive --human-readable</code></pre></div><div class="code-block"><pre><code>2026-12-22 10:21:07   41.3 KiB medium/pets/my cat.webp
+2026-12-22 10:21:07    4.6 KiB small/pets/my cat.webp</code></pre></div><p>8 MB became 41 KB. Your website is now much faster, and your transfer bill is much smaller.</p><h2 id="step-5-break-it">Step 5: break it</h2><p>Upload something that is not a photo:</p><div class="code-block"><pre><code>echo "I am not a photo" &gt; fake.jpg
+aws s3 cp fake.jpg "s3://$IN/fake.jpg"
+aws logs tail /aws/lambda/$(aws cloudformation describe-stack-resource \
+  --stack-name photos --logical-resource-id Shrink \
+  --query StackResourceDetail.PhysicalResourceId --output text) --since 15m</code></pre></div><p>You see <code>failed</code> three times, each about 3 minutes after the last. Then the message is in the dead-letter queue, and the alarm becomes red. All other photos work normally.</p><p>Look at it in the console:</p><figure class="figure"><figcaption><strong>Look into the dead-letter queue</strong></figcaption><ol><li><strong>Poll for messages.</strong> Shows the messages. The queue is never "a list". You must ask for them.</li><li><strong>Start DLQ redrive.</strong> You repaired the bug? This sends all messages back to the first queue, to try again.</li><li><strong>Delete.</strong> The message is gone for ever.</li><li><strong>Body.</strong> Click it. Here you see which file is broken.</li></ol></figure><h2 id="from-practice-to-real">From practice to real</h2><ul><li>The browser uploads directly to S3 with a <strong>presigned URL</strong>. Then the 8 MB do not go through your API. See <a href="../s3-security/">S3 security</a>.</li><li>CloudFront in front of the second bucket</li><li>The alarm sends an email with SNS</li><li>Allow only <code>image/*</code>, and limit the size in the presigned upload</li><li>For photos over 50 megapixels, more memory</li></ul><h2 id="what-does-it-cost">What does it cost?</h2><p>For 10,000 photos of 8 MB, one second each:</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Cost</th></tr></thead><tbody><tr><td>Lambda: 10,000 × 1 s × 1 GB, Arm</td><td>$0.13</td></tr><tr><td>S3: 30,000 writes, 10,000 reads</td><td>$0.15</td></tr><tr><td>S3: 80 GB for 30 days</td><td>$1.84</td></tr><tr><td>SQS</td><td>$0.00</td></tr></tbody></table></div><p>The most expensive part is keeping the big originals. If you delete them after 3 days instead of 30, this costs $0.18. <strong>Lifecycle rules are the real saving.</strong></p><h2 id="clean-up">Clean up</h2><p>A bucket must be empty before you can delete it:</p><div class="code-block"><pre><code>aws s3 rm "s3://$IN" --recursive
+aws s3 rm "s3://$OUT" --recursive
+sam delete --stack-name photos</code></pre></div><div class="callout plain"><p class="callout-title"><span>Make it better</span></p><ol><li>Add a third size, <code>large</code>, with 1,600 pixels.</li><li>Write the width and height of each photo into a DynamoDB table.</li><li>Ask Amazon Rekognition what is in the photo, and save the words too.</li><li>Send yourself an email when the alarm is red.</li></ol><details class="answers"><summary>Hints</summary><ol><li value="1">One more line in the list of sizes, and more memory if the Lambda gets slow.</li><li value="2">The key is the name of the photo. The role needs <code>dynamodb:PutItem</code>, only for this table.</li><li value="3"><code>detect_labels</code> with <code>MaxLabels=5</code>. The role needs <code>rekognition:DetectLabels</code>. It costs about $0.001 for each photo.</li><li value="4">An SNS topic with your email address. Do not forget to press the link in the confirmation email.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>S3 event, queue, Lambda: the user never waits.</li><li>The queue protects you from many photos at once, and tries again.</li><li>One broken photo goes to the dead-letter queue, and the others go on.</li><li>Two buckets. Never write into the bucket that starts the function.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why is there a queue between S3 and Lambda?</summary><p>It keeps the work safe, tries again, limits how many run at once, and moves broken messages to the side.</p></details><details><summary>What happens if the function writes into the same bucket?</summary><p>An endless loop. Each new file starts the function again.</p></details><details><summary>One photo of five is broken. How do you retry only this one?</summary><p>Return its ID in batchItemFailures, and turn on ReportBatchItemFailures.</p></details></div><h2>Read more about this</h2><ul><li><a href="../sqs/">SQS: Queues</a>: Let work wait in line so nothing is lost.</li><li><a href="../cv-portfolio/">Your Portfolio and Your CV</a>: Show your projects so that a company wants to talk to you.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../project-cost-guard/"><div class="dir">Previous</div><div class="title">Project 4: A Robot That Watches Your Bill</div></a><a class="next" href="../project-container-pipeline/"><div class="dir">Next</div><div class="title">Project 6: From git push to a Running Container</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

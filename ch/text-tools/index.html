@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Tools: grep, sed, awk and Regular Expressions - The Ultimate DevOps Book</title>
+  <meta name="description" content="Find and change text fast: grep, sed, awk, sort, uniq, jq and regular expressions." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Text Tools: grep, sed, awk and Regular Expressions" />
+  <meta property="og:description" content="Find and change text fast: grep, sed, awk, sort, uniq, jq and regular expressions." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/text-tools/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/text-tools/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Text Tools: grep, sed, awk and Regular Expressions", "description": "Find and change text fast: grep, sed, awk, sort, uniq, jq and regular expressions.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Daily Tools and Teamwork", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/text-tools/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Text Tools: grep, sed, awk and Regular Expressions</h1><p>On a server, everything is text: logs, settings, the results of commands. If you can <strong>search, cut and count text</strong>, you find a problem in one minute while others still scroll. This chapter takes the four tools from job ads and uses them on one real question: <strong>why is the shop slow?</strong></p><p>You know <code>grep</code> and the pipe <code>|</code> from <a href="../linux-basics/">the first Linux chapter</a>. Now you go deeper.</p><h2 id="the-four-tools">The four tools</h2><figure class="figure"><figcaption><strong>Each tool does one job, and the pipe connects them</strong></figcaption><ol><li>The log has too many lines for a person.</li><li><strong>grep</strong> keeps only the lines that match, for example all errors.</li><li><strong>awk</strong> takes the columns that you need. It can also add and count.</li><li><strong>sort</strong> and <strong>uniq -c</strong> put the same lines together and count them. The rest is a short answer.</li></ol></figure><div class="table-scroll"><table><thead><tr><th>Tool</th><th>Question</th></tr></thead><tbody><tr><td><code>grep</code></td><td>Which <strong>lines</strong> match?</td></tr><tr><td><code>sed</code></td><td>How do I <strong>change</strong> text in many lines?</td></tr><tr><td><code>awk</code></td><td>What is in <strong>column</strong> 7, and how much is it together?</td></tr><tr><td><code>sort</code>, <code>uniq</code>, <code>cut</code>, <code>tr</code>, <code>head</code></td><td>Small helpers</td></tr></tbody></table></div><h2 id="make-a-log-to-practice">Make a log to practice</h2><p>You need no server. This small program writes a log file with 400 lines. You do not need to understand it yet.</p><div class="code-block"><div class="code-top"><span class="filename">make_log.py</span></div><pre><code>import random
+
+random.seed(7)          # the same "random" numbers for everybody
+ips = ["203.0.113.7", "198.51.100.23", "192.0.2.44", "192.0.2.81", "198.51.100.9"]
+paths = ["/", "/shop", "/shop/7", "/cart", "/api/orders", "/login", "/img/a.png"]
+
+with open("access.log", "w") as log:
+    for i in range(400):
+        ip = random.choices(ips, [8, 3, 2, 2, 1])[0]
+        path = random.choice(paths)
+        status = random.choices([200, 301, 404, 500, 502], [85, 3, 6, 4, 2])[0]
+        if path == "/api/orders" and random.random() &lt; 0.3:
+            status = 502
+        ms = random.randint(4, 90) if status != 502 else random.randint(3000, 5000)
+        method = "POST" if path == "/api/orders" else "GET"
+        time = f"21/Dec/2026:10:{i // 10:02d}:{(i * 7) % 60:02d} +0000"
+        log.write(f'{ip} - - [{time}] "{method} {path} HTTP/1.1" {status} {random.randint(200, 9000)} {ms}\n')</code></pre></div><div class="code-block"><pre><code>mkdir -p ~/book/text &amp;&amp; cd ~/book/text
+python3 make_log.py
+head -n 2 access.log</code></pre></div><div class="code-block"><pre><code>203.0.113.7 - - [21/Dec/2026:10:00:00 +0000] "GET /shop HTTP/1.1" 200 1386 10
+192.0.2.81 - - [21/Dec/2026:10:00:07 +0000] "GET / HTTP/1.1" 200 8513 11</code></pre></div><p>One line is one request. The last three numbers are the <strong>status</strong>, the <strong>size</strong> and the <strong>time in milliseconds</strong>.</p><h2 id="regular-expressions-a-pattern-for-text">Regular expressions: a pattern for text</h2><p>Sometimes you do not search for one word, but for a <strong>form</strong>: "a number with three digits", "a line that starts with ERROR". A <strong>regular expression</strong>, in short <em>regex</em>, describes this form.</p><p>Nine signs are enough for 95% of the work:</p><div class="table-scroll"><table><thead><tr><th>Sign</th><th>Means</th><th>Example</th><th>Finds</th></tr></thead><tbody><tr><td><code>.</code></td><td>Any one character</td><td><code>c.t</code></td><td>cat, cut, c3t</td></tr><tr><td><code>*</code></td><td>The one before, 0 or more times</td><td><code>lo*g</code></td><td>lg, log, loooog</td></tr><tr><td><code>+</code></td><td>The one before, 1 or more times</td><td><code>[0-9]+</code></td><td>7, 42, 5021</td></tr><tr><td><code>?</code></td><td>The one before, 0 or 1 time</td><td><code>colou?r</code></td><td>color, colour</td></tr><tr><td><code>[ ]</code></td><td>One of these</td><td><code>[aeiou]</code>, <code>[0-9]</code></td><td>One vowel, one digit</td></tr><tr><td><code>{3}</code></td><td>Exactly three times</td><td><code>[0-9]{3}</code></td><td>404</td></tr><tr><td><code>^</code></td><td>Start of the line</td><td><code>^ERROR</code></td><td>Lines that start with ERROR</td></tr><tr><td><code>$</code></td><td>End of the line</td><td><code>ms$</code></td><td>Lines that end with ms</td></tr><tr><td><code>a|b</code></td><td>a or b</td><td><code>error|timeout</code></td><td>Both words</td></tr></tbody></table></div><p>To search for a real point, write <code>\.</code>, because a point alone means "any character".</p><div class="callout "><p class="callout-title"><span>Three kinds of regex</span></p><p><code>grep</code> alone uses an old style, where <code>+</code> and <code>|</code> do not work as you expect. Always write <strong><code>grep -E</code></strong> for the normal style. <strong><code>grep -P</code></strong> has even more, but it does not exist on a Mac.</p></div><div class="callout good"><p class="callout-title"><span>Use quotes</span></p><p>Put a regex in <strong>single quotes</strong>: <code>grep -E &#x27;^ERROR&#x27;</code>. Without them, the shell changes signs such as <code>*</code> and <code>$</code> before grep sees them.</p></div><h2 id="grep-find-lines">grep: find lines</h2><p>How many requests failed with 502?</p><div class="code-block"><pre><code>grep -c ' 502 ' access.log</code></pre></div><div class="code-block"><pre><code>32</code></pre></div><p>All server errors, which means 500 to 599:</p><div class="code-block"><pre><code>grep -E '" 5[0-9]{2} ' access.log | head -n 2</code></pre></div><div class="code-block"><pre><code>198.51.100.23 - - [21/Dec/2026:10:01:45 +0000] "POST /api/orders HTTP/1.1" 502 4622 3191
+203.0.113.7 - - [21/Dec/2026:10:02:23 +0000] "GET / HTTP/1.1" 502 2859 3902</code></pre></div><p>Why the <code>&quot; </code> in front? Without it, a file of 512 bytes would match too. <strong>Give the pattern a little of the text around it.</strong> Then it finds only what you mean.</p><p><code>-o</code> shows only the part that matches, not the whole line:</p><div class="code-block"><pre><code>echo 'user=rina id=42 took=128ms' | grep -oE 'took=[0-9]+'</code></pre></div><div class="code-block"><pre><code>took=128</code></pre></div><h2 id="awk-columns-and-sums">awk: columns and sums</h2><p><code>awk</code> cuts each line into words. <code>$1</code> is the first word, <code>$7</code> the seventh, and <code>$NF</code> is the <strong>last</strong> one.</p><div class="code-block"><pre><code>203.0.113.7 - - [21/Dec/2026:10:00:00 +0000] "GET /shop HTTP/1.1" 200  1386  10
+$1          $2 $3 $4                   $5     $6   $7    $8        $9   $10   $NF</code></pre></div><p>The form is always the same: <code>&#x27;condition {action}&#x27;</code>.</p><div class="code-block"><pre><code>awk '$9 &gt;= 500 {print $7}' access.log | sort | uniq -c | sort -rn</code></pre></div><div class="code-block"><pre><code>     22 /api/orders
+      7 /login
+      5 /shop/7
+      5 /shop
+      3 /
+      2 /img/a.png
+      2 /cart</code></pre></div><p>"If column 9 is 500 or more, print column 7." Then sort and count. <strong>Almost half of all errors are in one place: <code>/api/orders</code>.</strong></p><p>Is it also slow? Add the times for each path, and divide by the number of requests:</p><div class="code-block"><pre><code>awk '{sum[$7] += $NF; n[$7]++}
+     END {for (p in sum) printf "%-12s %4d requests %6.0f ms\n", p, n[p], sum[p]/n[p]}' \
+  access.log | sort -k4 -rn</code></pre></div><div class="code-block"><pre><code>/api/orders    54 requests   1565 ms
+/login         61 requests    295 ms
+/shop          65 requests    233 ms
+/              56 requests    195 ms
+/shop/7        59 requests    123 ms
+/cart          54 requests    118 ms
+/img/a.png     51 requests     46 ms</code></pre></div><ul><li><code>sum[$7] += $NF</code> keeps one sum for each path.</li><li><code>END { }</code> runs one time, after the last line.</li></ul><p>Now you can tell the developer: "<code>/api/orders</code> answers in 1.5 seconds on average, and almost half of all errors come from it." That is a sentence that helps. "The shop is slow" does not.</p><h3 id="the-average-lies">The average lies</h3><p>An average hides the unlucky users. Ask for the <strong>percentiles</strong>: p95 means "95 of 100 requests are faster than this".</p><div class="code-block"><pre><code>awk '{print $NF}' access.log | sort -n |
+  awk '{a[NR] = $1} END {print "p50", a[int(NR*0.5)], " p95", a[int(NR*0.95)], " p99", a[int(NR*0.99)]}'</code></pre></div><div class="code-block"><pre><code>p50 47  p95 3567  p99 4828</code></pre></div><p>Half of the users wait 47 ms. But 5 of 100 wait more than 3.5 seconds. You meet this idea again in <a href="../slo-sre/">SLOs</a>.</p><h2 id="sed-change-text">sed: change text</h2><p><code>sed</code> changes text while it goes through. The most used form is <code>s/old/new/</code>:</p><div class="code-block"><pre><code>printf 'port=8080\nhost=old.example.com\n# debug=true\n' &gt; app.conf
+sed 's/old\.example\.com/new.example.com/' app.conf</code></pre></div><div class="code-block"><pre><code>port=8080
+host=new.example.com
+# debug=true</code></pre></div><p>The file itself is <strong>not</strong> changed. You see only the result. This is good: look first.</p><div class="table-scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>sed &#x27;s/a/b/&#x27; file</code></td><td>Change the first <code>a</code> in each line</td></tr><tr><td><code>sed &#x27;s/a/b/g&#x27; file</code></td><td>Change every <code>a</code></td></tr><tr><td><code>sed -n &#x27;2p&#x27; file</code></td><td>Show only line 2</td></tr><tr><td><code>sed -n &#x27;10,20p&#x27; file</code></td><td>Show lines 10 to 20</td></tr><tr><td><code>sed &#x27;/^#/d&#x27; file</code></td><td>Leave out lines that start with <code>#</code></td></tr><tr><td><code>sed &#x27;s#/old/path#/new/path#&#x27; file</code></td><td>Use another separator when the text has <code>/</code></td></tr></tbody></table></div><p>When the result is right, write it into the file with <code>-i</code>. Keep a copy with <code>.bak</code>:</p><div class="code-block"><pre><code>sed -i.bak 's/^port=.*/port=9090/' app.conf
+diff app.conf.bak app.conf</code></pre></div><div class="code-block"><pre><code>1c1
+&lt; port=8080
+---
+&gt; port=9090</code></pre></div><p><code>^port=.*</code> means: the line starts with <code>port=</code>, and then anything. So it works for every old number.</p><p>The parts in round brackets come back as <code>\1</code>, <code>\2</code> and so on. This turns a date around:</p><div class="code-block"><pre><code>echo '2026-12-21 shop' | sed -E 's/([0-9]{4})-([0-9]{2})-([0-9]{2})/\3.\2.\1/'</code></pre></div><div class="code-block"><pre><code>21.12.2026 shop</code></pre></div><div class="callout bad"><p class="callout-title"><span>sed for YAML and JSON</span></p><p><code>sed</code> knows lines, not structure. In a YAML file with three <code>image:</code> lines, it changes all three. For these files use <code>yq</code> and <code>jq</code> from <a href="../yaml-json/">the YAML chapter</a>.</p></div><h2 id="the-small-helpers">The small helpers</h2><div class="table-scroll"><table><thead><tr><th>Command</th><th>What it does</th><th>Example</th></tr></thead><tbody><tr><td><code>cut -d= -f1</code></td><td>Cut at a sign and take part 1</td><td><code>port=8080</code> becomes <code>port</code></td></tr><tr><td><code>tr &#x27;a-z&#x27; &#x27;A-Z&#x27;</code></td><td>Change characters</td><td>small to large letters</td></tr><tr><td><code>sort -n</code>, <code>-r</code>, <code>-k2</code>, <code>-u</code></td><td>By number, backwards, by column 2, without doubles</td><td></td></tr><tr><td><code>uniq -c</code></td><td>Count equal lines. <strong>Sort first.</strong></td><td></td></tr><tr><td><code>wc -l</code></td><td>Count lines</td><td></td></tr><tr><td><code>tee file</code></td><td>Show the text <strong>and</strong> write it into a file</td><td><code>make test | tee test.log</code></td></tr><tr><td><code>diff a b</code></td><td>What is different?</td><td></td></tr><tr><td><code>xargs</code></td><td>Give each line to another command</td><td>see below</td></tr></tbody></table></div><p><code>xargs</code> turns text into work:</p><div class="code-block"><pre><code>printf 'web-1\nweb-2\n' | xargs -I{} echo "restart {}"</code></pre></div><div class="code-block"><pre><code>restart web-1
+restart web-2</code></pre></div><div class="callout good"><p class="callout-title"><span>First echo, then do it</span></p><p>Write <code>echo</code> in front of a command that changes something, as here. Read the list. Then take away the <code>echo</code>. This one habit saves many bad days.</p></div><h2 id="which-tool-when">Which tool, when?</h2><ul><li>The question is about <strong>lines</strong>: <code>grep</code>.</li><li>You need <strong>columns</strong>, a sum or an average: <code>awk</code>.</li><li>You want to <strong>replace</strong> text: <code>sed</code>.</li><li>The data is JSON or YAML: <code>jq</code>, <code>yq</code>.</li><li>The command has more than three pipes, or you use it every week: write <a href="../python-files-apis/">a small Python program</a>.</li></ul><p>In the cloud, logs are often in one central place, and you search there with a query language. The thinking is the same: filter, take fields, group, count. Compare with <a href="../cloudwatch/">CloudWatch</a> and <a href="../logs-traces/">Logs and Traces</a>.</p><div class="callout plain"><p class="callout-title"><span>The detective, part two</span></p><p>Use your <code>access.log</code>.</p><ol><li>Which visitor made the most requests, and how many?</li><li>In which minute was the first 502? Show only the time.</li><li>How many requests needed more than one second?</li><li>Write a regex for an IP address. It does not need to be perfect.</li><li>Print <code>app.conf</code> without the lines that start with <code>#</code>, and with all text in large letters.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>awk &#x27;{print $1}&#x27; access.log | sort | uniq -c | sort -rn | head -n 1</code>.</li><li value="2"><code>grep &#x27; 502 &#x27; access.log | head -n 1 | awk &#x27;{print $4}&#x27;</code> gives <code>[21/Dec/2026:10:01:45</code>.</li><li value="3"><code>awk &#x27;$NF &gt; 1000&#x27; access.log | wc -l</code> gives 32, the same number as the 502 errors. So all slow requests are failed ones.</li><li value="4"><code>[0-9]{1,3}(\.[0-9]{1,3}){3}</code>. It also allows 999, but for a log this is enough.</li><li value="5"><code>sed &#x27;/^#/d&#x27; app.conf | tr &#x27;a-z&#x27; &#x27;A-Z&#x27;</code>.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li><code>grep -E</code> finds lines, <code>awk</code> works with columns, <code>sed</code> replaces text, and <code>sort | uniq -c | sort -rn</code> makes a top list.</li><li>A regular expression describes the form of a text. Nine signs are enough.</li><li>Look at percentiles, not only at the average.</li><li>First look at the result, then change the file.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You want the ten most used pages from a log. Which four commands do you connect?</summary><p>awk to take the column, sort, uniq -c to count, and sort -rn with head for the top ten.</p></details><details><summary>Why do you write sort before uniq -c?</summary><p>uniq compares only lines that are next to each other. Equal lines must be together first.</p></details><details><summary>What does ^ERROR.*timeout$ find?</summary><p>Lines that start with ERROR and end with timeout, with any text between.</p></details></div><h2>Read more about this</h2><ul><li><a href="../shell-scripts/">Shell Scripts: Automate Small Jobs</a>: Write Bash scripts that are safe, and automate small jobs.</li><li><a href="../logs-traces/">Logs and Traces: Follow One Request</a>: Follow one request through your app with OpenTelemetry, Loki and Tempo.</li><li><a href="../interview-scripts/">Twelve Small Scripts for the Interview</a>: Twelve typical coding tasks with tests and solutions: logs, versions, retries, limits and more.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../linux-basics/"><div class="dir">Previous</div><div class="title">Linux: The First Commands</div></a><a class="next" href="../yaml-json/"><div class="dir">Next</div><div class="title">YAML and JSON: The Two Languages of Settings</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

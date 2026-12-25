@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EC2: Virtual Servers - The Ultimate DevOps Book</title>
+  <meta name="description" content="What an EC2 instance is, and how to read names like t4g.micro." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="EC2: Virtual Servers" />
+  <meta property="og:description" content="What an EC2 instance is, and how to read names like t4g.micro." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ec2-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ec2-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EC2: Virtual Servers", "description": "What an EC2 instance is, and how to read names like t4g.micro.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Servers with EC2", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ec2-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>EC2: Virtual Servers</h1><p><strong>EC2</strong> (Elastic Compute Cloud) lets you rent a computer by the second. Each computer is called an <strong>instance</strong>. You choose its size, start it, use it, and stop it.</p><p>One big machine in the data center is cut into many small virtual machines. You get one slice, and it behaves like your own computer.</p><h2 id="what-you-choose">What you choose</h2><div class="table-scroll"><table><thead><tr><th>Choice</th><th>Question it answers</th><th>Beginner answer</th></tr></thead><tbody><tr><td><strong>AMI</strong></td><td>Which operating system?</td><td>Amazon Linux 2023</td></tr><tr><td><strong>Instance type</strong></td><td>How big?</td><td><code>t4g.micro</code> or <code>t3.micro</code></td></tr><tr><td><strong>Network</strong></td><td>Which VPC and subnet?</td><td>The default VPC</td></tr><tr><td><strong>Security group</strong></td><td>Which doors are open?</td><td>Only what you need</td></tr><tr><td><strong>Storage</strong></td><td>How big is the disk?</td><td>8 to 20 GB, type gp3</td></tr><tr><td><strong>IAM role</strong></td><td>What can this server use in AWS?</td><td>A role for Session Manager</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>vCPU and memory</span></p><p><strong>vCPU:</strong> one unit of processor power. More vCPUs do more work at the same time. <strong>Memory (RAM):</strong> the working table of the computer. Bigger table, more things open at once.</p></div><h2 id="how-to-read-an-instance-name">How to read an instance name</h2><p>Take <code>m7g.large</code>:</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>m</code></td><td><strong>Family:</strong> what it is good at</td></tr><tr><td><code>7</code></td><td><strong>Generation:</strong> a newer number is usually faster for the same money</td></tr><tr><td><code>g</code></td><td><strong>Processor:</strong> <code>g</code> = Graviton (made by AWS), <code>i</code> = Intel, <code>a</code> = AMD</td></tr><tr><td><code>large</code></td><td><strong>Size</strong></td></tr></tbody></table></div><h3 id="families">Families</h3><div class="table-scroll"><table><thead><tr><th>Letter</th><th>Good at</th><th>Remember</th><th>Use</th></tr></thead><tbody><tr><td><strong>T</strong></td><td>Small and cheap, with short bursts of speed</td><td><strong>T</strong>iny</td><td>Tests, small sites</td></tr><tr><td><strong>M</strong></td><td>Balanced</td><td><strong>M</strong>iddle</td><td>Most apps</td></tr><tr><td><strong>C</strong></td><td>Processor</td><td><strong>C</strong>ompute</td><td>Video, games, heavy math</td></tr><tr><td><strong>R</strong></td><td>Memory</td><td><strong>R</strong>AM</td><td>Big caches and databases</td></tr><tr><td><strong>I</strong></td><td>Very fast local disks</td><td><strong>I</strong>/O</td><td>Special databases</td></tr><tr><td><strong>G</strong>, <strong>P</strong></td><td>Graphics cards</td><td><strong>G</strong>raphics</td><td>AI, 3D</td></tr></tbody></table></div><h3 id="sizes">Sizes</h3><p>Each step up doubles the power <strong>and</strong> the price:</p><div class="table-scroll"><table><thead><tr><th>Type</th><th>vCPU</th><th>Memory</th><th>Per hour</th><th>Per month (730 h)</th></tr></thead><tbody><tr><td><code>t4g.micro</code></td><td>2</td><td>1 GB</td><td>$0.0084</td><td>$6.13</td></tr><tr><td><code>t3.micro</code></td><td>2</td><td>1 GB</td><td>$0.0104</td><td>$7.59</td></tr><tr><td><code>t4g.small</code></td><td>2</td><td>2 GB</td><td>$0.0168</td><td>$12.26</td></tr><tr><td><code>t4g.medium</code></td><td>2</td><td>4 GB</td><td>$0.0336</td><td>$24.53</td></tr><tr><td><code>m7g.large</code></td><td>2</td><td>8 GB</td><td>$0.0816</td><td>$59.57</td></tr><tr><td><code>m7i.large</code></td><td>2</td><td>8 GB</td><td>$0.1008</td><td>$73.58</td></tr><tr><td><code>m7i.xlarge</code></td><td>4</td><td>16 GB</td><td>$0.2016</td><td>$147.17</td></tr></tbody></table></div><p>These are Linux prices in Virginia. Windows costs more.</p><div class="callout cost"><p class="callout-title"><span>Graviton is an easy saving</span></p><p><code>t4g</code> costs about 20% less than <code>t3</code>, and <code>m7g</code> about 19% less than <code>m7i</code>. Graviton uses the <strong>ARM</strong> design. Python, Node.js, Java, Go and most Docker images work on it. Some old or closed programs do not.</p></div><h2 id="t-instances-and-credits">T instances and credits</h2><p>T instances are cheap because they expect you to be quiet most of the time. While quiet, they earn <strong>credits</strong>. While busy, they spend them.</p><div class="callout bad"><p class="callout-title"><span>"Unlimited" mode can cost extra</span></p><p><code>t3</code> and <code>t4g</code> start in <strong>unlimited</strong> mode. If the server is busy all day, AWS charges for extra credits ($0.05 per vCPU-hour for t3, $0.04 for t4g). If your server is always busy, an M or C type is often cheaper.</p></div><h2 id="the-life-of-an-instance">The life of an instance</h2><div class="table-scroll"><table><thead><tr><th>State</th><th>Do you pay for the server?</th><th>Do you pay for the disk?</th></tr></thead><tbody><tr><td><strong>Running</strong></td><td>Yes, per second (60 seconds minimum)</td><td>Yes</td></tr><tr><td><strong>Stopped</strong></td><td>No</td><td><strong>Yes</strong></td></tr><tr><td><strong>Terminated</strong></td><td>No</td><td>No, if the disk is deleted with it</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Stop or terminate?</span></p><p><strong>Stop</strong> is like switching off a computer. The disk stays and still costs money. <strong>Terminate</strong> is like throwing the computer away.</p></div><div class="callout bad"><p class="callout-title"><span>A stopped server is not free</span></p><p>You still pay for its EBS disk and for an Elastic IP address. The normal public IP is given back when you stop, so the address changes when you start again.</p></div><h2 id="when-not-to-use-ec2">When not to use EC2</h2><div class="table-scroll"><table><thead><tr><th>You want</th><th>Better choice</th></tr></thead><tbody><tr><td>To run a small function when something happens</td><td><a href="../lambda/">Lambda</a></td></tr><tr><td>To run containers without managing servers</td><td><a href="../ecs-fargate/">Fargate</a></td></tr><tr><td>A PostgreSQL or MySQL database</td><td><a href="../rds/">RDS</a></td></tr><tr><td>A website with only HTML, CSS and JavaScript</td><td><a href="../project-static-site/">S3 and CloudFront</a></td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>What about Lightsail?</span></p><p><strong>Amazon Lightsail</strong> sells simple servers for a fixed monthly price with some data transfer included. It is a good choice for one small WordPress site.</p></div><div class="callout plain"><p class="callout-title"><span>Read the names</span></p><ol><li>What do you know about <code>r8g.2xlarge</code>, only from its name?</li><li><code>m7g.large</code> costs about $60 a month. What does <code>m7g.4xlarge</code> cost?</li><li>A test server is needed on workdays from 8:00 to 18:00. How much of the price do you save?</li><li>A <code>t4g.small</code> was fast for one hour, and is now very slow. The CPU shows 20%. Why?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>r</code>: much memory. <code>8</code>: generation 8. <code>g</code>: Graviton processor from AWS (ARM). <code>2xlarge</code>: 8 vCPUs, and 64 GiB of memory.</li><li value="2">About $480. <code>xlarge</code>, <code>2xlarge</code>, <code>4xlarge</code>: three times double, so eight times.</li><li value="3">50 of 168 hours in a week. You save about 70% of the server. The disk still costs money.</li><li value="4">The CPU credits are used up. Now it gets only its base speed, 20%. Take an <code>m</code> type, or use <em>unlimited</em> and pay for the extra.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>An instance is a virtual computer that you rent by the second.</li><li>Read the name: family, generation, processor, size.</li><li>Each size up doubles the price.</li><li>Stopped servers still pay for the disk.</li><li>Try Graviton (<code>g</code>) first. It is cheaper.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What does the g mean in m7g.large?</summary><p>The processor is Graviton, made by AWS. It is usually cheaper than Intel for the same work.</p></details><details><summary>You stop a server for a month. What do you still pay for?</summary><p>The EBS disk, and an Elastic IP address if you have one.</p></details><details><summary>Your server needs a lot of memory but little processor. Which family?</summary><p>R, for RAM.</p></details></div><h2>Read more about this</h2><ul><li><a href="../simple-hosting/">Simple Hosting: Lightsail, Beanstalk, Amplify and ECS Express</a>: Lightsail, Elastic Beanstalk, Amplify and ECS Express Mode: put an app online with little work.</li><li><a href="../compute-choose/">EC2, Lambda or Containers?</a>: A simple decision guide with real price examples.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cloudfront/"><div class="dir">Previous</div><div class="title">CloudFront: Fast Everywhere</div></a><a class="next" href="../ec2-launch/"><div class="dir">Next</div><div class="title">Launch Your First Web Server</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

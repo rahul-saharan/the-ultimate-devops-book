@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes: Settings, Health and Scaling - The Ultimate DevOps Book</title>
+  <meta name="description" content="Settings, passwords, health checks, limits and automatic scaling in Kubernetes." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Kubernetes: Settings, Health and Scaling" />
+  <meta property="og:description" content="Settings, passwords, health checks, limits and automatic scaling in Kubernetes." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-config/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-config/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kubernetes: Settings, Health and Scaling", "description": "Settings, passwords, health checks, limits and automatic scaling in Kubernetes.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Kubernetes", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-config/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Kubernetes: Settings, Health and Scaling</h1><p>A pod that runs is not yet a pod for production. It needs settings, passwords, health checks, limits and a way to grow. This chapter adds them to the shop, one by one.</p><h2 id="settings-configmap-and-secret">Settings: ConfigMap and Secret</h2><p>Do not write settings into the image. Kubernetes has two objects for them:</p><div class="table-scroll"><table><thead><tr><th></th><th>ConfigMap</th><th>Secret</th></tr></thead><tbody><tr><td>For</td><td>Normal settings</td><td>Passwords, keys</td></tr><tr><td>Example</td><td><code>LOG_LEVEL=info</code></td><td><code>API_KEY=...</code></td></tr><tr><td>Is it encrypted?</td><td>No</td><td><strong>Not by itself.</strong> It is only written in base64, which everybody can read.</td></tr></tbody></table></div><div class="code-block"><div class="code-top"><span class="filename">config.yaml</span></div><pre><code>apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shop-config
+data:
+  REDIS_URL: redis://redis:6379
+  LOG_LEVEL: info
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: shop-secret
+type: Opaque
+stringData:
+  API_KEY: change-me</code></pre></div><p>In the pod, take all of them as environment variables:</p><div class="code-block"><pre><code>envFrom:
+  - configMapRef: { name: shop-config }
+  - secretRef: { name: shop-secret }</code></pre></div><div class="callout bad"><p class="callout-title"><span>Secrets in Git</span></p><p><code>base64</code> is not encryption. Try it: <code>echo Y2hhbmdlLW1l | base64 -d</code>. Never commit a Secret file. On AWS, keep the password in Secrets Manager, and let the <strong>External Secrets Operator</strong> or the Secrets Store CSI driver bring it into the cluster.</p></div><div class="callout "><p class="callout-title"><span>A changed ConfigMap does not restart pods</span></p><p>Environment variables are read only at the start. After a change, run <code>kubectl rollout restart deployment/shop-api</code>.</p></div><h2 id="health-checks-three-questions">Health checks: three questions</h2><figure class="figure"><figcaption><strong>Three probes, three different questions</strong></figcaption><ol><li><strong>Startup probe:</strong> for slow apps. Until it says yes, the other two wait.</li><li><strong>Readiness probe:</strong> if it says no, the pod gets <strong>no traffic</strong>, but it keeps running. Good when the database is gone for a moment.</li><li><strong>Liveness probe:</strong> if it says no, Kubernetes <strong>restarts</strong> the container. Good when a program hangs.</li></ol></figure><div class="code-block"><pre><code>readinessProbe:
+  httpGet: { path: /ready, port: 8080 }
+  periodSeconds: 5
+livenessProbe:
+  httpGet: { path: /health, port: 8080 }
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  failureThreshold: 3</code></pre></div><div class="callout bad"><p class="callout-title"><span>The database in the liveness check</span></p><p>Your <code>/health</code> asks the database. The database is slow for one minute. All pods say "I am sick", and Kubernetes restarts <strong>all of them</strong> at the same time. A small problem becomes a big one. Liveness must check <strong>only the app itself</strong>. Ask about the database in readiness.</p></div><h2 id="requests-and-limits">Requests and limits</h2><div class="code-block"><pre><code>resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { memory: 256Mi }</code></pre></div><div class="table-scroll"><table><thead><tr><th></th><th>Request</th><th>Limit</th></tr></thead><tbody><tr><td>Meaning</td><td>"Reserve this for me"</td><td>"Never more than this"</td></tr><tr><td>Used for</td><td>Choosing a node</td><td>Stopping a greedy app</td></tr><tr><td>CPU over it</td><td>Allowed when the node has free CPU</td><td>The app becomes slow</td></tr><tr><td>Memory over it</td><td>Allowed until the limit</td><td>The container is <strong>killed</strong>: <code>OOMKilled</code></td></tr></tbody></table></div><p><code>100m</code> CPU is one tenth of a CPU. <code>128Mi</code> is 128 mebibytes.</p><div class="callout cost"><p class="callout-title"><span>Requests are your bill</span></p><p>You pay for nodes, and nodes are filled by <strong>requests</strong>, not by real use. If 50 pods ask for 1 CPU each and use 0.05, you pay for 50 CPUs and use 2.5. Look at the real use with <code>kubectl top pods</code>, and set the request a little above it.</p></div><p><strong>A good start:</strong> set requests for CPU and memory, set a limit for memory, and leave the CPU limit out unless you share the cluster with strangers.</p><h2 id="grow-by-itself-the-autoscaler">Grow by itself: the autoscaler</h2><p>The <strong>HPA</strong> (Horizontal Pod Autoscaler) changes the number of pods:</p><div class="code-block"><div class="code-top"><span class="filename">hpa.yaml</span></div><pre><code>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: shop-api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: shop-api
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60</code></pre></div><p>It means: keep the CPU at about 60% <strong>of the request</strong>. Without a CPU request, the HPA cannot calculate anything.</p><p>It needs the <strong>metrics server</strong>. In kind, install it like this:</p><div class="code-block"><pre><code>kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+kubectl patch -n kube-system deployment metrics-server --type=json \
+  -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+kubectl top pods</code></pre></div><p>There are two kinds of growing:</p><div class="table-scroll"><table><thead><tr><th></th><th>Grows</th><th>Tool</th></tr></thead><tbody><tr><td>More <strong>pods</strong></td><td>When the app has more work</td><td>HPA, or KEDA for queues</td></tr><tr><td>More <strong>nodes</strong></td><td>When the pods have no place</td><td>Karpenter, Cluster Autoscaler, EKS Auto Mode</td></tr></tbody></table></div><h2 id="safe-settings-for-the-container">Safe settings for the container</h2><div class="code-block"><pre><code>securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities: { drop: [ALL] }</code></pre></div><p>This says: do not run as root, do not get more rights later, do not write to the disk of the container. If an attacker comes in, they can do very little.</p><p>You can force this for a whole namespace:</p><div class="code-block"><pre><code>kubectl create namespace prod
+kubectl label namespace prod pod-security.kubernetes.io/enforce=restricted</code></pre></div><h2 id="do-not-lose-all-pods-at-once">Do not lose all pods at once</h2><p>Before a node is updated, Kubernetes moves its pods away. A <strong>PodDisruptionBudget</strong> says how many must stay:</p><div class="code-block"><div class="code-top"><span class="filename">pdb.yaml</span></div><pre><code>apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: shop-api
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: shop-api }</code></pre></div><p>And spread the copies over zones:</p><div class="code-block"><pre><code>topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels: { app: shop-api }</code></pre></div><h2 id="everything-together">Everything together</h2><p>This is a Deployment that you can use in production. Compare it with the first one:</p><div class="code-block"><div class="code-top"><span class="filename">deployment.yaml</span></div><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-api
+  labels: { app: shop-api }
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: shop-api }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: shop-api }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app: shop-api }
+      containers:
+        - name: api
+          image: shop-api:v1
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef: { name: shop-config }
+            - secretRef: { name: shop-secret }
+          readinessProbe:
+            httpGet: { path: /ready, port: 8080 }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }</code></pre></div><p><code>maxUnavailable: 0</code> means: during an update, never have fewer pods than wanted.</p><h2 id="who-may-do-what-rbac">Who may do what: RBAC</h2><p>People and programs in the cluster have roles too:</p><div class="table-scroll"><table><thead><tr><th>Object</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Role</strong></td><td>A list of allowed actions in one namespace</td></tr><tr><td><strong>RoleBinding</strong></td><td>Gives the role to a person or a service account</td></tr><tr><td><strong>ClusterRole</strong></td><td>The same for the whole cluster</td></tr></tbody></table></div><div class="code-block"><pre><code>kubectl create role reader --verb=get,list,watch --resource=pods,pods/log -n prod
+kubectl create rolebinding omar-reads --role=reader --user=omar -n prod
+kubectl auth can-i delete pods -n prod --as omar</code></pre></div><div class="code-block"><pre><code>no</code></pre></div><div class="callout plain"><p class="callout-title"><span>Make it sick</span></p><ol><li>Apply <code>config.yaml</code> and <code>deployment.yaml</code> in your kind cluster.</li><li>Stop the database: <code>kubectl scale deployment redis --replicas 0</code>.</li><li>Look at <code>kubectl get pods</code>. The column READY changes to <code>0/1</code>, but <strong>RESTARTS</strong> stays 0. Why?</li><li>Start the database again.</li></ol><details class="answers"><summary>Answer</summary><p>readiness fails, so there is no traffic. Liveness is fine, so there is no restart. That is exactly what you want.</p></details></div><h2 id="summary">Summary</h2><ul><li>ConfigMap for settings, Secret for passwords, and never a Secret in Git.</li><li>Readiness decides about traffic, liveness decides about a restart.</li><li>Requests reserve space and decide your cost. Too much memory use kills the container.</li><li>The HPA adds pods. Karpenter adds nodes.</li><li>Run as a normal user, with a read-only disk.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>The database is down for a minute. Which probe should fail, readiness or liveness?</summary><p>Readiness. The pod gets no traffic but is not restarted.</p></details><details><summary>What does OOMKilled mean?</summary><p>The container used more memory than its limit and was stopped.</p></details><details><summary>Is a Kubernetes Secret encrypted when you look at the YAML?</summary><p>No. It is base64, which anybody can decode.</p></details><details><summary>The HPA shows <code>&lt;unknown&gt;</code> for CPU. Name two possible reasons.</summary><p>No CPU request in the pod, or the metrics server is missing.</p></details></div><h2>Read more about this</h2><ul><li><a href="../k8s-debug/">Kubernetes: When Pods Do Not Start</a>: Pods that do not start: read the status, find the reason, repair it.</li><li><a href="../project-kubernetes-local/">Project 8: Kubernetes on Your Laptop</a>: A full Kubernetes system on your laptop, for zero dollars.</li><li><a href="../one-app-3/">One App 3: Online With GitOps</a>: Argo CD brings the shop online in test and production, only from Git.</li><li><a href="../secrets-vault/">Secrets Everywhere: SOPS, Vault and Kubernetes</a>: Passwords in Git, in pipelines and in Kubernetes: SOPS, Vault, OpenBao and External Secrets.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../k8s-clusters/"><div class="dir">Previous</div><div class="title">Create a Cluster Everywhere: Laptop, Own Server, AWS, Azure, Google</div></a><a class="next" href="../k8s-network-storage/"><div class="dir">Next</div><div class="title">Kubernetes: Network and Storage</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

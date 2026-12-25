@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 1: A Website for Almost Zero Dollars - The Ultimate DevOps Book</title>
+  <meta name="description" content="Put a fast, secure website online for a few cents a month." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Project 1: A Website for Almost Zero Dollars" />
+  <meta property="og:description" content="Put a fast, secure website online for a few cents a month." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-static-site/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-static-site/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project 1: A Website for Almost Zero Dollars", "description": "Put a fast, secure website online for a few cents a month.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-static-site/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Project 1: A Website for Almost Zero Dollars</h1><p>You build a real website with HTTPS, fast in the whole world. The files are in a private S3 bucket. CloudFront shows them to visitors.</p><div class="table-scroll"><table><tbody><tr><td><strong>Time</strong></td><td>30 minutes</td></tr><tr><td><strong>Cost</strong></td><td>$0 to $1 a month. A domain name is extra (from about $10 to $15 a year).</td></tr><tr><td><strong>You learn</strong></td><td>S3, CloudFront, CloudFormation, how to clean up</td></tr><tr><td><strong>You need</strong></td><td>An account with <a href="../aws-account/">MFA and a budget</a>, and the <a href="../console-cli/">AWS CLI</a></td></tr></tbody></table></div><figure class="figure"><figcaption><strong>What you build</strong></figcaption><ol><li>The visitor opens your page. The nearest CloudFront place answers, with HTTPS.</li><li>Only when it has no copy, CloudFront takes the file from your bucket. The request is <strong>signed</strong>, so the bucket can stay private.</li><li>The certificate is free, and renews itself.</li></ol></figure><h2 id="step-1-make-the-website">Step 1: make the website</h2><p>Create a folder <code>my-site</code> with three files:</p><div class="code-block"><div class="code-top"><span class="filename">my-site/index.html</span></div><pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My first AWS site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello from AWS&lt;/h1&gt;
+  &lt;p&gt;This page is in S3, and CloudFront sends it to you.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">my-site/404.html</span></div><pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;Not found&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;This page does not exist&lt;/h1&gt;&lt;p&gt;&lt;a href="/"&gt;Go to the start&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">my-site/style.css</span></div><pre><code>body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.6; }</code></pre></div><p>Open <code>index.html</code> in your browser to check it.</p><h2 id="step-2-the-template">Step 2: the template</h2><p>Save this next to the folder:</p><div class="code-block"><div class="code-top"><span class="filename">site.yaml</span></div><pre><code>AWSTemplateFormatVersion: "2010-09-09"
+Description: Static website - private S3 bucket behind CloudFront
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: ""
+    Description: Optional, for example www.example.com
+  CertificateArn:
+    Type: String
+    Default: ""
+    Description: Needed only with a domain. The certificate must be in us-east-1.
+
+Conditions:
+  HasDomain: !Not [!Equals [!Ref DomainName, ""]]
+
+Resources:
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  Access:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-access"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  Site:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        Aliases: !If [HasDomain, [!Ref DomainName], !Ref AWS::NoValue]
+        ViewerCertificate: !If
+          - HasDomain
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - !Ref AWS::NoValue
+        Origins:
+          - Id: bucket
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt Access.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: bucket
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          # AWS managed policy "CachingOptimized"
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          # AWS managed policy "SecurityHeadersPolicy"
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 404
+            ResponsePagePath: /404.html
+            ErrorCachingMinTTL: 60
+
+  OnlyCloudFrontCanRead:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${SiteBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Site}"
+
+Outputs:
+  Bucket:
+    Value: !Ref SiteBucket
+  DistributionId:
+    Value: !Ref Site
+  Address:
+    Value: !Sub "https://${Site.DomainName}"</code></pre></div><p>What it does:</p><ul><li><strong>SiteBucket</strong> is private. Nobody can open it directly.</li><li><strong>Access</strong> lets CloudFront sign its requests, so S3 knows who asks.</li><li><strong>OnlyCloudFrontCanRead</strong> allows <strong>only this one</strong> distribution.</li><li>For a missing file, S3 answers "403", because it does not want to tell strangers what exists. We show our nice 404 page.</li></ul><h2 id="step-3-create-it">Step 3: create it</h2><div class="code-block"><pre><code>aws cloudformation deploy --template-file site.yaml --stack-name my-site
+
+aws cloudformation describe-stacks --stack-name my-site \
+  --query "Stacks[0].Outputs[].[OutputKey,OutputValue]" --output table</code></pre></div><p>This takes about five minutes, because CloudFront tells all its places about your site.</p><h2 id="step-4-upload-the-files">Step 4: upload the files</h2><p>Use the bucket name from the table:</p><div class="code-block"><pre><code>aws s3 sync my-site/ s3://YOUR-BUCKET-NAME --delete</code></pre></div><p>Open the <strong>Address</strong> in your browser. Your site is online, with HTTPS.</p><div class="callout bad"><p class="callout-title"><span>"Access denied" on the first try</span></p><p>Check that <code>index.html</code> is at the <strong>top</strong> of the bucket, and not inside a folder <code>my-site/</code>. The <code>/</code> at the end of <code>my-site/</code> in the command matters for reading it. Then wait a minute and try again.</p></div><h2 id="step-5-change-something">Step 5: change something</h2><p>Edit <code>index.html</code>, upload again, and tell CloudFront to forget the old copy:</p><div class="code-block"><pre><code>aws s3 sync my-site/ s3://YOUR-BUCKET-NAME --delete
+aws cloudfront create-invalidation \
+  --distribution-id YOUR-DISTRIBUTION-ID --paths "/*"</code></pre></div><p>The first 1,000 paths a month are free, and <code>/*</code> counts as one.</p><h2 id="step-6-optional-your-own-domain">Step 6 (optional): your own domain</h2><ol><li>Buy a domain in <strong>Route 53</strong>, or anywhere else.</li><li>Ask for a free certificate. It <strong>must</strong> be in <code>us-east-1</code> for CloudFront:</li></ol><div class="code-block"><pre><code>aws acm request-certificate --region us-east-1 \
+  --domain-name www.example.com --validation-method DNS</code></pre></div><ol start="3"><li>In the <strong>ACM</strong> console, open the certificate and choose <strong>Create records in Route 53</strong>. With another DNS company, copy the record by hand. Wait until the status is <strong>Issued</strong>.</li><li>Update the stack:</li></ol><div class="code-block"><pre><code>aws cloudformation deploy --template-file site.yaml --stack-name my-site \
+  --parameter-overrides DomainName=www.example.com \
+    CertificateArn=arn:aws:acm:us-east-1:111122223333:certificate/EXAMPLE</code></pre></div><ol start="5"><li>In Route 53, create an <strong>A record</strong> for <code>www</code> as an <strong>alias</strong> to your CloudFront distribution.</li></ol><p>A Route 53 hosted zone costs $0.50 a month.</p><h2 id="what-does-it-cost">What does it cost?</h2><p>For 10,000 visits a month with 1 MB each (about 10 GB):</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Cost</th></tr></thead><tbody><tr><td>S3 storage, 50 MB</td><td>$0.00</td></tr><tr><td>CloudFront, 10 GB</td><td>$0.00 (1 TB is free)</td></tr><tr><td>Hosted zone, only with a domain</td><td>$0.50</td></tr><tr><td><strong>Total</strong></td><td><strong>$0.00 to $0.50</strong></td></tr></tbody></table></div><h2 id="make-it-better">Make it better</h2><ul><li>Deploy automatically with GitHub: see <a href="../cicd/">CI/CD</a>.</li><li>Add a contact form with <a href="../project-serverless-api/">Project 2</a>.</li><li>Use a tool such as Astro, Hugo or Vite to build bigger sites. The upload stays the same.</li><li>Pages in folders, such as <code>/about/</code>, need a small <strong>CloudFront Function</strong> that adds <code>index.html</code>.</li></ul><h2 id="clean-up">Clean up</h2><p>A bucket must be empty before the stack can be deleted:</p><div class="code-block"><pre><code>aws s3 rm s3://YOUR-BUCKET-NAME --recursive
+aws cloudformation delete-stack --stack-name my-site
+aws cloudformation wait stack-delete-complete --stack-name my-site</code></pre></div><p>If you created a hosted zone or bought a domain, look at them separately. They are not in the stack.</p><div class="callout plain"><p class="callout-title"><span>Make it better</span></p><ol><li>Add a page <code>404.html</code>, and show it when an address does not exist.</li><li>Test your site on <a href="https://securityheaders.com">securityheaders.com</a>. Improve the grade.</li><li>Deploy with GitHub Actions: each push to <code>main</code> uploads the files.</li><li>Two weeks later, look at the bill. What did the site cost?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">In CloudFront: <em>custom error response</em> for 403 <strong>and</strong> 404. S3 answers 403 for missing files, because strangers may not see the list.</li><li value="2">Add the managed policy <em>SecurityHeadersPolicy</em> to the behavior.</li><li value="3">A role with OIDC that may only write into this bucket and create an invalidation. Then <code>aws s3 sync . s3://my-bucket --delete</code>.</li><li value="4">Normally a few cents, plus $0.50 if you have a hosted zone.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A private bucket and CloudFront make a fast, safe and almost free website.</li><li>The certificate for CloudFront must be in <code>us-east-1</code>.</li><li>After a change, upload and invalidate the cache.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Can visitors open the files directly in S3?</summary><p>No. The bucket is private, and only this CloudFront distribution can read it.</p></details><details><summary>You uploaded a new page, but you see the old one. Why?</summary><p>CloudFront still has the old copy. Create an invalidation, and refresh the browser.</p></details><details><summary>In which Region must the certificate be?</summary><p>In us-east-1.</p></details></div><h2>Read more about this</h2><ul><li><a href="../github-actions/">GitHub Actions: A Pipeline From Zero</a>: Build, test, scan and deploy with GitHub Actions: jobs, caches, environments and approvals.</li><li><a href="../cloudfront/">CloudFront: Fast Everywhere</a>: Keep copies of your files near users, and pay less for data transfer.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../home-cloud-apps/"><div class="dir">Previous</div><div class="title">Put Apps Online From Home, for Free</div></a><a class="next" href="../project-serverless-api/"><div class="dir">Next</div><div class="title">Project 2: An API Without Servers</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

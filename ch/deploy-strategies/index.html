@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploy Strategies: New Versions Without Fear - The Ultimate DevOps Book</title>
+  <meta name="description" content="Rolling, blue/green, canary and feature flags, and how to go back in one minute." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Deploy Strategies: New Versions Without Fear" />
+  <meta property="og:description" content="Rolling, blue/green, canary and feature flags, and how to go back in one minute." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/deploy-strategies/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/deploy-strategies/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deploy Strategies: New Versions Without Fear", "description": "Rolling, blue/green, canary and feature flags, and how to go back in one minute.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "CI/CD: From Code to Users", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/deploy-strategies/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Deploy Strategies: New Versions Without Fear</h1><p>A new version is ready. How do you give it to the users? All at once? Slowly? And if it is bad, how fast can you go back? This chapter shows the four ways, and how to choose.</p><h2 id="two-words-first">Two words first</h2><ul><li><strong>Deploy:</strong> the new code runs on the servers.</li><li><strong>Release:</strong> the users see the new feature.</li></ul><p>These can be <strong>two different moments</strong>. Remember this. It is the secret of calm teams.</p><h2 id="1-all-at-once">1. All at once</h2><p>Stop the old version, start the new one. There is a short pause, and when it is bad, everybody has a problem.</p><p>Good for: a test environment, a small internal tool.</p><h2 id="2-rolling">2. Rolling</h2><p>Replace a few copies at a time.</p><figure class="figure"><figcaption><strong>Rolling: a few copies at a time</strong></figcaption><ol><li>v1</li><li>v1</li><li>v2</li><li>v1</li><li>v2</li><li>v2</li></ol></figure><ul><li><strong>Good:</strong> no pause, no extra servers, simple. It is the normal way in ECS and Kubernetes.</li><li><strong>Not so good:</strong> for some minutes, <strong>both versions run at the same time</strong>. Going back takes as long as going forward.</li></ul><div class="callout plain"><p class="callout-title"><span>Both versions at the same time</span></p><p>In a rolling, blue/green or canary deploy, old and new code use the same database. So each version must work with the database of its neighbor. Add columns first, delete them much later. Read <a href="../cicd/">Database changes</a>.</p></div><h2 id="3-bluegreen">3. Blue/green</h2><p>Two complete environments. <strong>Blue</strong> has the users. You put the new version on <strong>green</strong> and test it. Then you move the switch.</p><figure class="figure"><figcaption><strong>Blue/green: one switch</strong></figcaption><ol><li>All users are on <strong>blue</strong>. Green starts, and only your tests go there.</li><li>Green is good. The switch moves, and all users are on <strong>green</strong> within seconds.</li><li>Blue keeps running for a while, for example 30 minutes. A problem? Move the switch back. That takes seconds.</li></ol></figure><ul><li><strong>Good:</strong> you test the real thing before users see it. Going back takes seconds.</li><li><strong>Not so good:</strong> for a short time you pay for two environments. All users get the change at the same moment.</li></ul><h2 id="4-canary">4. Canary</h2><p>Miners once took a small bird, a canary, into the mine. If the bird became sick, the people left. Here a <strong>small part of the users</strong> is the bird.</p><figure class="figure"><figcaption><strong>Canary: 5% first</strong></figcaption><ol><li>5% of the users get the new version. You compare errors and speed with the old one.</li><li>More errors? The alarm sends everybody back to v1. Only 5% had a problem, for a few minutes.</li><li>All good? 25%, 50%, 100%.</li></ol></figure><ul><li><strong>Good:</strong> real users, small damage.</li><li><strong>Not so good:</strong> you need enough traffic to see something. With 100 visitors a day, 5% are 5 people. That tells you nothing.</li></ul><h2 id="compare">Compare</h2><div class="table-scroll"><table><thead><tr><th></th><th>All at once</th><th>Rolling</th><th>Blue/green</th><th>Canary</th></tr></thead><tbody><tr><td>Pause</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr><tr><td>How many users see a bug?</td><td>All</td><td>Some to all</td><td>All, for a short time</td><td>Few</td></tr><tr><td>Time to go back</td><td>Minutes</td><td>Minutes</td><td><strong>Seconds</strong></td><td><strong>Seconds</strong></td></tr><tr><td>Extra cost</td><td>None</td><td>Almost none</td><td>Double for some minutes</td><td>Small</td></tr><tr><td>Needs good alarms</td><td>No</td><td>Yes</td><td>Yes</td><td><strong>Yes</strong></td></tr></tbody></table></div><h2 id="in-ecs">In ECS</h2><p>ECS can do rolling, blue/green, linear and canary by itself:</p><figure class="figure"><figcaption><strong>Choose how a service is deployed</strong></figcaption><ol><li><strong>Strategy.</strong> Rolling update, blue/green, linear (the same step again and again) or canary (a small step, then all).</li><li><strong>Canary traffic.</strong> How many of the requests go to the new version first.</li><li><strong>Canary bake time.</strong> How long you watch before everybody moves.</li><li><strong>Deployment bake time.</strong> The old version stays ready for this time after the change. You can go back in seconds. You pay for both.</li><li><strong>Circuit breaker.</strong> Stops when the new containers do not become healthy. Always turn this on.</li><li><strong>Alarm.</strong> Stops when real users get errors.</li><li><strong>Rollback.</strong> Go back to the old version without asking you.</li><li><strong>Update.</strong> The deploy starts now.</li></ol></figure><p>Blue/green, linear and canary need a load balancer, or Service Connect, in front.</p><h2 id="in-lambda-and-kubernetes">In Lambda and Kubernetes</h2><ul><li><strong>Lambda:</strong> an alias shares the traffic between two versions. AWS SAM can do it with one line: <code>DeploymentPreference: { Type: Canary10Percent5Minutes }</code>.</li><li><strong>Kubernetes:</strong> rolling is built in. For canary, use weights in the <a href="../k8s-network-storage/">Gateway API</a>, or the tool <strong>Argo Rollouts</strong>.</li></ul><h2 id="feature-flags-deploy-without-release">Feature flags: deploy without release</h2><p>A <strong>feature flag</strong> is an <code>if</code> in your code, with a switch outside:</p><div class="code-block"><div class="code-top"><span class="filename">flags.py</span></div><pre><code>import json
+import os
+import time
+import zlib
+
+import boto3
+
+_ssm = boto3.client("ssm")
+_cache = {"until": 0.0, "flags": {}}
+
+
+def flags() -&gt; dict:
+    """Read the flags from Parameter Store, at most once a minute."""
+    if time.time() &gt; _cache["until"]:
+        name = os.environ.get("FLAGS_NAME", "/shop/prod/flags")
+        _cache["flags"] = json.loads(_ssm.get_parameter(Name=name)["Parameter"]["Value"])
+        _cache["until"] = time.time() + 60
+    return _cache["flags"]
+
+
+def is_on(flag: str, user_id: str) -&gt; bool:
+    """A flag can be on for a percentage of the users. The same user always gets the same answer."""
+    percent = flags().get(flag, 0)
+    return zlib.crc32(f"{flag}:{user_id}".encode()) % 100 &lt; percent</code></pre></div><p>The parameter contains <code>{&quot;new-checkout&quot;: 10}</code>. Now 10% of the users see the new checkout. Something is wrong? Change it to <code>0</code>. After one minute it is off, <strong>without a deploy</strong>.</p><p>Good products for this are LaunchDarkly, Unleash, and <strong>AWS AppConfig</strong>.</p><div class="callout bad"><p class="callout-title"><span>Flags that live for ever</span></p><p>After a year you have 80 flags, and nobody knows which are used. Write a date next to each flag. When a feature is on for everybody for two weeks, delete the flag and the old code.</p></div><h2 id="how-to-go-back">How to go back</h2><div class="table-scroll"><table><thead><tr><th>What changed</th><th>How to go back</th><th>Time</th></tr></thead><tbody><tr><td>Feature behind a flag</td><td>Turn the flag off</td><td>1 minute</td></tr><tr><td>Blue/green</td><td>Move the switch</td><td>Seconds</td></tr><tr><td>Rolling</td><td>Deploy the last image again</td><td>Minutes</td></tr><tr><td>Settings in Terraform</td><td><code>git revert</code>, then the pipeline</td><td>10 minutes</td></tr><tr><td>Database: new column</td><td>Nothing to do. The old code ignores it.</td><td>-</td></tr><tr><td>Database: deleted column</td><td><strong>You cannot.</strong> Restore a backup.</td><td>Hours</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>Practice it</span></p><p>Once a month, go back to the last version on purpose in the test environment. Measure the time. On a bad day, you do not want to do it for the first time.</p></div><div class="callout plain"><p class="callout-title"><span>Which way?</span></p><ol><li>An internal tool for ten people</li><li>The payment page of a shop with 50,000 visitors a day</li><li>A website of a small company with 300 visitors a day</li><li>A new design, and marketing wants to show it on Friday at 10:00</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">All at once or rolling.</li><li value="2">Canary with alarms.</li><li value="3">Rolling, or blue/green. Canary makes no sense with little traffic.</li><li value="4">Deploy early with a flag that is off, and turn it on at 10:00.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Deploy and release are two different things. Feature flags separate them.</li><li>Rolling is simple. Blue/green goes back in seconds. Canary hurts only a few users.</li><li>For some time, two versions run together, so the database must fit both.</li><li>Turn on automatic rollback, and practice going back.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between blue/green and canary?</summary><p>Blue/green moves all users at once with one switch. Canary moves a small part first and watches it.</p></details><details><summary>Your site has 80 visitors a day. Is canary a good idea?</summary><p>No. 5% are 4 people. You will not see a problem in the numbers. Use rolling or blue/green.</p></details><details><summary>How can you turn off a broken feature in one minute without a deploy?</summary><p>With a feature flag.</p></details></div><h2>Read more about this</h2><ul><li><a href="../slo-sre/">SLOs and SRE: How Reliable Is Reliable Enough?</a>: How reliable must it be? SLOs, error budgets and the work of an SRE.</li><li><a href="../project-container-pipeline/">Project 6: From git push to a Running Container</a>: Every push to GitHub becomes a tested container that runs on ECS.</li><li><a href="../cicd-deploy/">Deploy to Every Cloud From CI</a>: Deploy from a pipeline to a server, AWS, Azure, Google Cloud, Cloudflare and Kubernetes, without stored passwords.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../jenkins-gitlab/"><div class="dir">Previous</div><div class="title">Jenkins and GitLab CI: Read Any Pipeline</div></a><a class="next" href="../devsecops/"><div class="dir">Next</div><div class="title">Security in the Pipeline (DevSecOps)</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

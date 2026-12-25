@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login for Your Apps: OAuth, OIDC, JWT and SSO - The Ultimate DevOps Book</title>
+  <meta name="description" content="How login really works: OAuth 2, OpenID Connect, tokens, cookies and single sign-on, with Keycloak." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Login for Your Apps: OAuth, OIDC, JWT and SSO" />
+  <meta property="og:description" content="How login really works: OAuth 2, OpenID Connect, tokens, cookies and single sign-on, with Keycloak." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/login-sso/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/login-sso/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Login for Your Apps: OAuth, OIDC, JWT and SSO", "description": "How login really works: OAuth 2, OpenID Connect, tokens, cookies and single sign-on, with Keycloak.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Security", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/login-sso/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Login for Your Apps: OAuth, OIDC, JWT and SSO</h1><p>Every app needs an answer to two questions: <strong>Who are you?</strong> and <strong>What may you do?</strong> If you build this yourself, you store passwords, send reset emails, and one day you explain a leak to your users. So nobody builds it today. A special service does the login, and your app trusts it. This chapter shows how that works, step by step, with a login server on your own computer.</p><h2 id="five-words-that-everybody-mixes-up">Five words that everybody mixes up</h2><div class="table-scroll"><table><thead><tr><th>Word</th><th>In simple words</th></tr></thead><tbody><tr><td><strong>Authentication</strong> (AuthN)</td><td>Who are you? The passport at the airport.</td></tr><tr><td><strong>Authorization</strong> (AuthZ)</td><td>What may you do? The boarding pass for one flight.</td></tr><tr><td><strong>OAuth 2.0</strong></td><td>A way to give an app <strong>limited rights</strong>, without giving it your password</td></tr><tr><td><strong>OpenID Connect</strong> (OIDC)</td><td>A small layer on top of OAuth that also says <strong>who you are</strong>. This is "Log in with Google".</td></tr><tr><td><strong>JWT</strong> ("jot")</td><td>A small signed text that carries this information</td></tr></tbody></table></div><p>And <strong>SSO</strong>, <em>single sign-on</em>, is the result: you log in one time in the morning, and all apps of the company know you.</p><div class="callout "><p class="callout-title"><span>SAML</span></p><p>An older standard for SSO, with XML. Large companies still use it a lot. The idea is the same as OIDC. If you can choose, choose OIDC.</p></div><h2 id="how-log-in-really-works">How "Log in" really works</h2><p>The important idea: <strong>your app never sees the password.</strong></p><figure class="figure"><figcaption><strong>The login, step by step</strong></figcaption><ol><li>Rina clicks <strong>Log in</strong>. The app sends her browser to the login server. It adds a secret number of its own, so that it recognizes the answer later.</li><li>She types her password <strong>there</strong>, and the code from her phone. Your app knows nothing about it. The login server sends her back with a <strong>code</strong> that works one time, for a short moment.</li><li>The app shows the code to the login server, directly from server to server. It gets the <strong>tokens</strong>.</li><li>With the access token, the app can ask an API. The API checks the token. It does not need to ask anybody.</li></ol></figure><p>This way has a long name in the documentation: <strong>Authorization Code Flow with PKCE</strong>. Take it always, for websites and for mobile apps. PKCE (say "pixy") makes sure that a stolen code is worthless.</p><h2 id="what-is-inside-a-token">What is inside a token?</h2><p>A JWT has three parts, with points between them: <code>header.content.signature</code>. The middle part is only encoded, <strong>not encrypted</strong>. This is the ID token from the hands-on below:</p><div class="code-block"><pre><code>{
+  "iss": "http://localhost:8180/realms/shop",
+  "aud": "shop-web",
+  "sub": "ec94a50c-96af-46df-a51d-e9a59f6390e6",
+  "name": "Rina K",
+  "email": "rina@example.com",
+  "iat": 1798197009,
+  "exp": 1798197309
+}</code></pre></div><div class="table-scroll"><table><thead><tr><th>Name</th><th>Means</th><th>You must check</th></tr></thead><tbody><tr><td><code>iss</code></td><td>Who made this token (<em>issuer</em>)</td><td>Is it <strong>my</strong> login server?</td></tr><tr><td><code>aud</code></td><td>For which app (<em>audience</em>)</td><td>Is it for <strong>me</strong>?</td></tr><tr><td><code>sub</code></td><td>The fixed number of the user</td><td>Use this in your database, not the email. An email can change.</td></tr><tr><td><code>exp</code></td><td>The time when it ends</td><td>Is it still good?</td></tr><tr><td>signature</td><td>A seal from the login server</td><td>Was it really made there, and not changed?</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Anybody can read a JWT, nobody can change it</span></p><p>The signature protects it from changes, not from eyes. So never put a secret into a token. And never trust a token before you checked the signature.</p></div><p>There are two important tokens:</p><ul><li>The <strong>ID token</strong> tells <strong>your app</strong> who logged in.</li><li>The <strong>access token</strong> opens <strong>an API</strong>. It is short, often 5 to 60 minutes, because you cannot take it back.</li></ul><p>A third one, the <strong>refresh token</strong>, gets new access tokens without a new login. Keep it as safe as a password.</p><h2 id="hands-on-your-own-login-server">Hands-on: your own login server</h2><p><strong>Keycloak</strong> is a free login server that many companies run themselves. Start it with Docker (it needs about 700 MB of memory):</p><div class="code-block"><pre><code>docker run -d --name login -p 127.0.0.1:8180:8080 \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+  quay.io/keycloak/keycloak:26.8 start-dev</code></pre></div><p>After about 20 seconds, open <code>http://localhost:8180</code> and log in with <code>admin</code> and <code>admin</code>. You could click everything there. With commands it is faster, and you see each part:</p><div class="code-block"><div class="code-top"><span class="filename">setup.sh</span></div><pre><code>#!/usr/bin/env bash
+# Creates a realm, an app, a role and a user in the practice login server.
+set -euo pipefail
+k() { docker exec login /opt/keycloak/bin/kcadm.sh "$@"; }
+
+k config credentials --server http://localhost:8080 --realm master --user admin --password admin
+k create realms -s realm=shop -s enabled=true
+k create clients -r shop -s clientId=shop-web -s publicClient=true \
+  -s 'redirectUris=["http://localhost:3000/callback"]'
+k create roles -r shop -s name=admin
+k create users -r shop -s username=rina -s enabled=true -s email=rina@example.com \
+  -s emailVerified=true -s firstName=Rina -s lastName=K
+k set-password -r shop --username rina --new-password learn-1234
+k add-roles -r shop --uusername rina --rolename admin</code></pre></div><figure class="figure"><figcaption><strong>The page of one app in a login server</strong></figcaption><ol><li><strong>Clients.</strong> In this language, a <em>client</em> is an <strong>app</strong>, not a person.</li><li><strong>Realm roles.</strong> Groups of rights, for example <code>admin</code>. They are written into the token.</li><li><strong>Users.</strong> Create people, reset a password, or end all their sessions.</li><li><strong>Identity providers.</strong> Let people log in with Google, GitHub or the directory of the company.</li><li><strong>Authentication.</strong> Here you require MFA or passkeys for everybody, for all apps at once.</li><li><strong>Valid redirect URIs.</strong> The only addresses to which a code may be sent. Write the <strong>exact</strong> address. With a <code>*</code>, an attacker can send the code to their own page.</li><li><strong>Client authentication.</strong> On, if the app runs on a server and can keep a secret. Off, for code in a browser or a phone.</li><li><strong>Standard flow.</strong> The good way with the code. Leave it on.</li><li><strong>Direct access grants.</strong> The app asks for the password itself. This is the old way. Leave it off.</li></ol></figure><h3 id="the-app">The app</h3><p>This small app has everything: login, a page for administrators, logout. It uses no packages, so that you can see each step. <strong>For a real app, use a tested library</strong> such as <code>openid-client</code>.</p><div class="code-block"><div class="code-top"><span class="filename">login.mjs</span></div><pre><code>// A small app with "Log in" through an identity provider. No packages needed.
+import { createServer } from "node:http";
+import { createHash, createPublicKey, randomBytes, verify } from "node:crypto";
+
+const ISSUER = process.env.ISSUER ?? "http://localhost:8180/realms/shop";
+const CLIENT = "shop-web";
+const HOME = "http://localhost:3000";
+const provider = await (await fetch(`${ISSUER}/.well-known/openid-configuration`)).json();
+
+const waiting = new Map();    // people who are at the login page now
+const sessions = new Map();   // people who are logged in
+const random = () =&gt; randomBytes(32).toString("base64url");
+const part = (text) =&gt; JSON.parse(Buffer.from(text, "base64url"));
+
+async function checkToken(token) {
+  const [head, body, signature] = token.split(".");
+  const { keys } = await (await fetch(provider.jwks_uri)).json();
+  const { alg, kid } = part(head);
+  const key = keys.find((k) =&gt; k.kid === kid);
+  if (alg !== "RS256" || !key) throw new Error("unknown key");
+  const good = verify("sha256", Buffer.from(`${head}.${body}`),
+    createPublicKey({ key, format: "jwk" }), Buffer.from(signature, "base64url"));
+  const claims = part(body);
+  if (!good) throw new Error("wrong signature");
+  if (claims.iss !== ISSUER) throw new Error("wrong issuer");
+  if (claims.exp * 1000 &lt; Date.now()) throw new Error("too old");
+  return claims;
+}
+
+createServer(async (req, res) =&gt; {
+  const url = new URL(req.url, HOME);
+  const cookie = req.headers.cookie?.match(/session=([\w-]+)/)?.[1];
+  const user = sessions.get(cookie);
+  const send = (status, text) =&gt; {
+    res.writeHead(status, { "content-type": "text/html; charset=utf-8" });
+    res.end(text);
+  };
+
+  try {
+    if (url.pathname === "/login") {
+      const state = random(), verifier = random(), nonce = random();
+      waiting.set(state, { verifier, nonce });
+      const go = new URL(provider.authorization_endpoint);
+      go.search = new URLSearchParams({
+        client_id: CLIENT, response_type: "code", scope: "openid profile email",
+        redirect_uri: `${HOME}/callback`, state, nonce, code_challenge_method: "S256",
+        code_challenge: createHash("sha256").update(verifier).digest("base64url"),
+      });
+      res.writeHead(302, { location: go.href });
+      return res.end();
+    }
+
+    if (url.pathname === "/callback") {
+      const mine = waiting.get(url.searchParams.get("state"));
+      if (!mine) return send(400, "This login was not started here.");
+      waiting.delete(url.searchParams.get("state"));
+      const answer = await fetch(provider.token_endpoint, {
+        method: "POST",
+        body: new URLSearchParams({
+          grant_type: "authorization_code", client_id: CLIENT, code_verifier: mine.verifier,
+          redirect_uri: `${HOME}/callback`, code: url.searchParams.get("code"),
+        }),
+      });
+      if (!answer.ok) return send(401, "The code was not accepted.");
+      const tokens = await answer.json();
+      const id = await checkToken(tokens.id_token);
+      if (id.aud !== CLIENT || id.nonce !== mine.nonce) throw new Error("not for this app");
+      const access = await checkToken(tokens.access_token);
+      const session = random();
+      sessions.set(session, { name: id.name, roles: access.realm_access?.roles ?? [] });
+      res.writeHead(302, { location: "/", "set-cookie": `session=${session}; HttpOnly; SameSite=Lax; Path=/` });
+      return res.end();
+    }
+
+    if (url.pathname === "/admin") {
+      if (!user) return send(401, 'Who are you? &lt;a href="/login"&gt;Log in&lt;/a&gt;');
+      if (!user.roles.includes("admin")) return send(403, "I know you, but you may not come in.");
+      return send(200, "Welcome to the back office.");
+    }
+
+    if (url.pathname === "/logout") {
+      sessions.delete(cookie);
+      res.writeHead(302, { location: "/" });
+      return res.end();
+    }
+    send(200, user ? `Hello ${user.name}. &lt;a href="/admin"&gt;Back office&lt;/a&gt; &lt;a href="/logout"&gt;Log out&lt;/a&gt;`
+      : 'Hello guest. &lt;a href="/login"&gt;Log in&lt;/a&gt;');
+  } catch (error) {
+    console.error(error.message);
+    send(401, "Login failed.");
+  }
+}).listen(3000, () =&gt; console.log(`open ${HOME}`));</code></pre></div><div class="code-block"><pre><code>bash setup.sh
+node login.mjs</code></pre></div><p>Open <code>http://localhost:3000</code> and click <strong>Log in</strong>. Use <code>rina</code> and <code>learn-1234</code>. Then open the <strong>Back office</strong>.</p><p>Find these lines in the code. Each one stops a real attack:</p><div class="table-scroll"><table><thead><tr><th>Line</th><th>Stops</th></tr></thead><tbody><tr><td><code>state</code> is random, and must come back</td><td>Somebody sends you a link that logs you in as <strong>them</strong></td></tr><tr><td><code>code_verifier</code> and <code>code_challenge</code> (PKCE)</td><td>A stolen code</td></tr><tr><td><code>verify(...)</code> with the public key</td><td>A token that somebody wrote themselves</td></tr><tr><td><code>alg !== &quot;RS256&quot;</code></td><td>A token that says "I have no signature"</td></tr><tr><td><code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nonce</code></td><td>Tokens from others, for others, or old ones</td></tr><tr><td><code>HttpOnly</code> cookie</td><td>JavaScript from an attacker cannot read the session</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Tokens in localStorage</span></p><p>Many tutorials save the token in the <code>localStorage</code> of the browser. Every script on the page can read it, also a bad one from an advertisement. Keep tokens on the server, and give the browser only a cookie with <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite</code>, as in this app.</p></div><h3 id="401-or-403">401 or 403?</h3><p>Give Rina no <code>admin</code> role, and try the back office:</p><ul><li><strong>401</strong>: "I do not know who you are." Log in.</li><li><strong>403</strong>: "I know you, but you may not do this." A new login does not help.</li></ul><p>If you know this difference, you solve half of all login tickets.</p><h2 id="login-for-programs">Login for programs</h2><p>A nightly job has no fingers for a password. For programs there are two ways:</p><ul><li><strong>Client credentials</strong>: the program has its own ID and secret, and gets a token for itself. The secret must be stored somewhere. See <a href="../secrets-vault/">Secrets</a>.</li><li><strong>Workload identity</strong>: the place where the program runs vouches for it. No secret at all. GitHub Actions does this with AWS, and Kubernetes too. It is the same OIDC as above, only with a machine in place of Rina. See <a href="../iam-roles/">IAM roles</a> and <a href="../cicd-deploy/">Deploy to Every Cloud</a>.</li></ul><h2 id="sso-in-a-company">SSO in a company</h2><figure class="figure"><figcaption><strong>One login for everything</strong></figcaption><ol><li>A new person starts, or somebody leaves. This is known in <strong>one</strong> place.</li><li>In the morning, you log in one time, with MFA. For AWS you get a role for some hours, without any fixed key.</li><li>GitHub trusts the same login.</li><li>Your own tools too. Grafana, Argo CD, Vault and GitLab all speak OIDC.</li></ol></figure><p>The big win is the <strong>last day</strong> of a person. You switch off one account, and all doors are closed. Without SSO, somebody has a list with 23 systems, and forgets two.</p><p><strong>SCIM</strong> is the standard that creates and deletes the accounts in the apps by itself.</p><h3 id="put-a-login-in-front-of-an-app-that-has-none">Put a login in front of an app that has none</h3><p>An old internal tool without any login? Do not change its code. Put a door in front: <strong>oauth2-proxy</strong> next to your <a href="../reverse-proxy/">reverse proxy</a>, an AWS <strong>load balancer</strong> with the action <em>authenticate-oidc</em>, or <strong>Cloudflare Access</strong>. They ask for the login first, and only then does the request reach the app.</p><h2 id="which-login-server">Which login server?</h2><div class="table-scroll"><table><thead><tr><th>Choice</th><th>Good for</th><th>Cost</th></tr></thead><tbody><tr><td><strong>Amazon Cognito</strong></td><td>Users of your app, on AWS. See <a href="../cognito/">Cognito</a>.</td><td>Free at the start, then per user</td></tr><tr><td><strong>Auth0</strong>, <strong>Clerk</strong>, <strong>Firebase Auth</strong></td><td>A fast start, good documentation</td><td>Free at the start. Look at the price for 50,000 users first.</td></tr><tr><td><strong>Microsoft Entra ID</strong>, <strong>Okta</strong>, <strong>Google Workspace</strong></td><td>Employees of a company</td><td>Per person and month, often already there</td></tr><tr><td><strong>Keycloak</strong>, <strong>authentik</strong>, <strong>ZITADEL</strong></td><td>You want to run it yourself</td><td>Free software. You pay with a server, updates and backups.</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Your own login server is never free</span></p><p>If it is down, <strong>nobody</strong> can log in anywhere. So you need two copies, a database with backups, fast updates and somebody who gets up at night. For most small teams, a service is cheaper than this work.</p></div><div class="callout good"><p class="callout-title"><span>Passkeys</span></p><p>A <strong>passkey</strong> replaces the password with a key in your phone or laptop, opened with a finger or the face. It cannot be typed into a wrong page, so phishing does not work. All login servers from this table support it. Offer it to your users.</p></div><div class="callout plain"><p class="callout-title"><span>What is wrong here?</span></p><ol><li>An API reads the token, takes <code>sub</code> from it, and gives back the data. It does not check the signature, "because the frontend did it already".</li><li>The redirect address is set to <code>https://*.example.com/*</code>. Why is this dangerous?</li><li>Somebody left the company this morning. Their access token is still good for 50 minutes. What can you do?</li><li>Users see 403 on a page, and support tells them to log in again. Does it help?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Anybody can write a token with the <code>sub</code> of another user and send it directly to the API. Each API must check the signature, <code>iss</code>, <code>aud</code> and <code>exp</code> itself.</li><li value="2">One forgotten page or one test server under this domain is enough to catch the codes. Write exact addresses.</li><li value="3">End the session in the login server, so that no new token comes. For the 50 minutes: make access tokens shorter, for example 5 to 10 minutes, or let important APIs ask the login server each time.</li><li value="4">Mostly not. 403 means that the person is known but has no right. They need a role. A new login helps only if the role was given a moment ago, because the old token does not have it yet.</li></ol></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker rm -f login</code></pre></div><h2 id="summary">Summary</h2><ul><li>Your app never sees the password. It gets a code, and changes it into tokens.</li><li>OAuth gives rights, OIDC says who you are, JWT is the form.</li><li>Check signature, issuer, audience and time of each token.</li><li>SSO closes all doors at once when somebody leaves. Programs use workload identity, not passwords.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Is the content of a JWT secret?</summary><p>No. Everybody who has it can read it. The signature only protects it from changes.</p></details><details><summary>What is the difference between 401 and 403?</summary><p>401 means: I do not know who you are, please log in. 403 means: I know you, but you do not have the right.</p></details><details><summary>Why does a login need exact redirect addresses?</summary><p>The login server sends the code to this address. If an attacker can choose it, they get the code.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cognito/">Cognito: Login for Your App</a>: Add sign-up and sign-in to your app without building it yourself.</li><li><a href="../iam-basics/">IAM in Simple Words</a>: Users, groups, roles and policies: who can do what in your account.</li><li><a href="../https-tls/">HTTPS and Certificates in Simple Words</a>: What the lock in the browser means, how certificates work, and how to get one for free.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../threat-protection/"><div class="dir">Previous</div><div class="title">WAF, Shield, GuardDuty, Inspector and Macie</div></a><a class="next" href="../cognito/"><div class="dir">Next</div><div class="title">Cognito: Login for Your App</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

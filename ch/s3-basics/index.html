@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S3: Store Any File - The Ultimate DevOps Book</title>
+  <meta name="description" content="Buckets, objects, and how to upload, download and sync files." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="S3: Store Any File" />
+  <meta property="og:description" content="Buckets, objects, and how to upload, download and sync files." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/s3-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/s3-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "S3: Store Any File", "description": "Buckets, objects, and how to upload, download and sync files.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Storage", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/s3-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>S3: Store Any File</h1><p><strong>S3</strong> (Simple Storage Service) stores files. Photos, videos, backups, logs, websites: anything. It never gets full, and AWS designs it to almost never lose a file. AWS says <strong>99.999999999%</strong> durability, often called "eleven nines".</p><h2 id="three-words">Three words</h2><div class="table-scroll"><table><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><strong>Bucket</strong></td><td>A box for files. Its name must be unique.</td><td><code>asha-photos-2026</code></td></tr><tr><td><strong>Object</strong></td><td>One file and its details</td><td>A photo</td></tr><tr><td><strong>Key</strong></td><td>The full name of the object</td><td><code>trips/goa/beach.jpg</code></td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>S3 has no real folders</span></p><p><code>trips/goa/beach.jpg</code> is one long name. The console shows it like folders to help you. This is why "renaming a folder" really means copying every file.</p></div><h2 id="s3-is-not-a-hard-disk">S3 is not a hard disk</h2><div class="table-scroll"><table><thead><tr><th></th><th>S3</th><th>EBS disk</th></tr></thead><tbody><tr><td>Used by</td><td>Anything, over the internet</td><td>One server</td></tr><tr><td>Change part of a file</td><td>No. You replace the whole file.</td><td>Yes</td></tr><tr><td>Size limit</td><td>No limit for a bucket</td><td>You choose the size</td></tr><tr><td>Price per GB-month</td><td>$0.023</td><td>$0.08</td></tr><tr><td>You pay for</td><td>What you store</td><td>What you ask for</td></tr></tbody></table></div><h2 id="hands-on">Hands-on</h2><p>In the console, creating a bucket looks like this:</p><figure class="figure"><figcaption><strong>Create a bucket</strong></figcaption><ol><li><strong>General purpose.</strong> The normal bucket. A <strong>Directory</strong> bucket is for very fast work in one zone.</li><li><strong>Bucket name.</strong> Unique in the whole world, small letters, and you can never rename it. Do not write secrets into the name.</li><li><strong>ACLs disabled.</strong> ACLs are an old way to give rights. Use policies.</li><li><strong>Block all public access.</strong> Leave it on. Also for websites: CloudFront reads the files for the visitors.</li><li><strong>Versioning.</strong> Keeps old versions when you overwrite or delete. Very good for important files. You pay for each version.</li><li><strong>Encryption.</strong> Always on, and free. <strong>SSE-KMS</strong> gives you control over the key, but it costs money for requests.</li><li><strong>Advanced settings.</strong> <strong>Object Lock</strong>: nobody can delete the files for some time, not even you.</li><li><strong>Create bucket.</strong> An empty bucket costs nothing.</li></ol></figure><p>The same with commands, and then a bit more:</p><div class="code-block"><pre><code># Create a bucket. The name must be unique, so add something of your own.
+BUCKET=asha-demo-2026-x7k2
+aws s3 mb s3://$BUCKET
+
+# Upload one file
+echo "hello" &gt; hello.txt
+aws s3 cp hello.txt s3://$BUCKET/notes/hello.txt
+
+# List
+aws s3 ls s3://$BUCKET --recursive
+
+# Download
+aws s3 cp s3://$BUCKET/notes/hello.txt copy.txt
+
+# Make the bucket the same as a local folder. Only changed files are sent.
+aws s3 sync ./website s3://$BUCKET/website
+
+# Total size of the bucket
+aws s3 ls s3://$BUCKET --recursive --summarize --human-readable | tail -2</code></pre></div><div class="callout bad"><p class="callout-title"><span><code>sync --delete</code></span></p><p><code>aws s3 sync A B --delete</code> removes files in B that are not in A. If A is the wrong folder, you delete everything in B. First run it with <code>--dryrun</code>, which only shows what would happen.</p></div><h2 id="versioning-an-undo-button">Versioning: an undo button</h2><p>With <strong>versioning</strong> on, S3 keeps old copies when you replace or delete a file.</p><div class="code-block"><pre><code>aws s3api put-bucket-versioning --bucket $BUCKET \
+  --versioning-configuration Status=Enabled</code></pre></div><div class="callout cost"><p class="callout-title"><span>Old versions cost money</span></p><p>Every old version is stored and paid for like a normal file. You do not see them in the normal list. Always add a lifecycle rule that deletes old versions, for example after 30 days. See <a href="../s3-classes/">S3 Storage Classes and Lifecycle</a>.</p></div><h2 id="share-one-private-file">Share one private file</h2><p>Do not make the bucket public to share one file. Make a <strong>presigned URL</strong>, a link that stops working after some time:</p><div class="code-block"><pre><code>aws s3 presign s3://$BUCKET/notes/hello.txt --expires-in 3600</code></pre></div><p>Anyone with the link can download the file for one hour (3,600 seconds).</p><div class="callout good"><p class="callout-title"><span>The link can end early</span></p><p>A presigned URL stops working when the login that created it ends. If you use temporary keys, the link cannot live longer than those keys.</p></div><h2 id="when-something-is-uploaded-do-something">When something is uploaded, do something</h2><p>S3 can start a Lambda function, or send a message, each time a file arrives. For example: someone uploads a photo, and a function makes a small copy.</p><figure class="figure"><figcaption><strong>A new photo starts the work</strong></figcaption><ol><li>User</li><li>Bucket 1: large photo</li><li>Lambda: makes it small</li><li>Bucket 2: small photo</li></ol></figure><div class="callout bad"><p class="callout-title"><span>The endless loop</span></p><p>If the function writes its result to the <strong>same</strong> bucket and place, that upload starts the function again, forever. This makes very big bills. Use a second bucket.</p></div><h2 id="what-does-it-cost">What does it cost?</h2><p>You pay for three things:</p><div class="table-scroll"><table><thead><tr><th>Item</th><th>Price (Standard, Virginia)</th><th>Example</th></tr></thead><tbody><tr><td>Storage</td><td>$0.023 per GB-month</td><td>100 GB = $2.30 a month</td></tr><tr><td>Requests</td><td>$0.005 per 1,000 uploads or lists. $0.0004 per 1,000 downloads.</td><td>1 million uploads = $5</td></tr><tr><td>Data out to the internet</td><td>$0.09 per GB after 100 GB free</td><td>200 GB = $9</td></tr></tbody></table></div><p>Uploading data into S3 from the internet has no data transfer charge.</p><div class="callout cost"><p class="callout-title"><span>Small files, big request cost</span></p><p>1 GB as one file is one upload. 1 GB as one million tiny files is one million uploads, which cost $5. The storage costs two cents. If you have many tiny files, join them into bigger ones.</p></div><h2 id="clean-up">Clean up</h2><p>A bucket must be empty before you can delete it. This does both:</p><div class="code-block"><pre><code>aws s3 rb s3://$BUCKET --force</code></pre></div><p>If versioning is on, first use the <strong>Empty</strong> button in the console, because old versions also need to be deleted.</p><div class="callout plain"><p class="callout-title"><span>Find the problem</span></p><ol><li>A bucket has 10 GB of files. You upload a new version of all files every day, and versioning is on. How big is it after 30 days?</li><li>A Lambda function makes a small copy of each photo and saves it in the <strong>same</strong> bucket. What can happen?</li><li>A customer must download one bill of 5 MB, today only. The bucket is private.</li><li>How much does it cost to store 200 GB for a month in the standard class?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">About 300 GB. The list shows only 10 GB. A lifecycle rule should delete old versions, for example after 14 days.</li><li value="2">The new photo starts the function again, and again, for ever. Your bill grows every second. Use a second bucket.</li><li value="3">A presigned URL that ends after some hours.</li><li value="4">200 × $0.023 = $4.60. Downloads cost extra: $0.09 a GB after the free 100 GB.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A bucket holds objects. The key is the full name.</li><li>S3 charges for storage, requests and data going out.</li><li>Versioning is an undo button, but old versions cost money.</li><li>Share with presigned URLs, not public buckets.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You need to share a private report for one day. What do you use?</summary><p>A presigned URL that expires in 24 hours or less.</p></details><details><summary>Your bucket shows 10 GB of files, but the bill says 60 GB. Why?</summary><p>Versioning is probably on, and old versions are stored. Unfinished uploads can also be the reason.</p></details><details><summary>Why must a Lambda that reacts to uploads write to another bucket?</summary><p>Otherwise its own output starts it again, in an endless loop.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-image-pipeline/">Project 5: A Photo Machine That Works by Itself</a>: Users upload photos, and small versions appear automatically.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../simple-hosting/"><div class="dir">Previous</div><div class="title">Simple Hosting: Lightsail, Beanstalk, Amplify and ECS Express</div></a><a class="next" href="../s3-security/"><div class="dir">Next</div><div class="title">Keep S3 Private</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

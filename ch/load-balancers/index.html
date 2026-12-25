@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Load Balancers - The Ultimate DevOps Book</title>
+  <meta name="description" content="Share traffic between many servers and skip the broken ones." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Load Balancers" />
+  <meta property="og:description" content="Share traffic between many servers and skip the broken ones." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/load-balancers/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/load-balancers/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Load Balancers", "description": "Share traffic between many servers and skip the broken ones.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Networking", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/load-balancers/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Load Balancers</h1><p>A <strong>load balancer</strong> stands in front of your servers and shares the visitors between them. Think of a person at a bank who sends each customer to a free counter, and never to a closed one.</p><h2 id="why-you-need-one">Why you need one</h2><ul><li><strong>More visitors:</strong> ten servers work together behind one address.</li><li><strong>Broken server:</strong> the load balancer notices and stops sending visitors there.</li><li><strong>Safety:</strong> your servers stay private. Only the load balancer is public.</li><li><strong>HTTPS:</strong> it handles the certificate, so your servers do not have to.</li></ul><figure class="figure"><figcaption><strong>Only healthy servers get visitors</strong></figcaption><ol><li>All visitors go to one address: the load balancer.</li><li>It asks each server every few seconds: "Are you okay?" (health check). Server 1 answers with 200.</li><li>Server 2 also answers. The visitors are shared between the two.</li><li>Server 3 does not answer. It gets <strong>no</strong> visitors. When it is healthy again, it comes back by itself.</li></ol></figure><h2 id="the-types">The types</h2><div class="table-scroll"><table><thead><tr><th>Type</th><th>Understands</th><th>Use it for</th></tr></thead><tbody><tr><td><strong>Application (ALB)</strong></td><td>Web requests: address, path, headers</td><td>Websites and APIs. This is the usual choice.</td></tr><tr><td><strong>Network (NLB)</strong></td><td>Only connections</td><td>Very high speed, fixed IPs, games, non-web apps</td></tr><tr><td><strong>Gateway (GWLB)</strong></td><td>Network packets</td><td>Security devices from other companies</td></tr></tbody></table></div><p>The old <strong>Classic</strong> load balancer still exists. Do not use it for new work.</p><h2 id="the-three-parts">The three parts</h2><ol><li><strong>Listener:</strong> which door to open, for example HTTPS on port 443.</li><li><strong>Rule:</strong> where to send each request. For example, <code>/api/*</code> goes to the API servers.</li><li><strong>Target group:</strong> the list of servers, containers or functions, with a <strong>health check</strong>.</li></ol><div class="callout "><p class="callout-title"><span>Health check</span></p><p>Every few seconds the load balancer asks each server, "Are you well?", for example by opening <code>/health</code>. If a server fails several times, it gets no more visitors until it recovers.</p></div><h2 id="hands-on">Hands-on</h2><p>You need two public subnets in different zones, and a security group that allows port 80.</p><figure class="figure"><figcaption><strong>Create an Application Load Balancer</strong></figcaption><ol><li><strong>Internet-facing</strong> is for visitors. <strong>Internal</strong> is for services that only talk to each other.</li><li><strong>Zones.</strong> At least two, and take the <strong>public</strong> subnets. With private ones, nobody reaches your site.</li><li><strong>Security group.</strong> Make an extra one for the load balancer. The servers then allow only this group.</li><li><strong>Redirect.</strong> Everybody who types <code>http://</code> lands on <code>https://</code>.</li><li><strong>Target group.</strong> The list of your servers or containers, with the health check. Create it first, or with the link next to the field.</li><li><strong>Certificate.</strong> Free from ACM. It renews itself.</li><li><strong>WAF.</strong> A firewall for websites. Useful, but it has its own price.</li><li><strong>Create.</strong> From now on about <strong>$16 a month</strong>, plus the IP addresses, also without visitors.</li></ol></figure><p>With commands:</p><div class="code-block"><pre><code>ALB=$(aws elbv2 create-load-balancer --name web-alb \
+  --subnets subnet-0aaa1111 subnet-0bbb2222 \
+  --security-groups sg-0lb12345 \
+  --query "LoadBalancers[0].LoadBalancerArn" --output text)
+
+TG=$(aws elbv2 create-target-group --name web-servers \
+  --protocol HTTP --port 80 --vpc-id vpc-0abc1234 \
+  --health-check-path /health \
+  --query "TargetGroups[0].TargetGroupArn" --output text)
+
+aws elbv2 register-targets --target-group-arn $TG \
+  --targets Id=i-0aaa1111 Id=i-0bbb2222
+
+aws elbv2 create-listener --load-balancer-arn $ALB \
+  --protocol HTTP --port 80 \
+  --default-actions Type=forward,TargetGroupArn=$TG</code></pre></div><p>Check which servers are healthy:</p><div class="code-block"><pre><code>aws elbv2 describe-target-health --target-group-arn $TG \
+  --query "TargetHealthDescriptions[].[Target.Id,TargetHealth.State]" --output table</code></pre></div><h2 id="https-with-a-free-certificate">HTTPS with a free certificate</h2><ol><li>Open <strong>Certificate Manager (ACM)</strong> and request a public certificate for your domain.</li><li>Choose DNS validation and add the record that ACM shows you. In Route 53 this is one click.</li><li>Add an HTTPS listener on port 443 with the certificate.</li><li>Change the port 80 listener to <strong>redirect</strong> to 443.</li></ol><p>Public ACM certificates used with a load balancer or CloudFront are free, and they renew by themselves while the DNS record stays in place.</p><h2 id="what-does-it-cost">What does it cost?</h2><div class="callout cost"><p class="callout-title"><span>Cost note</span></p><p>An ALB in Virginia costs <strong>$0.0225 per hour</strong> (about <strong>$16.40 a month</strong>), plus <strong>$0.008 per LCU-hour</strong>. It also uses at least two public IPv4 addresses, about $7.30 a month. So even a quiet load balancer costs about <strong>$24 to $30 a month</strong>.</p></div><div class="callout "><p class="callout-title"><span>LCU</span></p><p>An <strong>LCU</strong> (load balancer capacity unit) measures how busy the load balancer is: new connections, open connections, data and rules. You pay for whichever is highest. A small site uses less than 1 LCU.</p></div><p>Ways to pay less:</p><ul><li><strong>Share one ALB</strong> between many apps with rules, such as <code>shop.example.com</code> and <code>blog.example.com</code>.</li><li><strong>Delete unused ones.</strong> A load balancer with no servers still costs money.</li><li><strong>Do you need it at all?</strong> One small server, or an API on Lambda, does not need an ALB.</li></ul><div class="callout bad"><p class="callout-title"><span>The 502, 503 and 504 errors</span></p><ul><li><strong>502:</strong> your app crashed or sent a bad answer.</li><li><strong>503:</strong> there are no healthy servers in the target group.</li><li><strong>504:</strong> your app was too slow to answer.</li></ul><p>All three point to your <strong>app or health check</strong>, and rarely to the load balancer.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws elbv2 delete-load-balancer --load-balancer-arn $ALB
+aws elbv2 delete-target-group --target-group-arn $TG</code></pre></div><div class="callout plain"><p class="callout-title"><span>Read the numbers</span></p><ol><li>All targets are <code>unhealthy</code>. On the server, <code>curl localhost:8080/</code> works, but <code>curl localhost:8080/health</code> gives 404. What is wrong?</li><li>The page says <strong>502</strong>. And on another day <strong>504</strong>. What is the difference?</li><li>You have five small websites, each with its own ALB, about $24 a month. What do you change, and what do you save?</li><li>During a deploy, users get errors for some seconds. What helps?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">The health check asks for a path that does not exist. Change the path in the target group, or add <code>/health</code> to the app.</li><li value="2">502: the server gave a broken answer or closed the connection. Often the program crashed. 504: the server did not answer in time. Often it waits for the database.</li><li value="3">One ALB with a rule for each name. You save about 4 × $24 = $96 a month.</li><li value="4">A <em>deregistration delay</em>, so that open requests can finish, and a program that ends slowly when it gets the signal TERM.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Use an ALB for websites and APIs, and an NLB for special network needs.</li><li>Health checks remove broken servers by themselves.</li><li>Certificates from ACM are free. Always use HTTPS.</li><li>An idle ALB costs about $24 a month with its IP addresses. Share it or delete it.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Users see error 503. Where do you look first?</summary><p>The target group. Probably no server is passing the health check.</p></details><details><summary>How can three small websites use one ALB?</summary><p>Add rules that send each host name to its own target group.</p></details><details><summary>Does a load balancer with no servers cost money?</summary><p>Yes. You pay per hour while it exists.</p></details></div><h2>Read more about this</h2><ul><li><a href="../auto-scaling/">Auto Scaling</a>: Add servers when busy and remove them when quiet.</li><li><a href="../deploy-strategies/">Deploy Strategies: New Versions Without Fear</a>: Rolling, blue/green, canary and feature flags, and how to go back in one minute.</li><li><a href="../reverse-proxy/">Reverse Proxy: One Door for All Your Apps</a>: One server, many apps: Nginx, Caddy and Traefik as the front door, with HTTPS.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../route53/"><div class="dir">Previous</div><div class="title">Route 53: Domain Names</div></a><a class="next" href="../cloudfront/"><div class="dir">Next</div><div class="title">CloudFront: Fast Everywhere</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

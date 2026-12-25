@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 8: Kubernetes on Your Laptop - The Ultimate DevOps Book</title>
+  <meta name="description" content="A full Kubernetes system on your laptop, for zero dollars." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Project 8: Kubernetes on Your Laptop" />
+  <meta property="og:description" content="A full Kubernetes system on your laptop, for zero dollars." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-kubernetes-local/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-kubernetes-local/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project 8: Kubernetes on Your Laptop", "description": "A full Kubernetes system on your laptop, for zero dollars.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-kubernetes-local/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Project 8: Kubernetes on Your Laptop</h1><p>A real system in a real cluster, for zero dollars: an API with several copies, a Redis that keeps its data, settings for test and production, automatic scaling, and a new version without a pause. Then you kill things, and watch Kubernetes repair them.</p><div class="table-scroll"><table><tbody><tr><td><strong>Time</strong></td><td>2 hours</td></tr><tr><td><strong>Cost</strong></td><td>$0</td></tr><tr><td><strong>You need</strong></td><td>Docker, <code>kubectl</code>, <code>kind</code>, 4 GB of free memory</td></tr><tr><td><strong>You learn</strong></td><td>Everything from the Kubernetes chapters, in one piece, and Kustomize</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>What you build</strong></figcaption><ol><li>Port 8080 of your laptop goes into the cluster, to the <strong>Service</strong>.</li><li>The Service gives each request to one <strong>healthy</strong> Pod.</li><li>The Pods count the visits in <strong>Redis</strong>. A NetworkPolicy lets only the API talk to it.</li><li>Redis writes to a <strong>volume</strong>. The data stays when the Pod dies.</li></ol></figure><h2 id="step-1-a-cluster-with-an-open-port">Step 1: a cluster with an open port</h2><div class="code-block"><div class="code-top"><span class="filename">k8s-shop/kind.yaml</span></div><pre><code>kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: shop
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8080
+        listenAddress: 127.0.0.1
+  - role: worker
+  - role: worker</code></pre></div><div class="code-block"><pre><code>cd k8s-shop
+kind create cluster --config kind.yaml
+kubectl get nodes</code></pre></div><p>Three nodes. Each is a container on your laptop.</p><p>Now the image. Take the folder <code>shop-api</code> from <a href="../docker-deep/">the Docker chapter</a>, build two versions, and put them into the cluster:</p><div class="code-block"><pre><code>docker build -t shop-api:base ../shop-api
+for V in v1 v2; do
+  printf "FROM shop-api:base\nENV VERSION=$V\n" | docker build -t shop-api:$V -
+done
+kind load docker-image shop-api:v1 shop-api:v2 --name shop</code></pre></div><h2 id="step-2-the-base">Step 2: the base</h2><p><strong>Kustomize</strong> is built into <code>kubectl</code>. You write the YAML once (the <strong>base</strong>), and then only the differences for each environment (an <strong>overlay</strong>). It is simpler than Helm, because there are no templates.</p><div class="code-block"><pre><code>k8s-shop/
+  base/          api.yaml  redis.yaml  policy.yaml  kustomization.yaml
+  overlays/
+    test/        kustomization.yaml
+    prod/        kustomization.yaml  scale.yaml</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">k8s-shop/base/api.yaml</span></div><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: api }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: api
+          image: shop-api:v1
+          ports: [{ name: http, containerPort: 8080 }]
+          envFrom: [{ configMapRef: { name: api } }]
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 128Mi }
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 1
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /ready, port: http }
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+          lifecycle:
+            preStop: { sleep: { seconds: 5 } }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  type: ClusterIP
+  selector: { app: api }
+  ports: [{ name: http, port: 80, targetPort: http }]</code></pre></div><p>The line <code>preStop: sleep 5</code> is small and important. When a Pod must stop, it waits 5 seconds. In this time, the Service learns that it should send no more requests there. Without it, some users get errors during each update.</p><div class="code-block"><div class="code-top"><span class="filename">k8s-shop/base/redis.yaml</span></div><pre><code>apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+spec:
+  clusterIP: None
+  selector: { app: redis }
+  ports: [{ port: 6379 }]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redis
+spec:
+  serviceName: redis
+  replicas: 1
+  selector:
+    matchLabels: { app: redis }
+  template:
+    metadata:
+      labels: { app: redis }
+    spec:
+      securityContext: { fsGroup: 999, runAsUser: 999, runAsNonRoot: true }
+      containers:
+        - name: redis
+          image: redis:8
+          args: ["redis-server", "--appendonly", "yes"]
+          ports: [{ containerPort: 6379 }]
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 256Mi }
+          readinessProbe:
+            exec: { command: ["redis-cli", "ping"] }
+          volumeMounts: [{ name: data, mountPath: /data }]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 1Gi } }</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">k8s-shop/base/policy.yaml</span></div><pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: redis-only-from-api
+spec:
+  podSelector:
+    matchLabels: { app: redis }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app: api } } }]
+      ports: [{ port: 6379 }]</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">k8s-shop/base/kustomization.yaml</span></div><pre><code>apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [api.yaml, redis.yaml, policy.yaml]
+configMapGenerator:
+  - name: api
+    literals:
+      - REDIS_URL=redis://redis:6379</code></pre></div><div class="callout good"><p class="callout-title"><span>What does configMapGenerator do?</span></p><p>It makes a ConfigMap with a hash in its name, such as <code>api-7g2k9m</code>. If you change a value, the name changes, and Kubernetes starts new Pods by itself. This solves the old problem "I changed the config, but nothing happened".</p></div><h2 id="step-3-test-and-production">Step 3: test and production</h2><div class="code-block"><div class="code-top"><span class="filename">k8s-shop/overlays/test/kustomization.yaml</span></div><pre><code>apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shop-test
+resources: [../../base]</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">k8s-shop/overlays/prod/kustomization.yaml</span></div><pre><code>apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shop-prod
+resources: [../../base, scale.yaml]
+images:
+  - name: shop-api
+    newTag: v1
+patches:
+  - target: { kind: Service, name: api }
+    patch: |
+      - op: replace
+        path: /spec/type
+        value: NodePort
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30080
+  - target: { kind: Deployment, name: api }
+    patch: |
+      - op: remove
+        path: /spec/replicas</code></pre></div><p>We remove <code>replicas</code>, because in production the autoscaler decides.</p><div class="code-block"><div class="code-top"><span class="filename">k8s-shop/overlays/prod/scale.yaml</span></div><pre><code>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: api }
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 60 }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: api }</code></pre></div><p>Look at the result before you send it, then compare it with the cluster, then apply:</p><div class="code-block"><pre><code>kubectl kustomize overlays/prod | less
+kubectl create namespace shop-test
+kubectl create namespace shop-prod
+kubectl apply -k overlays/test
+kubectl apply -k overlays/prod
+kubectl -n shop-prod rollout status deployment/api
+curl localhost:8080</code></pre></div><div class="code-block"><pre><code>{"visits":1,"version":"v1","host":"api-5d8f7c9b6d-2xkqp"}</code></pre></div><p>The autoscaler needs numbers. Install the metrics server. The second command is only for kind:</p><div class="code-block"><pre><code>kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+kubectl patch deployment metrics-server -n kube-system --type json \
+  -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+kubectl -n shop-prod get hpa --watch</code></pre></div><h2 id="step-4-break-it">Step 4: break it</h2><p>Keep this running in a second terminal. It shows a dot for each good answer:</p><div class="code-block"><pre><code>while true; do
+  curl -sf -m 2 localhost:8080 &gt; /dev/null &amp;&amp; printf . || printf X
+  sleep 0.2
+done</code></pre></div><div class="table-scroll"><table><thead><tr><th>Try this</th><th>What should happen</th></tr></thead><tbody><tr><td><code>kubectl -n shop-prod delete pod -l app=api</code></td><td>New Pods start at once. In our test: only dots, although <strong>all</strong> Pods were killed. The old ones answer 5 seconds longer, and the new ones are ready before that.</td></tr><tr><td>Delete only <strong>one</strong> Pod by its name</td><td>Only dots</td></tr><tr><td><code>kubectl -n shop-prod delete pod redis-0</code></td><td><code>X</code> for some seconds, then it goes on. The visit counter did <strong>not</strong> start at 1 again.</td></tr><tr><td><code>docker stop shop-worker</code></td><td>A "server" dies. After about 5 minutes, the Pods of the API start on another node. Kubernetes waits first, in case the node comes back. If <strong>Redis</strong> was on this node, it cannot move, because its disk is there. Then <code>docker start shop-worker</code> repairs it.</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>The bug that this test found in our own app</span></p><p>The first version of <code>shop-api</code> had no <code>try</code> around the Redis call. When Redis died in the middle of a request, the <strong>whole app</strong> crashed. No unit test saw it. Killing Redis under load showed it in one minute. This is why we break things.</p></div><div class="callout "><p class="callout-title"><span>Do you want to see an X?</span></p><p>Remove <code>preStop</code> and the readiness check, apply, and delete the Pods again. Now you see what these few lines do for your users.</p></div><h2 id="step-5-a-new-version-and-back">Step 5: a new version, and back</h2><p>Change <code>newTag: v1</code> to <code>newTag: v2</code> in the prod overlay:</p><div class="code-block"><pre><code>kubectl diff -k overlays/prod
+kubectl apply -k overlays/prod
+kubectl -n shop-prod rollout status deployment/api</code></pre></div><p>Look at the dots: no <code>X</code>. Now a bad version. Write <code>newTag: v99</code>, which does not exist, and apply:</p><div class="code-block"><pre><code>kubectl -n shop-prod get pods</code></pre></div><div class="code-block"><pre><code>NAME                   READY   STATUS             RESTARTS   AGE
+api-5d8f7c9b6d-2xkqp   1/1     Running            0          3m
+api-5d8f7c9b6d-9wz4t   1/1     Running            0          3m
+api-7c6b5d4f8-lm2vn    0/1     ImagePullBackOff   0          20s
+redis-0                1/1     Running            0          9m</code></pre></div><p>The users notice nothing, because <code>maxUnavailable: 0</code> keeps the old Pods until the new ones are ready. Go back:</p><div class="code-block"><pre><code>kubectl -n shop-prod rollout undo deployment/api</code></pre></div><p>And correct the file too. <strong>Git and the cluster must say the same.</strong> This is why teams like <a href="../helm-gitops/">GitOps</a>: there, you only change Git.</p><h2 id="step-6-make-it-work-hard">Step 6: make it work hard</h2><div class="code-block"><pre><code>kubectl -n shop-prod run load --image=busybox:1.37 --restart=Never -- \
+  sh -c 'while true; do wget -qO- http://api &gt; /dev/null; done'
+kubectl -n shop-prod get hpa,pods --watch</code></pre></div><p>After one or two minutes, the number of Pods grows from 2 to more. Stop the load, and after 5 minutes it goes down again:</p><div class="code-block"><pre><code>kubectl -n shop-prod delete pod load</code></pre></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>kind delete cluster --name shop</code></pre></div><div class="callout plain"><p class="callout-title"><span>Go further</span></p><ol><li>Put the folder in Git, install Argo CD, and let it deploy the overlay <code>prod</code>.</li><li>Replace the NodePort with a Gateway.</li><li>Install kube-prometheus-stack, and draw the visits.</li><li>Use this for your portfolio: a README with the picture, and a small video of the dots during an update.</li></ol><details class="answers"><summary>Hints</summary><ol><li value="1">The Application points to the folder of the overlay. Your cluster on the laptop can read a public repository without a login.</li><li value="2">The <code>HTTPRoute</code> points to the same Service as before.</li><li value="3">The app needs <code>/metrics</code>, and the cluster a <code>ServiceMonitor</code> whose label <code>release</code> fits to the Helm release.</li><li value="4">The first ten seconds of the video must show the dots during the update.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>kind gives you a real cluster with several nodes on your laptop.</li><li>Kustomize: one base, small differences for each environment.</li><li>Probes, <code>preStop</code> and <code>maxUnavailable: 0</code> together make updates without errors.</li><li>StatefulSet and volume keep the data when a Pod dies.</li><li>Breaking things on purpose teaches more than any video.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between Helm and Kustomize?</summary><p>Helm uses templates with values and has releases. Kustomize takes normal YAML and adds small changes. It is built into kubectl.</p></details><details><summary>Why is preStop with a short sleep useful?</summary><p>The Service gets time to stop sending requests to the Pod, so users see no errors.</p></details><details><summary>Why do we remove replicas in production?</summary><p>The autoscaler decides the number. If the file also has a number, each apply would reset it.</p></details></div><h2>Read more about this</h2><ul><li><a href="../helm-gitops/">Helm and GitOps: Kubernetes for Teams</a>: Package your app with Helm, and let Argo CD deploy it from Git.</li><li><a href="../eks/">EKS: Kubernetes on AWS</a>: What Kubernetes is, what EKS manages, and when you need it.</li><li><a href="../one-app-1/">One App 1: The App and Its Tests</a>: A small bookshop with a real database, tests, and everything it needs for production.</li><li><a href="../repair-lab-k8s/">Repair Lab 2: Eight Broken Clusters</a>: Eight broken Kubernetes apps on your computer: images, probes, memory, DNS, network rules and rights.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../project-terraform-web/"><div class="dir">Previous</div><div class="title">Project 7: A Web Setup With Terraform</div></a><a class="next" href="../project-monitoring/"><div class="dir">Next</div><div class="title">Project 9: Build a Monitoring System</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Run Your Own CI/CD Server - The Ultimate DevOps Book</title>
+  <meta name="description" content="Your own Git server and your own runners: Forgejo, Jenkins, GitHub and GitLab runners." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Run Your Own CI/CD Server" />
+  <meta property="og:description" content="Your own Git server and your own runners: Forgejo, Jenkins, GitHub and GitLab runners." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd-own-server/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd-own-server/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Run Your Own CI/CD Server", "description": "Your own Git server and your own runners: Forgejo, Jenkins, GitHub and GitLab runners.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "CI/CD: From Code to Users", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd-own-server/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Run Your Own CI/CD Server</h1><p>Most teams rent their CI. But there are good reasons to run it yourself: your network is closed, your builds are very large, your company has many Jenkins pipelines, or you want everything at home for free. This chapter sets up the three common ways from zero. All files here were tested.</p><h2 id="three-ways">Three ways</h2><div class="table-scroll"><table><thead><tr><th></th><th>You run</th><th>The website with buttons and logs is</th></tr></thead><tbody><tr><td><strong>A. Your own runner</strong></td><td>Only the machine that does the work</td><td>GitHub or GitLab</td></tr><tr><td><strong>B. Forgejo</strong></td><td>Your own small "GitHub": Git, pull requests, pipelines</td><td>Yours</td></tr><tr><td><strong>C. Jenkins</strong></td><td>A CI server, next to any Git</td><td>Yours</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Start with A</span></p><p>With your own runner you get your own power and your own network, and you do not have to keep a server healthy that everybody needs. Take B if you want to own everything, and C if your company already has it.</p></div><h2 id="a-your-own-runner">A. Your own runner</h2><p>The <strong>runner</strong> is a small program. It asks the service: "Do you have work for me?" It does the job and sends back the log. It only makes connections <strong>out</strong>, so you do not have to open a port.</p><figure class="figure"><figcaption><strong>A runner in your own network</strong></figcaption><ol><li>The runner calls out every few seconds: "Any work for me?"</li><li>The service has a job with <code>runs-on: self-hosted</code>. It gives it to your runner.</li><li>The runner is inside your network. It can reach private things that GitHub cannot see.</li></ol></figure><h3 id="for-github">For GitHub</h3><ol><li>Open the repository, <strong>Settings</strong>, <strong>Actions</strong>, <strong>Runners</strong>, <strong>New self-hosted runner</strong>.</li><li>Choose Linux. The page shows all commands, with a token that is valid for one hour. They look like this:</li></ol><div class="code-block"><pre><code>sudo useradd -m runner &amp;&amp; sudo usermod -aG docker runner
+sudo -iu runner
+mkdir actions-runner &amp;&amp; cd actions-runner
+# download and unpack: copy these two lines from the page
+./config.sh --url https://github.com/my-name/shop --token THE-TOKEN --labels home --unattended
+exit
+cd /home/runner/actions-runner &amp;&amp; sudo ./svc.sh install runner &amp;&amp; sudo ./svc.sh start</code></pre></div><ol start="3"><li>In the workflow, write <code>runs-on: [self-hosted, home]</code>.</li></ol><h3 id="for-gitlab">For GitLab</h3><p><strong>Settings</strong>, <strong>CI/CD</strong>, <strong>Runners</strong>, <strong>Create project runner</strong>. Give it a tag, and copy the token that starts with <code>glrt-</code>:</p><div class="code-block"><pre><code>docker run -d --name gitlab-runner --restart always \
+  -v gitlab-runner:/etc/gitlab-runner \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  gitlab/gitlab-runner:latest
+
+docker exec gitlab-runner gitlab-runner register --non-interactive \
+  --url https://gitlab.com --token "$RUNNER_TOKEN" \
+  --executor docker --docker-image alpine:latest</code></pre></div><div class="callout bad"><p class="callout-title"><span>Never for a public repository</span></p><p>A stranger opens a pull request that changes the tests to "send me all files of this computer". Your runner does it. GitHub says the same in its documentation: use self-hosted runners almost never with <strong>public</strong> repositories. And even for private ones: no important data on this machine, and a fresh machine for each job if you can.</p></div><h2 id="b-forgejo-git-pull-requests-and-pipelines-at-home">B. Forgejo: Git, pull requests and pipelines at home</h2><p><strong>Forgejo</strong> is a free, complete Git server. It is light: together with its runner it used about 600 MB of memory in our test. Its pipelines look almost like GitHub Actions.</p><h3 id="1-start-it">1. Start it</h3><div class="code-block"><div class="code-top"><span class="filename">compose.yaml</span></div><pre><code>services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:17
+    restart: unless-stopped
+    environment:
+      FORGEJO__server__ROOT_URL: http://forgejo:3000/
+      FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - forgejo:/data
+
+  docker:
+    image: docker:29-dind
+    restart: unless-stopped
+    privileged: true
+    command: ["dockerd", "-H", "tcp://0.0.0.0:2375", "--tls=false"]
+    healthcheck:
+      test: docker -H tcp://localhost:2375 info
+      interval: 3s
+      retries: 20
+
+  runner:
+    image: data.forgejo.org/forgejo/runner:13
+    restart: unless-stopped
+    depends_on:
+      docker:
+        condition: service_healthy
+    environment:
+      DOCKER_HOST: tcp://docker:2375
+    volumes:
+      - ./runner:/data
+    command: forgejo-runner daemon --config /data/config.yaml
+
+volumes:
+  forgejo:</code></pre></div><p><code>docker</code> is a separate Docker only for the jobs, so a job does not see your other containers.</p><p>The address <code>http://forgejo:3000</code> must work in your browser <strong>and</strong> inside the jobs. On your own computer, add one line to <code>/etc/hosts</code>:</p><div class="code-block"><pre><code>echo "127.0.0.1 forgejo" | sudo tee -a /etc/hosts
+docker compose up -d forgejo
+docker compose exec -u git forgejo forgejo admin user create \
+  --admin --username ada --email ada@example.com --random-password</code></pre></div><p>It prints a password. Open <code>http://forgejo:3000</code> and log in.</p><h3 id="2-connect-the-runner">2. Connect the runner</h3><p>The runner and the server share a secret. You make it yourself:</p><div class="code-block"><pre><code>mkdir -p runner
+SECRET=$(openssl rand -hex 20)
+UUID=$(docker compose exec -T -u git forgejo \
+  forgejo forgejo-cli actions register --name home-runner --secret "$SECRET" | tail -1)
+
+cat &gt; runner/config.yaml &lt;&lt;EOF
+runner:
+  capacity: 2
+  timeout: 30m
+  labels:
+    - "docker:docker://node:24-bookworm"
+container:
+  network: host
+server:
+  connections:
+    home:
+      url: http://forgejo:3000/
+      uuid: $UUID
+      token: $SECRET
+EOF
+
+docker compose up -d
+docker compose logs runner | tail -3</code></pre></div><div class="code-block"><pre><code>runner-1  | level=info msg="runner: home-runner, with version: v13.3.0, with labels: [docker], declared successfully"
+runner-1  | level=info msg="[poller] launched"</code></pre></div><p>The label says: jobs with <code>runs-on: docker</code> run in the image <code>node:24-bookworm</code>.</p><h3 id="3-the-first-pipeline">3. The first pipeline</h3><p>Make a new repository <code>hello</code> in the browser, and push the small app from <a href="../cicd-from-zero/">Build Your Own CI/CD From Zero</a> with this file:</p><div class="code-block"><div class="code-top"><span class="filename">.forgejo/workflows/ci.yaml</span></div><pre><code>name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: docker
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: node --test</code></pre></div><p>Open <strong>Actions</strong> in the repository. The first run takes a few minutes, because the runner loads the image. The next ones take seconds.</p><div class="callout "><p class="callout-title"><span>Real use</span></p><p>For more than one computer, give Forgejo a real name with HTTPS, such as <code>https://git.example.com</code>, and put a <a href="../reverse-proxy/">reverse proxy</a> in front. Save the volume <code>forgejo</code> every night. It has all your code.</p></div><h2 id="c-jenkins-everything-as-code">C. Jenkins, everything as code</h2><p>Many people install Jenkins by clicking, and after two years nobody dares to touch it. We do it differently: the server is made from <strong>three files in Git</strong>. If it dies, you start it again and it is the same.</p><div class="code-block"><div class="code-top"><span class="filename">Dockerfile</span></div><pre><code>FROM jenkins/jenkins:lts-jdk21
+USER root
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends docker-cli &amp;&amp; rm -rf /var/lib/apt/lists/*
+USER jenkins
+ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false" CASC_JENKINS_CONFIG=/config/jenkins.yaml
+RUN jenkins-plugin-cli --plugins configuration-as-code job-dsl workflow-aggregator git docker-workflow pipeline-graph-view timestamper</code></pre></div><p>The plugin list is part of the image. Nobody clicks "install".</p><div class="code-block"><div class="code-top"><span class="filename">config/jenkins.yaml</span></div><pre><code>jenkins:
+  systemMessage: "This server is made from code. Do not change settings by hand."
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+unclassified:
+  location:
+    url: http://localhost:8081/
+jobs:
+  - script: |
+      multibranchPipelineJob('hello') {
+        branchSources {
+          git {
+            id('hello')
+            remote('https://github.com/my-name/hello.git')
+          }
+        }
+        triggers {
+          periodicFolderTrigger { interval('5m') }
+        }
+        orphanedItemStrategy {
+          discardOldItems { numToKeep(10) }
+        }
+      }</code></pre></div><p>This file is read by the plugin <strong>Configuration as Code</strong>. It makes the user, closes the door for strangers, and creates one job, which looks for every branch with a <code>Jenkinsfile</code>.</p><div class="code-block"><div class="code-top"><span class="filename">compose.yaml</span></div><pre><code>services:
+  jenkins:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8080"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set it in the file .env}
+    group_add:
+      - ${DOCKER_GID:?set it in the file .env}
+    volumes:
+      - ./config:/config:ro
+      - home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  home:</code></pre></div><p>Start it:</p><div class="code-block"><pre><code>echo "ADMIN_PASSWORD=$(openssl rand -hex 12)" &gt; .env
+echo "DOCKER_GID=$(stat -c %g /var/run/docker.sock)" &gt;&gt; .env
+echo ".env" &gt;&gt; .gitignore
+docker compose up -d --build</code></pre></div><p>The first build takes some minutes. Then open <code>http://localhost:8081</code>, and log in as <code>admin</code> with the password from <code>.env</code>. Jenkins finds the branch <code>main</code>, and runs the <code>Jenkinsfile</code> from <a href="../cicd-platforms/">The Same Pipeline on Every Platform</a>.</p><figure class="figure"><figcaption><strong>Jenkins: the buttons of one branch</strong></figcaption><ol><li><strong>Build Now.</strong> Starts the pipeline by hand.</li><li><strong>Pipeline Overview.</strong> Shows the stages as a picture. You see at once which one is red.</li><li><strong>Build number.</strong> Click it to see who started it, the commits, and the time.</li><li><strong>Console Output.</strong> The complete log. Look here first when something is red.</li><li><strong>Replay.</strong> Runs again with a <strong>changed</strong> Jenkinsfile, without a commit. Good for testing, bad as a habit, because Git does not know the change.</li><li><strong>Restart from Stage.</strong> Skips the stages before it.</li></ol></figure><div class="callout bad"><p class="callout-title"><span>The Docker socket is the key to the house</span></p><p>With <code>/var/run/docker.sock</code>, every pipeline can control all containers of this machine. That is fine for learning, or for a small team that trusts each other, on a machine that does nothing else. In a company, builds run on separate <strong>agents</strong>, for example new Pods in Kubernetes for each build.</p></div><h3 id="jenkins-stays-healthy-if-you">Jenkins stays healthy if you</h3><ul><li>Update it <strong>every month</strong>. Change the image, build, start. Old plugins are the biggest security risk of Jenkins.</li><li>Never do anything by hand that is not in the files.</li><li>Save the volume <code>home</code>. It has the history and the credentials.</li><li>Do not run builds on the main server when the team grows.</li><li>Do not show it to the internet. Put it behind a VPN.</li></ul><h2 id="what-does-your-own-server-cost">What does your own server cost?</h2><div class="table-scroll"><table><thead><tr><th></th><th>Rented</th><th>Your own</th></tr></thead><tbody><tr><td>Money for the machine</td><td>$0 at the beginning, then about $0.006 per minute</td><td>An old computer: only electricity. A server with 4 CPUs: from about $20 a month at a small provider, much more at AWS.</td></tr><tr><td>Your time</td><td>None</td><td>Updates, backups, full disks: some hours each month</td></tr><tr><td>When it breaks</td><td>Somebody else repairs it</td><td>The whole team waits for you</td></tr></tbody></table></div><p><strong>Do the math:</strong> 10,000 minutes a month at GitHub cost about $60. If you spend only two hours a month on your own server, it is already more expensive.</p><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker compose down -v
+docker rm -f gitlab-runner
+docker volume rm gitlab-runner</code></pre></div><p><code>-v</code> deletes the volumes, and with them all repositories and the history.</p><div class="callout plain"><p class="callout-title"><span>The restart test</span></p><p>Start Jenkins from the files, let it run one build, then delete everything with <code>docker compose down -v</code>. Start it again. Is it the same without one click? If yes, you have understood "everything as code" better than many companies.</p><details class="answers"><summary>What it shows</summary><p><code>down -v</code> deletes the volume with all settings. If Jenkins comes back with its job and its users, then everything is in your files. If something is missing, you clicked it by hand at some time. Put it into the file too. The only things that should be missing are the secrets and the old build numbers.</p></details></div><h2 id="summary">Summary</h2><ul><li>Your own runner is the easiest way to get your own power and network.</li><li>Forgejo gives you Git, pull requests and pipelines on a small computer.</li><li>Jenkins can be made completely from files. Never click.</li><li>Never use your own runner for public repositories.</li><li>Count your time, not only the server.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why does a self-hosted runner not need an open port?</summary><p>It calls out to the service and asks for work. Nobody has to call in.</p></details><details><summary>Why is a self-hosted runner dangerous for a public repository?</summary><p>Anybody can open a pull request with new commands, and the runner executes them on your machine.</p></details><details><summary>Your Jenkins server is dead. What do you need to get it back?</summary><p>The files in Git (Dockerfile, configuration, Compose file), the .env file, and the backup of the home volume for the history.</p></details></div><h2>Read more about this</h2><ul><li><a href="../home-cloud-apps/">Put Apps Online From Home, for Free</a>: Put apps online from home for free: Coolify, k3s, domains, HTTPS, backups and monitoring.</li><li><a href="../jenkins-gitlab/">Jenkins and GitLab CI: Read Any Pipeline</a>: Read and write pipelines in Jenkins and GitLab CI, because many companies use them.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../versions-releases/"><div class="dir">Previous</div><div class="title">Versions, Releases and Package Stores</div></a><a class="next" href="../jenkins-gitlab/"><div class="dir">Next</div><div class="title">Jenkins and GitLab CI: Read Any Pipeline</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Cloud: How It Works and the Basic Services - The Ultimate DevOps Book</title>
+  <meta name="description" content="How Google Cloud is organized, and its most important services." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Google Cloud: How It Works and the Basic Services" />
+  <meta property="og:description" content="How Google Cloud is organized, and its most important services." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/gcp-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/gcp-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Google Cloud: How It Works and the Basic Services", "description": "How Google Cloud is organized, and its most important services.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Azure, Google Cloud and Others", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/gcp-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Google Cloud: How It Works and the Basic Services</h1><p><strong>Google Cloud</strong> (many people say <strong>GCP</strong>, Google Cloud Platform) runs on the same network as Google Search and YouTube. It is the third largest cloud. Data teams like it for <strong>BigQuery</strong>, developers like it for <strong>Cloud Run</strong>, and Kubernetes was born at Google.</p><h2 id="projects-are-everything">Projects are everything</h2><p>In Google Cloud, the most important word is <strong>project</strong>. Everything lives in a project: servers, files, databases, permissions.</p><figure class="figure"><figcaption><strong>How Google Cloud is organized</strong></figcaption><ol><li>Billing account: has your card</li><li>Cloud Run</li><li>Cloud SQL</li><li>Cloud Storage</li><li>Cloud Run</li><li>Cloud SQL</li><li>Cloud Storage</li></ol></figure><ul><li>A project has a <strong>name</strong> (any text), and an <strong>ID</strong> that is unique in the world, such as <code>shop-test-4821</code>. Commands use the ID.</li><li>One <strong>billing account</strong> can pay for many projects.</li><li>Delete a project, and everything in it stops. For 30 days you can still get it back.</li></ul><div class="callout plain"><p class="callout-title"><span>One project for each thing</span></p><p>Make a new project for each experiment and for each environment (test, production). It is free, it is fast, and cleaning up is easy.</p></div><h2 id="the-console">The console</h2><figure class="figure"><figcaption><strong>The Google Cloud console</strong></figcaption><ol><li><strong>Project picker.</strong> Always look here first. Google Cloud shows only the things of <strong>one</strong> project. If something is missing, you are in the wrong project.</li><li><strong>Activate Cloud Shell.</strong> A terminal in your browser. The <code>gcloud</code> command is ready to use, and it is free.</li><li><strong>Project ID.</strong> Copy this. You need it in almost every command.</li><li><strong>APIs &amp; Services.</strong> In Google Cloud, a service must be turned on before the first use. If you see "API not enabled", go here or press the <strong>Enable</strong> button.</li><li><strong>IAM &amp; Admin.</strong> Who may do what in this project.</li><li><strong>Billing.</strong> Costs, budgets and the account that pays.</li></ol></figure><h2 id="twelve-services-to-know">Twelve services to know</h2><div class="table-scroll"><table><thead><tr><th>Service</th><th>What it does</th><th>Like in AWS</th></tr></thead><tbody><tr><td><strong>Compute Engine</strong></td><td>Virtual servers</td><td>EC2</td></tr><tr><td><strong>Cloud Run</strong></td><td>Run a container. Goes to zero when nobody uses it.</td><td>ECS with Fargate, and Lambda</td></tr><tr><td><strong>Cloud Run functions</strong></td><td>Run small code on events</td><td>Lambda</td></tr><tr><td><strong>GKE</strong></td><td>Kubernetes</td><td>EKS</td></tr><tr><td><strong>Cloud Storage</strong></td><td>Files of any size</td><td>S3</td></tr><tr><td><strong>Cloud SQL</strong></td><td>PostgreSQL, MySQL, SQL Server</td><td>RDS</td></tr><tr><td><strong>Firestore</strong></td><td>NoSQL for web and mobile apps</td><td>DynamoDB</td></tr><tr><td><strong>BigQuery</strong></td><td>Ask questions with SQL about very large data</td><td>Athena and Redshift</td></tr><tr><td><strong>VPC</strong></td><td>Your network. One VPC covers <strong>all</strong> regions.</td><td>VPC (one Region)</td></tr><tr><td><strong>Pub/Sub</strong></td><td>Messages and events</td><td>SQS and SNS</td></tr><tr><td><strong>Artifact Registry</strong></td><td>Container images and packages</td><td>ECR</td></tr><tr><td><strong>Cloud Logging and Monitoring</strong></td><td>Logs, metrics, alerts</td><td>CloudWatch</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>Two services to try first</span></p><p><strong>Cloud Run</strong> is one of the easiest ways in any cloud to put a container online. <strong>BigQuery</strong> lets you search public data sets with SQL in minutes, and the first 1 TiB of queries each month is free.</p></div><h2 id="permissions">Permissions</h2><p>The sentence is the same as in Azure: <strong>who</strong> gets <strong>which role</strong> on <strong>what</strong>.</p><blockquote><p><code>anna@example.com</code> gets the role <strong>Storage Object Viewer</strong> on the project <strong>shop-test</strong>.</p></blockquote><p>There are three kinds of roles:</p><div class="table-scroll"><table><thead><tr><th>Kind</th><th>Example</th><th>Use it?</th></tr></thead><tbody><tr><td><strong>Basic</strong></td><td>Owner, Editor, Viewer</td><td>Too wide. Only for small private tests.</td></tr><tr><td><strong>Predefined</strong></td><td>Cloud Run Admin, Storage Object Viewer</td><td>Yes, start here</td></tr><tr><td><strong>Custom</strong></td><td>Your own list</td><td>When the ready ones do not fit</td></tr></tbody></table></div><p>Programs use a <strong>service account</strong>. It is an identity for a machine, with an email address such as <code>web@shop-test-4821.iam.gserviceaccount.com</code>.</p><div class="callout bad"><p class="callout-title"><span>Downloading a service account key</span></p><p>The console lets you create a JSON key file. If it gets into GitHub, strangers can use your project. Connect the service account to your server or Cloud Run service, and no file is needed.</p></div><h2 id="how-you-pay">How you pay</h2><ul><li>Per second for servers, per GB for storage, per request for serverless.</li><li><strong>Free trial:</strong> $300 for 90 days. During the trial Google does not charge your card. You must press a button to change to a paid account.</li><li><strong>Always free</strong>, each month:</li></ul><div class="table-scroll"><table><thead><tr><th>Service</th><th>Free amount</th></tr></thead><tbody><tr><td>Compute Engine</td><td>One <code>e2-micro</code> server in <code>us-west1</code>, <code>us-central1</code> or <code>us-east1</code>, with a 30 GB standard disk</td></tr><tr><td>Cloud Run</td><td>2 million requests</td></tr><tr><td>Cloud Storage</td><td>5 GB in US regions</td></tr><tr><td>BigQuery</td><td>1 TiB of queries and 10 GiB of storage</td></tr><tr><td>Cloud Build</td><td>2,500 build minutes</td></tr><tr><td>GKE</td><td>The management fee of one zonal or Autopilot cluster</td></tr></tbody></table></div><ul><li>Some servers become cheaper <strong>automatically</strong> when they run most of the month. This is a <em>sustained use discount</em>. Not all server types have it: E2, for example, does not.</li></ul><div class="callout cost"><p class="callout-title"><span>Budgets</span></p><p>A normal budget sends emails and does not stop anything. For some services Google also has a <strong>spend cap budget</strong>, which can stop the use in a project when the limit is reached. Check whether your service supports it.</p></div><div class="callout plain"><p class="callout-title"><span>Think in projects</span></p><ol><li>You open the console and your server is gone. Nobody deleted it. What is the first thing to look at?</li><li>You want one network for servers in Europe and in Asia. How many VPCs do you need in Google Cloud, and how many in AWS?</li><li>Your pipeline needs to deploy to Cloud Run. A guide says: "Download the JSON key of the service account." What do you do?</li><li>You try a service from a tutorial and get the error <code>API has not been used in project …</code>. Is your account broken?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">The project picker at the top. You are probably in another project.</li><li value="2">In Google Cloud one, because a VPC is global and only its subnets belong to a region. In AWS two, one for each Region, plus a connection.</li><li value="3">Do not download it. Use Workload Identity Federation: the pipeline proves who it is, and gets a login for a short time.</li><li value="4">No. You must switch on the API of this service one time for each project. The message has a link to the right page.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Everything lives in a project. Look at the project picker first.</li><li>Turn on the API of a service before you use it.</li><li>Cloud Run for containers and BigQuery for data are the stars.</li><li>Use predefined roles, and do not download service account keys.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You cannot find your bucket in the Google Cloud console. What do you check first?</summary><p>The project picker at the top. You may be in another project.</p></details><details><summary>What is different about a VPC in Google Cloud and in AWS?</summary><p>In Google Cloud one VPC covers all regions. In AWS a VPC lives in one Region.</p></details><details><summary>What is a service account?</summary><p>An identity for a program or server, not for a person.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-three-clouds/">Project 10: One App on Three Clouds</a>: Put the same small app online in AWS, Azure and Google Cloud, and compare.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../azure-work/"><div class="dir">Previous</div><div class="title">Azure at Work: What Companies Really Use</div></a><a class="next" href="../gcp-lab/"><div class="dir">Next</div><div class="title">Google Cloud Hands-On: Your First Hour</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

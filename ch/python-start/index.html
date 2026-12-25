@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python From Zero, for DevOps - The Ultimate DevOps Book</title>
+  <meta name="description" content="Variables, lists, loops, functions and errors, with small examples from daily DevOps work." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Python From Zero, for DevOps" />
+  <meta property="og:description" content="Variables, lists, loops, functions and errors, with small examples from daily DevOps work." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-start/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-start/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python From Zero, for DevOps", "description": "Variables, lists, loops, functions and errors, with small examples from daily DevOps work.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Python for DevOps", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-start/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Python From Zero, for DevOps</h1><p>More than half of all DevOps job ads ask for <strong>Python</strong>. You do not have to become a software developer. You must be able to <strong>read</strong> a script of 100 lines, <strong>change</strong> it safely, and <strong>write</strong> a small tool that saves your team an hour each week. This chapter gives you the language. The next two make you useful with it.</p><h2 id="bash-or-python">Bash or Python?</h2><div class="table-scroll"><table><thead><tr><th>Take Bash when</th><th>Take Python when</th></tr></thead><tbody><tr><td>You start programs one after the other</td><td>You work with lists, JSON or numbers</td></tr><tr><td>It has less than about 30 lines</td><td>It has decisions inside decisions</td></tr><tr><td>It runs in a Dockerfile or a pipeline step</td><td>It must be tested, or it asks an API</td></tr></tbody></table></div><h2 id="three-ways-to-run-it">Three ways to run it</h2><div class="code-block"><pre><code>python3 --version
+python3</code></pre></div><p>The second line opens the <strong>interactive mode</strong>. You see <code>&gt;&gt;&gt;</code>, type <code>2 + 3</code>, and it answers <code>5</code>. Good for trying one line. Leave with <code>exit()</code>.</p><p>For everything else, write a file and start it:</p><div class="code-block"><pre><code>mkdir -p ~/book/python &amp;&amp; cd ~/book/python
+echo 'print("Hello")' &gt; hello.py
+python3 hello.py</code></pre></div><p>The third way is a <strong>notebook</strong>, a page with code and pictures. Data people love it. For tools, use files.</p><h2 id="values-and-names">Values and names</h2><div class="code-block"><div class="code-top"><span class="filename">values.py</span></div><pre><code>name = "shop"
+port = 8080
+price = 39.5
+is_open = True
+owner = None
+
+print(f"{name} runs on port {port}")
+print(f"two pairs cost {price * 2:.2f}")</code></pre></div><div class="code-block"><pre><code>shop runs on port 8080
+two pairs cost 79.00</code></pre></div><div class="table-scroll"><table><thead><tr><th>Kind</th><th>Example</th><th>Name in Python</th></tr></thead><tbody><tr><td>Text</td><td><code>&quot;shop&quot;</code></td><td><code>str</code></td></tr><tr><td>Whole number</td><td><code>8080</code></td><td><code>int</code></td></tr><tr><td>Number with a point</td><td><code>39.5</code></td><td><code>float</code></td></tr><tr><td>True or false</td><td><code>True</code></td><td><code>bool</code></td></tr><tr><td>Nothing</td><td><code>None</code></td><td><code>None</code></td></tr></tbody></table></div><p>A text with an <strong>f</strong> in front of it, an <em>f-string</em>, puts values into the text. <code>:.2f</code> means: two decimals.</p><div class="callout bad"><p class="callout-title"><span>"8080" is not 8080</span></p><p>Everything that comes from outside is <strong>text</strong>: environment variables, files, arguments. <code>&quot;8080&quot; + &quot;1&quot;</code> gives <code>&quot;80801&quot;</code>, and <code>&quot;port&quot; + 8080</code> is an error. Change it first: <code>int(&quot;8080&quot;)</code>.</p></div><h2 id="lists-and-dictionaries">Lists and dictionaries</h2><p>These two carry almost all data in DevOps. JSON and YAML become exactly these.</p><figure class="figure"><figcaption><strong>A list has an order. A dictionary has names.</strong></figcaption><ol><li>A <strong>list</strong> is a row of things. Counting starts at <strong>zero</strong>. <code>-1</code> is the last one.</li><li>A <strong>dictionary</strong> has a value for each name. You ask with the name: <code>server[&quot;cpu&quot;]</code>.</li><li>You can put one into the other. The answer of a cloud API is always a dictionary with lists of dictionaries.</li></ol></figure><div class="code-block"><div class="code-top"><span class="filename">lists.py</span></div><pre><code>servers = ["web-1", "web-2", "db-1"]
+servers.append("web-3")
+print(servers[0], servers[-1], len(servers))
+
+server = {"name": "web-1", "cpu": 91, "tags": ["prod"]}
+print(server["name"])
+print(server.get("owner", "nobody"))</code></pre></div><div class="code-block"><pre><code>web-1 web-3 4
+web-1
+nobody</code></pre></div><p><code>server[&quot;owner&quot;]</code> would stop the program with <code>KeyError</code>, because the name does not exist. <code>get</code> gives a second answer instead. Use <code>[ ]</code> when the value <strong>must</strong> be there, and <code>get</code> when it may be missing.</p><h2 id="decisions-and-loops">Decisions and loops</h2><div class="code-block"><div class="code-top"><span class="filename">loop.py</span></div><pre><code>servers = ["web-1", "web-2", "db-1", "cache-1"]
+
+for s in servers:
+    if s.startswith("web"):
+        print("web server:", s)
+    elif s.startswith("db"):
+        print("database:", s)
+    else:
+        print("unknown:", s)</code></pre></div><div class="callout plain"><p class="callout-title"><span>The spaces are the program</span></p><p>Python has no brackets for blocks. The lines that belong to <code>if</code> or <code>for</code> start with <strong>four spaces</strong>, and the line before ends with a colon <code>:</code>. Your editor does it for you when you press Enter after the colon.</p></div><p>Comparing: <code>==</code> equal, <code>!=</code> not equal, <code>&lt;</code>, <code>&gt;=</code>. Together: <code>and</code>, <code>or</code>, <code>not</code>. Is it in the list? <code>&quot;db-1&quot; in servers</code>.</p><p>An empty list, an empty text, <code>0</code> and <code>None</code> count as false. So you can write <code>if not servers:</code> for "if there are no servers".</p><h3 id="the-short-form">The short form</h3><p>You see this in every script, so you must be able to read it:</p><div class="code-block"><pre><code>web = [s.upper() for s in servers if "web" in s]</code></pre></div><p>"Make a list of <code>s.upper()</code>, for each <code>s</code> in servers, but only if it contains <em>web</em>." The result is <code>[&quot;WEB-1&quot;, &quot;WEB-2&quot;]</code>.</p><h2 id="functions-give-a-name-to-a-piece-of-work">Functions: give a name to a piece of work</h2><div class="code-block"><div class="code-top"><span class="filename">level.py</span></div><pre><code>def level(cpu: int, limit: int = 80) -&gt; str:
+    """Say in one word how busy a server is."""
+    if cpu &gt;= limit:
+        return "too busy"
+    return "fine"
+
+
+print(level(91))
+print(level(70, limit=60))</code></pre></div><ul><li><code>limit: int = 80</code> has a default. If you do not give it, it is 80.</li><li><code>return</code> gives the result back and leaves the function.</li><li><code>: int</code> and <code>-&gt; str</code> are <strong>type hints</strong>. Python does not check them, but your editor does, and people understand the function faster.</li><li>The text in three quotes explains the function.</li></ul><p>A good function does <strong>one</strong> thing, and you can say what in one sentence.</p><h2 id="use-the-work-of-others-import">Use the work of others: import</h2><div class="code-block"><div class="code-top"><span class="filename">when.py</span></div><pre><code>import os
+from datetime import datetime, timedelta, timezone
+
+now = datetime.now(timezone.utc)
+print("one week ago:", (now - timedelta(days=7)).date())
+print("home:", os.environ.get("HOME"))</code></pre></div><p>Python has many modules inside. These help in DevOps: <code>json</code>, <code>pathlib</code> (files), <code>os</code>, <code>subprocess</code> (start programs), <code>datetime</code>, <code>re</code> (regular expressions), <code>argparse</code> (options), <code>logging</code>.</p><div class="callout good"><p class="callout-title"><span>Always use UTC for times</span></p><p>Servers stand in many countries. Save and compare times in UTC, and change them to local time only when you show them to a person.</p></div><h3 id="packages-from-the-internet">Packages from the internet</h3><p>Other packages come from <strong>PyPI</strong>, with <code>pip</code>. Each project gets its own folder for them, a <strong>virtual environment</strong>:</p><div class="code-block"><pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install requests</code></pre></div><p>Now your prompt starts with <code>(.venv)</code>. Without this, all projects share one set of packages, and an update for one breaks another. New Ubuntu versions do not even allow it: <code>error: externally-managed-environment</code>.</p><div class="callout bad"><p class="callout-title"><span>Look at the name twice</span></p><p>Criminals upload packages with names that are almost right, such as <code>reqeusts</code>. Copy the name from the official page of the project.</p></div><h2 id="read-an-error-message">Read an error message</h2><p>This is the skill that makes the difference. Save this program and start it:</p><div class="code-block"><div class="code-top"><span class="filename">broken.py</span></div><pre><code>def average(numbers):
+    return sum(numbers) / len(numbers)
+
+
+def report(times):
+    return f"average: {average(times):.0f} ms"
+
+
+print(report([40, 60]))
+print(report([]))</code></pre></div><div class="code-block"><pre><code>average: 50 ms
+Traceback (most recent call last):
+  File "broken.py", line 10, in &lt;module&gt;
+    print(report([]))
+  File "broken.py", line 6, in report
+    return f"average: {average(times):.0f} ms"
+  File "broken.py", line 2, in average
+    return sum(numbers) / len(numbers)
+ZeroDivisionError: division by zero</code></pre></div><p>Read it <strong>from the bottom to the top</strong>:</p><ol><li>The <strong>last line</strong> says what happened: a division by zero.</li><li>The line above says <strong>where</strong>: line 2, in <code>average</code>.</li><li>The lines above that say <strong>how we got there</strong>: <code>report</code> called <code>average</code> with an empty list.</li></ol><p>The place where it breaks is often not the place where the mistake is. Here, <code>average</code> must say what it does with an empty list: <code>if not numbers: return 0</code>.</p><div class="table-scroll"><table><thead><tr><th>Error</th><th>Mostly means</th></tr></thead><tbody><tr><td><code>IndentationError</code></td><td>Wrong spaces at the start of a line</td></tr><tr><td><code>NameError</code></td><td>A typing mistake, or a missing <code>import</code></td></tr><tr><td><code>KeyError: &#x27;owner&#x27;</code></td><td>This name is not in the dictionary</td></tr><tr><td><code>TypeError</code></td><td>Text and number mixed, or something is <code>None</code></td></tr><tr><td><code>ModuleNotFoundError</code></td><td>Package not installed, or the virtual environment is not active</td></tr><tr><td><code>AttributeError: &#x27;NoneType&#x27; ...</code></td><td>A function before gave back nothing</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>The fastest way to find a bug</span></p><p>Put <code>print(f&quot;{times=}&quot;)</code> in front of the line that breaks. It shows the name and the value: <code>times=[]</code>. For more, write <code>breakpoint()</code>. The program stops there, and you can ask for every value.</p></div><h2 id="a-small-real-program">A small real program</h2><p>Your monitoring gives you a list. Your boss wants to know: which servers are too busy, and which team must act?</p><div class="code-block"><div class="code-top"><span class="filename">busy.py</span></div><pre><code>servers = [
+    {"name": "web-1", "cpu": 91, "team": "shop"},
+    {"name": "web-2", "cpu": 35, "team": "shop"},
+    {"name": "db-1", "cpu": 88, "team": "data"},
+    {"name": "job-1", "cpu": 97},
+]
+
+busy: dict[str, list[str]] = {}
+for server in servers:
+    if server["cpu"] &lt; 80:
+        continue
+    team = server.get("team", "no team")
+    busy.setdefault(team, []).append(server["name"])
+
+for team, names in sorted(busy.items()):
+    print(f"{team:&lt;8} {', '.join(names)}")</code></pre></div><div class="code-block"><pre><code>data     db-1
+no team  job-1
+shop     web-1</code></pre></div><ul><li><code>continue</code> jumps to the next round of the loop.</li><li><code>setdefault(team, [])</code> means: if this team is new, start with an empty list.</li><li><code>:&lt;8</code> makes the column eight characters wide.</li></ul><p>This pattern, <strong>group by something</strong>, is half of all small DevOps scripts. In SQL it is <code>GROUP BY</code>, in the shell it is <code>sort | uniq -c</code>.</p><div class="callout plain"><p class="callout-title"><span>Five small tasks</span></p><ol><li>Write a function <code>is_error(status)</code> that returns <code>True</code> for status codes from 500 to 599.</li><li>From <code>[200, 404, 502, 200, 500]</code>, make a list of only the errors, in one line, with your function.</li><li>Count how often each code comes: the result is a dictionary such as <code>{200: 2, ...}</code>.</li><li>Change <code>busy.py</code>, so that the limit comes from the environment variable <code>LIMIT</code>, and is 80 if it is not set.</li><li>What is wrong? <code>if server[&quot;cpu&quot;] = 100:</code></li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>def is_error(status: int) -&gt; bool:</code> and in the next line <code>return 500 &lt;= status &lt;= 599</code>.</li><li value="2"><code>[s for s in codes if is_error(s)]</code>.</li><li value="3">A loop with <code>counts[s] = counts.get(s, 0) + 1</code>, or <code>from collections import Counter</code> and <code>Counter(codes)</code>.</li><li value="4"><code>limit = int(os.environ.get(&quot;LIMIT&quot;, &quot;80&quot;))</code>. Do not forget <code>int</code> and <code>import os</code>.</li><li value="5">One <code>=</code> gives a value to a name. To compare, you need <code>==</code>.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Text, numbers, lists and dictionaries are enough for most tools.</li><li>Four spaces show what belongs together.</li><li>Small functions with a clear name, and a virtual environment for each project.</li><li>Read error messages from the bottom to the top.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between server["owner"] and server.get("owner")?</summary><p>The first stops with KeyError if the name is missing. The second gives back None, or a second answer that you choose.</p></details><details><summary>Why must you write int(os.environ["PORT"])?</summary><p>Environment variables are always text. Without int you cannot calculate or compare with numbers.</p></details><details><summary>Where do you start to read a Python error message?</summary><p>At the last line. It says what happened. The lines above say where.</p></details></div><h2>Read more about this</h2><ul><li><a href="../python-files-apis/">Python at Work: Files, APIs and Errors</a>: Read files, JSON and YAML, talk to APIs, handle errors, timeouts and retries.</li><li><a href="../shell-scripts/">Shell Scripts: Automate Small Jobs</a>: Write Bash scripts that are safe, and automate small jobs.</li><li><a href="../python-boto3/">Python with AWS: Small Tools That Save Hours</a>: Small Python programs that control AWS.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../db-operate/"><div class="dir">Previous</div><div class="title">Run a Database: Speed, Locks and Backups</div></a><a class="next" href="../python-files-apis/"><div class="dir">Next</div><div class="title">Python at Work: Files, APIs and Errors</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save on Servers and Compute - The Ultimate DevOps Book</title>
+  <meta name="description" content="Turn off, right-size, use Graviton, then commit." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Save on Servers and Compute" />
+  <meta property="og:description" content="Turn off, right-size, use Graviton, then commit." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/save-compute/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/save-compute/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Save on Servers and Compute", "description": "Turn off, right-size, use Graviton, then commit.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/save-compute/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Save on Servers and Compute</h1><p>Servers are the biggest cost for most teams. They are also the easiest place to save. This chapter gives you seven steps, <strong>in the right order</strong>.</p><figure class="figure"><ul><li>1. Delete what nobody uses</li><li>2. Turn off at night</li><li>3. Choose the right size</li><li>4. Move to newer and ARM types</li><li>5. Scale with the traffic</li><li>6. Use Spot where it is safe</li><li>7. Buy a Savings Plan</li></ul></figure><div class="callout plain"><p class="callout-title"><span>Why the order matters</span></p><p>If you buy a Savings Plan first, you promise to pay for servers that you could have deleted. <strong>Clean first, promise last.</strong></p></div><h2 id="step-1-delete-what-nobody-uses">Step 1: delete what nobody uses</h2><p>Find servers that are running, with their age:</p><div class="code-block"><pre><code>aws ec2 describe-instances \
+  --filters Name=instance-state-name,Values=running \
+  --query "Reservations[].Instances[].[InstanceId,InstanceType,LaunchTime,Tags[?Key=='Name']|[0].Value]" \
+  --output table</code></pre></div><p>This shows only one Region. Repeat it for all of them:</p><div class="code-block"><pre><code>for r in $(aws ec2 describe-regions --query "Regions[].RegionName" --output text); do
+  echo "== $r"
+  aws ec2 describe-instances --region "$r" \
+    --filters Name=instance-state-name,Values=running \
+    --query "Reservations[].Instances[].[InstanceId,InstanceType]" --output text
+done</code></pre></div><p>Is a server really used? Look at its processor for two weeks:</p><div class="code-block"><pre><code>aws cloudwatch get-metric-statistics \
+  --namespace AWS/EC2 --metric-name CPUUtilization \
+  --dimensions Name=InstanceId,Value=i-0abc1234 \
+  --start-time 2026-12-01T00:00:00Z --end-time 2026-12-15T00:00:00Z \
+  --period 86400 --statistics Average Maximum</code></pre></div><p>If the <strong>maximum</strong> is under 5% for two weeks, probably nobody uses it. Ask the owner. If nobody answers, <strong>stop</strong> it first. Wait two weeks. Then make a snapshot and terminate it.</p><div class="callout good"><p class="callout-title"><span>The scream test</span></p><p>Not sure who uses a server? Stop it (do not delete it) and wait. If someone calls, start it again. If nobody calls for two weeks, you can delete it.</p></div><div class="callout bad"><p class="callout-title"><span>A stopped server is not free</span></p><p>You stop paying for the server, but you still pay for its <strong>disk</strong>, and for an <strong>Elastic IP</strong> if it has one.</p></div><h2 id="step-2-turn-off-at-night">Step 2: turn off at night</h2><p>A week has 168 hours. An office uses a test server about 50 hours a week. The other 118 hours, it works for nobody.</p><div class="table-scroll"><table><thead><tr><th>Schedule</th><th>Hours per month</th><th>Cost of one <code>m7g.large</code></th></tr></thead><tbody><tr><td>Always on</td><td>730</td><td>$59.57</td></tr><tr><td>Monday to Friday, 10 hours a day</td><td>about 217</td><td>$17.71</td></tr><tr><td><strong>Saving</strong></td><td></td><td><strong>70%</strong></td></tr></tbody></table></div><p>The simple way is <strong>EventBridge Scheduler</strong>. It can stop a server without any code:</p><div class="code-block"><pre><code>aws scheduler create-schedule \
+  --name stop-test-server \
+  --schedule-expression "cron(0 19 ? * MON-FRI *)" \
+  --schedule-expression-timezone "Asia/Kolkata" \
+  --flexible-time-window Mode=OFF \
+  --target '{
+    "Arn": "arn:aws:scheduler:::aws-sdk:ec2:stopInstances",
+    "RoleArn": "arn:aws:iam::111122223333:role/scheduler-ec2",
+    "Input": "{\"InstanceIds\":[\"i-0abc1234\"]}"
+  }'</code></pre></div><p>Create a second one with <code>startInstances</code> for the morning. The role needs permission for <code>ec2:StopInstances</code> and <code>ec2:StartInstances</code>.</p><p>If you have many servers, stop them <strong>by tag</strong>. You build this in <a href="../project-cost-guard/">Project 4</a>.</p><p>What else can sleep at night?</p><ul><li><strong>RDS databases:</strong> can be stopped, but AWS <strong>starts them again after 7 days</strong>.</li><li><strong>Aurora Serverless:</strong> can pause by itself, down to zero.</li><li><strong>ECS services:</strong> set the number of tasks to 0.</li><li><strong>Auto Scaling groups:</strong> use a scheduled action with minimum and desired 0.</li></ul><h2 id="step-3-the-right-size">Step 3: the right size</h2><p>Most servers are too big. People choose a large one "to be safe" and never check again. <strong>One size smaller costs half.</strong></p><p>Do not guess. Use <strong>AWS Compute Optimizer</strong>. It is free. It looks at your real use and gives advice for EC2, Auto Scaling groups, EBS, Lambda, ECS on Fargate and RDS.</p><div class="code-block"><pre><code>aws compute-optimizer update-enrollment-status --status Active
+# wait up to 24 hours, then:
+aws compute-optimizer get-ec2-instance-recommendations \
+  --query "instanceRecommendations[].[instanceArn,finding,currentInstanceType,recommendationOptions[0].instanceType]" \
+  --output table</code></pre></div><div class="callout bad"><p class="callout-title"><span>It cannot see memory by itself</span></p><p>AWS sees processor, network and disk from the outside. It cannot see memory inside your server. Install the <strong>CloudWatch agent</strong> to send memory use. Without it, you might choose a server that is too small.</p></div><p>Rules for a safe change:</p><ol><li>Average processor under 20% and peak under 50% → go one size down.</li><li>Memory is the limit, not processor → change the family (<code>r</code> has more memory), not the size.</li><li>Change <strong>one</strong> step, wait one week, check again.</li></ol><h2 id="step-4-newer-and-arm-types">Step 4: newer and ARM types</h2><p>Newer server types often give more speed for the same money. <strong>Graviton</strong> (ARM) types have a <code>g</code> in the name.</p><div class="table-scroll"><table><thead><tr><th>Same size, 2 vCPU and 8 GB</th><th>Per month</th><th></th></tr></thead><tbody><tr><td><code>m7i.large</code> (Intel)</td><td>$73.58</td><td></td></tr><tr><td><code>m7g.large</code> (Graviton)</td><td>$59.57</td><td>19% less</td></tr></tbody></table></div><p>Most Linux programs work on ARM without changes: Python, Node.js, Java, Go, PHP, Nginx, PostgreSQL, Docker images with an ARM version. Windows does <strong>not</strong> run on Graviton. Some old closed programs do not either. Test first.</p><p>The easiest places to move are the ones where AWS runs the software: <strong>RDS, ElastiCache, Lambda and Fargate</strong>. For Lambda, it is one setting (<code>arm64</code>), and it costs 20% less per second.</p><h2 id="step-5-scale-with-the-traffic">Step 5: scale with the traffic</h2><p>Do not run ten servers all day because you need ten at lunch. Use <a href="../auto-scaling/">Auto Scaling</a>:</p><ul><li>Average need of 4 servers instead of a fixed 10 = <strong>60% less</strong>.</li><li>Always set a <strong>maximum</strong>, to protect the bill.</li><li>For very uneven traffic, think about Lambda. Zero visitors cost zero.</li></ul><h2 id="step-6-spot">Step 6: Spot</h2><p>Use Spot for test servers, builds, reports, video and part of your web servers. See <a href="../ways-to-pay/">Ways to Pay</a> for the rules. Discounts can reach 90%.</p><h2 id="step-7-savings-plan">Step 7: Savings Plan</h2><p>Now your use is clean and steady. Buy a <strong>1-year Compute Savings Plan</strong> for the base. This gives about 25% to 35% off for many server types, and up to 66% with longer terms.</p><h2 id="all-steps-together-an-example">All steps together: an example</h2><p>A team has 10 <code>m7i.large</code> servers, always on: <strong>$735.80 a month</strong>.</p><div class="table-scroll"><table><thead><tr><th>Step</th><th>What they do</th><th>New cost</th></tr></thead><tbody><tr><td>Start</td><td>10 × <code>m7i.large</code></td><td>$735.80</td></tr><tr><td>1. Delete</td><td>2 were unused</td><td>$588.67</td></tr><tr><td>2. Schedule</td><td>3 are test servers, 217 h a month</td><td>$433.54</td></tr><tr><td>4. ARM</td><td>All become <code>m7g.large</code></td><td>$350.96</td></tr><tr><td>7. Savings Plan</td><td>27% off the 5 that always run</td><td><strong>$271.79</strong></td></tr></tbody></table></div><p>This is <strong>63% less</strong>, with the same website and no new code.</p><h2 id="lambda">Lambda</h2><ul><li><strong>Memory:</strong> more memory also gives more processor. A function with double memory can be more than twice as fast, and then it costs <strong>less</strong>. Test some values with the free tool <em>AWS Lambda Power Tuning</em>.</li><li><strong>ARM:</strong> 20% cheaper.</li><li><strong>Do not wait inside a function.</strong> If it waits 5 seconds for another system, you pay for 5 seconds. Use <a href="../step-functions/">Step Functions</a> or a queue for waiting.</li><li><strong>Timeout:</strong> set it close to the real need, so that a stuck function does not run for 15 minutes.</li></ul><h2 id="containers">Containers</h2><ul><li><strong>Fargate:</strong> the task size is what you pay, even if the app uses 10% of it. Check the real use and make tasks smaller.</li><li><strong>EKS:</strong> put many small apps in one cluster. Each cluster costs $73 a month before any work. Keep the Kubernetes version up to date, because old versions cost <strong>six times</strong> more ($0.60 per hour).</li></ul><div class="callout plain"><p class="callout-title"><span>Save step by step</span></p><p>A company has: four production servers <code>m6i.xlarge</code> ($140 each, CPU about 15%), three test servers <code>m6i.large</code> ($70 each) that run day and night, and one server that nobody knows.</p><ol><li>What do they pay now, without the unknown one?</li><li>In which order do you work?</li><li>What is a good price after all steps, without a Savings Plan?</li><li>What do you do with the unknown server?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">$560 + $210 = $770 a month.</li><li value="2">Delete, switch off at night, the right size, ARM, and only then a Savings Plan.</li><li value="3">Test only in office hours: $210 → about $63. Production one size smaller: $560 → $280, and on <code>m7g.large</code> about $60 each: $240. Together about <strong>$303</strong>, so 60% less.</li><li value="4">Look at the network traffic and at CloudTrail, ask the team, and make a snapshot. Then <strong>stop</strong> it for two weeks. If nobody calls, delete it.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Order: delete, schedule, right-size, ARM, scale, Spot, Savings Plan.</li><li>Turning off test servers outside office hours saves about 70%.</li><li>One size smaller costs half.</li><li>Compute Optimizer is free. Add the CloudWatch agent so that it knows the memory use.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why should you not buy a Savings Plan as the first step?</summary><p>You would promise to pay for servers that you might delete or make smaller later.</p></details><details><summary>You stopped a server. What do you still pay for?</summary><p>The disk (EBS), snapshots, and an Elastic IP address if it has one.</p></details><details><summary>What does the letter g in m7g mean, and why does it matter?</summary><p>Graviton, the ARM processor made by AWS. It is usually about 20% cheaper than a similar Intel server.</p></details></div><h2>Read more about this</h2><ul><li><a href="../compute-choose/">EC2, Lambda or Containers?</a>: A simple decision guide with real price examples.</li><li><a href="../project-cost-guard/">Project 4: A Robot That Watches Your Bill</a>: A budget, daily cost email, and servers that stop at night.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../ways-to-pay/"><div class="dir">Previous</div><div class="title">On-Demand, Savings Plans, Reserved and Spot</div></a><a class="next" href="../save-storage-db/"><div class="dir">Next</div><div class="title">Save on Storage and Databases</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

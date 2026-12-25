@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes in Production: The Second Day - The Ultimate DevOps Book</title>
+  <meta name="description" content="Updates, node repairs, autoscaling, quotas, certificates and backups for a cluster with real users." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Kubernetes in Production: The Second Day" />
+  <meta property="og:description" content="Updates, node repairs, autoscaling, quotas, certificates and backups for a cluster with real users." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-production/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-production/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kubernetes in Production: The Second Day", "description": "Updates, node repairs, autoscaling, quotas, certificates and backups for a cluster with real users.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Kubernetes", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-production/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Kubernetes in Production: The Second Day</h1><p>The first day is exciting: the app runs! Then comes the second day, and the next thousand: updates, full nodes, expired certificates, backups, and a bill. This chapter is about these days.</p><h2 id="are-we-ready">Are we ready?</h2><div class="table-scroll"><table><thead><tr><th>Question</th><th>Good answer</th></tr></thead><tbody><tr><td>A node dies now. What happens?</td><td>At least 2 copies of each app, on different nodes and in different zones</td></tr><tr><td>The cluster is deleted by mistake</td><td>A new one from Terraform and Git in about an hour, data from the backup</td></tr><tr><td>Who may change production?</td><td>Only Git. People have read access.</td></tr><tr><td>When is the next update?</td><td>It is in the calendar, every 3 to 4 months</td></tr><tr><td>What does the app "shop" cost?</td><td>We know it, because everything has labels</td></tr></tbody></table></div><h2 id="nodes-that-come-and-go">Nodes that come and go</h2><p>The <a href="../k8s-config/">autoscaler for Pods</a> starts more Pods. But if all nodes are full, the new Pods wait. Somebody must also add <strong>nodes</strong>:</p><div class="table-scroll"><table><thead><tr><th>Tool</th><th>Where</th><th>How it thinks</th></tr></thead><tbody><tr><td><strong>Karpenter</strong></td><td>AWS, also Azure</td><td>"These Pods wait. Which server is the cheapest that fits?" Takes about a minute.</td></tr><tr><td><strong>EKS Auto Mode</strong>, <strong>AKS Automatic</strong></td><td>AWS, Azure</td><td>Karpenter inside, run by the cloud</td></tr><tr><td><strong>GKE Autopilot</strong></td><td>Google</td><td>You do not see nodes at all</td></tr><tr><td><strong>Cluster Autoscaler</strong></td><td>Everywhere</td><td>Makes existing groups bigger or smaller</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>A new node appears, an old one goes</strong></figcaption><ol><li>More visitors come. Kubernetes wants more copies of your app.</li><li>All nodes are full. Two Pods must wait.</li><li>Karpenter sees the waiting Pods and asks: which is the cheapest server that fits?</li><li>About one minute later the new node is there, and the Pods start.</li><li>At night the opposite happens: a nearly empty node is cleaned out, and <strong>your Pods must move</strong>.</li></ol></figure><p>They also remove empty nodes, and move Pods together to save money. This means: <strong>your Pods will be moved, at any time.</strong> So the next part is important for everybody.</p><h2 id="move-pods-without-pain">Move Pods without pain</h2><p>Practice it on a cluster with two workers. First an app with two copies, and a rule that one must always live:</p><div class="code-block"><div class="code-top"><span class="filename">app.yaml</span></div><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata: { name: shop }
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: shop }
+  template:
+    metadata:
+      labels: { app: shop }
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app: shop }
+      containers:
+        - name: web
+          image: nginx:1.29-alpine
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { memory: 64Mi }
+          lifecycle:
+            preStop:
+              sleep: { seconds: 5 }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: shop }
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app: shop }</code></pre></div><div class="code-block"><pre><code>kubectl apply -f app.yaml
+kubectl rollout status deployment/shop
+kubectl get pods -l app=shop -o wide
+kubectl drain book-worker --ignore-daemonsets --delete-emptydir-data
+kubectl get pods -l app=shop -o wide
+kubectl uncordon book-worker</code></pre></div><p><strong>Drain</strong> means: "I will repair this server. Please go to another one, politely." If both copies were on this node, the budget lets only one go, and the second waits until the first is ready somewhere else.</p><div class="callout bad"><p class="callout-title"><span>A budget that blocks everything</span></p><p>One copy and <code>minAvailable: 1</code> means: this Pod may never be moved. Then <code>drain</code> waits forever, and the update of your cluster stops at 3 in the morning. The solution is a second copy, not a smaller budget.</p></div><p>Why the <code>preStop</code> sleep? When a Pod is stopped, the network needs a moment to forget it. In these seconds, new requests still arrive. A pause of 5 seconds avoids the small errors that you see at each deploy.</p><h2 id="update-the-cluster">Update the cluster</h2><p>Kubernetes brings a new version about every four months, and each lives about 14 months. If you wait too long, EKS costs six times more, and then updates you anyway.</p><p>The order is always the same:</p><ol><li><strong>Read</strong> the release notes. Is an old API removed? Tools: <code>kubent</code> or <code>pluto</code>, and the upgrade insights in EKS.</li><li><strong>Test cluster first.</strong> Wait a week.</li><li><strong>Control plane</strong>, one version at a time: 1.36, then 1.37. You cannot jump.</li><li><strong>Add-ons:</strong> network, DNS, storage, metrics.</li><li><strong>Nodes:</strong> new ones with the new version come, the old ones are drained.</li><li>Watch your alarms for a day.</li></ol><p>The control plane cannot go back to the old version so easily. So the test cluster is not a luxury.</p><h2 id="limits-for-each-team">Limits for each team</h2><p>In a shared cluster, one team can take everything. Two small objects stop it:</p><div class="code-block"><div class="code-top"><span class="filename">team.yaml</span></div><pre><code>apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-blue
+  labels: { team: blue }
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: { name: quota, namespace: team-blue }
+spec:
+  hard:
+    requests.cpu: "4"
+    requests.memory: 8Gi
+    limits.memory: 16Gi
+    persistentvolumeclaims: "10"
+    services.loadbalancers: "1"
+---
+apiVersion: v1
+kind: LimitRange
+metadata: { name: defaults, namespace: team-blue }
+spec:
+  limits:
+    - type: Container
+      defaultRequest: { cpu: 100m, memory: 128Mi }
+      default: { memory: 256Mi }</code></pre></div><p>The <strong>quota</strong> is the limit for the whole namespace. The <strong>LimitRange</strong> gives normal values to containers that forgot them. <code>services.loadbalancers: &quot;1&quot;</code> protects your bill, because each load balancer costs about $20 a month.</p><div class="code-block"><pre><code>kubectl apply -f team.yaml
+kubectl create deployment demo --image=nginx:1.29-alpine -n team-blue
+sleep 3
+kubectl get pod -n team-blue -o jsonpath='{.items[0].spec.containers[0].resources}{"\n"}'
+kubectl describe quota -n team-blue</code></pre></div><h2 id="the-web-door-and-certificates">The web door and certificates</h2><p>For many years, everybody used <strong>Ingress NGINX</strong>. This project <strong>ended in March 2026</strong>: no updates, also no security updates. If you still have it, this is your most urgent task.</p><div class="code-block"><pre><code>kubectl get pods --all-namespaces --selector app.kubernetes.io/name=ingress-nginx</code></pre></div><p>If this shows something, move to the <strong>Gateway API</strong> with one of these: Envoy Gateway, Traefik, Cilium, Istio, NGINX Gateway Fabric, or the one from your cloud. How it works is in <a href="../k8s-network-storage/">Network and Storage</a>.</p><p><strong>cert-manager</strong> gets the certificates. The Gateway API must be in the cluster <strong>before</strong> it, or cert-manager stops at the start:</p><div class="code-block"><pre><code>kubectl get crd gateways.gateway.networking.k8s.io
+helm install cert-manager oci://quay.io/jetstack/charts/cert-manager \
+  --namespace cert-manager --create-namespace --set crds.enabled=true \
+  --set config.enableGatewayAPI=true
+kubectl -n cert-manager get pods</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">issuer.yaml</span></div><pre><code>apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata: { name: letsencrypt }
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef: { name: letsencrypt-key }
+    solvers:
+      - http01:
+          gatewayHTTPRoute:
+            parentRefs: [{ name: web, namespace: gateway, kind: Gateway }]</code></pre></div><p>After that, one line in your Gateway is enough: <code>cert-manager.io/cluster-issuer: letsencrypt</code>.</p><h2 id="jobs-that-run-once-or-every-night">Jobs that run once or every night</h2><p>Not everything is a server. A <strong>Job</strong> runs until it is done. A <strong>CronJob</strong> starts one on a schedule:</p><div class="code-block"><div class="code-top"><span class="filename">report.yaml</span></div><pre><code>apiVersion: batch/v1
+kind: CronJob
+metadata: { name: report }
+spec:
+  schedule: "0 3 * * *"
+  timeZone: Europe/Berlin
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 1800
+      ttlSecondsAfterFinished: 86400
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: report
+              image: busybox:1.37
+              command: [sh, -c, "echo report of $(date)"]
+              resources:
+                requests: { cpu: 50m, memory: 32Mi }
+                limits: { memory: 64Mi }</code></pre></div><div class="code-block"><pre><code>kubectl apply -f report.yaml
+kubectl create job test-run --from=cronjob/report
+kubectl wait --for=condition=complete job/test-run --timeout=60s
+kubectl logs job/test-run</code></pre></div><ul><li><code>concurrencyPolicy: Forbid</code>: if yesterday's job still runs, do not start a second one.</li><li><code>activeDeadlineSeconds</code>: after 30 minutes, stop it. A job that hangs forever costs money and says nothing.</li><li>Always test it with <code>--from=cronjob/…</code>, and do not wait until 3 at night.</li></ul><h2 id="backup">Backup</h2><p>What do you need to build the cluster again?</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Where is the safe copy?</th></tr></thead><tbody><tr><td>Deployments, Services, all YAML</td><td>In <strong>Git</strong>. This is the big gift of GitOps.</td></tr><tr><td>The cluster itself</td><td>In <strong>Terraform</strong></td></tr><tr><td>Volumes (databases, uploads)</td><td>Snapshots. <strong>Velero</strong> makes them on a schedule, together with the objects.</td></tr><tr><td>Databases</td><td>A real database backup, or better: a managed database outside of the cluster</td></tr><tr><td>Secrets</td><td>In the secret store of the cloud</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>A backup that you never restored is only a hope</span></p><p>Once every three months: make a new, empty cluster, connect Argo CD, bring back the data, and measure the time. The first time, something is always missing.</p></div><h2 id="where-does-the-money-go">Where does the money go?</h2><p>In most clusters, more than half of the reserved CPU is never used. People ask for "1 CPU" to be safe.</p><ol><li><strong>See it.</strong> Compare requests with real use: <code>kubectl top pods</code>, or the dashboards of <a href="../k8s-monitoring/">kube-prometheus-stack</a>. <strong>OpenCost</strong> shows dollars for each namespace.</li><li><strong>Right size.</strong> Request what the app uses on a busy day, plus about 20%. The Vertical Pod Autoscaler can suggest numbers (mode <code>Off</code>).</li><li><strong>Spot nodes</strong> for everything stateless: up to 90% cheaper. Your Pods can move already, because you did the work above.</li><li><strong>Arm nodes</strong> (Graviton, Ampere, Axion): about 20% cheaper. Your images must be built for both.</li><li><strong>Sleep.</strong> Scale test environments to zero at night. Saves about two thirds of the hours.</li><li><strong>One load balancer</strong> for all apps, with a Gateway, and not one for each.</li></ol><h2 id="the-calendar-of-a-healthy-cluster">The calendar of a healthy cluster</h2><div class="table-scroll"><table><thead><tr><th>How often</th><th>What</th></tr></thead><tbody><tr><td>Each day</td><td>Look at Pods that restart, and at waiting Pods</td></tr><tr><td>Each week</td><td>Scan the images, look at the cost by team</td></tr><tr><td>Each month</td><td>Update node images and add-ons</td></tr><tr><td>Every 3 to 4 months</td><td>A new Kubernetes version. A restore test.</td></tr><tr><td>Each year</td><td>Do we still need Kubernetes? A serious question.</td></tr></tbody></table></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>kubectl delete -f app.yaml -f report.yaml -f team.yaml
+kubectl delete job test-run --ignore-not-found</code></pre></div><div class="callout plain"><p class="callout-title"><span>The blocked drain</span></p><p>Change <code>app.yaml</code> to <code>replicas: 1</code> and leave <code>minAvailable: 1</code>. Drain the node where the Pod lives, with <code>--timeout=30s</code>. Read the message. Then repair it without touching the budget.</p><details class="answers"><summary>What you should see</summary><p>"Cannot evict pod as it would violate the pod's disruption budget", every 5 seconds, and after 30 seconds the drain gives up. The budget wants at least one Pod, and there is only one. Repair: <code>kubectl scale deployment shop --replicas=2</code>. Wait until the second Pod is ready on another node, and drain again. Now it works in a few seconds.</p></details></div><h2 id="summary">Summary</h2><ul><li>Two copies, spread out, with a budget. Then nodes may come and go.</li><li>Update every three to four months: test first, control plane, add-ons, nodes.</li><li>Quotas and defaults protect teams from each other, and protect your bill.</li><li>Ingress NGINX is dead. Move to the Gateway API.</li><li>Git, Terraform and data backups together are your insurance. Practice the restore.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>kubectl drain waits forever. What is the most likely reason?</summary><p>A PodDisruptionBudget that allows no disruption, for example one copy with minAvailable 1.</p></details><details><summary>Can you update a cluster from 1.35 directly to 1.37?</summary><p>No. The control plane goes one minor version at a time.</p></details><details><summary>Why is concurrencyPolicy: Forbid useful for a nightly job?</summary><p>If the last run is still active, a second one does not start and work on the same data.</p></details></div><h2>Read more about this</h2><ul><li><a href="../k8s-monitoring/">Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone</a>: Watch a whole cluster: Prometheus, Grafana, alerts to your phone, and the numbers that matter.</li><li><a href="../helm-gitops/">Helm and GitOps: Kubernetes for Teams</a>: Package your app with Helm, and let Argo CD deploy it from Git.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../eks/"><div class="dir">Previous</div><div class="title">EKS: Kubernetes on AWS</div></a><a class="next" href="../cicd-from-zero/"><div class="dir">Next</div><div class="title">Build Your Own CI/CD From Zero</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

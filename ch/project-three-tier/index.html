@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 3: A Web App in Three Layers - The Ultimate DevOps Book</title>
+  <meta name="description" content="Load balancer, auto scaling servers and a private database." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Project 3: A Web App in Three Layers" />
+  <meta property="og:description" content="Load balancer, auto scaling servers and a private database." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-three-tier/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-three-tier/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project 3: A Web App in Three Layers", "description": "Load balancer, auto scaling servers and a private database.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-three-tier/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Project 3: A Web App in Three Layers</h1><p>You build the classic design that many companies use: a load balancer, two servers in two zones, and a private database. You create it with one file, break a server on purpose, and see that the site stays online.</p><div class="table-scroll"><table><tbody><tr><td><strong>Time</strong></td><td>60 to 90 minutes</td></tr><tr><td><strong>Cost</strong></td><td>About <strong>8 cents per hour</strong>. If you forget it: about <strong>$60 a month</strong>.</td></tr><tr><td><strong>You learn</strong></td><td>VPC, security groups, Auto Scaling, ALB, RDS, secrets, CloudFormation</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Delete it on the same day</span></p><p>Set an alarm on your phone for 3 hours from now: "Delete the three-tier stack".</p></div><figure class="figure"><figcaption><strong>What you build</strong></figcaption><ol><li><strong>Layer 1.</strong> Visitors can reach only the load balancer.</li><li><strong>Layer 2.</strong> It shares the visitors between two servers in two zones.</li><li>If one server dies, Auto Scaling starts a new one.</li><li><strong>Layer 3.</strong> Only the servers may talk to the database.</li></ol></figure><h2 id="think-before-you-type">Think before you type</h2><div class="table-scroll"><table><thead><tr><th>Layer</th><th>Who can talk to it</th></tr></thead><tbody><tr><td>Load balancer</td><td>Everyone, on port 80</td></tr><tr><td>Servers</td><td><strong>Only</strong> the load balancer, on port 8080</td></tr><tr><td>Database</td><td><strong>Only</strong> the servers, on port 5432</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Why the servers are in a public subnet</span></p><p>The usual design has servers in private subnets with a NAT gateway for $32.85 a month. For practice, we save this. The servers have a public IP to download software, but their security group lets in <strong>only the load balancer</strong>. For a real company, use private subnets.</p></div><h2 id="step-1-the-template">Step 1: the template</h2><p>It is long, but you know all the parts. Save it as <code>app.yaml</code>.</p><div class="code-block"><div class="code-top"><span class="filename">app.yaml</span></div><pre><code>AWSTemplateFormatVersion: "2010-09-09"
+Description: Three layers - load balancer, servers, database
+
+Parameters:
+  Image:
+    Type: AWS::SSM::Parameter::Value&lt;AWS::EC2::Image::Id&gt;
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64
+
+Resources:
+  # ---------- Network ----------
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags: [{ Key: Name, Value: three-tier }]
+
+  Internet:
+    Type: AWS::EC2::InternetGateway
+
+  InternetAttach:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref Internet
+
+  PublicA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.0.0.0/24
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      Tags: [{ Key: Name, Value: public-a }]
+
+  PublicB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.0.1.0/24
+      AvailabilityZone: !Select [1, !GetAZs ""]
+      Tags: [{ Key: Name, Value: public-b }]
+
+  PrivateA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.0.10.0/24
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      Tags: [{ Key: Name, Value: private-a }]
+
+  PrivateB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.0.11.0/24
+      AvailabilityZone: !Select [1, !GetAZs ""]
+      Tags: [{ Key: Name, Value: private-b }]
+
+  PublicRoutes:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+
+  ToInternet:
+    Type: AWS::EC2::Route
+    DependsOn: InternetAttach
+    Properties:
+      RouteTableId: !Ref PublicRoutes
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref Internet
+
+  RoutesA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PublicA, RouteTableId: !Ref PublicRoutes }
+
+  RoutesB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: { SubnetId: !Ref PublicB, RouteTableId: !Ref PublicRoutes }
+
+  # ---------- Who can talk to whom ----------
+  BalancerSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Load balancer - open to everyone
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0 }
+
+  ServerSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Servers - only from the load balancer
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8080
+          ToPort: 8080
+          SourceSecurityGroupId: !Ref BalancerSG
+
+  DatabaseSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Database - only from the servers
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref ServerSG
+
+  # ---------- Layer 1: load balancer ----------
+  Balancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    DependsOn: ToInternet
+    Properties:
+      Subnets: [!Ref PublicA, !Ref PublicB]
+      SecurityGroups: [!Ref BalancerSG]
+
+  Listener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref Balancer
+      Port: 80
+      Protocol: HTTP
+      DefaultActions: [{ Type: forward, TargetGroupArn: !Ref Targets }]
+
+  Targets:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      VpcId: !Ref Vpc
+      Port: 8080
+      Protocol: HTTP
+      HealthCheckPath: /health
+      HealthCheckIntervalSeconds: 15
+      HealthyThresholdCount: 2
+      UnhealthyThresholdCount: 2
+      TargetGroupAttributes:
+        - { Key: deregistration_delay.timeout_seconds, Value: "30" }
+
+  # ---------- Layer 2: servers ----------
+  ServerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: read-database-password
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !GetAtt Database.MasterUserSecret.SecretArn
+
+  ServerProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref ServerRole]
+
+  ServerTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        ImageId: !Ref Image
+        InstanceType: t4g.micro
+        IamInstanceProfile: { Arn: !GetAtt ServerProfile.Arn }
+        MetadataOptions: { HttpTokens: required }
+        NetworkInterfaces:
+          - DeviceIndex: 0
+            AssociatePublicIpAddress: true
+            Groups: [!Ref ServerSG]
+        TagSpecifications:
+          - ResourceType: instance
+            Tags: [{ Key: Name, Value: three-tier-server }]
+        UserData:
+          Fn::Base64: !Sub |
+            #!/bin/bash
+            set -e
+            dnf install -y python3.11 python3.11-pip
+            mkdir -p /opt/app
+            python3.11 -m venv /opt/app/venv
+            /opt/app/venv/bin/pip install boto3 "psycopg[binary]"
+            cat &gt; /opt/app/app.py &lt;&lt;'PYTHON'
+            import json, os, urllib.request
+            from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+            import boto3, psycopg
+
+            def metadata(path):
+                base = "http://169.254.169.254/latest/"
+                ask = urllib.request.Request(base + "api/token", method="PUT",
+                    headers={"X-aws-ec2-metadata-token-ttl-seconds": "60"})
+                token = urllib.request.urlopen(ask, timeout=2).read().decode()
+                get = urllib.request.Request(base + "meta-data/" + path,
+                    headers={"X-aws-ec2-metadata-token": token})
+                return urllib.request.urlopen(get, timeout=2).read().decode()
+
+            def count_visit():
+                secret = json.loads(boto3.client("secretsmanager").get_secret_value(
+                    SecretId=os.environ["DB_SECRET"])["SecretString"])
+                with psycopg.connect(host=os.environ["DB_HOST"], dbname="shop",
+                        user=secret["username"], password=secret["password"],
+                        sslmode="require", connect_timeout=5) as db:
+                    db.execute("CREATE TABLE IF NOT EXISTS visits (id bigserial PRIMARY KEY, seen timestamptz DEFAULT now())")
+                    db.execute("INSERT INTO visits DEFAULT VALUES")
+                    return db.execute("SELECT count(*) FROM visits").fetchone()[0]
+
+            class Page(BaseHTTPRequestHandler):
+                def do_GET(self):
+                    status = 200
+                    if self.path == "/health":
+                        text = "ok"
+                    elif self.path == "/":
+                        try:
+                            text = f"Server {SERVER} in zone {ZONE}\nVisits: {count_visit()}\n"
+                        except Exception as error:
+                            print("database problem:", error, flush=True)
+                            status, text = 503, "The database is not ready. Try again soon.\n"
+                    else:
+                        status, text = 404, "Not found\n"
+                    body = text.encode()
+                    self.send_response(status)
+                    self.send_header("content-type", "text/plain; charset=utf-8")
+                    self.send_header("content-length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+
+            SERVER = metadata("instance-id")
+            ZONE = metadata("placement/availability-zone")
+            ThreadingHTTPServer(("", 8080), Page).serve_forever()
+            PYTHON
+            cat &gt; /etc/systemd/system/app.service &lt;&lt;UNIT
+            [Unit]
+            After=network-online.target
+            Wants=network-online.target
+            [Service]
+            DynamicUser=yes
+            Environment=AWS_DEFAULT_REGION=${AWS::Region}
+            Environment=DB_HOST=${Database.Endpoint.Address}
+            Environment=DB_SECRET=${Database.MasterUserSecret.SecretArn}
+            ExecStart=/opt/app/venv/bin/python /opt/app/app.py
+            Restart=always
+            [Install]
+            WantedBy=multi-user.target
+            UNIT
+            systemctl daemon-reload
+            systemctl enable --now app
+
+  Servers:
+    Type: AWS::AutoScaling::AutoScalingGroup
+    DependsOn: [Listener, ToInternet]
+    Properties:
+      MinSize: "2"
+      DesiredCapacity: "2"
+      MaxSize: "4"
+      VPCZoneIdentifier: [!Ref PublicA, !Ref PublicB]
+      TargetGroupARNs: [!Ref Targets]
+      HealthCheckType: ELB
+      HealthCheckGracePeriod: 300
+      LaunchTemplate:
+        LaunchTemplateId: !Ref ServerTemplate
+        Version: !GetAtt ServerTemplate.LatestVersionNumber
+
+  KeepCpuAtHalf:
+    Type: AWS::AutoScaling::ScalingPolicy
+    Properties:
+      AutoScalingGroupName: !Ref Servers
+      PolicyType: TargetTrackingScaling
+      TargetTrackingConfiguration:
+        TargetValue: 50
+        PredefinedMetricSpecification:
+          PredefinedMetricType: ASGAverageCPUUtilization
+
+  # ---------- Layer 3: database ----------
+  DatabaseSubnets:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Private subnets for the database
+      SubnetIds: [!Ref PrivateA, !Ref PrivateB]
+
+  Database:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Delete          # practice only! For real data: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      Engine: postgres              # AWS chooses the current default version
+      DBInstanceClass: db.t4g.micro
+      AllocatedStorage: "20"
+      StorageType: gp3
+      StorageEncrypted: true
+      DBName: shop
+      MasterUsername: shopadmin
+      ManageMasterUserPassword: true
+      PubliclyAccessible: false
+      MultiAZ: false                # for real use: true
+      BackupRetentionPeriod: 1
+      DBSubnetGroupName: !Ref DatabaseSubnets
+      VPCSecurityGroups: [!Ref DatabaseSG]
+
+Outputs:
+  Address:
+    Value: !Sub "http://${Balancer.DNSName}"
+  ServerGroup:
+    Value: !Ref Servers</code></pre></div><p>Good things to notice:</p><ul><li><strong>No password</strong> is in the file. RDS creates one and keeps it in Secrets Manager. The servers read it with their role.</li><li><strong>No SSH</strong> port. You can log in with Session Manager.</li><li>The security groups point to <strong>each other</strong>, not to IP addresses.</li><li>The server page <code>/health</code> does not ask the database. If the database has a problem, we do not want Auto Scaling to kill all servers.</li></ul><h2 id="step-2-create-it">Step 2: create it</h2><div class="code-block"><pre><code>aws cloudformation deploy --template-file app.yaml --stack-name three-tier \
+  --capabilities CAPABILITY_IAM</code></pre></div><p>This takes 10 to 15 minutes. The database is the slow part. Then wait 3 more minutes, because the servers must install the app.</p><div class="code-block"><pre><code>URL=$(aws cloudformation describe-stacks --stack-name three-tier \
+  --query "Stacks[0].Outputs[?OutputKey=='Address'].OutputValue" --output text)
+curl "$URL"</code></pre></div><div class="code-block"><pre><code>Server i-0aaa1111 in zone us-east-1a
+Visits: 1</code></pre></div><p>Repeat it a few times. The <strong>server changes</strong>, but the number <strong>always goes up</strong>. Two servers, one database.</p><h2 id="step-3-break-it">Step 3: break it</h2><p>This is the best part. In one terminal, watch the site:</p><div class="code-block"><pre><code>while true; do curl -s -m 3 "$URL" | head -1; sleep 2; done</code></pre></div><p>In a second terminal, kill one server:</p><div class="code-block"><pre><code>aws ec2 terminate-instances --instance-ids i-0aaa1111</code></pre></div><p>What do you see? Perhaps one or two failed answers. Then <strong>only the other server</strong> answers. After about 3 to 5 minutes, a <strong>new</strong> server with a new ID appears. You did nothing.</p><div class="callout plain"><p class="callout-title"><span>This is the reason for three layers</span></p><p>No server is special. Any of them can die, and the site lives.</p></div><h2 id="step-4-look-inside">Step 4: look inside</h2><ul><li><strong>EC2</strong>, then <strong>Target Groups:</strong> which servers are healthy?</li><li><strong>EC2</strong>, then <strong>Auto Scaling Groups</strong>, then <strong>Activity:</strong> why did it start a new server?</li><li><strong>Secrets Manager:</strong> the password that RDS created.</li><li>Log in to a server without SSH, and read the log of the app:</li></ul><div class="code-block"><pre><code>aws ssm start-session --target i-0bbb2222
+sudo journalctl -u app -n 50</code></pre></div><h2 id="if-something-does-not-work">If something does not work</h2><div class="table-scroll"><table><thead><tr><th>You see</th><th>Look at</th></tr></thead><tbody><tr><td><code>503 Service Temporarily Unavailable</code></td><td>No healthy servers yet. Wait 3 minutes.</td></tr><tr><td><code>502 Bad Gateway</code></td><td>The app is not running. Read <code>/var/log/cloud-init-output.log</code> on the server.</td></tr><tr><td>"The database is not ready"</td><td>Database security group, or it is still starting</td></tr><tr><td>The stack fails</td><td>The <strong>first</strong> <code>FAILED</code> event in the CloudFormation console</td></tr></tbody></table></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="table-scroll"><table><thead><tr><th>Part</th><th>Per hour</th><th>Per month if you forget it</th></tr></thead><tbody><tr><td>Load balancer</td><td>$0.0225</td><td>$16.43</td></tr><tr><td>4 public IPs (2 load balancer, 2 servers)</td><td>$0.0200</td><td>$14.60</td></tr><tr><td>2 servers <code>t4g.micro</code></td><td>$0.0168</td><td>$12.26</td></tr><tr><td>Database <code>db.t4g.micro</code></td><td>$0.0160</td><td>$11.68</td></tr><tr><td>Disks, 16 GB, and 20 GB for the database</td><td>$0.0049</td><td>$3.58</td></tr><tr><td>Secret</td><td>$0.0005</td><td>$0.40</td></tr><tr><td><strong>Total</strong></td><td><strong>about $0.08</strong></td><td><strong>about $59</strong></td></tr></tbody></table></div><h2 id="from-practice-to-real">From practice to real</h2><div class="table-scroll"><table><thead><tr><th>Change</th><th>Why</th></tr></thead><tbody><tr><td>HTTPS with a free ACM certificate</td><td>Safety</td></tr><tr><td>Servers in private subnets</td><td>A second wall</td></tr><tr><td><code>MultiAZ: true</code>, 7 or more days of backups</td><td>The database can survive a zone failure</td></tr><tr><td><code>DeletionPolicy: Snapshot</code> and deletion protection</td><td>Nobody deletes data by accident</td></tr><tr><td>CloudFront and WAF in front</td><td>Faster, cheaper, safer</td></tr><tr><td>An image with the app already inside</td><td>New servers are ready in one minute</td></tr><tr><td>Alarms</td><td>You hear about problems first</td></tr><tr><td>A normal database user</td><td>The app should not use the admin user</td></tr></tbody></table></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws cloudformation delete-stack --stack-name three-tier
+aws cloudformation wait stack-delete-complete --stack-name three-tier</code></pre></div><p>This takes about 10 minutes. Check that nothing is left:</p><div class="code-block"><pre><code>aws ec2 describe-instances --filters Name=instance-state-name,Values=running \
+  --query "Reservations[].Instances[].InstanceId"
+aws rds describe-db-instances --query "DBInstances[].DBInstanceIdentifier"</code></pre></div><div class="callout plain"><p class="callout-title"><span>Break it more</span></p><ol><li>Terminate <strong>both</strong> servers at the same moment. How long is the site down?</li><li>Force a failover of the database: <code>aws rds reboot-db-instance --db-instance-identifier NAME --force-failover</code>. What do you need first?</li><li>Produce load with <code>hey</code> or <code>k6</code> until a third server appears. How long does it take?</li><li>Calculate the monthly price of your stack, and check it with the bill of tomorrow.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">About 3 to 5 minutes: the group must see it, start new servers, install the program, and pass the health check. A ready AMI makes it faster.</li><li value="2">Multi-AZ must be on. The break takes 60 to 120 seconds, and your app must open its connections again by itself.</li><li value="3">Usually 4 to 6 minutes. So Auto Scaling does not help against a very sudden wave. Keep some reserve.</li><li value="4">Count the load balancer, the servers, disks, public addresses and the database.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Three layers: load balancer, servers, database. Each talks only to its neighbor.</li><li>Auto Scaling replaces dead servers by itself.</li><li>RDS and Secrets Manager look after the password.</li><li>One command creates it, and one command deletes it.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why does the visit counter keep going up when a different server answers?</summary><p>The number is in the shared database, not on the servers.</p></details><details><summary>Why does the health page not check the database?</summary><p>If the database has a problem, all servers would look sick, and Auto Scaling would replace them for no reason.</p></details><details><summary>Can someone on the internet connect directly to port 8080 of a server?</summary><p>No. The security group allows only the load balancer.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-terraform-web/">Project 7: A Web Setup With Terraform</a>: A complete web setup with Terraform: network, load balancer and servers that scale.</li><li><a href="../high-availability/">High Availability and Disaster Recovery</a>: Plan for failure, and choose a recovery plan you can afford.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../project-serverless-api/"><div class="dir">Previous</div><div class="title">Project 2: An API Without Servers</div></a><a class="next" href="../project-cost-guard/"><div class="dir">Next</div><div class="title">Project 4: A Robot That Watches Your Bill</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

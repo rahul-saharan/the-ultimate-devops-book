@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What To Do When a Bill Is Too High - The Ultimate DevOps Book</title>
+  <meta name="description" content="Calm steps for the first hour, the first day and the first week." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="What To Do When a Bill Is Too High" />
+  <meta property="og:description" content="Calm steps for the first hour, the first day and the first week." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/bill-emergency/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/bill-emergency/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What To Do When a Bill Is Too High", "description": "Calm steps for the first hour, the first day and the first week.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/bill-emergency/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>What To Do When a Bill Is Too High</h1><p>You open an email, and the number is much bigger than it should be. Take a breath. Many people have been here. Follow the steps <strong>in this order</strong>.</p><figure class="figure"><ul><li>Path A: someone is in your account</li><li>Path B: a mistake or forgotten things</li></ul></figure><h2 id="first-five-minutes-which-path">First five minutes: which path?</h2><ol><li>Open <strong>Billing</strong>, then <strong>Bills</strong>. Which <strong>service</strong> and which <strong>Region</strong> are at the top?</li><li>Do you know it? Did you or your team create it?</li><li>Large servers in many Regions, or AI model use that you never had, mean <strong>Path A</strong>.</li><li>Not sure? Take <strong>Path A</strong>. It is the safe choice.</li></ol><h2 id="path-a-someone-is-in-your-account">Path A: someone is in your account</h2><p><strong>Do not delete the account. Do not delete everything at once.</strong> First lock the door.</p><h3 id="1-lock-the-root-user">1. Lock the root user</h3><ul><li>Change the root password. Use a long, new one.</li><li>Check that MFA is on, and that the MFA device is <strong>yours</strong>.</li><li>Check the email address and phone number on the <strong>Account</strong> page.</li><li>Delete any root access keys.</li></ul><h3 id="2-turn-off-access-keys">2. Turn off access keys</h3><p>In <strong>IAM</strong>, look at each user:</p><div class="code-block"><pre><code>aws iam list-users --query "Users[].[UserName,CreateDate]" --output table
+aws iam list-access-keys --user-name asha
+aws iam update-access-key --user-name asha --access-key-id AKIAEXAMPLE --status Inactive</code></pre></div><p><code>Inactive</code> stops the key at once, and you can turn it on again if your app breaks. Delete it later.</p><h3 id="3-look-for-new-doors">3. Look for new doors</h3><p>Attackers create their own way back in. Look for:</p><ul><li>IAM <strong>users</strong> and <strong>roles</strong> that you do not know</li><li>New access keys on old users</li><li>Login passwords for users that did not have one</li><li>Unknown <strong>Lambda</strong> functions</li></ul><div class="callout bad"><p class="callout-title"><span>Stolen temporary keys keep working</span></p><p>If a role was stolen, its temporary keys can work for hours. In IAM, open the role, then <strong>Revoke sessions</strong>, then <strong>Revoke active sessions</strong>.</p></div><h3 id="4-stop-what-they-started">4. Stop what they started</h3><p>Look at <strong>all</strong> Regions with the script from <a href="../surprise-bills/">25 Surprise Charges</a>. Also check ECS, SageMaker, Lightsail and Bedrock. Attackers sometimes turn on <strong>termination protection</strong>. Remove it first:</p><div class="code-block"><pre><code>aws ec2 modify-instance-attribute --region sa-east-1 \
+  --instance-id i-0abc1234 --no-disable-api-termination
+aws ec2 terminate-instances --region sa-east-1 --instance-ids i-0abc1234</code></pre></div><p>Also delete unknown <strong>Auto Scaling groups</strong>, or the servers come back.</p><h3 id="5-see-what-happened">5. See what happened</h3><p>Open <strong>CloudTrail</strong>, then <strong>Event history</strong>. Search by the access key or by user name. You see each action, the time and the IP address. Write down the first strange event.</p><h3 id="6-tell-aws-now">6. Tell AWS now</h3><p>Open a case (see below). Choose <strong>Account and billing</strong>. Say: "My account was used by someone else". Fast action helps your case.</p><h2 id="path-b-it-was-my-mistake">Path B: it was my mistake</h2><h3 id="1-stop-the-biggest-thing-first">1. Stop the biggest thing first</h3><p>Do not try to understand everything. Stop the money.</p><div class="table-scroll"><table><thead><tr><th>Service</th><th>The fastest stop</th></tr></thead><tbody><tr><td>EC2</td><td>Stop the servers. Set Auto Scaling to 0.</td></tr><tr><td>Lambda in a loop</td><td>Set reserved concurrency to <strong>0</strong></td></tr><tr><td>RDS</td><td>Take a snapshot, then stop or delete it</td></tr><tr><td>NAT gateway</td><td>Delete it, then release its Elastic IP</td></tr><tr><td>S3 or CloudFront traffic</td><td>Disable the distribution, or block public access</td></tr><tr><td>SQS and Lambda loop</td><td>Turn off the event source mapping</td></tr><tr><td>Bedrock</td><td>Remove the permission for <code>bedrock:InvokeModel*</code></td></tr><tr><td>SageMaker</td><td>Delete endpoints, stop notebooks</td></tr></tbody></table></div><div class="code-block"><pre><code>aws lambda put-function-concurrency \
+  --function-name my-function --reserved-concurrent-executions 0
+aws autoscaling update-auto-scaling-group \
+  --auto-scaling-group-name web --min-size 0 --desired-capacity 0</code></pre></div><h3 id="2-check-that-it-really-stopped">2. Check that it really stopped</h3><p>Billing data is late. Do not wait for the bill to go down. Look at the <strong>resource</strong> itself: is it gone? Look at the service metrics in CloudWatch: is the line at zero?</p><h3 id="3-find-the-cause">3. Find the cause</h3><p>Use <a href="../cost-explorer/">Cost Explorer</a>: daily, by service, then by usage type. Which day did it start? What did you do on that day?</p><h3 id="4-fix-the-root-problem">4. Fix the root problem</h3><p>A loop? A missing maximum? A forgotten test? Change it so that it cannot happen again.</p><h2 id="ask-aws-for-help-with-the-bill">Ask AWS for help with the bill</h2><p>You can always ask. Billing support is <strong>free on every plan</strong>.</p><ol><li>Open the <strong>Support Center</strong> and choose <strong>Create case</strong>.</li><li>Choose <strong>Account and billing</strong>.</li><li>Write short and clear. Send it <strong>soon</strong>, not after three months.</li></ol><p>A message that you can use:</p><div class="code-block"><pre><code>Subject: Unexpected charges in December 2026 - request for review
+
+Hello,
+
+My AWS account ID is 111122223333.
+
+In December I received charges of about $840 for Amazon EC2 in sa-east-1.
+Normally my bill is about $15 a month.
+
+What happened: I followed a tutorial on 2 December and forgot to delete
+the resources. I did not use them.
+
+What I did:
+- I deleted all servers, disks and NAT gateways on 14 December.
+- I checked all Regions. Nothing is running now.
+- I created a budget with alerts, and turned on MFA.
+
+Could you please review these charges and tell me if a credit
+or refund is possible?
+
+Thank you,
+(your name)</code></pre></div><div class="callout plain"><p class="callout-title"><span>Be honest</span></p><p>AWS decides each case. There is <strong>no promise</strong> of a refund. A credit is more likely for a first mistake, when you have cleaned up and added protection. Say what really happened.</p></div><p>What helps: clean up first, then write. Show what you changed. Answer their emails quickly. They will often ask you to finish some security steps.</p><p>What does not help: removing your card, ignoring the emails, or opening a new account. The bill stays, and unpaid bills can go to a debt collector.</p><p>If you cannot pay everything at once, say so. Ask about your options.</p><h2 id="closing-the-account">Closing the account</h2><p>Closing is the last step, not the first.</p><div class="callout bad"><p class="callout-title"><span>Closing does not erase the bill</span></p><ul><li>You must still pay for everything you used until the closing day.</li><li>Savings Plans and Reserved Instances continue until their end.</li><li>Delete your resources first. Do not trust closing to clean up for you.</li><li>You have <strong>90 days</strong> to change your mind. After that, the data is deleted.</li></ul></div><p>To close: log in as root, open <strong>Account</strong>, then <strong>Close account</strong>.</p><h2 id="after-the-emergency">After the emergency</h2><p>Within one week:</p><ul><li>Budget with alerts, <strong>without</strong> credits</li><li>Anomaly detection</li><li>MFA on root and on all users</li><li>No access keys on root, and no old keys on users</li><li>A rule that allows only your Regions</li><li>Maximum numbers for Auto Scaling and Lambda</li><li>A short note: what happened, why, and what you changed</li></ul><div class="callout plain"><p class="callout-title"><span>A fire drill</span></p><p>Do this today, while nothing burns. Take 15 minutes.</p><ol><li>Find the page to turn off an access key. How many clicks do you need?</li><li>Write the command that lists all servers in <strong>all</strong> Regions.</li><li>Where do you write to AWS about a bill, and does it cost money?</li><li>Who else must know about it in your company? Write the names down.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">IAM, Users, the user, <strong>Security credentials</strong>, <strong>Deactivate</strong>. Do not delete the key at once: you need its ID to search in CloudTrail.</li><li value="2"><code>for r in $(aws ec2 describe-regions --query &quot;Regions[].RegionName&quot; --output text); do echo &quot;$r&quot;; aws ec2 describe-instances --region &quot;$r&quot; --query &quot;Reservations[].Instances[].[InstanceId,InstanceType,State.Name]&quot; --output text; done</code></li><li value="3">The Support Center, topic <strong>Account and billing</strong>. It is free in every plan.</li><li value="4">The person with the root login, the person who pays, and somebody who knows the app.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>First decide: is it an attacker, or your own mistake?</li><li>Attacker: lock root, turn off keys, look for new doors, stop resources in all Regions, tell AWS.</li><li>Mistake: stop the biggest cost first and find the cause later.</li><li>Write to billing support early and honestly. It is free.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You see large servers in five Regions that you never use. What is the first thing to do?</summary><p>Secure the account: change the root password, check MFA, and turn off access keys. Then remove the servers.</p></details><details><summary>You deleted everything, but the bill still shows a high number. Is it still running?</summary><p>Not always. Billing data can be a day late. Check the resources themselves.</p></details><details><summary>Does closing the account cancel the bill?</summary><p>No. You still pay for what was used.</p></details></div><h2>Read more about this</h2><ul><li><a href="../security-checklist/">Security Checklist: 20 Things To Do Today</a>: 20 checks to do today, this week and every month.</li><li><a href="../cost-routine/">Your Monthly Cost Routine</a>: A 5-minute weekly check, a monthly check, and a cost culture for teams.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../surprise-bills/"><div class="dir">Previous</div><div class="title">25 Surprise Charges and How to Avoid Them</div></a><a class="next" href="../cost-estimate/"><div class="dir">Next</div><div class="title">Estimate a Cost Before You Build</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

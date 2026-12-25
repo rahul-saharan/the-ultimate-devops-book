@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux: Users, Services, Disks and Updates - The Ultimate DevOps Book</title>
+  <meta name="description" content="Users, permissions, processes, services, disks and logs on a Linux server." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Linux: Users, Services, Disks and Updates" />
+  <meta property="og:description" content="Users, permissions, processes, services, disks and logs on a Linux server." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/linux-admin/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/linux-admin/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Linux: Users, Services, Disks and Updates", "description": "Users, permissions, processes, services, disks and logs on a Linux server.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Daily Tools and Teamwork", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/linux-admin/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Linux: Users, Services, Disks and Updates</h1><p>In <a href="../linux-basics/">the first Linux chapter</a> you were a visitor on the server. Now you are the owner. This chapter covers the five things that an administrator does: permissions, programs, services, disks and updates.</p><h2 id="who-are-you">Who are you?</h2><div class="code-block"><pre><code>whoami
+id</code></pre></div><ul><li><strong>root</strong> is the boss. Root can do everything, also destroy everything.</li><li><strong>You</strong> are a normal user. On Amazon Linux the name is <code>ec2-user</code>, on Ubuntu it is <code>ubuntu</code>.</li></ul><p><code>sudo</code> runs <strong>one</strong> command as root:</p><div class="code-block"><pre><code>sudo dnf install -y nginx</code></pre></div><div class="callout bad"><p class="callout-title"><span>Living as root</span></p><p>Do not work as root all day. One wrong space in a command, and the system is gone. Use <code>sudo</code> only for the one command that needs it.</p></div><h2 id="file-permissions">File permissions</h2><div class="code-block"><pre><code>ls -l config.yml</code></pre></div><div class="code-block"><pre><code>-rw-r----- 1 shop web 220 Dec 21 10:00 config.yml</code></pre></div><p>Read the first column like this:</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Who</th><th>Here</th></tr></thead><tbody><tr><td><code>rw-</code></td><td>The <strong>owner</strong> (<code>shop</code>)</td><td>May read and write</td></tr><tr><td><code>r--</code></td><td>The <strong>group</strong> (<code>web</code>)</td><td>May read</td></tr><tr><td><code>---</code></td><td><strong>Everybody else</strong></td><td>Nothing</td></tr></tbody></table></div><p><code>r</code> is read, <code>w</code> is write, <code>x</code> is run (for a folder, <code>x</code> means: may go inside).</p><p>People write this as three numbers. Add them: read = 4, write = 2, run = 1.</p><div class="table-scroll"><table><thead><tr><th>Number</th><th>Letters</th><th>Good for</th></tr></thead><tbody><tr><td><code>600</code></td><td><code>rw-------</code></td><td>A file with a password</td></tr><tr><td><code>400</code></td><td><code>r--------</code></td><td>An SSH key</td></tr><tr><td><code>644</code></td><td><code>rw-r--r--</code></td><td>A normal file</td></tr><tr><td><code>755</code></td><td><code>rwxr-xr-x</code></td><td>A program or a folder</td></tr><tr><td><code>777</code></td><td><code>rwxrwxrwx</code></td><td><strong>Never</strong></td></tr></tbody></table></div><div class="code-block"><pre><code>chmod 600 secret.conf
+sudo chown shop:web config.yml</code></pre></div><div class="callout bad"><p class="callout-title"><span>chmod 777</span></p><p>When something says <code>Permission denied</code>, many guides say <code>chmod 777</code>. It means: everybody may change this file. The real fix is to find out <strong>which user</strong> runs the program, and to give the file to this user with <code>chown</code>.</p></div><h2 id="programs-that-run-now">Programs that run now</h2><div class="table-scroll"><table><thead><tr><th>Command</th><th>What it shows</th></tr></thead><tbody><tr><td><code>top</code> (or <code>htop</code>)</td><td>CPU and memory, live. <code>q</code> leaves.</td></tr><tr><td><code>ps aux</code></td><td>All programs that run</td></tr><tr><td><code>ps aux | grep nginx</code></td><td>Only nginx</td></tr><tr><td><code>free -h</code></td><td>Memory. Look at the column <strong>available</strong>.</td></tr><tr><td><code>uptime</code></td><td>How long the server runs, and the load</td></tr></tbody></table></div><div class="code-block"><pre><code> 10:12:03 up 14 days,  2:03,  1 user,  load average: 3.90, 2.10, 0.80</code></pre></div><p>The three numbers are the average work of the last 1, 5 and 15 minutes. Compare them with the number of CPUs (<code>nproc</code>). On a server with 2 CPUs, a load of 3.9 means that programs wait. Here the first number is the largest, so the problem started a few minutes ago.</p><p>Stop a program:</p><div class="code-block"><pre><code>kill 4121
+kill -9 4121</code></pre></div><p>First the polite way. <code>-9</code> is the hard way: the program cannot clean up. Use it only when the first does not help.</p><h2 id="services-programs-that-always-run">Services: programs that always run</h2><p>A web server must start when the computer starts, and it must come back after a crash. <strong>systemd</strong> does this. Its command is <code>systemctl</code>:</p><div class="table-scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>systemctl status nginx</code></td><td>Does it run? Shows the last log lines too.</td></tr><tr><td><code>sudo systemctl start nginx</code></td><td>Start now</td></tr><tr><td><code>sudo systemctl stop nginx</code></td><td>Stop now</td></tr><tr><td><code>sudo systemctl restart nginx</code></td><td>After you changed a setting</td></tr><tr><td><code>sudo systemctl enable --now nginx</code></td><td>Start now <strong>and</strong> after each restart of the server</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>start without enable</span></p><p>The app works for weeks. Then the server restarts at night, and the app does not come back. <code>start</code> is only for now. <code>enable</code> is for after a restart.</p></div><h3 id="your-own-app-as-a-service">Your own app as a service</h3><div class="code-block"><pre><code>[Unit]
+Description=Shop API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=shop
+WorkingDirectory=/opt/shop
+EnvironmentFile=/etc/shop/env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target</code></pre></div><p>Save it as <code>/etc/systemd/system/shop.service</code>, and then:</p><div class="code-block"><pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now shop</code></pre></div><p><code>Restart=always</code> is the important line. If the app crashes, systemd starts it again after 3 seconds.</p><h3 id="logs-of-a-service">Logs of a service</h3><div class="code-block"><pre><code>journalctl -u shop -n 50 --no-pager
+journalctl -u shop -f
+journalctl -u shop --since "10 minutes ago" -p err</code></pre></div><div class="table-scroll"><table><thead><tr><th>Option</th><th>Meaning</th></tr></thead><tbody><tr><td><code>-u shop</code></td><td>Only this service</td></tr><tr><td><code>-n 50</code></td><td>The last 50 lines</td></tr><tr><td><code>-f</code></td><td>Follow, like <code>tail -f</code></td></tr><tr><td><code>-p err</code></td><td>Only errors</td></tr></tbody></table></div><h2 id="disks">Disks</h2><div class="code-block"><pre><code>df -h</code></pre></div><div class="code-block"><pre><code>Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.7G  0.3G  97% /</code></pre></div><p>97% is full in practice. A full disk creates strange errors: the database stops, you cannot log in, files are empty.</p><p>What uses the space?</p><div class="code-block"><pre><code>sudo du -xh / --max-depth=2 2&gt;/dev/null | sort -h | tail -15</code></pre></div><p>The usual suspects:</p><div class="table-scroll"><table><thead><tr><th>What</th><th>How to clean</th></tr></thead><tbody><tr><td>Old logs of systemd</td><td><code>sudo journalctl --vacuum-size=200M</code></td></tr><tr><td>Docker images</td><td><code>docker system prune</code> (reads out what it will delete)</td></tr><tr><td>Package cache</td><td><code>sudo dnf clean all</code> or <code>sudo apt clean</code></td></tr><tr><td>Your own app logs</td><td>Turn on <code>logrotate</code></td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Deleted, but still full</span></p><p>You deleted a 5 GB log file, and <code>df</code> shows no change. A program still has the file open. Find it with <code>sudo lsof +L1</code> and restart that program.</p></div><p><strong>Make the disk larger on AWS.</strong> First change the size of the EBS volume in the console. Then tell Linux:</p><div class="code-block"><pre><code>lsblk
+sudo growpart /dev/nvme0n1 1
+sudo xfs_growfs /</code></pre></div><p>Ubuntu normally has another file system. There the last line is <code>sudo resize2fs /dev/nvme0n1p1</code>.</p><h2 id="install-and-update-software">Install and update software</h2><div class="table-scroll"><table><thead><tr><th>Task</th><th>Amazon Linux, Red Hat</th><th>Ubuntu, Debian</th></tr></thead><tbody><tr><td>Install</td><td><code>sudo dnf install -y nginx</code></td><td><code>sudo apt install -y nginx</code></td></tr><tr><td>Update everything</td><td><code>sudo dnf upgrade -y</code></td><td><code>sudo apt update &amp;&amp; sudo apt upgrade -y</code></td></tr><tr><td>Remove</td><td><code>sudo dnf remove nginx</code></td><td><code>sudo apt remove nginx</code></td></tr><tr><td>Search</td><td><code>dnf search postgres</code></td><td><code>apt search postgres</code></td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Amazon Linux 2023 waits for you</span></p><p>It stays on one fixed version of its packages, so that all your servers are the same. <code>sudo dnf check-release-update</code> shows newer versions, and <code>sudo dnf upgrade --releasever=latest</code> goes to the newest.</p></div><h2 id="jobs-at-a-fixed-time">Jobs at a fixed time</h2><p><strong>cron</strong> starts a command at a time that you choose. Open your list with <code>crontab -e</code>:</p><div class="code-block"><pre><code># minute hour day month weekday   command
+30 3 * * *      /opt/shop/backup.sh &gt;&gt; /var/log/backup.log 2&gt;&amp;1
+*/5 * * * *     /opt/shop/check.sh
+0 8 * * 1       /opt/shop/report.sh</code></pre></div><p>The lines mean: every day at 03:30, every 5 minutes, and Mondays at 08:00. The time zone of most cloud servers is <strong>UTC</strong>.</p><div class="callout good"><p class="callout-title"><span>In the cloud, think twice about cron</span></p><p>A cron job lives on <strong>one</strong> server. If the server dies, nobody notices that the backup stopped. <a href="../sns-eventbridge/">EventBridge Scheduler</a> with Lambda does not have this problem.</p></div><h2 id="five-minutes-on-a-sick-server">Five minutes on a sick server</h2><p>When someone says "the server is slow", run these commands first, in this order:</p><div class="code-block"><pre><code>uptime
+free -h
+df -h
+systemctl --failed
+journalctl -p err -n 20 --no-pager</code></pre></div><p>This shows load, memory, disk, broken services and the last errors. In most cases the reason is already on the screen.</p><div class="callout plain"><p class="callout-title"><span>Break it and repair it</span></p><p>On a practice server (not at work!):</p><ol><li>Install nginx, and enable it.</li><li>Write a mistake into <code>/etc/nginx/nginx.conf</code>, for example remove one <code>;</code>.</li><li>Restart nginx. It fails.</li><li>Find the reason with <code>systemctl status nginx</code> and <code>sudo nginx -t</code>.</li><li>Repair it.</li></ol><details class="answers"><summary>What you should see</summary><p>The restart says only "Job for nginx.service failed". The useful message comes from <code>sudo nginx -t</code>, for example <code>invalid number of arguments in &quot;worker_processes&quot; directive in /etc/nginx/nginx.conf:5</code>. The missing <code>;</code> is in line 5. Nginx reads the next line as a part of it, so the message can sound strange. Good habit: run <code>sudo nginx -t</code> <strong>before</strong> every restart, and use <code>systemctl reload</code>. A reload with a mistake keeps the old settings, and the website stays online.</p></details></div><h2 id="summary">Summary</h2><ul><li>Use <code>sudo</code> for one command. Do not live as root, and never use <code>chmod 777</code>.</li><li><code>systemctl enable --now</code> starts a service now and after each restart.</li><li><code>journalctl -u name</code> shows the logs of a service.</li><li><code>df -h</code> shows a full disk, and <code>du</code> shows why.</li><li>Sick server: <code>uptime</code>, <code>free</code>, <code>df</code>, <code>systemctl --failed</code>, <code>journalctl</code>.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What does chmod 600 mean?</summary><p>Only the owner may read and write the file. Nobody else may do anything.</p></details><details><summary>Your app works, but after a restart of the server it is gone. What did you forget?</summary><p>systemctl enable.</p></details><details><summary>The load average is 7.5 on a server with 2 CPUs. Is this good?</summary><p>No. More programs want to work than there are CPUs, so they wait.</p></details><details><summary>Where do you look first when a service does not start?</summary><p>systemctl status and journalctl -u with the name of the service.</p></details></div><h2>Read more about this</h2><ul><li><a href="../systems-manager/">Systems Manager: Control Many Servers Without SSH</a>: Connect to servers without SSH, run commands on many of them, and install updates.</li><li><a href="../troubleshooting/">Troubleshooting: A Method, and 15 Common Problems</a>: A method for any problem, and the 15 most common AWS problems with their fix.</li><li><a href="../debug-linux/">When a Server Is Slow: Look Inside Linux</a>: Find the reason for a slow server: CPU, memory, disk, network and system calls.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../teamwork/"><div class="dir">Previous</div><div class="title">How a Team Works: Tickets, Scrum and Kanban</div></a><a class="next" href="../shell-scripts/"><div class="dir">Next</div><div class="title">Shell Scripts: Automate Small Jobs</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

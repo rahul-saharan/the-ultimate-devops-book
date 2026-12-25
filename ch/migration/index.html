@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moving to the Cloud: Migration - The Ultimate DevOps Book</title>
+  <meta name="description" content="Move an old system to the cloud: seven ways, and a plan." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Moving to the Cloud: Migration" />
+  <meta property="og:description" content="Move an old system to the cloud: seven ways, and a plan." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/migration/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/migration/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Moving to the Cloud: Migration", "description": "Move an old system to the cloud: seven ways, and a plan.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Good Architecture", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/migration/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Moving to the Cloud: Migration</h1><p>Many cloud jobs are not about new apps. They are about <strong>moving</strong> old ones. A company has 80 servers in a room, and the rent for the room ends next year. This chapter shows how professionals do it.</p><h2 id="seven-ways-to-move">Seven ways to move</h2><p>For each app, choose one of the "7 Rs":</p><div class="table-scroll"><table><thead><tr><th>Way</th><th>In simple words</th><th>Like moving a house</th></tr></thead><tbody><tr><td><strong>Retire</strong></td><td>Turn it off. Nobody uses it.</td><td>Throw away</td></tr><tr><td><strong>Retain</strong></td><td>Leave it where it is, for now</td><td>Leave it in the old house</td></tr><tr><td><strong>Rehost</strong></td><td>Copy the server as it is ("lift and shift")</td><td>Put all boxes in the truck</td></tr><tr><td><strong>Relocate</strong></td><td>Move a whole VMware system at once</td><td>Move the whole house</td></tr><tr><td><strong>Repurchase</strong></td><td>Buy a finished product (SaaS)</td><td>Buy new furniture</td></tr><tr><td><strong>Replatform</strong></td><td>Small changes, for example a managed database</td><td>New kitchen, same plan</td></tr><tr><td><strong>Refactor</strong></td><td>Write it again for the cloud</td><td>Build a new house</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Start with the first word: retire</span></p><p>In almost every company, some of the servers do nothing useful. Turning them off is the cheapest migration of all.</p></div><h2 id="the-plan-in-four-phases">The plan in four phases</h2><figure class="figure"><figcaption><strong>A migration in four phases</strong></figcaption><ol><li><strong>Look.</strong> Make a list of all servers, apps, databases and who talks to whom. This takes longer than anybody expects.</li><li><strong>Prepare.</strong> Build a clean base: accounts, network, login, logging, backups. This is a <em>landing zone</em>.</li><li><strong>Move.</strong> Start with one small app that nobody will cry about. Then move five, then twenty at a time.</li></ol></figure><h3 id="1-look">1. Look</h3><p>Make a table. For each app: owner, server, database, CPU use, who connects to it, and how long it may be offline. Ask people, and also <strong>measure</strong> the network. There is always a connection that nobody remembers.</p><h3 id="2-prepare-the-landing-zone">2. Prepare: the landing zone</h3><ul><li>Several accounts: production, test, logs, security (<a href="../organizations/">Organizations</a>)</li><li>Login with the company user</li><li>A network plan <strong>without</strong> overlapping addresses between the office and the cloud</li><li>A private connection: VPN first, Direct Connect later</li><li>Budgets and tags from the first day</li></ul><h3 id="3-move-in-waves">3. Move in waves</h3><p>Small apps first. The team learns, and mistakes are cheap. The hardest app comes in the middle, not at the end when the money is gone.</p><h3 id="4-improve">4. Improve</h3><p>After "lift and shift", the cloud is often <strong>more expensive</strong> than the old servers. Why? The servers are too big and run day and night. Now do the work from <a href="../save-compute/">Save on Servers</a>: right sizes, schedules, Savings Plans.</p><h2 id="the-tools">The tools</h2><div class="table-scroll"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><strong>AWS Transform</strong></td><td>Finds your servers, plans waves and helps with the move, with AI agents</td></tr><tr><td><strong>Application Migration Service (MGN)</strong></td><td>Copies complete servers to EC2</td></tr><tr><td><strong>Database Migration Service (DMS)</strong></td><td>Copies a database while it is running</td></tr><tr><td><strong>DataSync</strong></td><td>Copies many files over the network</td></tr><tr><td><strong>Snowball</strong></td><td>A box with disks that travels by truck, for huge data. Check first if AWS still offers it to new customers in your country.</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Old names in old guides</span></p><p>AWS Migration Hub and Application Discovery Service end on 31 March 2027. Their work moved to AWS Transform.</p></div><h2 id="move-a-server-with-mgn">Move a server with MGN</h2><p>A small program on the old server copies the disk to AWS, again and again, while the server keeps working.</p><ol><li>Install the agent on the old server.</li><li>Wait for the first copy. This can take days.</li><li>Start a <strong>test</strong> server from the copy. Does the app work?</li><li>Choose a quiet evening. Stop the old app, wait for the last changes, start the final server.</li><li>Change the DNS to the new server.</li><li>Keep the old server for two weeks, turned off.</li></ol><h2 id="move-a-database-with-almost-no-pause">Move a database with almost no pause</h2><figure class="figure"><figcaption><strong>The old database keeps working until the last minute</strong></figcaption><ol><li><strong>DMS</strong> copies all tables. This can take hours. The old app keeps writing.</li><li>Then DMS copies each new change, a second after it happens. Both databases are now the same.</li><li>On the evening of the move: stop the old app. Wait until the last change has arrived. Compare the number of rows.</li><li>Start the app in AWS with the new database. The pause was a few minutes.</li></ol></figure><div class="callout bad"><p class="callout-title"><span>Forgetting the way back</span></p><p>Before the big evening, write down: until what time can we go back, who decides, and how do we do it? After new orders are in the new database, going back is hard.</p></div><h2 id="how-long-does-the-copy-take">How long does the copy take?</h2><p>Many plans fail because nobody did this small calculation:</p><div class="table-scroll"><table><thead><tr><th>Data</th><th>With 100 Mbit/s</th><th>With 1 Gbit/s</th></tr></thead><tbody><tr><td>100 GB</td><td>About 2.8 hours</td><td>About 17 minutes</td></tr><tr><td>1 TB</td><td>About 28 hours</td><td>About 2.8 hours</td></tr><tr><td>10 TB</td><td>About 12 days</td><td>About 28 hours</td></tr><tr><td>100 TB</td><td>About 116 days</td><td>About 12 days</td></tr></tbody></table></div><p>These numbers use 80% of the line. Your office also needs the line for work, so plan for less.</p><h2 id="what-does-it-cost">What does it cost?</h2><ul><li>Data <strong>into</strong> AWS is free.</li><li><strong>MGN:</strong> free for 90 days for each server. You pay for the small helper servers and disks.</li><li><strong>DMS:</strong> you pay for the machine that copies, from a few dollars a week for small databases.</li><li><strong>Two worlds at the same time:</strong> for some months you pay for the old place <strong>and</strong> for AWS. Plan this money.</li></ul><div class="callout cost"><p class="callout-title"><span>Ask AWS for help with the money</span></p><p>The <strong>Migration Acceleration Program</strong> gives credits and experts to companies that move many servers. Ask before you start, not after.</p></div><h2 id="checklist-for-the-evening-of-the-move">Checklist for the evening of the move</h2><ul><li>Everyone knows the plan, the time and who decides</li><li>The test move worked at least once</li><li>Backup of today, and a tested restore</li><li>DNS TTL lowered to 60 seconds the day before</li><li>A list with 10 things to test after the move</li><li>Alarms are on in the new place</li><li>The way back is written down</li><li>A message for the users is ready</li></ul><div class="callout plain"><p class="callout-title"><span>Plan a small move</span></p><p>A shop has: a WordPress site, a 40 GB MySQL database, a file server with 2 TB, and an old report program that nobody has opened for a year. Choose a way (R) for each.</p><details class="answers"><summary>One good answer</summary><p>WordPress: rehost, or replatform to containers. MySQL: replatform to RDS with DMS. File server: S3 or EFS with DataSync. Report program: retire.</p></details></div><h2 id="summary">Summary</h2><ul><li>Seven ways: retire, retain, rehost, relocate, repurchase, replatform, refactor.</li><li>Look, prepare, move in small waves, improve.</li><li>MGN copies servers. DMS copies databases while they run.</li><li>Lift and shift alone does not save money. Improve after the move.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is "lift and shift"?</summary><p>Rehost: you copy the server to the cloud without changing the app.</p></details><details><summary>Why is the bill sometimes higher after a migration?</summary><p>The servers were copied with their old, too large sizes and run all the time. You must improve them after the move.</p></details><details><summary>How can you move a database with a pause of only minutes?</summary><p>Copy all data while it runs, then copy each change, and switch the app when both are the same.</p></details></div><h2>Read more about this</h2><ul><li><a href="../vpc-connect/">Connecting Networks: Endpoints, Peering, VPN</a>: Private ways to reach AWS services, other VPCs and your office.</li><li><a href="../high-availability/">High Availability and Disaster Recovery</a>: Plan for failure, and choose a recovery plan you can afford.</li><li><a href="../db-operate/">Run a Database: Speed, Locks and Backups</a>: Indexes, slow queries, connections, locks, changes without downtime, and tested backups.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../quotas-limits/"><div class="dir">Previous</div><div class="title">Quotas and Limits: Know Them Before Your Users Do</div></a><a class="next" href="../home-cloud/"><div class="dir">Next</div><div class="title">Build Your Own Cloud at Home</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

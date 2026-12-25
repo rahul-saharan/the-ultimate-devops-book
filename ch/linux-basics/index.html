@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux: The First Commands - The Ultimate DevOps Book</title>
+  <meta name="description" content="The Linux commands you need on a cloud server, with a safe place to practice." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Linux: The First Commands" />
+  <meta property="og:description" content="The Linux commands you need on a cloud server, with a safe place to practice." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/linux-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/linux-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Linux: The First Commands", "description": "The Linux commands you need on a cloud server, with a safe place to practice.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Daily Tools and Teamwork", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/linux-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Linux: The First Commands</h1><p>Most servers in the cloud run <strong>Linux</strong>. There is no mouse and no desktop, only text. After this chapter you can move around, read files, search in logs and edit a setting.</p><h2 id="get-a-safe-place-to-practice">Get a safe place to practice</h2><p>You do not need a cloud server. If you followed <a href="../your-computer/">Prepare Your Computer</a>, you have everything. If not, choose one:</p><div class="table-scroll"><table><thead><tr><th>You have</th><th>Do this</th></tr></thead><tbody><tr><td><strong>Windows</strong></td><td>Open PowerShell as administrator, run <code>wsl --install</code>, restart. You get Ubuntu.</td></tr><tr><td><strong>macOS</strong></td><td>Open the app <strong>Terminal</strong>. Most commands work.</td></tr><tr><td><strong>Docker</strong></td><td><code>docker run -it --rm ubuntu:24.04 bash</code>. You cannot break anything: when you leave, it is gone.</td></tr><tr><td><strong>An AWS account</strong></td><td>Open <a href="../console-tour/">CloudShell</a>. Free.</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Shell, terminal, Bash</span></p><p><strong>Terminal:</strong> the window. <strong>Shell:</strong> the program that reads your commands. <strong>Bash</strong> is the most common shell on servers.</p></div><h2 id="the-form-of-a-command">The form of a command</h2><div class="code-block"><pre><code>ls      -l        /var/log
+what    how       where</code></pre></div><ul><li><code>ls</code> is the <strong>command</strong>: list files.</li><li><code>-l</code> is an <strong>option</strong>: in long form.</li><li><code>/var/log</code> is the <strong>argument</strong>: which folder.</li></ul><p>Do not know an option? <code>ls --help</code> shows a short text. <code>man ls</code> shows the full manual (press <code>q</code> to leave).</p><h2 id="the-tree-of-folders">The tree of folders</h2><p>There is no <code>C:\</code>. Everything starts at <code>/</code>, the <strong>root</strong>.</p><figure class="figure"><figcaption><strong>The important folders on a Linux server</strong></figcaption><ol><li>/</li><li>/home: files of people</li><li>/etc: settings</li><li>/var/log: logs</li><li>/usr/bin: programs</li><li>/tmp: can be deleted</li></ol></figure><h2 id="move-around">Move around</h2><div class="table-scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>pwd</code></td><td>Where am I?</td></tr><tr><td><code>ls</code></td><td>What is here?</td></tr><tr><td><code>ls -la</code></td><td>The same, with details and hidden files</td></tr><tr><td><code>cd /var/log</code></td><td>Go to this folder</td></tr><tr><td><code>cd ..</code></td><td>One step up</td></tr><tr><td><code>cd ~</code> or <code>cd</code></td><td>To my home folder</td></tr><tr><td><code>cd -</code></td><td>Back to the last folder</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>Three keys that save hours</span></p><p><kbd>Tab</kbd> completes names for you. <kbd>↑</kbd> brings back the last command. <kbd>Ctrl</kbd> + <kbd>R</kbd> searches in your old commands.</p></div><h2 id="files-and-folders">Files and folders</h2><div class="code-block"><pre><code>mkdir -p shop/config
+cd shop
+echo "port=8080" &gt; config/app.conf
+cp config/app.conf config/app.conf.bak
+mv config/app.conf.bak config/old.conf
+cat config/app.conf
+rm config/old.conf</code></pre></div><div class="table-scroll"><table><thead><tr><th>Sign</th><th>Meaning</th></tr></thead><tbody><tr><td><code>&gt;</code></td><td>Write into the file. <strong>The old content is gone.</strong></td></tr><tr><td><code>&gt;&gt;</code></td><td>Add to the end of the file</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>rm has no recycle bin</span></p><p><code>rm -r folder</code> deletes for ever. Before you delete, run <code>ls</code> with the same path and look. Never copy a command with <code>rm -rf</code> from the internet without reading every character.</p></div><h2 id="read-files">Read files</h2><div class="table-scroll"><table><thead><tr><th>Command</th><th>Good for</th></tr></thead><tbody><tr><td><code>cat file</code></td><td>Short files</td></tr><tr><td><code>less file</code></td><td>Long files. Space: next page. <code>/word</code>: search. <code>q</code>: leave.</td></tr><tr><td><code>head -n 20 file</code></td><td>The first 20 lines</td></tr><tr><td><code>tail -n 50 file</code></td><td>The last 50 lines</td></tr><tr><td><code>tail -f file</code></td><td>Watch new lines arrive. <kbd>Ctrl</kbd> + <kbd>C</kbd> stops it.</td></tr></tbody></table></div><p><code>tail -f</code> is what you do when something goes wrong: open the log, press the button in the app, and look at what appears.</p><h2 id="search">Search</h2><p>Find <strong>text inside</strong> files:</p><div class="code-block"><pre><code>grep "ERROR" app.log
+grep -i "timeout" app.log
+grep -rn "db_host" /etc/shop
+grep -v "healthcheck" access.log</code></pre></div><div class="table-scroll"><table><thead><tr><th>Option</th><th>Meaning</th></tr></thead><tbody><tr><td><code>-i</code></td><td>Large and small letters are the same</td></tr><tr><td><code>-r</code></td><td>Search in all files of the folder</td></tr><tr><td><code>-n</code></td><td>Show the line number</td></tr><tr><td><code>-v</code></td><td>Show the lines that do <strong>not</strong> have the word</td></tr><tr><td><code>-C 3</code></td><td>Also show 3 lines before and after</td></tr></tbody></table></div><p>Find <strong>files</strong> by name or size:</p><div class="code-block"><pre><code>find /var/log -name "*.log"
+find / -type f -size +100M 2&gt;/dev/null</code></pre></div><p>The second one finds files larger than 100 MB. Very useful when a disk is full. <code>2&gt;/dev/null</code> hides the error messages.</p><h2 id="pipes-small-tools-together-strong">Pipes: small tools, together strong</h2><p>The sign <code>|</code> sends the result of one command into the next. This is the best idea of Linux.</p><p>Example: which visitors open the site most often? A line in a web server log looks like this:</p><div class="code-block"><pre><code>203.0.113.7 - - [21/Dec/2026:10:00:01 +0000] "GET /shop HTTP/1.1" 200 5120</code></pre></div><div class="code-block"><pre><code>awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -5</code></pre></div><div class="code-block"><pre><code>   4210 203.0.113.7
+    388 198.51.100.23
+    120 192.0.2.44</code></pre></div><p>Read it from left to right: take the first word of each line, sort, count the same ones, sort by number, show the top five. One visitor has 4,210 requests. That is probably a robot.</p><p>Which status codes?</p><div class="code-block"><pre><code>awk '{print $9}' access.log | sort | uniq -c</code></pre></div><p>For JSON logs, use <code>jq</code>:</p><div class="code-block"><pre><code>echo '{"level":"error","msg":"no stock","id":7}' | jq -r '.level + ": " + .msg'</code></pre></div><div class="code-block"><pre><code>error: no stock</code></pre></div><h2 id="edit-a-file">Edit a file</h2><p><strong>nano</strong> is the simple editor:</p><div class="code-block"><pre><code>nano config/app.conf</code></pre></div><p>Type your text. <kbd>Ctrl</kbd> + <kbd>O</kbd> and Enter saves. <kbd>Ctrl</kbd> + <kbd>X</kbd> leaves.</p><p><strong>vi</strong> or <strong>vim</strong> is on every server, and one day you will be inside it by accident. This is how you survive:</p><div class="table-scroll"><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td><code>i</code></td><td>Start to write</td></tr><tr><td><kbd>Esc</kbd></td><td>Stop to write</td></tr><tr><td><code>:wq</code> and Enter</td><td>Save and leave</td></tr><tr><td><code>:q!</code> and Enter</td><td>Leave without saving</td></tr></tbody></table></div><h2 id="environment-variables">Environment variables</h2><p>These are small settings that programs can read:</p><div class="code-block"><pre><code>export STAGE=test
+echo "$STAGE"
+env | grep AWS</code></pre></div><p>They are gone when you close the terminal. Apps in the cloud get their settings like this, for example the address of the database.</p><div class="callout bad"><p class="callout-title"><span>Passwords in your history</span></p><p>The shell remembers your commands in the file <code>~/.bash_history</code>. If you type a password in a command, it is saved there as plain text. Use Secrets Manager, or a file that only you can read.</p></div><h2 id="connect-to-a-server">Connect to a server</h2><p>With <strong>SSH</strong>:</p><div class="code-block"><pre><code>chmod 400 my-key.pem
+ssh -i my-key.pem ec2-user@203.0.113.10</code></pre></div><p>Copy a file to the server:</p><div class="code-block"><pre><code>scp -i my-key.pem app.conf ec2-user@203.0.113.10:/tmp/</code></pre></div><p>On AWS there is a better way without keys: <a href="../systems-manager/">Session Manager</a>.</p><div class="callout plain"><p class="callout-title"><span>Be a log detective</span></p><p>Make a small log file and answer three questions.</p><p><code>printf &#x27;10:01 INFO start\n10:02 ERROR db timeout\n10:03 INFO ok\n10:04 ERROR db timeout\n10:05 ERROR disk full\n&#x27; &gt; app.log</code></p><ol><li>How many errors are there? <code>grep -c ERROR app.log</code></li><li>Which errors, and how often? <code>grep ERROR app.log | cut -d&#x27; &#x27; -f3- | sort | uniq -c</code></li><li>What was the last line? <code>tail -n 1 app.log</code></li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>3</code>.</li><li value="2">Two times <code>db timeout</code>, one time <code>disk full</code>.</li><li value="3"><code>10:05 ERROR disk full</code>. A real detective now asks: is the full disk the reason for the database problem? The times say no. The database had trouble first.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A command has the form: what, how, where.</li><li><code>cd</code>, <code>ls</code>, <code>cat</code>, <code>less</code>, <code>tail -f</code>, <code>grep</code> and <code>find</code> are 80% of the daily work.</li><li>The pipe <code>|</code> connects small tools.</li><li><code>rm</code> and <code>&gt;</code> delete without asking.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>How do you watch a log file while new lines arrive?</summary><p>tail -f and the name of the file.</p></details><details><summary>What is the difference between &gt; and &gt;&gt;?</summary><p>&gt; replaces the content of the file. &gt;&gt; adds to the end.</p></details><details><summary>You are stuck in vim and do not want to save. What do you type?</summary><p>Escape, then :q! and Enter.</p></details><details><summary>How do you find all lines with "timeout" in a folder with many files?</summary><p>grep -rn "timeout" and the folder.</p></details></div><h2>Read more about this</h2><ul><li><a href="../appendix-devops/">Appendix F: DevOps Commands on One Page</a>: Linux, Git, Docker, kubectl, Terraform, az and gcloud commands on one page.</li><li><a href="../text-tools/">Text Tools: grep, sed, awk and Regular Expressions</a>: Find and change text fast: grep, sed, awk, sort, uniq, jq and regular expressions.</li><li><a href="../your-computer/">Prepare Your Computer</a>: Install the terminal, Git, Node.js, Docker and an editor on Windows, macOS or Linux, step by step.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../shared-responsibility/"><div class="dir">Previous</div><div class="title">Who Protects What?</div></a><a class="next" href="../text-tools/"><div class="dir">Next</div><div class="title">Text Tools: grep, sed, awk and Regular Expressions</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

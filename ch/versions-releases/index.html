@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Versions, Releases and Package Stores - The Ultimate DevOps Book</title>
+  <meta name="description" content="Version numbers, changelogs, tags, release pipelines, registries and monorepos." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Versions, Releases and Package Stores" />
+  <meta property="og:description" content="Version numbers, changelogs, tags, release pipelines, registries and monorepos." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/versions-releases/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/versions-releases/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Versions, Releases and Package Stores", "description": "Version numbers, changelogs, tags, release pipelines, registries and monorepos.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "CI/CD: From Code to Users", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/versions-releases/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Versions, Releases and Package Stores</h1><p>"Which version runs in production?" In a good team, everybody can answer this in ten seconds. In a bad team, the answer is: "the new one, I think." This chapter shows how to give versions a number, how to write down what changed, how one repository can hold many projects, and where finished packages live.</p><h2 id="what-a-version-number-tells-you">What a version number tells you</h2><p>Most software uses <strong>semantic versioning</strong>, in short <em>semver</em>: three numbers with points.</p><figure class="figure"><figcaption><strong>Each number is a promise</strong></figcaption><ol><li><strong>Patch</strong>: a bug is repaired. Update without fear.</li><li><strong>Minor</strong>: something new was added. Everything old still works.</li><li><strong>Major</strong>: something old does not work any more. Read the notes before you update.</li></ol></figure><p>From <code>1.4.2</code>, the next version is:</p><div class="table-scroll"><table><thead><tr><th>Change</th><th>Next version</th></tr></thead><tbody><tr><td>Repair a wrong price</td><td><code>1.4.3</code></td></tr><tr><td>Add a search</td><td><code>1.5.0</code></td></tr><tr><td>Remove an address of the API</td><td><code>2.0.0</code></td></tr></tbody></table></div><p>Three more forms you will see:</p><ul><li><code>1.5.0-beta.1</code> is a test version <strong>before</strong> 1.5.0.</li><li><code>0.7.3</code> begins with zero: "still young, anything can change".</li><li><code>2026.11</code> uses the date. Good for apps and systems that nobody imports as a library, for example Ubuntu <code>24.04</code>.</li></ul><h3 id="and-in-your-files">^ and ~ in your files</h3><p>In <code>package.json</code> you find signs in front of the version:</p><div class="table-scroll"><table><thead><tr><th>You write</th><th>You allow</th></tr></thead><tbody><tr><td><code>^1.4.2</code></td><td><code>1.4.2</code> up to, but not including, <code>2.0.0</code></td></tr><tr><td><code>~1.4.2</code></td><td><code>1.4.2</code> up to, but not including, <code>1.5.0</code></td></tr><tr><td><code>1.4.2</code></td><td>Only this one</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>The lock file decides</span></p><p><code>^1.4.2</code> can give you 1.4.2 today and 1.9.0 next month. The <strong>lock file</strong> (<code>package-lock.json</code>, <code>uv.lock</code>) keeps the exact versions. Put it into Git, and use <code>npm ci</code> in the pipeline, not <code>npm install</code>. Then everybody builds the same.</p></div><div class="callout bad"><p class="callout-title"><span>1.10 is newer than 1.9</span></p><p>These are three separate numbers, not one decimal number. If you sort versions as text, 1.10 comes before 1.9. Use <code>sort -V</code> in the terminal.</p></div><h2 id="versions-of-container-images">Versions of container images</h2><p>One image can have several names, the <strong>tags</strong>:</p><div class="table-scroll"><table><thead><tr><th>Tag</th><th>Moves?</th><th>Use it for</th></tr></thead><tbody><tr><td><code>shop:1.4.2</code></td><td>Should never move</td><td>People who read it</td></tr><tr><td><code>shop:1.4</code></td><td>Moves to the newest 1.4</td><td>Base images that you want to update</td></tr><tr><td><code>shop:latest</code></td><td>Moves always</td><td>Only for trying things</td></tr><tr><td><code>shop:9f3c1ab</code></td><td>Never. It is the Git commit.</td><td>Your deploys</td></tr><tr><td><code>shop@sha256:a556…</code></td><td><strong>Cannot</strong> move</td><td>When it must be exactly this one</td></tr></tbody></table></div><p>The last one is the <strong>digest</strong>, a fingerprint of the content. A tag is a label that somebody can put on another image. A digest cannot lie.</p><h2 id="write-commits-that-a-machine-can-read">Write commits that a machine can read</h2><p>If the commit messages follow a small rule, a machine can choose the next version and write the notes. The rule is named <strong>Conventional Commits</strong>:</p><div class="table-scroll"><table><thead><tr><th>Message</th><th>Means</th><th>Changes</th></tr></thead><tbody><tr><td><code>fix: round prices correctly</code></td><td>A repaired bug</td><td>Patch</td></tr><tr><td><code>feat: add a search box</code></td><td>Something new</td><td>Minor</td></tr><tr><td><code>feat!: remove the old API</code></td><td>Breaks something old</td><td>Major</td></tr><tr><td><code>docs:</code>, <code>test:</code>, <code>chore:</code></td><td>Nothing for users</td><td>No release</td></tr></tbody></table></div><p>You can add the area in brackets: <code>fix(cart): round prices correctly</code>.</p><h3 id="hands-on-find-the-next-version">Hands-on: find the next version</h3><p>This script does in 20 lines what the big tools do. Read it once, then you understand all of them.</p><div class="code-block"><div class="code-top"><span class="filename">next-version.sh</span></div><pre><code>#!/usr/bin/env bash
+# Reads the commits since the last tag and prints the next version.
+set -euo pipefail
+
+last="$(git describe --tags --abbrev=0 --match 'v*' 2&gt;/dev/null || echo v0.0.0)"
+if [[ "$last" == "v0.0.0" ]]; then range="HEAD"; else range="$last..HEAD"; fi
+commits="$(git log --format='%s%n%b' "$range")"
+IFS=. read -r major minor patch &lt;&lt;&lt; "${last#v}"
+
+if grep -qE '^[a-z]+(\(.+\))?!:|^BREAKING CHANGE:' &lt;&lt;&lt; "$commits"; then
+  major=$((major + 1)); minor=0; patch=0
+elif grep -qE '^feat(\(.+\))?:' &lt;&lt;&lt; "$commits"; then
+  minor=$((minor + 1)); patch=0
+elif grep -qE '^fix(\(.+\))?:' &lt;&lt;&lt; "$commits"; then
+  patch=$((patch + 1))
+else
+  echo "no release needed" &gt;&amp;2
+  exit 0
+fi
+echo "v$major.$minor.$patch"</code></pre></div><p>Try it in an empty practice project:</p><div class="code-block"><pre><code>git init -b main release-test &amp;&amp; cd release-test
+git commit --allow-empty -m "feat: first version"
+git tag v1.0.0
+
+git commit --allow-empty -m "fix(cart): round prices"
+bash ../next-version.sh
+git commit --allow-empty -m "feat: add search"
+bash ../next-version.sh
+git commit --allow-empty -m "feat!: new address of the API"
+bash ../next-version.sh</code></pre></div><div class="code-block"><pre><code>v1.0.1
+v1.1.0
+v2.0.0</code></pre></div><p>A <strong>tag</strong> in Git is a name for one commit. <code>git push origin v1.1.0</code> sends it to GitHub.</p><h2 id="the-changelog">The changelog</h2><p>A <strong>changelog</strong> is a page for <strong>people</strong>: what is new, what is repaired, what must I do? A list of commits is not a changelog.</p><div class="code-block"><div class="code-top"><span class="filename">CHANGELOG.md</span></div><pre><code># Changelog
+
+## 2.0.0 (2026-12-10)
+
+### You must do something
+- The address `/api/v1/orders` is gone. Use `/api/v2/orders`.
+
+### New
+- Search in the shop, also with the keyboard.
+
+### Repaired
+- Prices with three decimals are rounded correctly (#125).</code></pre></div><p>Put the line "You must do something" at the top. It is the only part that everybody needs.</p><h2 id="let-a-robot-make-the-release">Let a robot make the release</h2><p><strong>release-please</strong> from Google reads your commits and keeps <strong>one open pull request</strong> with the next version and the changelog. When you merge it, the release is made:</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/release.yml</span></div><pre><code>name: release
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          release-type: node
+      - name: Tell us
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: echo "Released $TAG"</code></pre></div><p>In the settings of the repository, under <strong>Actions</strong>, then <strong>General</strong>, allow GitHub Actions to create pull requests. <strong>semantic-release</strong> is similar, but it makes a release after every merge, without asking.</p><div class="callout "><p class="callout-title"><span>Do you need this?</span></p><p>For a <strong>library</strong> that others use: yes, versions and notes are very important. For a <strong>web app</strong> that you deploy ten times a day, the Git commit is a good enough version. Many teams write a changelog only for the changes that users see.</p></div><h2 id="branches-for-releases">Branches for releases</h2><div class="table-scroll"><table><thead><tr><th>Way</th><th>How it works</th><th>For</th></tr></thead><tbody><tr><td><strong>Trunk-based</strong></td><td>Short branches, everything goes to <code>main</code>, deploy from <code>main</code></td><td>Web apps. Most teams today.</td></tr><tr><td><strong>Release branches</strong></td><td><code>main</code> for new work, <code>release/1.4</code> gets only repairs</td><td>Software that customers install, with several versions alive</td></tr><tr><td><strong>Git Flow</strong></td><td><code>develop</code>, <code>feature</code>, <code>release</code>, <code>hotfix</code>, <code>main</code></td><td>Older projects. You will meet it. Do not start with it.</td></tr></tbody></table></div><p>With trunk-based work, unfinished features go to <code>main</code> too, but they are switched off. See feature flags in <a href="../deploy-strategies/">Deploy Strategies</a>.</p><h2 id="one-repository-or-many">One repository or many?</h2><p>A <strong>monorepo</strong> is one repository with many projects: the website, the API, the workers, the Terraform code.</p><div class="table-scroll"><table><thead><tr><th></th><th>Monorepo</th><th>Many repositories</th></tr></thead><tbody><tr><td>A change in three parts</td><td>One pull request</td><td>Three, in the right order</td></tr><tr><td>Shared code</td><td>Just import it</td><td>Publish it as a package</td></tr><tr><td>Pipeline</td><td>Must build only what changed</td><td>Simple, one for each</td></tr><tr><td>Permissions</td><td>Everybody sees everything</td><td>Separate for each</td></tr><tr><td>Good for</td><td>One product, teams that work together</td><td>Independent teams, open source</td></tr></tbody></table></div><p>The danger in a monorepo is a pipeline that builds all 20 projects for each small text change. Build only the parts that changed:</p><div class="code-block"><pre><code>on:
+  pull_request:
+    paths:
+      - "api/**"
+      - "shared/**"</code></pre></div><div class="callout bad"><p class="callout-title"><span>A required check that never starts</span></p><p>If a check is <strong>required</strong> for the merge, and <code>paths</code> skips the whole workflow, the pull request waits for ever. Then let the workflow start always, and decide inside with an <code>if</code> on the job. A skipped <strong>job</strong> counts as passed.</p></div><p>Tools such as <strong>Nx</strong>, <strong>Turborepo</strong>, <strong>Pants</strong> and <strong>Bazel</strong> know which project uses which. They build only the changed ones, and they take the other results from a cache.</p><h2 id="where-packages-live">Where packages live</h2><p>The result of a build is an <strong>artifact</strong>. It needs a home: an <strong>artifact registry</strong>.</p><figure class="figure"><figcaption><strong>Build one time, keep it, use it everywhere</strong></figcaption><ol><li>The pipeline builds the package <strong>one time</strong> and gives it a version.</li><li>The test environment takes it from there.</li><li>Production takes <strong>the same package</strong>. Nothing is built again.</li><li>The old versions are still there. This makes going back easy.</li><li>A good registry can also keep copies of public packages. Then your builds work when Docker Hub has a bad day.</li></ol></figure><div class="table-scroll"><table><thead><tr><th>Registry</th><th>Good for</th></tr></thead><tbody><tr><td><strong>GitHub Packages</strong> (<code>ghcr.io</code>), <strong>GitLab</strong> registry</td><td>You already use the platform. Free for public projects.</td></tr><tr><td><strong>Amazon ECR</strong>, <strong>Azure Container Registry</strong>, <strong>Google Artifact Registry</strong></td><td>Images close to your servers, with cloud permissions</td></tr><tr><td><strong>AWS CodeArtifact</strong></td><td>npm, Python and Java packages inside AWS</td></tr><tr><td><strong>JFrog Artifactory</strong>, <strong>Sonatype Nexus</strong></td><td>Large companies. All kinds of packages in one place. Often in job ads.</td></tr><tr><td><strong>Harbor</strong></td><td>Your own image registry, open source, with scans</td></tr></tbody></table></div><h3 id="hands-on-your-own-registry-in-one-minute">Hands-on: your own registry in one minute</h3><div class="code-block"><pre><code>docker run -d --name registry -p 127.0.0.1:5000:5000 registry:3
+docker pull nginx:1.29-alpine
+docker tag nginx:1.29-alpine localhost:5000/shop:1.4.2
+docker push localhost:5000/shop:1.4.2
+curl -s localhost:5000/v2/shop/tags/list</code></pre></div><div class="code-block"><pre><code>{"name":"shop","tags":["1.4.2"]}</code></pre></div><p>The name of an image has three parts: <code>localhost:5000</code> is the <strong>registry</strong>, <code>shop</code> the <strong>repository</strong>, and <code>1.4.2</code> the <strong>tag</strong>. When you write only <code>nginx</code>, Docker adds <code>docker.io/library/</code> in front and <code>:latest</code> at the end. (On a Mac, port 5000 is often taken by AirPlay. Use <code>5001:5000</code>.)</p><h3 id="four-rules-for-a-registry">Four rules for a registry</h3><ol><li><strong>Never write over a version.</strong> In ECR, turn on <em>tag immutability</em>. Then 1.4.2 is always the same.</li><li><strong>Delete old ones by rule.</strong> Keep the last 30, and everything that runs. In ECR this is a <em>lifecycle policy</em>.</li><li><strong>Scan them.</strong> New holes are found in old images. See <a href="../devsecops/">Security in the Pipeline</a>.</li><li><strong>Only the pipeline may push.</strong> People may read.</li></ol><div class="callout cost"><p class="callout-title"><span>Registries grow in silence</span></p><p>ECR costs $0.10 for each GB a month. If every build adds 200 MB of new layers, 20 builds a day make 120 GB after one month: $12, and it grows every month. With a rule "keep the last 30", it stays at about 6 GB, or $0.60. Small images help twice, because they also start faster.</p></div><div class="callout bad"><p class="callout-title"><span>Limits of Docker Hub</span></p><p>Without a login, Docker Hub allows only a certain number of downloads from one address, about 100 in six hours. In an office or in a pipeline, many people share one address. Then builds fail with <code>toomanyrequests</code>. Log in, or keep copies in your own registry. ECR can do it by itself with a <em>pull through cache</em>.</p></div><div class="callout plain"><p class="callout-title"><span>Choose the number</span></p><ol><li>Your version is <code>2.3.9</code>. You repair a bug and add a new filter in the same release. What is the next version?</li><li>You rename a field in the answer of your API. Is it a patch?</li><li>Sort: <code>1.9.0</code>, <code>1.10.0</code>, <code>1.10.0-beta.1</code>, <code>1.2.11</code>.</li><li>A colleague pushes a repaired image again as <code>shop:1.4.2</code>. What can go wrong?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>2.4.0</code>. The biggest change decides, and the last number starts again at zero.</li><li value="2">No. Programs that read the old name break, so it is a major version. Better: keep both names for some time.</li><li value="3"><code>1.2.11</code>, <code>1.9.0</code>, <code>1.10.0-beta.1</code>, <code>1.10.0</code>.</li><li value="4">Some servers run the old 1.4.2, others the new one, and nobody can see it. Going back to 1.4.2 does not bring the old one. Call it <code>1.4.3</code>.</li></ol></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker rm -f registry
+docker image rm localhost:5000/shop:1.4.2</code></pre></div><h2 id="summary">Summary</h2><ul><li>MAJOR breaks something, MINOR adds something, PATCH repairs something.</li><li>With clear commit messages, a robot can find the version and write the changelog.</li><li>Trunk-based work with short branches is the normal way today.</li><li>In a monorepo, build only what changed.</li><li>Build one time, store it with a version that never moves, and delete old ones by rule.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your file says ^3.2.0. Can npm install version 4.0.0?</summary><p>No. The sign ^ stays below the next major version. It can install 3.9.1.</p></details><details><summary>What is the difference between a tag and a digest of an image?</summary><p>A tag is a name that can be moved to another image. A digest is the fingerprint of the content and always means the same image.</p></details><details><summary>Why should production not build the app again?</summary><p>It could get other library versions. Take the package that was tested from the registry.</p></details></div><h2>Read more about this</h2><ul><li><a href="../github-actions/">GitHub Actions: A Pipeline From Zero</a>: Build, test, scan and deploy with GitHub Actions: jobs, caches, environments and approvals.</li><li><a href="../deploy-strategies/">Deploy Strategies: New Versions Without Fear</a>: Rolling, blue/green, canary and feature flags, and how to go back in one minute.</li><li><a href="../docker-deep/">Docker in Practice: Good Images and Docker Compose</a>: Good Dockerfiles, small and safe images, volumes, networks and Docker Compose.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cicd-deploy/"><div class="dir">Previous</div><div class="title">Deploy to Every Cloud From CI</div></a><a class="next" href="../cicd-own-server/"><div class="dir">Next</div><div class="title">Run Your Own CI/CD Server</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

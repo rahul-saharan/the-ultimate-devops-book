@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Eight Building Blocks of Every Cloud - The Ultimate DevOps Book</title>
+  <meta name="description" content="Every cloud service belongs to one of eight groups. Learn the groups, not 200 names." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="The Eight Building Blocks of Every Cloud" />
+  <meta property="og:description" content="Every cloud service belongs to one of eight groups. Learn the groups, not 200 names." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloud-building-blocks/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloud-building-blocks/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Eight Building Blocks of Every Cloud", "description": "Every cloud service belongs to one of eight groups. Learn the groups, not 200 names.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloud-building-blocks/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>The Eight Building Blocks of Every Cloud</h1><p>AWS has more than 200 services. Azure and Google Cloud have hundreds too. This scares everybody at the start.</p><p>Here is the good news: <strong>almost all of them belong to eight groups.</strong> Learn the eight groups, and each new service name is only "another one of those".</p><h2 id="the-eight-blocks">The eight blocks</h2><figure class="figure"><figcaption><strong>The eight building blocks, and how they fit together</strong></figcaption><ol><li>A user comes in through the <strong>network</strong>. The entry door sends each request to a computer that is free.</li><li><strong>Compute</strong> is where your code runs: a virtual machine, a container or a function.</li><li>The code reads and writes the <strong>database</strong>: users, orders, prices.</li><li>Big files go to <strong>storage</strong>: pictures, videos, backups.</li><li>Slow work, such as sending an email, goes into a <strong>message</strong> queue. The user does not wait for it.</li><li><strong>Identity</strong> decides who and what may use each part. The code itself also needs permission.</li><li><strong>Automation</strong> builds all this from a text file, the same way each time.</li></ol></figure><p>Now one by one.</p><h2 id="1-identity-who-may-do-what">1. Identity: who may do what</h2><p>Users, passwords, roles and permissions. In every cloud, this comes first. If identity is wrong, nothing else is safe.</p><p><em>Everyday example:</em> the keys and badges of an office.</p><h2 id="2-network-how-things-connect">2. Network: how things connect</h2><p>Your private area, with addresses, doors and walls. It also has domain names, load balancers, and copies of your files near the users.</p><p><em>Everyday example:</em> the roads, walls and gates of a town.</p><h2 id="3-compute-what-runs-your-code">3. Compute: what runs your code</h2><p>Virtual machines, containers and functions. You saw them in <a href="../what-is-a-server/">What Is a Server?</a>.</p><p><em>Everyday example:</em> the workers.</p><h2 id="4-storage-where-files-live">4. Storage: where files live</h2><p>There are three kinds. People often mix them up:</p><div class="table-scroll"><table><thead><tr><th>Kind</th><th>How it works</th><th>Used for</th></tr></thead><tbody><tr><td><strong>Object storage</strong></td><td>Files with a web address. No limit. Cheap.</td><td>Pictures, videos, backups, websites</td></tr><tr><td><strong>Block storage</strong></td><td>A disk for <strong>one</strong> server</td><td>The disk of a virtual machine or database</td></tr><tr><td><strong>File storage</strong></td><td>A folder that <strong>many</strong> servers share</td><td>Shared documents, older apps</td></tr></tbody></table></div><p><em>Everyday example:</em> object storage is a huge warehouse with a number for each box. Block storage is the drawer in your desk. File storage is the shared cupboard in the hall.</p><h2 id="5-database-organized-data">5. Database: organized data</h2><p>Data that you search and change all the time. <strong>SQL</strong> databases have tables with fixed columns. <strong>NoSQL</strong> databases are more flexible and very fast for simple questions.</p><p><em>Everyday example:</em> the notebook of the shop, always sorted.</p><h2 id="6-messages-parts-talk-without-waiting">6. Messages: parts talk without waiting</h2><p>A <strong>queue</strong> keeps work until somebody does it. A <strong>topic</strong> tells many listeners at once: "A new order arrived!"</p><p><em>Everyday example:</em> the order tickets in a kitchen.</p><h2 id="7-automation-the-setup-as-code">7. Automation: the setup as code</h2><p>You write in a file what you want, and a tool creates it. It also includes the pipelines that test and deploy your code.</p><p><em>Everyday example:</em> a recipe. Anyone can cook the same meal again.</p><h2 id="8-watch-protect-pay">8. Watch, protect, pay</h2><p>Metrics, logs, alarms, security checks and the bill. Beginners forget this block, and it is where most trouble starts.</p><p><em>Everyday example:</em> the lights in a car. They tell you about a problem before the engine stops.</p><h2 id="the-same-blocks-in-three-clouds">The same blocks in three clouds</h2><div class="table-scroll"><table><thead><tr><th>Block</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Identity</td><td>IAM</td><td>Microsoft Entra ID, RBAC</td><td>Cloud IAM</td></tr><tr><td>Network</td><td>VPC</td><td>Virtual Network</td><td>VPC</td></tr><tr><td>Compute: VM</td><td>EC2</td><td>Virtual Machines</td><td>Compute Engine</td></tr><tr><td>Compute: function</td><td>Lambda</td><td>Functions</td><td>Cloud Run functions</td></tr><tr><td>Object storage</td><td>S3</td><td>Blob Storage</td><td>Cloud Storage</td></tr><tr><td>SQL database</td><td>RDS</td><td>Azure SQL, Azure Database</td><td>Cloud SQL</td></tr><tr><td>Queue</td><td>SQS</td><td>Queue Storage, Service Bus</td><td>Pub/Sub</td></tr><tr><td>Setup as code</td><td>CloudFormation</td><td>Bicep, ARM</td><td>Infrastructure Manager (Terraform)</td></tr><tr><td>Watch</td><td>CloudWatch</td><td>Azure Monitor</td><td>Cloud Monitoring, Cloud Logging</td></tr></tbody></table></div><p>The full list is in <a href="../service-map/">Same Service, Three Names</a>.</p><h2 id="use-the-blocks-read-any-design">Use the blocks: read any design</h2><p>Someone shows you a strange diagram with 15 icons. Do not panic. Ask for each icon: <strong>which block is this?</strong> Then follow one request from the user to the data.</p><div class="callout plain"><p class="callout-title"><span>Design a photo app with blocks</span></p><p>People upload photos, see the photos of friends, and get a message when somebody likes a photo. Which block do you need for each job?</p><ol><li>Keep the photos</li><li>Remember users and likes</li><li>Make a small version of each photo, without the user waiting</li><li>Only friends may see a photo</li><li>Somebody checks if it is slow</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Object storage.</li><li value="2">Database.</li><li value="3">Messages, plus a function (compute).</li><li value="4">Identity.</li><li value="5">Watch.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Every cloud has the same eight blocks: identity, network, compute, storage, database, messages, automation, and watch/protect/pay.</li><li>Object storage is for files with an address. Block storage is a disk for one server. File storage is a shared folder.</li><li>For any new service, first ask: which block is it?</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Where do you keep a million user photos: in block storage, file storage or object storage?</summary><p>Object storage. It has no limit, it is cheap, and each file has an address.</p></details><details><summary>Why use a queue to send emails?</summary><p>The user does not wait. The work is done later, and it is not lost if the email service is down.</p></details><details><summary>Which block should you set up first, and why?</summary><p>Identity. If the wrong people have access, nothing else is safe.</p></details></div><h2>Read more about this</h2><ul><li><a href="../service-map/">Same Service, Three Names</a>: One table to translate service names between AWS, Azure and Google Cloud.</li><li><a href="../aws-map/">The AWS Map: The 25 Services That Matter</a>: The AWS services you really need, on one page, with a picture of how they connect.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cloud-types/"><div class="dir">Previous</div><div class="title">Types of Cloud: IaaS, PaaS, SaaS</div></a><a class="next" href="../system-ideas/"><div class="dir">Next</div><div class="title">Twelve Ideas Behind Every System</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

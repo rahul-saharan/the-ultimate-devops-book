@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform Engineering - The Ultimate DevOps Book</title>
+  <meta name="description" content="Build a road for other developers: templates, a portal, and rules that help." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Platform Engineering" />
+  <meta property="og:description" content="Build a road for other developers: templates, a portal, and rules that help." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/platform-engineering/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/platform-engineering/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Platform Engineering", "description": "Build a road for other developers: templates, a portal, and rules that help.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Data, AI and Platforms", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/platform-engineering/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Platform Engineering</h1><p>A company has twelve teams. Each team built its own pipeline, its own Dockerfile and its own dashboard. Three of them forgot the backups. A new developer needs two weeks before their first change is online.</p><p><strong>Platform engineering</strong> means: a small team builds <strong>one good road</strong>, and everybody may drive on it.</p><figure class="figure"><figcaption><strong>One road for everybody</strong></figcaption><ol><li>"I need a new service, its name is finder."</li><li>A repository appears, with code that already works.</li><li>Tests, scan and image build are inside. Nobody copies YAML.</li><li>A place in the cluster, with limits and safe settings.</li><li>A dashboard and an alarm exist before the first customer comes.</li></ol></figure><h2 id="words-that-you-need">Words that you need</h2><div class="table-scroll"><table><thead><tr><th>Word</th><th>Simple meaning</th></tr></thead><tbody><tr><td><strong>Platform</strong></td><td>Everything that a team needs to run its app, as a product</td></tr><tr><td><strong>Golden path</strong></td><td>The recommended way. Well lit, with signs. You <strong>may</strong> leave it, but then you carry your own bag.</td></tr><tr><td><strong>Self-service</strong></td><td>You get it yourself in minutes. No ticket, no waiting.</td></tr><tr><td><strong>Portal</strong></td><td>A web page with a list of all services and a "Create" button</td></tr><tr><td><strong>Guardrail</strong></td><td>The fence at the side of the road. It stops you <strong>before</strong> the accident.</td></tr></tbody></table></div><h2 id="do-you-need-it">Do you need it?</h2><div class="table-scroll"><table><thead><tr><th>Developers</th><th>What is enough</th></tr></thead><tbody><tr><td>1 to 10</td><td>One template repository and a good README. <strong>Stop here.</strong></td></tr><tr><td>10 to 50</td><td>Shared pipelines, shared Terraform modules, a chart. One or two people care for them, part-time.</td></tr><tr><td>50 to 200</td><td>A real platform team with 3 to 6 people</td></tr><tr><td>More</td><td>Several platform teams, a portal, support hours</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>The portal first</span></p><p>Many companies begin with a beautiful web page, and there is nothing behind it. Begin with the road. A script is a perfect first door.</p></div><h2 id="build-one">Build one</h2><p>Now we build a small platform. It has five parts, and all of them are files in Git. We ran everything here in a local cluster with <a href="../helm-gitops/">Argo CD</a>.</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>File</th><th>Who writes it?</th></tr></thead><tbody><tr><td>1. The template</td><td><code>template/</code></td><td>Platform team, once</td></tr><tr><td>2. The pipeline</td><td><code>.github/workflows/service.yml</code></td><td>Platform team, once</td></tr><tr><td>3. The chart</td><td><code>chart/</code></td><td>Platform team, once</td></tr><tr><td>4. The service file</td><td><code>services/hello.yaml</code></td><td><strong>The developer: 4 lines</strong></td></tr><tr><td>5. The door</td><td><code>new-service.sh</code></td><td>Platform team, once</td></tr></tbody></table></div><h3 id="1-the-template-an-app-that-already-works">1. The template: an app that already works</h3><div class="code-block"><div class="code-top"><span class="filename">template/server.mjs</span></div><pre><code>import { createServer } from 'node:http'
+
+const app = createServer((req, res) =&gt; {
+  if (req.url === '/health') return res.end('ok')
+  console.log(JSON.stringify({ method: req.method, path: req.url }))
+  res.end(`${process.env.GREETING ?? 'Hello'} from __NAME__\n`)
+})
+app.listen(process.env.PORT ?? 8080)
+process.on('SIGTERM', () =&gt; app.close(() =&gt; process.exit(0)))</code></pre></div><p><code>__NAME__</code> is a hole that gets filled later. Next to it are a test, a Dockerfile and a README. This is the whole pipeline of the new service:</p><div class="code-block"><div class="code-top"><span class="filename">template/.github/workflows/service.yml</span></div><pre><code>name: service
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  road:
+    uses: my-name/platform/.github/workflows/service.yml@v1</code></pre></div><h3 id="2-one-pipeline-for-all">2. One pipeline for all</h3><p>The real work is in the platform repository. All services <strong>call</strong> it:</p><div class="code-block"><div class="code-top"><span class="filename">platform/.github/workflows/service.yml</span></div><pre><code>name: The road for every service
+on:
+  workflow_call:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node --test
+  image:
+    needs: test
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Name of the image, without the v
+        id: name
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_REF_NAME#v}" &gt;&gt; "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v7
+        with: { push: true, tags: "${{ steps.name.outputs.image }}" }</code></pre></div><p>You want to add a security scan to 40 services? Add it <strong>here</strong>, once. (If the platform repository is private: <em>Settings &gt; Actions &gt; General &gt; Access</em>, and allow your other repositories to use it.)</p><h3 id="3-the-service-file-small-on-purpose">3. The service file: small on purpose</h3><div class="code-block"><div class="code-top"><span class="filename">services/hello.yaml</span></div><pre><code>name: hello
+team: orders
+image: ghcr.io/my-name/hello:1.0.0
+size: small</code></pre></div><p>No CPU numbers, no probes, no security settings. "small" is a word that people understand. The chart knows the rest:</p><div class="code-block"><div class="code-top"><span class="filename">chart/templates/service.yaml</span></div><pre><code>{{- $sizes := dict "small" (dict "cpu" "50m" "memory" "128Mi") "medium" (dict "cpu" "250m" "memory" "512Mi") "large" (dict "cpu" "1" "memory" "2Gi") }}
+{{- $size := index $sizes .Values.size }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.name }}
+  labels: { app: {{ .Values.name }}, team: {{ .Values.team }} }
+spec:
+  selector: { app: {{ .Values.name }} }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.name }}
+  labels: { app: {{ .Values.name }}, team: {{ .Values.team }} }
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: { app: {{ .Values.name }} }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels: { app: {{ .Values.name }}, team: {{ .Values.team }} }
+    spec:
+      automountServiceAccountToken: false
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app: {{ .Values.name }} } }
+      containers:
+        - name: app
+          image: {{ .Values.image }}
+          ports: [{ name: http, containerPort: {{ .Values.port }} }]
+          env:
+            - { name: PORT, value: {{ .Values.port | quote }} }
+            {{- range $k, $v := .Values.env }}
+            - { name: {{ $k }}, value: {{ $v | quote }} }
+            {{- end }}
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 3
+          lifecycle:
+            preStop: { sleep: { seconds: 5 } }
+          resources:
+            requests: { cpu: {{ $size.cpu }}, memory: {{ $size.memory }} }
+            limits: { memory: {{ $size.memory }} }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+{{- if gt (int .Values.replicas) 1 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Values.name }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: { app: {{ .Values.name }} }
+{{- end }}</code></pre></div><p>Everything that you learned in the Kubernetes part is in this one file: <a href="../k8s-production/">two copies, a budget</a>, no root user, a slow goodbye. Developers get it <strong>without knowing it</strong>.</p><h3 id="4-the-fence">4. The fence</h3><p>What if somebody writes nonsense? A <strong>schema</strong> says what is allowed:</p><div class="code-block"><div class="code-top"><span class="filename">chart/values.schema.json</span></div><pre><code>{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "team", "image"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,30}$" },
+    "team": { "enum": ["orders", "payments", "search"] },
+    "image": { "type": "string", "pattern": "^ghcr\\.io/my-name/.+:[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "port": { "type": "integer" },
+    "size": { "enum": ["small", "medium", "large"] },
+    "replicas": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "env": { "type": "object", "additionalProperties": { "type": "string" } }
+  }
+}</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">check.sh</span></div><pre><code>#!/usr/bin/env bash
+# Runs in each pull request: is every service file correct?
+set -uo pipefail
+bad=0
+for f in services/*.yaml; do
+  if helm template check chart -f "$f" &gt; /dev/null 2&gt; error.txt; then echo "ok    $f"
+  else echo "WRONG $f"; grep -E '^ *- ' error.txt; bad=1; fi
+done
+rm -f error.txt
+exit "$bad"</code></pre></div><p>We wrote a really bad file and ran the check:</p><div class="code-block"><pre><code>WRONG services/bad.yaml
+- at '/image': 'nginx:latest' does not match pattern '^ghcr\\.io/my-name/.+:[0-9]+\\.[0-9]+\\.[0-9]+$'
+- at '/name': 'Search_API' does not match pattern '^[a-z][a-z0-9-]{1,30}$'
+- at '/size': value must be one of 'small', 'medium', 'large'
+- at '/team': value must be one of 'orders', 'payments', 'search'
+ok    services/hello.yaml</code></pre></div><p>Put <code>bash check.sh</code> into a small workflow for pull requests (Helm is already on the runners of GitHub). The developer sees <strong>four clear sentences after ten seconds</strong>, and not an outage after a day.</p><h3 id="5-the-cluster-watches-the-folder">5. The cluster watches the folder</h3><div class="code-block"><div class="code-top"><span class="filename">appset.yaml</span></div><pre><code>apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: services
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: [missingkey=error]
+  generators:
+    - git:
+        repoURL: https://github.com/my-name/platform.git
+        revision: main
+        files: [{ path: "services/*.yaml" }]
+        requeueAfterSeconds: 60
+  template:
+    metadata:
+      name: "{{ .name }}"
+      labels: { team: "{{ .team }}" }
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/my-name/platform.git
+        targetRevision: main
+        path: chart
+        helm:
+          releaseName: "{{ .name }}"
+          valueFiles: ["/{{ .path.path }}/{{ .path.filename }}"]
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ .team }}"
+      syncPolicy:
+        automated: { prune: true, selfHeal: true }
+        syncOptions: [CreateNamespace=true]</code></pre></div><p>For each file in <code>services/</code>, Argo CD makes one app. A new file is a new service. A deleted file removes it.</p><h3 id="6-the-door">6. The door</h3><div class="code-block"><div class="code-top"><span class="filename">new-service.sh</span></div><pre><code>#!/usr/bin/env bash
+# new-service.sh NAME TEAM : a new service, ready to use
+set -euo pipefail
+name=${1:?name of the service} team=${2:?name of the team}
+here=$(cd "$(dirname "$0")" &amp;&amp; pwd)
+work=$(mktemp -d)
+
+# 1. The repository, from the template
+cp -R "$here/template" "$work/$name"
+cd "$work/$name"
+grep -rl -e __NAME__ -e __TEAM__ . | xargs sed -i "s/__NAME__/$name/g; s/__TEAM__/$team/g"
+git init -q -b main
+git add .
+git commit -qm "Start $name from the template"
+gh repo create "my-name/$name" --private --source . --push
+
+# 2. The entry in the platform, as a pull request
+git clone -q https://github.com/my-name/platform.git "$work/platform"
+cd "$work/platform"
+git switch -qc "add-$name"
+printf 'name: %s\nteam: %s\nimage: ghcr.io/my-name/%s:1.0.0\nsize: small\n' \
+  "$name" "$team" "$name" &gt; "services/$name.yaml"
+bash check.sh
+git add .
+git commit -qm "Add the service $name"
+git push -qu origin "add-$name"
+gh pr create --fill
+echo "Done: https://github.com/my-name/$name"</code></pre></div><div class="code-block"><pre><code>bash new-service.sh finder search</code></pre></div><h2 id="how-fast-is-it">How fast is it?</h2><p>We measured it on a laptop. Instead of GitHub we used a local Git server.</p><div class="table-scroll"><table><thead><tr><th>Step</th><th>Time</th></tr></thead><tbody><tr><td>The script: repository, first commit, pull request</td><td>2 seconds</td></tr><tr><td>From the merge until two copies answer</td><td>1.5 to 3 minutes</td></tr><tr><td>Change the chart once, until <strong>all</strong> services have it</td><td>about 3.5 minutes</td></tr></tbody></table></div><p>Most of this time is waiting, because Argo CD asks Git only from time to time. With a webhook it takes seconds.</p><p>The last line is the real power. We changed "wait 5 seconds before a stop" to 10 seconds. One line, one commit, and every service in every team was better.</p><div class="callout bad"><p class="callout-title"><span>One line can also break every service</span></p><p>The same power works in the wrong direction. So treat the chart like a product: give it a version, let one friendly team test the new version for a day, and only then give it to all.</p></div><h2 id="the-portal-a-door-with-a-face">The portal: a door with a face</h2><p>With 100 services nobody knows who owns what. <strong>Backstage</strong> is a free portal, made by Spotify. It has a <strong>catalog</strong> (what exists, who owns it) and <strong>templates</strong> (make something new).</p><figure class="figure"><figcaption><strong>Create a new service</strong></figcaption><ol><li><strong>Catalog.</strong> All services with owner, links, state. The most used page. "Who can help me with payments?"</li><li><strong>Docs.</strong> The README files of all services in one place, with a search.</li><li><strong>Name.</strong> Checked while you type, with the same rule as our schema.</li><li><strong>Your team.</strong> Comes from the company login. Later it stands on each server and on each line of the bill.</li><li><strong>Size.</strong> The only question about money. Three words, and no list of 700 machine types.</li><li><strong>Review.</strong> Shows everything once more. Nothing happened until now.</li><li><strong>Into the catalog.</strong> So the new service cannot be forgotten.</li></ol></figure><p>Behind this page is a file. You will see your script again, step by step:</p><div class="code-block"><div class="code-top"><span class="filename">template.yaml</span></div><pre><code>apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: new-service
+  title: New service
+  description: A web service with tests, a pipeline, a dashboard and an entry in the platform
+spec:
+  owner: platform
+  type: service
+  parameters:
+    - title: About your service
+      required: [name, team]
+      properties:
+        name:
+          title: Name
+          type: string
+          pattern: "^[a-z][a-z0-9-]{1,30}$"
+        team:
+          title: Your team
+          type: string
+          ui:field: OwnerPicker
+        size:
+          title: Size
+          type: string
+          enum: [small, medium, large]
+          default: small
+  steps:
+    - id: copy
+      name: Fill in the template
+      action: fetch:template
+      input:
+        url: ./template
+        values:
+          name: ${{ parameters.name }}
+          team: ${{ parameters.team }}
+    - id: repo
+      name: Create the repository
+      action: publish:github
+      input:
+        repoUrl: github.com?owner=my-name&amp;repo=${{ parameters.name }}
+    - id: catalog
+      name: Write it into the catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.repo.output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+  output:
+    links:
+      - title: The repository
+        url: ${{ steps.repo.output.remoteUrl }}</code></pre></div><p>And each service tells the catalog who it is:</p><div class="code-block"><div class="code-top"><span class="filename">template/catalog-info.yaml</span></div><pre><code>apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: __NAME__
+  annotations:
+    github.com/project-slug: my-name/__NAME__
+    backstage.io/kubernetes-label-selector: app=__NAME__
+spec:
+  type: service
+  lifecycle: production
+  owner: __TEAM__</code></pre></div><p>Try it on your computer. You need Node 24, Yarn, about 6 GB of memory and some patience:</p><div class="code-block"><pre><code>npx @backstage/create-app@latest
+cd my-backstage-app
+yarn start</code></pre></div><p>Then open <code>http://localhost:3000</code>. We checked both files with the official schemas of Backstage 1.58, but did not run them in a portal.</p><div class="table-scroll"><table><thead><tr><th>Portal</th><th>Price</th><th>Good to know</th></tr></thead><tbody><tr><td><strong>Backstage</strong></td><td>Free, but it is a <strong>construction kit</strong> in TypeScript</td><td>Plan at least one person who cares for it. Updates come each month.</td></tr><tr><td><strong>Roadie</strong></td><td>Paid</td><td>Backstage, run by others</td></tr><tr><td><strong>Port, Cortex, OpsLevel</strong></td><td>Paid</td><td>Ready products, quick start, less freedom</td></tr><tr><td><strong>A page in your wiki</strong> with a table</td><td>Free</td><td>Honestly enough for 20 services</td></tr></tbody></table></div><h2 id="databases-by-self-service">Databases by self-service</h2><p>A service without a database is boring. How does a developer get one, without rights in AWS?</p><div class="table-scroll"><table><thead><tr><th>Way</th><th>How it feels</th><th>Take it if</th></tr></thead><tbody><tr><td><strong>Terraform module</strong> and pull request</td><td>The developer adds 5 lines, the pipeline applies it</td><td>You already have <a href="../terraform-production/">Terraform</a>. The best start.</td></tr><tr><td><strong>Crossplane</strong></td><td>A database is a Kubernetes object: <code>kind: Database, size: small</code></td><td>You live in Kubernetes and Argo CD</td></tr><tr><td><strong>Operator</strong> in the cluster (for example CloudNativePG)</td><td>The database runs in Kubernetes itself</td><td>Test environments, or a team with much knowledge</td></tr><tr><td><strong>Service Catalog</strong> of AWS</td><td>A button in the AWS console</td><td>Companies that work mostly in the console</td></tr></tbody></table></div><p>The rule is the same each time: the developer says <strong>what</strong> ("small, with backup"), the platform decides <strong>how</strong> (which type, which network, encryption on, backup 14 days, delete protection on).</p><h2 id="fence-not-gate">Fence, not gate</h2><div class="table-scroll"><table><thead><tr><th>Gate (slow)</th><th>Fence (fast)</th></tr></thead><tbody><tr><td>"Write a ticket, we look on Tuesday"</td><td>A check in the pull request, after 10 seconds</td></tr><tr><td>A meeting before each release</td><td>Automatic tests, a canary, a quick way back</td></tr><tr><td>A PDF with 40 pages of rules</td><td>The template already does it right</td></tr><tr><td>"You are not allowed"</td><td>"This is not allowed <strong>because</strong> ..., and this is the way that works"</td></tr></tbody></table></div><p>Checks belong in two places: in the <strong>pull request</strong> (friendly and early) and in the <strong>cluster</strong> (strict, for those who go around). For the second one see <a href="../k8s-security/">Kubernetes Security</a>.</p><h2 id="treat-it-like-a-product">Treat it like a product</h2><p>Developers are your customers. They can leave.</p><ul><li><strong>Talk to them.</strong> Sit next to a developer for one hour while they make a new service. Say nothing. Write down where they stop.</li><li><strong>Do not force them.</strong> If the road is good, they come. If nobody comes, the road is bad.</li><li><strong>Write short docs.</strong> One page: "From zero to online in 30 minutes".</li><li><strong>Say no.</strong> You cannot support five languages and three clouds with three people.</li><li><strong>Be reachable.</strong> One chat channel, one person per day who answers.</li></ul><p>What do you measure?</p><div class="table-scroll"><table><thead><tr><th>Question</th><th>Number</th></tr></thead><tbody><tr><td>Is it quick for new people?</td><td>Days until the first change is online</td></tr><tr><td>Is it easy?</td><td>Minutes from "I want a new service" to "it answers"</td></tr><tr><td>Do they like it?</td><td>Share of the services that use the road <strong>freely</strong></td></tr><tr><td>Do we deliver well?</td><td>The four <a href="../what-is-devops/">DORA</a> numbers</td></tr><tr><td>Are we a wall?</td><td>Tickets to the platform team per week. The number should go <strong>down</strong>.</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Does it pay off?</span></p><p>Count hours, not feelings. An example: 60 developers lose 2 hours a week with pipelines and waiting. That is 120 hours a week, or <strong>three full people</strong>. If a platform team of two brings back half of it, you win 60 hours and spend 80. <strong>Not yet!</strong> With 150 developers, you win 150 hours for the same 80. The size decides.</p></div><p>The road also saves on the cloud bill: every service has a team name, a sensible size, and test environments that sleep at night. See <a href="../cost-routine/">The Cost Routine</a>.</p><h2 id="platform-devops-sre-what-is-what">Platform, DevOps, SRE: what is what?</h2><div class="table-scroll"><table><thead><tr><th></th><th>The main question</th><th>A typical day</th></tr></thead><tbody><tr><td><strong>DevOps</strong></td><td>How do we bring changes to users quickly and safely? A <strong>way of working</strong>.</td><td>Pipelines, automation, helping teams</td></tr><tr><td><strong>SRE</strong></td><td>Does it stay online?</td><td>Goals for uptime, alarms, learning from failures</td></tr><tr><td><strong>Platform engineer</strong></td><td>Is it easy for other developers?</td><td>Building templates, tools, a portal</td></tr></tbody></table></div><p>In job ads the words are mixed. The knowledge is 80% the same: Linux, network, containers, Terraform, CI/CD, monitoring. You have it.</p><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>kubectl -n argocd delete applicationset services
+kubectl delete namespace orders search
+gh auth refresh -s delete_repo # allows you to delete, only once
+gh repo delete my-name/finder</code></pre></div><div class="callout plain"><p class="callout-title"><span>Try it yourself</span></p><ol><li>Add the size <code>tiny</code> (25m CPU, 64Mi memory). Which two files do you change?</li><li>A team needs a service that answers only inside of the cluster, and one that is public. How could the service file look?</li><li>A team says: "Your road does not fit, we want Go." What do you do?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>chart/templates/service.yaml</code> (the list of sizes) and <code>chart/values.schema.json</code> (the allowed words).</li><li value="2">Add one line <code>public: true</code>. The chart makes an <code>HTTPRoute</code> only if it is set, and the schema gives it the type boolean. The default is not public.</li><li value="3">Listen first. The chart and the cluster part work for Go already, because they only know a container and a port. Only the template and the test step are for Node. One Go team: they write their own test step. Five Go teams: build a second template.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A platform is one good road with self-service. Developers are the customers.</li><li>Start small: a template, a shared pipeline, a chart, and a script as the door.</li><li>The developer writes <strong>what</strong> in a few lines. The platform knows <strong>how</strong>.</li><li>Fences in the pull request are better than gates with tickets.</li><li>One change reaches all services. That is great power, so use versions and test with one team.</li><li>A portal comes last, when you have so many services that nobody knows them all.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A company with 8 developers wants to install Backstage. Good idea?</summary><p>Not yet. A template repository and a README are enough. The portal needs a person who cares for it.</p></details><details><summary>What is a golden path?</summary><p>The recommended, well supported way to build and run a service. You may leave it, but then you carry the work yourself.</p></details><details><summary>Why do developers write "size: small" and not CPU and memory?</summary><p>Everybody understands it, wrong values are impossible, and the platform team can change the meaning for all services in one place.</p></details></div><h2>Read more about this</h2><ul><li><a href="../helm-gitops/">Helm and GitOps: Kubernetes for Teams</a>: Package your app with Helm, and let Argo CD deploy it from Git.</li><li><a href="../terraform-team/">Terraform in a Team: State, Modules and Environments</a>: Modules, remote state, environments and safe changes in a team.</li><li><a href="../cloud-jobs/">Cloud Jobs: Who Does What?</a>: Cloud engineer, DevOps, SRE, platform, architect: what they do and what they need.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../ai-devops/"><div class="dir">Previous</div><div class="title">AI in DevOps</div></a><a class="next" href="../cloud-jobs/"><div class="dir">Next</div><div class="title">Cloud Jobs: Who Does What?</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

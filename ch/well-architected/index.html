@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Six Pillars of a Good Design - The Ultimate DevOps Book</title>
+  <meta name="description" content="The AWS Well-Architected ideas in plain words." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="The Six Pillars of a Good Design" />
+  <meta property="og:description" content="The AWS Well-Architected ideas in plain words." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/well-architected/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/well-architected/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Six Pillars of a Good Design", "description": "The AWS Well-Architected ideas in plain words.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Good Architecture", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/well-architected/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>The Six Pillars of a Good Design</h1><p>How do you know if a design is <strong>good</strong>? AWS engineers have looked at thousands of systems. They put what they learned into six groups. They call it the <strong>Well-Architected Framework</strong>.</p><p>Think of building a house. A nice kitchen is not enough. You also need a strong roof, locks, and a heating bill that you can pay.</p><div class="table-scroll"><table><thead><tr><th>Pillar</th><th>In the house</th><th>One question for your app</th></tr></thead><tbody><tr><td><strong>1. Operational excellence</strong></td><td>You can repair things</td><td>Can we change it safely, and see problems?</td></tr><tr><td><strong>2. Security</strong></td><td>Locks</td><td>Who can get in?</td></tr><tr><td><strong>3. Reliability</strong></td><td>A strong roof</td><td>What happens when something breaks?</td></tr><tr><td><strong>4. Performance</strong></td><td>Enough hot water</td><td>Is it fast, also with many users?</td></tr><tr><td><strong>5. Cost</strong></td><td>The monthly bill</td><td>Do we pay only for what we need?</td></tr><tr><td><strong>6. Sustainability</strong></td><td>Little waste</td><td>Do we use as few resources as possible?</td></tr></tbody></table></div><h2 id="1-operational-excellence">1. Operational excellence</h2><ul><li>Build with <strong>code</strong>, not with clicks. <a href="../cloudformation/">CloudFormation</a></li><li>Make <strong>small</strong> changes, often. <a href="../cicd/">CI/CD</a></li><li>Have alarms that mean something. <a href="../cloudwatch/">CloudWatch</a></li><li>After a problem, write down what you learned. No blame.</li></ul><p><strong>Test yourself:</strong> a new person joins. Can they deploy on day one?</p><h2 id="2-security">2. Security</h2><ul><li>MFA, roles and least privilege. <a href="../security-checklist/">Checklist</a></li><li>Several layers: network, app and data.</li><li>Encrypt everything, and record who did what.</li></ul><p><strong>Test yourself:</strong> if one password leaks, how much can the thief reach?</p><h2 id="3-reliability">3. Reliability</h2><div class="callout plain"><p class="callout-title"><span>Everything fails, all the time</span></p><p>This is a famous sentence from Werner Vogels, the CTO of Amazon. Do not ask <strong>if</strong> a server fails. Ask what happens <strong>when</strong> it fails.</p></div><ul><li>Two zones or more. <a href="../high-availability/">High availability</a></li><li>Replace broken things automatically. <a href="../auto-scaling/">Auto Scaling</a></li><li>Put a queue between parts. <a href="../sqs/">SQS</a></li><li>Backups that you have <strong>tested</strong>.</li></ul><p><strong>Test yourself:</strong> switch off one server now. Did a user notice?</p><h2 id="4-performance-efficiency">4. Performance efficiency</h2><ul><li>Choose the right tool, not always the same one. <a href="../compute-choose/">Compute</a>, <a href="../db-choose/">Database</a></li><li>Use a cache. <a href="../cloudfront/">CloudFront</a>, <a href="../elasticache/">ElastiCache</a></li><li>Measure first, and then improve.</li></ul><p><strong>Test yourself:</strong> what is your slowest page, and why? If you do not know, start to measure.</p><h2 id="5-cost-optimization">5. Cost optimization</h2><ul><li>Know who spends what. <a href="../tags-allocation/">Tags</a></li><li>Turn things off. <a href="../save-compute/">Compute</a></li><li>Look at the bill each month. <a href="../cost-routine/">Routine</a></li></ul><p><strong>Test yourself:</strong> what does one customer cost per month?</p><h2 id="6-sustainability">6. Sustainability</h2><p>Less waste is good for the planet <strong>and</strong> for your bill. A smaller server, an ARM processor, less stored data and fewer bytes all save energy too.</p><p><strong>Test yourself:</strong> what is running now that nobody needs?</p><h2 id="you-cannot-have-everything">You cannot have everything</h2><p>Good design is about <strong>choosing on purpose</strong>. Example: a test system needs one zone. A payment system needs three. Both decisions are right.</p><p>Write the decision down in three lines:</p><div class="code-block"><pre><code>Decision:  one NAT gateway, not three
+Why:       saves $73 per month; short internet loss is OK for this app
+Change it: when we have customers who pay for 99.9% uptime</code></pre></div><p>A year later, nobody has to guess.</p><h2 id="do-a-review-in-one-hour">Do a review in one hour</h2><p>AWS has a free tool in the console: <strong>AWS Well-Architected Tool</strong>. It asks questions and lists the risks. The full review is long, so begin with these 12 questions:</p><ol><li>Is root protected with MFA?</li><li>Do servers use roles and not keys?</li><li>Is any database or SSH port open to the world?</li><li>Does the app work if one zone fails?</li><li>When did you last <strong>restore</strong> a backup?</li><li>Who gets a message when the site is down at night?</li><li>Can you go back to the old version in 5 minutes?</li><li>Can you create everything again from code?</li><li>Do you know the p95 speed of your main page?</li><li>Is there a budget with an alert?</li><li>Do logs and backups have an end date?</li><li>Do you know the three biggest lines on your bill?</li></ol><p>Each "no" is one task. Do the dangerous ones first, not the easy ones.</p><div class="callout good"><p class="callout-title"><span>Do it again</span></p><p>Repeat the review every 6 or 12 months, and before a big launch.</p></div><div class="callout plain"><p class="callout-title"><span>Which pillar is hurt?</span></p><ol><li>Only Omar knows how to deploy, and he is on holiday.</li><li>The database has no backup that somebody tested.</li><li>Ten large servers run at 4% CPU.</li><li>All developers use the same admin login.</li><li>Pictures come from Virginia to visitors in Japan, and need 3 seconds.</li><li>Your one-zone design saves $200 a month. A two-hour break once a year costs you $50. Is this wrong?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Operational excellence.</li><li value="2">Reliability.</li><li value="3">Cost, and also sustainability.</li><li value="4">Security.</li><li value="5">Performance.</li><li value="6">No. It is a good decision, <strong>if</strong> you wrote down the reason and the owner of the shop agrees.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>The six pillars are operations, security, reliability, performance, cost and sustainability.</li><li>Everything fails, so plan for it.</li><li>You always give up something. Choose on purpose, and write down why.</li><li>The 12 questions give you a quick first review.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Name the six pillars.</summary><p>Operational excellence, security, reliability, performance efficiency, cost optimization, sustainability.</p></details><details><summary>Is one zone always a bad design?</summary><p>No. For a test system it can be the right and cheap choice.</p></details><details><summary>What should you do with a design decision?</summary><p>Write down what you chose, why, and when to change it.</p></details></div><h2>Read more about this</h2><ul><li><a href="../architecture-patterns/">Seven Common Designs You Can Copy</a>: Seven designs you will see everywhere, and when to use each.</li><li><a href="../system-design/">System Design: Draw a System in 45 Minutes</a>: Design a system on a whiteboard, step by step, with three full examples.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cost-routine/"><div class="dir">Previous</div><div class="title">Your Monthly Cost Routine</div></a><a class="next" href="../design-basic/"><div class="dir">Next</div><div class="title">Seven Basic Designs: From One Server to Three Layers</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

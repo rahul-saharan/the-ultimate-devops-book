@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regions, Availability Zones and Edge - The Ultimate DevOps Book</title>
+  <meta name="description" content="Where AWS keeps its computers, and how to choose the right place." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Regions, Availability Zones and Edge" />
+  <meta property="og:description" content="Where AWS keeps its computers, and how to choose the right place." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/regions-azs/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/regions-azs/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Regions, Availability Zones and Edge", "description": "Where AWS keeps its computers, and how to choose the right place.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/regions-azs/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Regions, Availability Zones and Edge</h1><p>"The cloud" is real buildings in real cities. When you create something in AWS, you choose where it lives. This choice changes speed, price and safety.</p><h2 id="region">Region</h2><p>A <strong>Region</strong> is a place in the world where AWS has a group of data centers. Each has a name and a code:</p><div class="table-scroll"><table><thead><tr><th>Name</th><th>Code</th></tr></thead><tbody><tr><td>US East (N. Virginia)</td><td><code>us-east-1</code></td></tr><tr><td>US West (Oregon)</td><td><code>us-west-2</code></td></tr><tr><td>Europe (Ireland)</td><td><code>eu-west-1</code></td></tr><tr><td>Asia Pacific (Mumbai)</td><td><code>ap-south-1</code></td></tr><tr><td>Asia Pacific (Singapore)</td><td><code>ap-southeast-1</code></td></tr></tbody></table></div><p>In December 2026, AWS says it has 40 Regions and 127 Availability Zones, with more planned.</p><p>Regions are separate from each other. If you create a server in Mumbai, you will <strong>not</strong> see it when the console shows Virginia.</p><div class="callout bad"><p class="callout-title"><span>"My server disappeared!"</span></p><p>It did not. You are probably looking at another Region. Check the Region name at the top right of the console. This also causes surprise bills: people clean up one Region and forget a server running in another.</p></div><h2 id="availability-zone">Availability Zone</h2><p>An <strong>Availability Zone</strong> (AZ) is one or more data centers inside a Region, with its own power and network. AZs in one Region are far enough apart that one fire or flood should not hit two of them. They are close enough that data moves between them very fast.</p><p>AZ names add a letter to the Region code: <code>us-east-1a</code>, <code>us-east-1b</code>, <code>us-east-1c</code>.</p><figure class="figure"><figcaption><strong>One Region with two Availability Zones</strong></figcaption><ol><li>Users reach one address: the <strong>load balancer</strong>. It works in both zones.</li><li>It sends the request to a server in <strong>Zone a</strong>.</li><li>The server uses the main database in the same zone.</li><li>Every change is copied to <strong>Zone b</strong> at once.</li><li>Zone a loses power? The load balancer sends everybody to <strong>Server 2</strong>, and the copy becomes the main database.</li></ol></figure><p>If Zone a has a problem, Server 2 in Zone b still works. This is why important apps always use <strong>at least two AZs</strong>.</p><div class="callout "><p class="callout-title"><span>High availability</span></p><p><strong>High availability</strong> means your app keeps working even when one part breaks.</p></div><h2 id="edge-locations">Edge locations</h2><p>AWS also has hundreds of small sites in many cities, called <strong>edge locations</strong>. They keep copies of your files near users, so pages load faster. The service that uses them is <a href="../cloudfront/">CloudFront</a>.</p><p>Think of it like this: the Region is the factory, and the edge location is the shop near your home.</p><h2 id="how-to-choose-a-region">How to choose a Region</h2><p>Ask these four questions, in this order.</p><ol><li><strong>Is there a law?</strong> Some data must stay inside a country. If so, this decides everything.</li><li><strong>Where are your users?</strong> Choose a Region close to them. Close means faster.</li><li><strong>What does it cost?</strong> Prices differ between Regions. Virginia, Ohio and Oregon are usually among the cheapest.</li><li><strong>Is the service there?</strong> New services arrive in big Regions first.</li></ol><div class="callout good"><p class="callout-title"><span>For learning</span></p><p>Pick one Region and use it for everything. It keeps your work easy to find and easy to delete. If you use the new AWS sign-up, AWS chooses the Region for you from your country.</p></div><h2 id="does-region-change-the-cost">Does Region change the cost?</h2><p>Yes. Here is one example, for CloudFront sending data to users. The price depends on where the <strong>users</strong> are:</p><div class="table-scroll"><table><thead><tr><th>Users in</th><th>First 10 TB, per GB</th></tr></thead><tbody><tr><td>United States and Europe</td><td>$0.085</td></tr><tr><td>India</td><td>$0.109</td></tr></tbody></table></div><p>Moving data also costs money:</p><div class="table-scroll"><table><thead><tr><th>Data movement</th><th>Price per GB (Virginia)</th></tr></thead><tbody><tr><td>From the internet <strong>into</strong> AWS</td><td>Free</td></tr><tr><td>Inside the same AZ, using private IPs</td><td>Free</td></tr><tr><td>Between two AZs</td><td>$0.01 each way</td></tr><tr><td>From Virginia to most other US and European Regions</td><td>$0.02</td></tr><tr><td>Out to the internet</td><td>$0.09, after 100 GB free per month</td></tr></tbody></table></div><p>You will learn to use these numbers in <a href="../save-network/">Save on Network and Data Transfer</a>.</p><h2 id="some-services-are-global">Some services are global</h2><p>A few services are not tied to one Region. You see the same thing everywhere: <strong>IAM</strong> (users and permissions), <strong>Route 53</strong> (domain names) and <strong>CloudFront</strong> (edge copies).</p><div class="callout plain"><p class="callout-title"><span>Choose the place</span></p><ol><li>A doctor's office in Germany wants to store patient data. The cheapest Region is in the USA. What do you choose?</li><li>Your customers are in India. You practice alone, with a budget of $5. Which Region for practice, and which for the real app?</li><li>You have two servers, both in <code>us-east-1a</code>. A colleague says: "We have two, so we are safe." Is it true?</li><li>A website for the whole world: do you need servers in ten Regions?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">A Region in the EU, for example Frankfurt. The law comes before the price.</li><li value="2">For practice, <code>us-east-1</code> is cheap and has everything. For the real app Mumbai or Hyderabad, because it is near the users.</li><li value="3">No. One power problem in this zone stops both. Put one into another zone.</li><li value="4">Usually not. One Region and CloudFront is enough for most websites: the pictures and files come from an edge location near the user.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A <strong>Region</strong> is a place. An <strong>Availability Zone</strong> is a separate data center group inside it.</li><li>Use two or more AZs for anything important.</li><li>Choose a Region by law, then users, then price, then available services.</li><li>Always check which Region you are looking at.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You cannot find your EC2 server in the console. What do you check first?</summary><p>The Region name at the top right. You may be looking at the wrong Region.</p></details><details><summary>Why run servers in two Availability Zones?</summary><p>If one zone has a power or network problem, the other keeps your app online.</p></details><details><summary>Is it free to upload data from your laptop to AWS?</summary><p>Yes. Data coming in from the internet is free. Data going out usually costs money.</p></details></div><h2>Read more about this</h2><ul><li><a href="../high-availability/">High Availability and Disaster Recovery</a>: Plan for failure, and choose a recovery plan you can afford.</li><li><a href="../save-network/">Save on Network and Data Transfer</a>: NAT gateways, cross-zone traffic, IPv4 addresses and CloudFront.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../twelve-factor/"><div class="dir">Previous</div><div class="title">Build Apps That Are Easy to Run</div></a><a class="next" href="../shared-responsibility/"><div class="dir">Next</div><div class="title">Who Protects What?</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

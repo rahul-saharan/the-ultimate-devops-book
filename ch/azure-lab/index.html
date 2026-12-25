@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure Hands-On: Your First Hour - The Ultimate DevOps Book</title>
+  <meta name="description" content="Create a virtual machine, a storage account and a container app, with the portal and the az command." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Azure Hands-On: Your First Hour" />
+  <meta property="og:description" content="Create a virtual machine, a storage account and a container app, with the portal and the az command." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/azure-lab/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/azure-lab/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Azure Hands-On: Your First Hour", "description": "Create a virtual machine, a storage account and a container app, with the portal and the az command.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Azure, Google Cloud and Others", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/azure-lab/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Azure Hands-On: Your First Hour</h1><p>You will create a budget, a Linux server, a storage account and a small container app. Then you delete everything. If you use the free account, this costs nothing. Without credits it costs a few cents.</p><div class="callout "><p class="callout-title"><span>No Azure account?</span></p><p>You can read this chapter without one. It is enough to understand the steps. You need a phone number and a card to open an account at <code>azure.microsoft.com/free</code>.</p></div><h2 id="what-you-build">What you build</h2><figure class="figure"><figcaption><strong>One folder with three things in it</strong></figcaption><ol><li>You</li><li>Virtual machine: a web page</li><li>Container app: no server</li><li>Storage account: files</li><li>Budget: email alert</li></ol></figure><h2 id="step-1-a-budget-before-anything-else">Step 1: a budget, before anything else</h2><figure class="figure"><figcaption><strong>Create a budget</strong></figcaption><ol><li><strong>Add.</strong> Opens the form for a new budget.</li><li><strong>Reset period.</strong> The budget starts again each month.</li><li><strong>Amount.</strong> Your own limit. The number does not stop anything. It only decides when you get an email.</li><li><strong>Actual, 50%.</strong> You get an email when you really spent $5.</li><li><strong>Forecasted, 100%.</strong> You get an email when Azure thinks that you will reach $10 before the month ends. This warns you early.</li><li><strong>Recipients.</strong> Use an email address that you read every day.</li></ol></figure><h2 id="step-2-open-cloud-shell">Step 2: open Cloud Shell</h2><p>Press the icon <code>&gt;_</code> at the top of the portal and choose <strong>Bash</strong>. You now have a terminal, and you are already logged in.</p><p>If you prefer your own computer, install the Azure CLI and run <code>az login</code>.</p><p>Every command has the same form:</p><div class="code-block"><pre><code>az  group   create   --name book-lab --location eastus
+    what?   do what?  details</code></pre></div><h2 id="step-3-a-resource-group">Step 3: a resource group</h2><div class="code-block"><pre><code>az group create --name book-lab --location eastus</code></pre></div><p>From now on, everything goes into <code>book-lab</code>.</p><h2 id="step-4-a-linux-server">Step 4: a Linux server</h2><div class="code-block"><pre><code>az vm create \
+  --resource-group book-lab \
+  --name web-1 \
+  --image Ubuntu2404 \
+  --size Standard_B2ats_v2 \
+  --admin-username azureuser \
+  --generate-ssh-keys \
+  --public-ip-sku Standard</code></pre></div><div class="code-block"><pre><code>{
+  "powerState": "VM running",
+  "privateIpAddress": "10.0.0.4",
+  "publicIpAddress": "203.0.113.25",
+  "resourceGroup": "book-lab"
+}</code></pre></div><p>One command made the server, a disk, a network, a firewall and a public address. In AWS you make some of these yourself.</p><p>Now install a web server <strong>without</strong> logging in, and open port 80:</p><div class="code-block"><pre><code>az vm run-command invoke -g book-lab -n web-1 \
+  --command-id RunShellScript \
+  --scripts "apt-get update &amp;&amp; apt-get install -y nginx"
+
+az vm open-port --resource-group book-lab --name web-1 --port 80</code></pre></div><p>Open <code>http://</code> and your public address in the browser. You see the nginx page.</p><p>The same in the portal looks like this:</p><figure class="figure"><figcaption><strong>The same server in the portal</strong></figcaption><ol><li><strong>Review + create.</strong> Jumps to the last page and shows the price per hour.</li><li><strong>Resource group.</strong> Choose <strong>Create new</strong> for each project. This makes cleaning up easy.</li><li><strong>Region.</strong> Near your users. Prices are different.</li><li><strong>Size.</strong> The biggest part of the price. The list starts with larger sizes, so look for the B series.</li><li><strong>SSH public key.</strong> Safer than a password. Azure gives you the key file <strong>one time</strong>. Save it.</li><li><strong>SSH (22).</strong> Open to the whole internet with this setting. For real servers, allow only your own address.</li><li><strong>Review + create.</strong> First Azure checks everything. Then you press <strong>Create</strong>, and you begin to pay.</li></ol></figure><h2 id="step-5-store-a-file">Step 5: store a file</h2><div class="code-block"><pre><code>NAME=booklab$RANDOM
+az storage account create --name $NAME --resource-group book-lab \
+  --location eastus --sku Standard_LRS
+
+az storage container create --account-name $NAME --name photos --auth-mode login
+
+echo "hello azure" &gt; hello.txt
+az storage blob upload --account-name $NAME --container-name photos \
+  --name hello.txt --file hello.txt --auth-mode login</code></pre></div><div class="table-scroll"><table><thead><tr><th>Azure word</th><th>AWS word</th></tr></thead><tbody><tr><td>Storage account</td><td>(no exact word: it groups containers)</td></tr><tr><td>Container</td><td>Bucket</td></tr><tr><td>Blob</td><td>Object (file)</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>"You do not have the required permissions"</span></p><p>You are the Owner, and the upload still fails. Why? In Azure, being Owner lets you <strong>manage</strong> the storage account, but not read the <strong>data</strong> in it. Give yourself the role <strong>Storage Blob Data Contributor</strong> on the storage account, wait two minutes, and try again.</p></div><p><code>Standard_LRS</code> keeps three copies in one data center. <code>Standard_ZRS</code> keeps them in three zones. It is safer and costs a little more.</p><h2 id="step-6-a-container-without-a-server">Step 6: a container without a server</h2><div class="code-block"><pre><code>az extension add --name containerapp --upgrade
+az provider register --namespace Microsoft.App
+az provider register --namespace Microsoft.OperationalInsights
+
+az containerapp up --name hello --resource-group book-lab \
+  --location eastus --ingress external --target-port 80 \
+  --image mcr.microsoft.com/k8se/quickstart:latest</code></pre></div><p>After a few minutes you get an <code>https://</code> address with a certificate. When nobody visits, it goes down to zero and costs nothing.</p><h2 id="step-7-clean-up">Step 7: clean up</h2><div class="code-block"><pre><code>az group delete --name book-lab --yes --no-wait</code></pre></div><p>One command, and the server, the disk, the network, the files and the app are gone.</p><figure class="figure"><figcaption><strong>Delete everything in the portal</strong></figcaption><ol><li><strong>Delete resource group.</strong> Opens the question on the right side.</li><li><strong>Type the name.</strong> This protects you from a wrong click.</li><li><strong>Delete.</strong> Cannot be undone. Check that this group has only practice things.</li></ol></figure><p>Look at <strong>Cost analysis</strong> the next day. You should see a few cents, or zero.</p><h2 id="compare-with-aws">Compare with AWS</h2><div class="table-scroll"><table><thead><tr><th>Task</th><th>Azure</th><th>AWS</th></tr></thead><tbody><tr><td>Log in on the command line</td><td><code>az login</code></td><td><code>aws login</code></td></tr><tr><td>Create a server</td><td><code>az vm create</code></td><td><code>aws ec2 run-instances</code></td></tr><tr><td>Stop paying for a server</td><td><code>az vm deallocate</code></td><td><code>aws ec2 stop-instances</code></td></tr><tr><td>Upload a file</td><td><code>az storage blob upload</code></td><td><code>aws s3 cp</code></td></tr><tr><td>Delete a whole project</td><td><code>az group delete</code></td><td><code>aws cloudformation delete-stack</code></td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Do it again, faster</span></p><ol><li>Build the whole lab a second time, but only with commands, and in another region. How long does it take?</li><li>Before you delete: <code>az resource list --resource-group YOUR-GROUP --output table</code>. How many things did one command <code>az vm create</code> make?</li><li>You delete only the virtual machine, not the group. What is left, and does it cost money?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Most people need 40 minutes the first time and under 10 minutes the second time. If a size is not available in the region, choose another size or region. This happens often with new accounts.</li><li value="2">Not one but five or six: the server, a disk, a network card, a public address, a network and a firewall (NSG).</li><li value="3">The disk and the public address stay, and both cost money. This is why you delete the group.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Budget first, then a resource group, then everything inside it.</li><li><code>az</code> commands have the form: what, do what, details.</li><li>Managing a storage account and reading its data are two permissions.</li><li>Delete the resource group, and look at the cost the next day.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Which command deletes everything from this chapter?</summary><p>az group delete --name book-lab</p></details><details><summary>Does an Azure budget of $10 stop your resources at $10?</summary><p>No. It only sends emails.</p></details><details><summary>What is a blob?</summary><p>A file in Azure Blob Storage, like an object in S3.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-three-clouds/">Project 10: One App on Three Clouds</a>: Put the same small app online in AWS, Azure and Google Cloud, and compare.</li><li><a href="../terraform-start/">Terraform: From the First File to a Web Server</a>: Terraform from the first file to a working web server, step by step.</li><li><a href="../azure-work/">Azure at Work: What Companies Really Use</a>: Landing zones, Azure Policy, PIM, hub and spoke, private endpoints, Bicep, KQL and prices.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../azure-basics/"><div class="dir">Previous</div><div class="title">Azure: How It Works and the Basic Services</div></a><a class="next" href="../azure-work/"><div class="dir">Next</div><div class="title">Azure at Work: What Companies Really Use</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

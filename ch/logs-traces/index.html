@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logs and Traces: Follow One Request - The Ultimate DevOps Book</title>
+  <meta name="description" content="Follow one request through your app with OpenTelemetry, Loki and Tempo." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Logs and Traces: Follow One Request" />
+  <meta property="og:description" content="Follow one request through your app with OpenTelemetry, Loki and Tempo." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/logs-traces/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/logs-traces/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Logs and Traces: Follow One Request", "description": "Follow one request through your app with OpenTelemetry, Loki and Tempo.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Monitoring and Reliability", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/logs-traces/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Logs and Traces: Follow One Request</h1><p>A customer writes: "I paid, but I got an error." You have six services and two million log lines from today. Where do you look?</p><p>In this chapter you build a small shop with two services, and you find the reason in <strong>three clicks</strong>. You need only Docker.</p><h2 id="three-kinds-of-data">Three kinds of data</h2><figure class="figure"><figcaption><strong>Which question does each one answer?</strong></figcaption><ol><li><strong>Metrics</strong> are numbers over time. The alarm says: 3% of all orders fail.</li><li><strong>Traces</strong> show the way of one request through all services. You see: the time is lost in <code>pay</code>.</li><li><strong>Logs</strong> are sentences from the program. They tell you: "the bank said no: card expired".</li></ol></figure><p>Each one alone is weak. The trick is the <strong>click</strong> between them. For this, all three need the same number: the <strong>trace ID</strong>.</p><h2 id="what-is-a-trace">What is a trace?</h2><p>When a request arrives, it gets a number. Every service that helps gets the same number, and writes down when it started and when it ended. Each of these pieces is called a <strong>span</strong>:</p><div class="code-block"><pre><code>trace 204d14cb...                                    1503 ms
+├─ shop   GET /buy          ████████████████████████ 1503 ms
+│  └─ shop   GET pay        ███████████████████████  1502 ms
+│     └─ pay    GET /pay    ███████████████████████  1501 ms
+│        └─ pay ask the bank ██████████████████████  1499 ms   ← here</code></pre></div><p>You see at once: the shop is not slow. The bank is slow.</p><p>How does the number get from one service to the next? As a line in the request, a <strong>header</strong>:</p><div class="code-block"><pre><code>traceparent: 00-204d14cbde89ebd50a82d3e8968c9e85-8f3cfbf32201befc-01</code></pre></div><h2 id="one-standard-for-all-opentelemetry">One standard for all: OpenTelemetry</h2><p>In the past, every company had its own way to measure. If you changed the tool, you had to change your code. <strong>OpenTelemetry</strong> (short: OTel) is now the common language. All tools understand it.</p><figure class="figure"><figcaption><strong>Measure once, send it anywhere</strong></figcaption><ol><li>Your apps: OTel inside</li><li>Collector: sorts and sends</li><li>Prometheus: metrics</li><li>Tempo: traces</li><li>Loki: logs</li><li>Grafana: you look here</li></ol></figure><p><strong>OTLP</strong> is the name of the way the data travels. Port <strong>4317</strong> or <strong>4318</strong>. Remember these two numbers, you will see them everywhere.</p><h2 id="build-it">Build it</h2><p>One image has everything: Grafana, Prometheus, Loki, Tempo and the collector. It is made for learning and testing, not for production.</p><p>Make a folder <code>trace-demo</code> with six files:</p><div class="code-block"><div class="code-top"><span class="filename">compose.yaml</span></div><pre><code>x-app: &amp;app
+  build: .
+  environment: &amp;env
+    NODE_OPTIONS: --require @opentelemetry/auto-instrumentations-node/register
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://lgtm:4318
+    OTEL_LOGS_EXPORTER: otlp
+    OTEL_METRICS_EXPORTER: otlp
+    OTEL_NODE_DISABLED_INSTRUMENTATIONS: fs,dns,net
+  depends_on:
+    lgtm: { condition: service_healthy }
+
+services:
+  lgtm:
+    image: grafana/otel-lgtm:0.44.0
+    ports: ["127.0.0.1:3001:3000"]
+
+  shop:
+    &lt;&lt;: *app
+    command: node shop.js
+    environment: { &lt;&lt;: *env, OTEL_SERVICE_NAME: shop, PAY_URL: "http://pay:8080" }
+    ports: ["127.0.0.1:8085:8080"]
+
+  pay:
+    &lt;&lt;: *app
+    command: node pay.js
+    environment: { &lt;&lt;: *env, OTEL_SERVICE_NAME: pay }</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">shop.js</span></div><pre><code>const { createServer } = require('node:http');
+const pino = require('pino');
+
+const log = pino();
+
+createServer(async (req, res) =&gt; {
+  const book = new URL(req.url, 'http://x').searchParams.get('book') ?? '1';
+  log.info({ book }, 'new order');
+  const answer = await fetch(`${process.env.PAY_URL}/pay?book=${book}`);
+  if (!answer.ok) {
+    log.error({ book, status: answer.status }, 'payment failed');
+    res.writeHead(502).end('Sorry, please try again\n');
+    return;
+  }
+  log.info({ book }, 'order is paid');
+  res.end('Thank you\n');
+}).listen(8080);</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">pay.js</span></div><pre><code>const { createServer } = require('node:http');
+const { trace } = require('@opentelemetry/api');
+const pino = require('pino');
+
+const log = pino();
+const tracer = trace.getTracer('pay');
+const wait = (ms) =&gt; new Promise((ok) =&gt; setTimeout(ok, ms));
+
+createServer(async (req, res) =&gt; {
+  const book = new URL(req.url, 'http://x').searchParams.get('book');
+
+  // our own step, with its own name in the picture
+  await tracer.startActiveSpan('ask the bank', async (span) =&gt; {
+    span.setAttribute('book', book);
+    await wait(book === '7' ? 1500 : 40);
+    span.end();
+  });
+
+  if (book === '9') {
+    log.error({ book }, 'the bank said no: card expired');
+    res.writeHead(500).end();
+    return;
+  }
+  res.end('paid\n');
+}).listen(8080);</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">package.json</span></div><pre><code>{
+  "name": "trace-demo",
+  "private": true,
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.80.0",
+    "pino": "^10.0.0"
+  }
+}</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">Dockerfile</span></div><pre><code>FROM node:24-slim
+WORKDIR /app
+COPY package.json ./
+RUN npm install --omit=dev
+COPY *.js ./
+USER node</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">.dockerignore</span></div><pre><code>node_modules</code></pre></div><p>Look for OpenTelemetry in <code>shop.js</code>. <strong>There is nothing.</strong> The line <code>NODE_OPTIONS: --require ...</code> in <code>compose.yaml</code> puts it in from outside. It measures each request, each call to another service, and each question to a database, by itself. This is called <strong>automatic instrumentation</strong>. It exists for Node.js, Python, Java, .NET, Go, PHP and Ruby.</p><p>Only in <code>pay.js</code> there is one step of our own: <code>ask the bank</code>. A library cannot know what is important in <em>your</em> program.</p><div class="code-block"><pre><code>docker compose up -d --build</code></pre></div><p>Wait until all three run. Then buy some books:</p><div class="code-block"><pre><code>curl "localhost:8085/buy?book=1"
+curl "localhost:8085/buy?book=7"
+curl "localhost:8085/buy?book=9"</code></pre></div><div class="code-block"><pre><code>Thank you
+Thank you
+Sorry, please try again</code></pre></div><p>Number 7 was slow. Number 9 went wrong. Let us find out why, without looking into the code.</p><h2 id="find-the-slow-one">Find the slow one</h2><p>Open <code>http://localhost:3001</code>, then <strong>Explore</strong>, and choose <strong>Tempo</strong> at the top:</p><figure class="figure"><figcaption><strong>Search for traces</strong></figcaption><ol><li><strong>The source.</strong> Switch here between Tempo (traces), Loki (logs) and Prometheus (metrics).</li><li><strong>Go queryless.</strong> Click instead of writing. The same is in the menu under <em>Drilldown</em>. Good for the first days.</li><li><strong>The time.</strong> Nine of ten times when "there is no data", the time here is wrong.</li><li><strong>Service Graph.</strong> Draws which service calls which. Nobody must keep a drawing up to date.</li><li><strong>Status.</strong> Show only requests that failed.</li><li><strong>Duration.</strong> Show only slow ones.</li><li><strong>The number is a link.</strong> Click it, and you see all spans as bars.</li></ol></figure><p>Behind the buttons is a small language, <strong>TraceQL</strong>. You can also write it yourself, in the tab <em>TraceQL</em>:</p><div class="table-scroll"><table><thead><tr><th>You write</th><th>You find</th></tr></thead><tbody><tr><td><code>{duration &gt; 1s}</code></td><td>Everything slower than one second</td></tr><tr><td><code>{status = error}</code></td><td>Everything that failed</td></tr><tr><td><code>{resource.service.name = &quot;shop&quot; &amp;&amp; kind = server}</code></td><td>All requests that came into the shop</td></tr><tr><td><code>{name = &quot;ask the bank&quot; &amp;&amp; duration &gt; 1s}</code></td><td>Only if <strong>the bank</strong> was slow</td></tr></tbody></table></div><p>Try the last one. Exactly one trace is left: the order of book 7. In a real shop you now call the bank, and not your own developer.</p><h2 id="find-the-wrong-one">Find the wrong one</h2><p>Search for <code>{status = error}</code>, and click on the result:</p><figure class="figure"><figcaption><strong>One trace</strong></figcaption><ol><li><strong>Related logs.</strong> All log lines with this trace ID, from <strong>all</strong> services. This is the click that saves you an hour.</li><li><strong>Go to span.</strong> Grafana already guessed where the mistake is: in <code>pay</code>, not in <code>shop</code>.</li><li><strong>The trace ID.</strong> Copy it into the ticket. Everybody can find this one request again.</li></ol></figure><p>Click <strong>Related logs</strong>, or go to <strong>Loki</strong> and write:</p><div class="code-block"><pre><code>{service_name=~"shop|pay"} | detected_level="error"</code></pre></div><div class="code-block"><pre><code>ERROR  payment failed                  book=9 status=500
+ERROR  the bank said no: card expired  book=9</code></pre></div><p><strong>Here is the reason.</strong> Three clicks, no code, no guessing. And look at the log line itself:</p><div class="code-block"><pre><code>docker compose logs pay --no-log-prefix | grep card</code></pre></div><div class="code-block"><pre><code>{"level":50,"trace_id":"f1c5e3650b73904735bfaf9eb4fc1314","book":"9","msg":"the bank said no: card expired"}</code></pre></div><p>The trace ID came in by itself. That is the glue.</p><h2 id="loki-in-five-minutes">Loki in five minutes</h2><p><strong>Loki</strong> stores logs cheaply. It does not make an index of every word, only of a few <strong>labels</strong> like the name of the service. So you first choose a label, then you search:</p><div class="table-scroll"><table><thead><tr><th>You write</th><th>Meaning</th></tr></thead><tbody><tr><td><code>{service_name=&quot;shop&quot;}</code></td><td>All lines of the shop</td></tr><tr><td><code>{service_name=&quot;shop&quot;} |= &quot;failed&quot;</code></td><td>Lines with the word "failed"</td></tr><tr><td><code>{service_name=&quot;shop&quot;} != &quot;health&quot;</code></td><td>Without the health checks</td></tr><tr><td><code>{service_name=&quot;shop&quot;} | json | status &gt;= 500</code></td><td>Reads JSON, and looks at one field</td></tr><tr><td><code>sum by (service_name) (rate({service_name=~&quot;.+&quot;} | detected_level=&quot;error&quot; [5m]))</code></td><td>Errors for each second. You can draw this, and set an alarm on it.</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>A label for each customer</span></p><p><code>customer_id</code> as a <strong>label</strong> makes a new small file for each customer, and Loki gets slow and expensive. Labels are for things with few values: service, environment, region. Everything else belongs into the line itself, and you find it with <code>| json</code>.</p></div><h2 id="good-logs">Good logs</h2><div class="code-block"><pre><code>bad:   Error!!
+bad:   Could not process order for anna@example.com, card 4111 1111 1111 1111
+good:  {"level":"error","msg":"payment failed","order":"o-1001","reason":"card_expired","ms":42}</code></pre></div><ul><li><strong>JSON</strong>, one line for each event. Machines can read it.</li><li><strong>What</strong> happened, <strong>to which thing</strong>, <strong>why</strong>, and how long it took.</li><li><strong>No passwords, no cards, no email addresses.</strong> Logs live long, and many people can read them.</li><li><code>info</code> for things that should happen, <code>error</code> only if a person must do something. If you have 5,000 errors a day and nobody looks, they are not errors.</li></ul><h2 id="python-java-and-others">Python, Java and others</h2><p>Only the start command is different. The environment variables are the same everywhere:</p><div class="table-scroll"><table><thead><tr><th>Language</th><th>What you do</th></tr></thead><tbody><tr><td>Node.js</td><td><code>node --require @opentelemetry/auto-instrumentations-node/register app.js</code></td></tr><tr><td>Python</td><td><code>pip install opentelemetry-distro opentelemetry-exporter-otlp</code>, <code>opentelemetry-bootstrap -a install</code>, then <code>opentelemetry-instrument python app.py</code></td></tr><tr><td>Java</td><td><code>java -javaagent:opentelemetry-javaagent.jar -jar app.jar</code></td></tr><tr><td>Kubernetes</td><td>The OpenTelemetry Operator puts it into your Pods, with one annotation</td></tr></tbody></table></div><div class="code-block"><pre><code>OTEL_SERVICE_NAME=shop
+OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318</code></pre></div><div class="callout bad"><p class="callout-title"><span>Node.js with "import"</span></p><p>My first try used modern modules (<code>import ... from</code>). The services ran, but the logs had no trace ID, and the spans of the two services did not fit together. The automatic way needs classic modules (<code>require</code>), or one more option: <code>--experimental-loader=@opentelemetry/instrumentation/hook.mjs</code>. If something is missing in your traces, look here first.</p></div><h2 id="in-production">In production</h2><figure class="figure"><figcaption><strong>How companies build it</strong></figcaption><ol><li>Apps: on many servers</li><li>Collector: on each server</li><li>Collector: keeps 10%</li><li>Bucket: months, cheap</li><li>Loki, Tempo: or a paid tool</li></ol></figure><ul><li>The app sends to a <strong>collector near it</strong>, and not to the tool. If you change the tool, you change one file.</li><li>The collector can <strong>delete</strong> what must not go out, for example email addresses.</li><li><strong>Sampling</strong>: keep all requests with errors, all slow ones, and 10% of the normal ones. Nobody needs a million pictures of "everything is fine".</li></ul><div class="callout cost"><p class="callout-title"><span>Logs are the most expensive part of monitoring</span></p><p>100 GB of logs each month, only for taking them in:</p><div class="table-scroll"><table><thead><tr><th>Tool</th><th>Price</th></tr></thead><tbody><tr><td>CloudWatch Logs</td><td>about $48, after 5 GB free</td></tr><tr><td>Azure Monitor (Analytics)</td><td>about $220, after 5 GB free</td></tr><tr><td>Google Cloud Logging</td><td>$25, after 50 GB free for each project</td></tr><tr><td>Grafana Cloud</td><td>about $47: $19 base price, and 50 GB over the free part</td></tr><tr><td>Loki on your own server, files in S3</td><td>about $3 for storage, plus the server and your time</td></tr></tbody></table></div><p>Three things help more than a cheaper tool: no <code>debug</code> in production, no health checks in the logs, and delete after 14 or 30 days.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker compose down -v</code></pre></div><div class="callout plain"><p class="callout-title"><span>Try it yourself</span></p><ol><li>Buy book 7 ten times in a row. Then find in Grafana: how long do 95% of all requests take?</li><li>Add a third service <code>mail</code> that <code>shop</code> calls after the payment. What must you do so that it appears in the trace?</li><li>In <code>pay.js</code>, write the book number into the span also when the bank says no: <code>span.setStatus(...)</code>. Look at the picture again.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><em>Drilldown &gt; Traces</em> shows it without a query.</li><li value="2">Nothing in the code. The same <code>NODE_OPTIONS</code> and an own <code>OTEL_SERVICE_NAME</code>.</li><li value="3">Then the bar "ask the bank" itself gets red, and not only the one above it.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Metrics say <em>that</em>, traces say <em>where</em>, logs say <em>why</em>.</li><li>The trace ID connects them. It travels in a header from service to service.</li><li>OpenTelemetry measures by itself. You add only the steps that are important for your business.</li><li>Loki: first a label, then search. Few labels.</li><li>Keep everything that is slow or wrong, and only a part of the rest.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A request is slow. Which kind of data do you open first?</summary><p>A trace. It shows in which service the time is lost. Then you read the logs of exactly this request.</p></details><details><summary>Why should the customer number not be a label in Loki?</summary><p>Each value of a label makes its own files. With 100,000 customers, Loki gets slow and expensive. Put it into the line.</p></details><details><summary>What do you gain if your app speaks OpenTelemetry?</summary><p>You can change the tool behind it without changing the code. Almost all tools understand it.</p></details></div><h2>Read more about this</h2><ul><li><a href="../k8s-monitoring/">Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone</a>: Watch a whole cluster: Prometheus, Grafana, alerts to your phone, and the numbers that matter.</li><li><a href="../monitoring-tools/">Monitoring Tools: Which One, and How to Start</a>: CloudWatch, Azure Monitor, Google Cloud, Datadog, New Relic, Grafana Cloud, Sentry and Uptime Kuma: which one, and how to start.</li><li><a href="../text-tools/">Text Tools: grep, sed, awk and Regular Expressions</a>: Find and change text fast: grep, sed, awk, sort, uniq, jq and regular expressions.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../prometheus-grafana/"><div class="dir">Previous</div><div class="title">Prometheus and Grafana</div></a><a class="next" href="../k8s-monitoring/"><div class="dir">Next</div><div class="title">Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

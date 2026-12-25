@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quotas and Limits: Know Them Before Your Users Do - The Ultimate DevOps Book</title>
+  <meta name="description" content="Every service has limits. Know them before your users find them." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Quotas and Limits: Know Them Before Your Users Do" />
+  <meta property="og:description" content="Every service has limits. Know them before your users find them." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/quotas-limits/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/quotas-limits/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Quotas and Limits: Know Them Before Your Users Do", "description": "Every service has limits. Know them before your users find them.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Good Architecture", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/quotas-limits/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Quotas and Limits: Know Them Before Your Users Do</h1><p>Every AWS service has limits. A new account can run only a few servers. A Lambda account runs 1,000 copies at the same time, and new accounts even fewer. An IAM role has a limit for policies.</p><p>Limits protect AWS, and they protect <strong>you</strong>: a mistake in a loop cannot start 10,000 servers. But if you do not know them, you meet them on your best day, when many users come.</p><h2 id="two-kinds">Two kinds</h2><div class="table-scroll"><table><thead><tr><th>Kind</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><strong>Soft limit</strong> (adjustable)</td><td>You can ask for more</td><td>1,000 Lambda copies at the same time</td></tr><tr><td><strong>Hard limit</strong></td><td>Nobody can change it. You must design around it.</td><td>A Lambda function runs for 15 minutes at most. An SQS message has 1 MiB at most.</td></tr></tbody></table></div><p>AWS calls them <strong>service quotas</strong>. They usually belong to <strong>one account in one Region</strong>.</p><h2 id="limits-that-people-hit-most">Limits that people hit most</h2><div class="table-scroll"><table><thead><tr><th>Service</th><th>Limit</th><th>What you see</th></tr></thead><tbody><tr><td><strong>EC2</strong></td><td>vCPUs for each family. New accounts start low.</td><td><code>VcpuLimitExceeded</code></td></tr><tr><td><strong>Lambda</strong></td><td>Copies at the same time</td><td><code>TooManyRequestsException</code>, 429</td></tr><tr><td><strong>Elastic IP</strong></td><td>5 in each Region</td><td><code>AddressLimitExceeded</code></td></tr><tr><td><strong>VPC</strong></td><td>5 in each Region</td><td><code>VpcLimitExceeded</code></td></tr><tr><td><strong>API Gateway</strong></td><td>10,000 requests per second for all APIs of the account</td><td>429</td></tr><tr><td><strong>DynamoDB</strong></td><td>1,000 writes and 3,000 reads per second on <strong>one</strong> partition</td><td><code>ProvisionedThroughputExceeded</code></td></tr><tr><td><strong>IAM</strong></td><td>10 managed policies on one role</td><td><code>LimitExceeded</code></td></tr><tr><td><strong>CloudFormation</strong></td><td>500 resources in one stack</td><td>The stack fails</td></tr><tr><td><strong>ACM, Let's Encrypt and others</strong></td><td>New certificates in a time window</td><td>Wait, or ask</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>The numbers change</span></p><p>AWS raises many limits over the years, and your account may have others. Look at the real numbers of <strong>your</strong> account, as shown below.</p></div><h2 id="see-your-limits">See your limits</h2><figure class="figure"><figcaption><strong>Look up a limit and ask for more</strong></figcaption><ol><li><strong>Request increase.</strong> First select a row. Then this button works.</li><li><strong>Find.</strong> Every service has many quotas. Search for a word.</li><li><strong>Applied value.</strong> The real limit of your account. The column next to it shows the start value for everyone.</li><li><strong>It counts vCPUs, not servers.</strong> With 32 you can run 16 servers with 2 vCPUs, or one with 32.</li><li><strong>New value.</strong> Ask for what you need in the next months, not for the maximum. Large numbers take longer.</li><li><strong>Request.</strong> Free. Small increases are often approved in minutes. Large ones go to a person and can take days.</li></ol></figure><p>The same with the CLI:</p><div class="code-block"><pre><code>aws service-quotas list-service-quotas --service-code ec2 \
+  --query "Quotas[?contains(QuotaName,'On-Demand Standard')].[QuotaName,Value,QuotaCode]" \
+  --output table
+
+aws service-quotas request-service-quota-increase \
+  --service-code ec2 --quota-code L-1216C47A --desired-value 128</code></pre></div><div class="callout cost"><p class="callout-title"><span>A quota increase is free, but it removes a safety net</span></p><p>A low limit also protects you from a big bill, for example when somebody steals a key and starts servers. Do not raise limits "just in case".</p></div><h2 id="get-a-warning-at-80">Get a warning at 80%</h2><p>Service Quotas has <strong>Automatic Management</strong>, which can tell you when you come close to a limit. For many quotas you can also create a CloudWatch alarm on the quota page. Choose 80% as the limit for the alarm. Then you have days to react, and not minutes.</p><h2 id="what-your-code-should-do-wait-and-try-again">What your code should do: wait and try again</h2><p>When you send too many requests, AWS answers "slow down". This is <strong>throttling</strong>. It is normal, and good code can live with it.</p><p><strong>Wrong:</strong> try again at once, 100 times a second. Now you make it worse.</p><p><strong>Right:</strong> wait a little, then longer, then longer, with some luck in it. This is <strong>exponential backoff with jitter</strong>.</p><figure class="figure"><figcaption><strong>Everybody comes back at the same second, or not</strong></figcaption><ol><li>1,000 clients: wait 1 second</li><li>Service: falls again</li><li>1,000 clients: wait 0 to 2 seconds</li><li>Service: recovers</li></ol></figure><p>The AWS SDKs do this for you. You only choose how often:</p><div class="code-block"><div class="code-top"><span class="filename">client.py</span></div><pre><code>import boto3
+from botocore.config import Config
+
+config = Config(retries={"mode": "adaptive", "max_attempts": 8})
+table = boto3.resource("dynamodb", config=config).Table("orders")</code></pre></div><p>For your own API calls, write it once:</p><div class="code-block"><div class="code-top"><span class="filename">retry.py</span></div><pre><code>import random
+import time
+
+
+def with_retry(work, tries=5, base=0.2, longest=10.0):
+    """Run work(). If it fails, wait longer each time, with a random part."""
+    for attempt in range(tries):
+        try:
+            return work()
+        except Exception:
+            if attempt == tries - 1:
+                raise
+            time.sleep(random.uniform(0, min(longest, base * 2**attempt)))</code></pre></div><div class="callout bad"><p class="callout-title"><span>Retry everything</span></p><p>Retry only errors that can go away: timeouts, 429, 500, 503. Do <strong>not</strong> retry 400, 403 or 404. A wrong request is still wrong the fifth time. And make sure that doing it twice does no harm. Nobody wants to pay for an order two times.</p></div><h2 id="before-a-big-day">Before a big day</h2><p>A sale starts on Friday. On Monday you do this:</p><ul><li>How many requests per second do we expect? Multiply by three.</li><li>Check the quotas: vCPUs, Lambda, load balancer, API Gateway, database connections</li><li>Ask for increases <strong>now</strong>, not on Thursday</li><li>Check the IP addresses in the subnets. A <code>/28</code> subnet has only 11 free addresses.</li><li>Test with a load tool in the test account</li><li>Tell the companies that you depend on: payment, email, SMS</li></ul><div class="callout bad"><p class="callout-title"><span>The database is usually first</span></p><p>Your servers can grow from 2 to 50 in ten minutes. But 50 servers with 20 connections each make 1,000 connections, and a small PostgreSQL database breaks. Use <strong>RDS Proxy</strong> or a connection pool.</p></div><div class="callout plain"><p class="callout-title"><span>Before the big day</span></p><p>Tomorrow, a TV show talks about your shop. You expect 40 times more visitors.</p><ol><li>You need 60 servers with 4 vCPUs. The limit of your account is 128 vCPUs. Is this enough?</li><li>Each server opens 20 connections to the database, which allows 800. What happens?</li><li>Your code calls an API of another company. It allows 10 requests a second. What do you do?</li><li>All clients try again after exactly 1 second. What is the problem?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">No, you need 240. Ask today. Small increases are often automatic, large ones can take days.</li><li value="2">60 × 20 = 1,200. The database refuses 400. Use smaller pools, or RDS Proxy.</li><li value="3">A queue in front, and a worker that is not faster than 10 a second. Keep answers in a cache.</li><li value="4">They all come back in the same moment, and the service fails again. Wait longer each time, with a random part (<em>jitter</em>).</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Soft limits can be raised. Hard limits need another design.</li><li>Limits belong to an account and a Region. Look at the applied value.</li><li>Ask early. Set an alarm at 80%.</li><li>Your code must wait longer after each failure, with a random part.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You want to start 20 servers with 4 vCPUs each and get VcpuLimitExceeded. What do you need?</summary><p>A quota of at least 80 vCPUs for this family. Request an increase in Service Quotas.</p></details><details><summary>What is jitter?</summary><p>A random part in the waiting time, so that not all clients come back at the same moment.</p></details><details><summary>Should you retry an error 403?</summary><p>No. The permission is missing, and trying again does not change that.</p></details></div><h2>Read more about this</h2><ul><li><a href="../troubleshooting/">Troubleshooting: A Method, and 15 Common Problems</a>: A method for any problem, and the 15 most common AWS problems with their fix.</li><li><a href="../auto-scaling/">Auto Scaling</a>: Add servers when busy and remove them when quiet.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../scaling-story/"><div class="dir">Previous</div><div class="title">From 1 User to 1 Million</div></a><a class="next" href="../migration/"><div class="dir">Next</div><div class="title">Moving to the Cloud: Migration</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

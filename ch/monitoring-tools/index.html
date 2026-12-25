@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Tools: Which One, and How to Start - The Ultimate DevOps Book</title>
+  <meta name="description" content="CloudWatch, Azure Monitor, Google Cloud, Datadog, New Relic, Grafana Cloud, Sentry and Uptime Kuma: which one, and how to start." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Monitoring Tools: Which One, and How to Start" />
+  <meta property="og:description" content="CloudWatch, Azure Monitor, Google Cloud, Datadog, New Relic, Grafana Cloud, Sentry and Uptime Kuma: which one, and how to start." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/monitoring-tools/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/monitoring-tools/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Monitoring Tools: Which One, and How to Start", "description": "CloudWatch, Azure Monitor, Google Cloud, Datadog, New Relic, Grafana Cloud, Sentry and Uptime Kuma: which one, and how to start.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Monitoring and Reliability", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/monitoring-tools/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Monitoring Tools: Which One, and How to Start</h1><p>Prometheus, Datadog, CloudWatch, New Relic, Sentry, Uptime Kuma: there are more than 100 tools. This chapter shows the ones you meet in jobs, what they cost, and the first steps with each. At the end you know which one to take.</p><h2 id="four-different-jobs">Four different jobs</h2><p>Most confusion comes from comparing things that do different jobs:</p><figure class="figure"><figcaption><strong>Four questions, four kinds of tools</strong></figcaption><ol><li><strong>Uptime</strong> checks look from outside, like a customer. <em>Uptime Kuma, Better Stack, Route 53 health checks.</em></li><li><strong>Error tracking</strong> collects crashes, with the line of code and what the user did before. <em>Sentry.</em></li><li><strong>Observability</strong> has all numbers, logs and traces. <em>Grafana, Datadog, New Relic, CloudWatch, Azure Monitor.</em></li><li><strong>On call</strong> knows who works tonight, and phones them. If they sleep, it phones the next one. <em>PagerDuty, incident.io, Grafana IRM.</em></li></ol></figure><p>A small team needs the first two. They cost nothing, and you have them in 20 minutes.</p><h2 id="the-big-comparison">The big comparison</h2><div class="table-scroll"><table><thead><tr><th>Tool</th><th>Good for</th><th>Free part</th><th>Then</th></tr></thead><tbody><tr><td><strong>Uptime Kuma</strong></td><td>Is it online? On your own server</td><td>Everything</td><td>$0</td></tr><tr><td><strong>Sentry</strong></td><td>Errors in web and mobile apps</td><td>One person</td><td>from $29 a month</td></tr><tr><td><strong>Grafana Cloud</strong></td><td>All in one, open standards</td><td>10,000 series, 50 GB logs, 50 GB traces, 14 days</td><td>$19 a month plus use</td></tr><tr><td><strong>New Relic</strong></td><td>All in one, simple price</td><td>100 GB a month, one full user</td><td>$0.40 a GB, plus users</td></tr><tr><td><strong>Datadog</strong></td><td>All in one, strongest in big companies</td><td>14 days to try</td><td>from $15 for each server, plus logs, traces, numbers</td></tr><tr><td><strong>CloudWatch</strong></td><td>AWS, already there</td><td>10 alarms, 5 GB logs</td><td>$0.50 a GB, $0.30 for each own number</td></tr><tr><td><strong>Azure Monitor</strong></td><td>Azure, already there</td><td>5 GB logs</td><td>$2.30 a GB (Basic logs: $0.50)</td></tr><tr><td><strong>Google Cloud Observability</strong></td><td>Google Cloud, already there</td><td>50 GB logs for each project</td><td>$0.50 a GB</td></tr><tr><td><strong>Prometheus, Grafana, Loki, Tempo</strong></td><td>Full control</td><td>Everything</td><td>Your servers and your time</td></tr></tbody></table></div><p>Prices: December 2026, for the United States.</p><h2 id="which-one-should-i-take">Which one should I take?</h2><figure class="figure"><ul><li>Uptime Kuma or Better Stack + Sentry + what your cloud has</li><li>Do you want to run the monitoring yourself?</li><li>Prometheus, Grafana, Loki, Tempo</li><li>Grafana Cloud or New Relic</li><li>Datadog, Dynatrace, New Relic, Grafana Cloud</li></ul></figure><h2 id="uptime-kuma-online-in-five-minutes">Uptime Kuma: online in five minutes</h2><p>It asks your page every minute, and sends you a message if it does not answer.</p><div class="code-block"><div class="code-top"><span class="filename">compose.yaml</span></div><pre><code>services:
+  kuma:
+    image: louislam/uptime-kuma:2
+    restart: unless-stopped
+    ports: ["127.0.0.1:3002:3001"]
+    volumes: ["kuma:/app/data"]
+
+volumes:
+  kuma:</code></pre></div><div class="code-block"><pre><code>docker compose up -d</code></pre></div><p>Open <code>http://localhost:3002</code>, choose <strong>SQLite</strong>, and create your user.</p><figure class="figure"><figcaption><strong>A new check</strong></figcaption><ol><li><strong>Type.</strong> HTTP asks only for the code 200. <em>Keyword</em> also reads the page. It can check databases, ports, DNS and Docker containers too.</li><li><strong>Keyword.</strong> A page can say 200 and still be empty. Look for a word that is only there if the database works.</li><li><strong>Retries.</strong> One lost packet is no alarm. Two tries more, then a message.</li><li><strong>Certificate.</strong> Tells you some weeks before your HTTPS certificate ends. This alone is worth the installation.</li><li><strong>Notification.</strong> Telegram, Discord, Slack, email and about 90 others. Press <strong>Test</strong> before you save.</li></ol></figure><div class="callout bad"><p class="callout-title"><span>Never on the same server</span></p><p>If the server dies, Uptime Kuma dies too, and it cannot tell you. Put it somewhere else: a small server at another company, or <a href="../home-cloud/">at home</a>.</p></div><h2 id="sentry-the-line-that-is-broken">Sentry: the line that is broken</h2><p>An alarm says "500". Sentry says: <em>line 42 in <code>cart.js</code>, <code>price</code> is undefined, 214 users, since version v7, only in Safari</em>.</p><ol><li>Make an account at <code>sentry.io</code>, and a project. Choose your language.</li><li>Two lines in your app. For Node.js:</li></ol><div class="code-block"><pre><code>import * as Sentry from '@sentry/node';
+Sentry.init({ dsn: process.env.SENTRY_DSN, release: process.env.VERSION });</code></pre></div><ol start="3"><li>Break something on purpose, and look at the page.</li></ol><p><code>release</code> is the most useful setting. Sentry then says <strong>with which version</strong> the error began. If you want to run it yourself: <strong>GlitchTip</strong> is a small free program that understands the same code.</p><h2 id="one-app-many-tools">One app, many tools</h2><p>This is the best part of <a href="../logs-traces/">OpenTelemetry</a>. The demo of that chapter sends to a tool on your computer. If you change <strong>two lines</strong>, the same app sends to a cloud service. No new code:</p><div class="table-scroll"><table><thead><tr><th>Tool</th><th><code>OTEL_EXPORTER_OTLP_ENDPOINT</code></th><th><code>OTEL_EXPORTER_OTLP_HEADERS</code></th></tr></thead><tbody><tr><td>Your own collector</td><td><code>http://collector:4318</code></td><td></td></tr><tr><td>Grafana Cloud</td><td><code>https://otlp-gateway-prod-us-east-0.grafana.net/otlp</code></td><td><code>Authorization=Basic%20...</code></td></tr><tr><td>New Relic</td><td><code>https://otlp.nr-data.net</code></td><td><code>api-key=YOUR-KEY</code></td></tr><tr><td>Datadog</td><td>Your Datadog Agent: <code>http://agent:4318</code></td><td></td></tr></tbody></table></div><p>Grafana Cloud shows you both lines ready to copy: <em>Connections &gt; Add new connection &gt; OpenTelemetry</em>. The address depends on your region.</p><div class="callout good"><p class="callout-title"><span>Ask this before you sign</span></p><p>"Do you accept OpenTelemetry?" If yes, you can leave the tool in an afternoon. If you use its own library in 40 services, you stay for years, also when the price doubles.</p></div><h2 id="the-tools-of-the-big-clouds">The tools of the big clouds</h2><p>They are already there. For one cloud and a few services, they are enough.</p><h3 id="aws-cloudwatch">AWS: CloudWatch</h3><p>You know it from <a href="../cloudwatch/">its own chapter</a>. For containers, switch on <strong>Container Insights</strong>. For traces and a map of your services, switch on <strong>Application Signals</strong>.</p><h3 id="azure-azure-monitor-and-application-insights">Azure: Azure Monitor and Application Insights</h3><div class="code-block"><pre><code>az monitor log-analytics workspace create \
+  --resource-group shop --workspace-name shop-logs --retention-time 30
+az monitor log-analytics workspace update \
+  --resource-group shop --workspace-name shop-logs --quota 1</code></pre></div><p><code>--quota 1</code> is your seat belt: at most 1 GB each day. Then you ask questions with <strong>KQL</strong>, a nice language that reads from top to bottom:</p><div class="code-block"><pre><code>ContainerAppConsoleLogs_CL
+| where TimeGenerated &gt; ago(1h)
+| where Log_s contains "error"
+| summarize count() by bin(TimeGenerated, 5m)</code></pre></div><p><strong>Application Insights</strong> is the part for apps: requests, errors, a map of services.</p><h3 id="google-cloud-cloud-monitoring-and-cloud-logging">Google Cloud: Cloud Monitoring and Cloud Logging</h3><p>Everything that your app prints is already there, without any setup:</p><div class="code-block"><pre><code>gcloud logging read \
+  'resource.type="cloud_run_revision" AND severity&gt;=ERROR' \
+  --limit=20 --freshness=1h
+gcloud monitoring uptime create shop \
+  --resource-type=uptime-url \
+  --resource-labels=host=shop.example.com,project_id=my-project-id</code></pre></div><p>Prometheus queries work here too, with <strong>Managed Service for Prometheus</strong>.</p><h2 id="datadog-and-new-relic-what-to-know-for-the-job">Datadog and New Relic: what to know for the job</h2><p>Big companies often have one of these two. The setup in Kubernetes is one Helm command, which the web page writes for you. Your work is then the same everywhere:</p><ol><li><strong>Tags.</strong> Three on everything: <code>env:prod</code>, <code>service:shop</code>, <code>version:v7</code>. With them, you can click from a number to a trace to a log.</li><li><strong>Dashboards and monitors</strong> (that is what alarms are called there) as code. Both have a <a href="../terraform-clouds/">Terraform</a> provider.</li><li><strong>The bill.</strong> This is the real skill. See below.</li></ol><div class="callout cost"><p class="callout-title"><span>How a Datadog bill explodes</span></p><p>Ten servers for $15 are $150 a month. That is what the web page says. Then:</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Example</th><th>Price a month</th></tr></thead><tbody><tr><td>10 servers, Infrastructure Pro</td><td>10 × $15</td><td>$150</td></tr><tr><td>Traces (APM) for them</td><td>10 × $31</td><td>$310</td></tr><tr><td>200 GB of logs taken in</td><td>200 × $0.10</td><td>$20</td></tr><tr><td>Logs that you can search, 300 million lines for 15 days</td><td>300 × $1.70</td><td>$510</td></tr><tr><td>5,000 own numbers</td><td>50 × $5</td><td>$250</td></tr><tr><td><strong>Together</strong></td><td></td><td><strong>$1,240</strong></td></tr></tbody></table></div><p>What helps: search only 10% of the logs and archive the rest in S3, never use a customer number as a tag, and set a daily limit from the first day.</p></div><h2 id="on-call-who-gets-up">On call: who gets up?</h2><p>A phone rings only for one person. This needs rules:</p><ul><li><strong>One week each</strong>, then the next one. Never the same person every week.</li><li><strong>If nobody answers in 5 minutes</strong>, the next person is called.</li><li><strong>Every alarm has a page</strong> that says what to do first.</li><li><strong>After a bad night, sleep.</strong> And repair the reason, so that it does not ring again.</li></ul><p>Free for small teams: <em>Grafana Cloud IRM</em> (three users). In companies: <em>PagerDuty</em>, <em>incident.io</em>, <em>Jira Service Management</em>. More in <a href="../incidents/">Incidents</a>.</p><div class="callout plain"><p class="callout-title"><span>Do it today</span></p><p>Put Uptime Kuma or a free service in front of any page that you own. Set a keyword, connect Telegram, and then switch your page off for three minutes. Did your phone ring? Now you have a better alarm than many companies.</p><details class="answers"><summary>What usually happens</summary><p>The message comes after one to three minutes, because the tool checks once a minute and tries again before it calls you. Without a keyword, some broken pages count as "up", because an error page can also answer with 200. And one important point: the tool must not run on the same server as your page. A dead server cannot call you.</p></details></div><h2 id="summary">Summary</h2><ul><li>Four jobs: uptime, errors, everything, on call. First decide which job you need.</li><li>Small team: Uptime Kuma, Sentry, and what your cloud already has. That is $0.</li><li>The uptime check must run somewhere else than the app.</li><li>OpenTelemetry keeps you free. You change the tool with two lines.</li><li>Logs and own numbers make the bill big, not servers. Set a limit on the first day.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your page says 200, but it is empty. Which check finds this?</summary><p>A keyword check. It reads the page and looks for a word that is only there when the database works.</p></details><details><summary>Why should you ask "do you accept OpenTelemetry" before you buy a tool?</summary><p>Then your code does not depend on the tool. You can leave by changing the address and the key.</p></details><details><summary>What makes a monitoring bill explode?</summary><p>Mostly logs that can be searched, and own numbers with many different tags. Not the number of servers.</p></details></div><h2>Read more about this</h2><ul><li><a href="../slo-sre/">SLOs and SRE: How Reliable Is Reliable Enough?</a>: How reliable must it be? SLOs, error budgets and the work of an SRE.</li><li><a href="../incidents/">Incidents: When Production Is Down</a>: What to do when production is down: roles, steps, messages and the review after.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../k8s-monitoring/"><div class="dir">Previous</div><div class="title">Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone</div></a><a class="next" href="../slo-sre/"><div class="dir">Next</div><div class="title">SLOs and SRE: How Reliable Is Reliable Enough?</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save on Storage and Databases - The Ultimate DevOps Book</title>
+  <meta name="description" content="Clean disks and snapshots, move old files, and right-size databases." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Save on Storage and Databases" />
+  <meta property="og:description" content="Clean disks and snapshots, move old files, and right-size databases." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/save-storage-db/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/save-storage-db/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Save on Storage and Databases", "description": "Clean disks and snapshots, move old files, and right-size databases.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/save-storage-db/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Save on Storage and Databases</h1><p>Storage costs grow in silence. Nobody creates them on purpose. This chapter helps you to clean up and to stop the growth.</p><h2 id="part-1-disks-ebs">Part 1: disks (EBS)</h2><h3 id="disks-that-belong-to-nobody">Disks that belong to nobody</h3><p>When a server is deleted, its extra disks can stay. You pay for them, although no server uses them. Find them:</p><div class="code-block"><pre><code>aws ec2 describe-volumes \
+  --filters Name=status,Values=available \
+  --query "Volumes[].[VolumeId,Size,VolumeType,CreateTime]" --output table</code></pre></div><p><code>available</code> means "not connected to any server". To delete one safely, make a snapshot first:</p><div class="code-block"><pre><code>aws ec2 create-snapshot --volume-id vol-0abc1234 --description "before delete"
+aws ec2 delete-volume --volume-id vol-0abc1234</code></pre></div><p>A 100 GB disk costs $8.00 a month. A snapshot of it costs $5.00 or less, because empty blocks are not stored.</p><h3 id="change-gp2-to-gp3">Change gp2 to gp3</h3><p><code>gp2</code> is the old type. <code>gp3</code> is <strong>20% cheaper</strong> and usually as fast or faster. You can change it while the server is running.</p><div class="code-block"><pre><code>aws ec2 describe-volumes --filters Name=volume-type,Values=gp2 \
+  --query "Volumes[].[VolumeId,Size]" --output table
+
+aws ec2 modify-volume --volume-id vol-0abc1234 --volume-type gp3</code></pre></div><p>1,000 GB: from $100 to $80 a month, with one command.</p><div class="callout "><p class="callout-title"><span>Big gp2 disks</span></p><p>gp2 disks over 1,000 GB have more than 3,000 IOPS. When you change them, set the IOPS of gp3 to the number that you really need.</p></div><h3 id="disks-that-are-too-big">Disks that are too big</h3><p>You pay for the size you <strong>created</strong>, not for the part you use. A 500 GB disk with 40 GB of files costs $40 a month. You can make a disk bigger, but <strong>not smaller</strong>. So start small and grow. To shrink one, create a smaller disk and copy the files.</p><div class="callout good"><p class="callout-title"><span>New in December 2026: gp3a</span></p><p>AWS announced <strong>EBS Adaptive Volumes</strong> (<code>gp3a</code>), which charge less for empty space. AWS says this can cost up to 50% less than gp3 for volumes with more than 250 GB of empty space. Check the EBS pricing page to see if it is in your Region.</p></div><h3 id="old-snapshots">Old snapshots</h3><div class="code-block"><pre><code>aws ec2 describe-snapshots --owner-ids self \
+  --query "sort_by(Snapshots,&amp;StartTime)[].[SnapshotId,VolumeSize,StartTime,Description]" \
+  --output table</code></pre></div><p>Use <strong>Data Lifecycle Manager</strong> or <a href="../efs-backup/">AWS Backup</a> to create snapshots <strong>and</strong> to delete old ones. Move snapshots that you must keep for years to the <strong>archive</strong> tier: $0.0125 instead of $0.05 per GB. The minimum is 90 days, and there is a fee to read them back.</p><h2 id="part-2-files-s3">Part 2: files (S3)</h2><h3 id="look-inside-first">Look inside first</h3><p><strong>S3 Storage Lens</strong> gives a free dashboard for all buckets: size, growth, old versions and unfinished uploads. Open <strong>S3</strong>, then <strong>Storage Lens</strong>.</p><h3 id="five-rules-for-every-bucket">Five rules for every bucket</h3><p>One lifecycle file can do almost everything:</p><div class="code-block"><div class="code-top"><span class="filename">lifecycle.json</span></div><pre><code>{
+  "Rules": [
+    {
+      "ID": "remove-unfinished-uploads",
+      "Status": "Enabled",
+      "Filter": {},
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
+    },
+    {
+      "ID": "remove-old-versions",
+      "Status": "Enabled",
+      "Filter": {},
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 30 }
+    },
+    {
+      "ID": "logs-to-cheap-then-delete",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "logs/" },
+      "Transitions": [
+        { "Days": 30, "StorageClass": "STANDARD_IA" },
+        { "Days": 90, "StorageClass": "GLACIER_IR" }
+      ],
+      "Expiration": { "Days": 365 }
+    }
+  ]
+}</code></pre></div><div class="code-block"><pre><code>aws s3api put-bucket-lifecycle-configuration \
+  --bucket my-bucket-name --lifecycle-configuration file://lifecycle.json</code></pre></div><div class="callout bad"><p class="callout-title"><span>Lifecycle rules delete for real</span></p><p>Test on one bucket or one folder first. A wrong <code>Expiration</code> rule removes files that you need. This command also <strong>replaces</strong> all old rules of the bucket.</p></div><ol><li><strong>Unfinished uploads:</strong> a big upload that broke in the middle stays hidden, and you pay for it.</li><li><strong>Old versions:</strong> with versioning on, each change keeps the old file.</li><li><strong>Cheaper classes</strong> for files that are read less than once a month.</li><li><strong>An end date</strong> for logs and temporary files.</li><li><strong>Intelligent-Tiering</strong> when you do not know how files are used.</li></ol><h3 id="what-1-tb-costs-each-month">What 1 TB costs each month</h3><div class="table-scroll"><table><thead><tr><th>Class</th><th>Per month</th><th>Good for</th></tr></thead><tbody><tr><td>Standard</td><td>$23.55</td><td>Files read often</td></tr><tr><td>Standard-IA</td><td>$12.80</td><td>Read less than once a month</td></tr><tr><td>Glacier Instant Retrieval</td><td>$4.10</td><td>Read a few times a year, needed at once</td></tr><tr><td>Glacier Deep Archive</td><td>$1.01</td><td>Almost never read, can wait 12 hours</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Moving millions of tiny files</span></p><p>A move to another class costs money <strong>per file</strong>, and the cheap classes count each small file as at least 128 KB. For millions of 5 KB files, the move can cost more than you save. Join small files into bigger ones first, or simply delete them.</p></div><h2 id="part-3-databases">Part 3: databases</h2><p>A database runs day and night, so mistakes here are expensive. In this order:</p><h3 id="1-remove-forgotten-databases">1. Remove forgotten databases</h3><div class="code-block"><pre><code>aws rds describe-db-instances \
+  --query "DBInstances[].[DBInstanceIdentifier,DBInstanceClass,MultiAZ,StorageType,AllocatedStorage]" \
+  --output table</code></pre></div><p>Look at the metric <code>DatabaseConnections</code>. Zero connections for two weeks means nobody uses it. Take a final snapshot and delete it.</p><h3 id="2-multi-az-only-for-production">2. Multi-AZ only for production</h3><p>Multi-AZ means a second copy, so it costs <strong>double</strong>. Test databases do not need it.</p><div class="code-block"><pre><code>aws rds modify-db-instance --db-instance-identifier test-db \
+  --no-multi-az --apply-immediately</code></pre></div><h3 id="3-smaller-and-arm">3. Smaller and ARM</h3><ul><li><code>db.t4g</code> and <code>db.m7g</code> are cheaper than the Intel types.</li><li>Many databases use under 10% of their processor. Compute Optimizer also gives advice for RDS.</li><li>Often a <strong>missing index</strong> is the real problem. One index can let you go two sizes down.</li></ul><h3 id="4-storage-and-backups">4. Storage and backups</h3><ul><li>Change <code>gp2</code> to <code>gp3</code>.</li><li>Backup storage up to the size of your database is free. Above that, you pay about $0.095 per GB-month. Do you need 35 days, or is 7 enough?</li><li>Delete old <strong>manual</strong> snapshots. They stay forever, even after the database is gone.</li></ul><h3 id="5-old-versions-cost-extra">5. Old versions cost extra</h3><p>When a MySQL or PostgreSQL version becomes too old, AWS starts to charge for <strong>Extended Support</strong>. It is a price per vCPU per hour, and it can cost more than a small database itself. Upgrade before that date. Check the "RDS Extended Support" page every year.</p><h3 id="6-database-savings-plan">6. Database Savings Plan</h3><p>After the cleaning, if your use is steady: a 1-year <strong>Database Savings Plan</strong> needs no upfront payment. It gives up to 20% on normal database servers and up to 35% on serverless ones. For some database types, a Reserved Instance has a bigger discount, so compare both.</p><h3 id="7-dynamodb">7. DynamoDB</h3><div class="table-scroll"><table><thead><tr><th>Situation</th><th>Choose</th></tr></thead><tbody><tr><td>New app, or unclear traffic</td><td><strong>On-demand</strong></td></tr><tr><td>Steady traffic all day</td><td><strong>Provisioned</strong> with auto scaling. It can be much cheaper.</td></tr><tr><td>Old data, seldom read</td><td><strong>Standard-IA</strong> table class: $0.10 instead of $0.25 per GB</td></tr><tr><td>Data with an end date (sessions, codes)</td><td><strong>TTL</strong>. Deleting is free.</td></tr></tbody></table></div><p>Avoid <strong>Scan</strong>. It reads the full table, and you pay for every item it reads.</p><h2 id="part-4-logs-the-forgotten-storage">Part 4: logs, the forgotten storage</h2><p>CloudWatch Logs has a bad default: <strong>logs are kept forever</strong>. Writing them costs $0.50 per GB, which is much more than storing them.</p><p>Find log groups with no end date:</p><div class="code-block"><pre><code>aws logs describe-log-groups \
+  --query "logGroups[?!not_null(retentionInDays)].[logGroupName,storedBytes]" --output table</code></pre></div><p>Set 30 days for all of them in this Region:</p><div class="code-block"><pre><code>for g in $(aws logs describe-log-groups \
+    --query "logGroups[?!not_null(retentionInDays)].logGroupName" --output text); do
+  aws logs put-retention-policy --log-group-name "$g" --retention-in-days 30
+done</code></pre></div><div class="callout bad"><p class="callout-title"><span>Think before you run it</span></p><p>This deletes logs older than 30 days. If your company must keep logs for a law or a contract, export them to S3 first.</p></div><p>Then <strong>write less</strong>: turn off <code>DEBUG</code> in production, and do not log full requests.</p><h2 id="checklist">Checklist</h2><ul><li>No disks with the state <code>available</code></li><li>All <code>gp2</code> disks changed to <code>gp3</code></li><li>Snapshots have an end date</li><li>Every bucket has the lifecycle rules</li><li>Test databases are not Multi-AZ</li><li>No database on extended support</li><li>Every log group has a retention time</li></ul><div class="callout plain"><p class="callout-title"><span>Find the waste</span></p><ol><li>2 TB of <code>gp2</code> disks. What do you save each month if you change them to <code>gp3</code>?</li><li>A test database runs with Multi-AZ and has 500 GB, but uses 20 GB. Name three things to change.</li><li>The log group of a Lambda function has 900 GB. Setting: "Never expire".</li><li>A bucket shows 1 TB in the list, but 3 TB on the bill.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">2,000 × ($0.10 − $0.08) = $40. No server must stop.</li><li value="2">Switch off Multi-AZ (half the price), stop it at night, and make a new one with 30 GB, because a disk cannot shrink.</li><li value="3">900 × $0.03 = $27 a month, and it grows. Set 30 days. The old logs then disappear by themselves.</li><li value="4">Old versions and unfinished uploads. A lifecycle rule for <code>NoncurrentVersionExpiration</code> and <code>AbortIncompleteMultipartUpload</code> cleans both.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Storage never shrinks by itself. Give everything an end date.</li><li>gp2 to gp3 is one command and 20% cheaper.</li><li>Lifecycle rules clean S3 for you.</li><li>Multi-AZ doubles the database price. Use it only where you need it.</li><li>Set log retention, and write fewer logs.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A disk shows the state "available". What does it mean for your bill?</summary><p>No server uses it, but you still pay for its full size.</p></details><details><summary>Why might moving files to a cheaper S3 class cost more?</summary><p>Each file has a move fee, and small files are counted as at least 128 KB.</p></details><details><summary>What is the default time that CloudWatch keeps logs?</summary><p>Forever. You must set a retention time.</p></details></div><h2>Read more about this</h2><ul><li><a href="../s3-classes/">S3 Storage Classes and Lifecycle</a>: Move old files to cheaper storage automatically.</li><li><a href="../ebs-ami/">Disks and Images: EBS and AMI</a>: Hard disks for servers, backups of disks, and server templates.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../save-compute/"><div class="dir">Previous</div><div class="title">Save on Servers and Compute</div></a><a class="next" href="../save-network/"><div class="dir">Next</div><div class="title">Save on Network and Data Transfer</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

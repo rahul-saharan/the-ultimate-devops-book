@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When a Server Is Slow: Look Inside Linux - The Ultimate DevOps Book</title>
+  <meta name="description" content="Find the reason for a slow server: CPU, memory, disk, network and system calls." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="When a Server Is Slow: Look Inside Linux" />
+  <meta property="og:description" content="Find the reason for a slow server: CPU, memory, disk, network and system calls." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/debug-linux/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/debug-linux/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "When a Server Is Slow: Look Inside Linux", "description": "Find the reason for a slow server: CPU, memory, disk, network and system calls.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Monitoring and Reliability", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/debug-linux/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>When a Server Is Slow: Look Inside Linux</h1><p>"The server is slow." You log in, and now? Many people type <code>top</code>, look at the numbers and restart everything. The problem comes back the next day. This chapter gives you a fixed order of questions, and then you catch four sick programs, each with another illness.</p><p>You need <a href="../linux-basics/">the Linux basics</a> and <a href="../linux-admin/">users, services and disks</a>.</p><h2 id="four-things-can-be-missing">Four things can be missing</h2><p>A computer has only four things to give: <strong>processor, memory, disk and network</strong>. A slow program waits for one of them, or for somebody else. For each one, ask three questions. This is the <strong>USE method</strong> by Brendan Gregg:</p><ul><li><strong>U</strong>tilization: how busy is it?</li><li><strong>S</strong>aturation: does somebody wait in line?</li><li><strong>E</strong>rrors: does it report problems?</li></ul><figure class="figure"><figcaption><strong>The order of questions. Do not jump.</strong></figcaption><ol><li>First the whole computer. Is the <strong>processor</strong> the problem?</li><li>Is there enough <strong>memory</strong>, or does the server use the disk in place of memory (<em>swap</em>)?</li><li>Is a <strong>disk</strong> full or very busy?</li><li>Is the <strong>network</strong> fine, and do other systems answer?</li><li>Then find the <strong>one program</strong> that is behind it.</li><li>Only now look <strong>inside</strong> the program: what does it do at this moment?</li></ol></figure><h2 id="the-first-60-seconds">The first 60 seconds</h2><p>Type these in this order. All of them only look, they change nothing:</p><div class="table-scroll"><table><thead><tr><th>Command</th><th>Look at</th></tr></thead><tbody><tr><td><code>uptime</code></td><td>The three <em>load</em> numbers: 1, 5 and 15 minutes</td></tr><tr><td><code>dmesg -T | tail</code></td><td>Messages of the kernel: <code>Out of memory</code>, disk errors</td></tr><tr><td><code>free -m</code></td><td>The column <strong>available</strong>, not "free"</td></tr><tr><td><code>df -h</code> and <code>df -i</code></td><td>A full disk, or too many small files</td></tr><tr><td><code>vmstat 1 5</code></td><td><code>r</code>: waiting for the processor. <code>si</code>, <code>so</code>: swap. <code>wa</code>: waiting for the disk.</td></tr><tr><td><code>iostat -xz 1 3</code></td><td><code>%util</code> and <code>await</code> of each disk</td></tr><tr><td><code>top</code></td><td>Who uses most? Press <kbd>M</kbd> for memory, <kbd>P</kbd> for processor</td></tr><tr><td><code>ss -s</code></td><td>How many connections?</td></tr><tr><td><code>journalctl -p err --since -1h</code></td><td>Errors of the last hour</td></tr></tbody></table></div><p><code>iostat</code> and <code>pidstat</code> come with the package <code>sysstat</code>: <code>sudo apt install sysstat</code>.</p><div class="callout "><p class="callout-title"><span>Load</span></p><p><strong>Load</strong> is the number of programs that work or wait. Compare it with the number of processors (<code>nproc</code>). Load 8 with 16 processors is relaxed. Load 40 with 4 processors is a long line. In Linux, programs that wait for the <strong>disk</strong> count too. So a high load with an idle processor means: look at the disk.</p></div><div class="callout bad"><p class="callout-title"><span>"Only 187 MB free, we need more memory!"</span></p><p>Linux uses empty memory to keep copies of files, because it is faster. It gives this memory back at once when a program needs it. So "free" is always small. The right number is <strong>available</strong>.</p></div><h2 id="the-laboratory">The laboratory</h2><p>Four sick programs in one file. You do not have to read the code now. That would be cheating.</p><div class="code-block"><div class="code-top"><span class="filename">sick.py</span></div><pre><code>"""Four sick programs. Start one: python3 sick.py cpu | memory | files | wait"""
+import os
+import re
+import socket
+import sys
+import time
+
+
+def cpu():
+    """A regular expression that needs almost for ever."""
+    def check_email(text):
+        return re.match(r"^([a-z0-9]+)+@example\.com$", text)
+    while True:
+        check_email("a" * 27 + "!")
+
+
+def memory():
+    """A cache that only grows."""
+    cache = {}
+    number = 0
+    while True:
+        number += 1
+        cache[number] = "x" * 100_000
+        time.sleep(0.005)
+
+
+def files():
+    """Opens files and never closes them."""
+    opened = []
+    while True:
+        opened.append(open("/etc/hostname"))
+        time.sleep(0.01)
+
+
+def wait():
+    """Asks a server that never answers."""
+    quiet = socket.create_server(("127.0.0.1", 9009))
+    while True:
+        with socket.create_connection(("127.0.0.1", 9009)) as s:
+            s.sendall(b"hello?")
+            s.recv(100)
+    quiet.close()
+
+
+print("I am process", os.getpid(), flush=True)
+{"cpu": cpu, "memory": memory, "files": files, "wait": wait}[sys.argv[1]]()</code></pre></div><p>Start a small Linux with limits, so that your own computer stays healthy:</p><div class="code-block"><pre><code>docker run -it --rm --name lab --memory 1g --cap-add SYS_PTRACE \
+  -v "$PWD:/w:ro" -w /w ubuntu:24.04 bash
+apt update &amp;&amp; apt install -y procps strace lsof sysstat iproute2 python3 python3-pip
+pip install --break-system-packages py-spy</code></pre></div><p><code>SYS_PTRACE</code> allows one program to look into another. For a second window, use <code>docker exec -it lab bash</code>.</p><h3 id="patient-1-the-processor-is-at-100">Patient 1: the processor is at 100%</h3><div class="code-block"><pre><code>python3 sick.py cpu &amp;
+pidstat 1 3</code></pre></div><div class="code-block"><pre><code>UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+  0      4310   98.00    0.00    0.00    0.00   98.00     -  python3</code></pre></div><p><code>%usr</code> is high: the program calculates. <code>%system</code> would mean that the kernel works for it. <strong>What</strong> does it calculate? A <em>profiler</em> can look into a running program, without a restart:</p><div class="code-block"><pre><code>py-spy dump --pid 4310</code></pre></div><div class="code-block"><pre><code>Thread 4310 (active+gil)
+    match (re/__init__.py:167)
+    cpu.&lt;locals&gt;.check_email (sick.py:12)
+    cpu (sick.py:14)
+    &lt;module&gt; (sick.py:46)</code></pre></div><p>Read it from the bottom to the top. Line 12, in <code>check_email</code>, inside a regular expression. This one has a <code>+</code> inside another <code>+</code>. For a wrong text, it tries millions of ways. One visitor with a strange email address can stop a whole server like this. It is a known attack, named <em>ReDoS</em>.</p><div class="callout good"><p class="callout-title"><span>A profiler for each language</span></p><p>Python: <code>py-spy</code>. Java: <code>jstack</code> and <code>async-profiler</code>. Node.js: <code>node --cpu-prof</code>. All languages and the kernel: <code>perf top</code>. The result is often a <strong>flame graph</strong>: a picture where the widest bar uses the most time.</p></div><h3 id="patient-2-memory-goes-up-and-up">Patient 2: memory goes up and up</h3><div class="code-block"><pre><code>python3 sick.py memory &amp;
+for i in 1 2 3; do grep VmRSS /proc/4311/status; sleep 1; done</code></pre></div><div class="code-block"><pre><code>VmRSS:    126080 kB
+VmRSS:    144256 kB
+VmRSS:    162432 kB</code></pre></div><p><code>/proc/&lt;number&gt;/</code> is a folder with the truth about each process. <strong>VmRSS</strong> is the memory that it really uses. It grows by 18 MB each second and never goes down. This is a <strong>memory leak</strong>. Here it is a cache without a limit, the most common reason in real life.</p><p>What happens in the end? The kernel ends the program, and <code>dmesg</code> says <code>Out of memory: Killed process 4311 (python3)</code>. In a container, you see code 137.</p><ul><li><strong>Now:</strong> restart it, and set a memory limit, so that it cannot hurt the others.</li><li><strong>Then:</strong> compare the graph with the deploys. Since which version does it grow? Give the cache a limit and an end time.</li></ul><h3 id="patient-3-too-many-open-files">Patient 3: "Too many open files"</h3><div class="code-block"><pre><code>python3 sick.py files &amp;
+ls /proc/4312/fd | wc -l
+lsof -p 4312 | tail -n 3
+grep "open files" /proc/4312/limits</code></pre></div><div class="code-block"><pre><code>903
+python3 4312 root  903r   REG   8,48   13 33766603 /etc/hostname
+python3 4312 root  904r   REG   8,48   13 33766603 /etc/hostname
+python3 4312 root  905r   REG   8,48   13 33766603 /etc/hostname
+Max open files            1024                 1024                 files</code></pre></div><p>Everything that a program opens gets a number, a <strong>file descriptor</strong>: files, but also network connections. The limit is often 1,024. At 1,024, the program can open nothing more, and also no new visitor:</p><div class="code-block"><pre><code>OSError: [Errno 24] Too many open files: '/etc/hostname'</code></pre></div><p><code>lsof</code> shows <strong>what</strong> is open. The same file 900 times means that somebody forgets to close it. A thousand connections to the database mean that there is no pool. A higher limit only moves the crash to another day.</p><h3 id="patient-4-it-does-nothing">Patient 4: it does nothing</h3><div class="code-block"><pre><code>python3 sick.py wait &amp;
+ps -o pid,stat,cmd -p 4313</code></pre></div><div class="code-block"><pre><code>    PID STAT CMD
+   4313 S    python3 sick.py wait</code></pre></div><p>No processor, no memory, no error. And no work. <code>S</code> means <em>sleeping</em>: it waits for something. <strong>strace</strong> shows each question that a program asks the kernel:</p><div class="code-block"><pre><code>strace -p 4313</code></pre></div><div class="code-block"><pre><code>strace: Process 4313 attached
+recvfrom(4,</code></pre></div><p>It stands in <code>recvfrom</code>: "receive from connection number 4". Nothing comes. Who is number 4?</p><div class="code-block"><pre><code>ss -tnp | grep 4313</code></pre></div><div class="code-block"><pre><code>ESTAB 0  0   127.0.0.1:59808   127.0.0.1:9009  users:(("python3",pid=4313,fd=4))</code></pre></div><p>A connection to port 9009. The program is healthy, but the <strong>other side</strong> does not answer, and there is no timeout in the code. In real life, this is a payment service or a database. The solution is a timeout, not a restart.</p><div class="table-scroll"><table><thead><tr><th>Letter in <code>STAT</code></th><th>Means</th></tr></thead><tbody><tr><td><code>R</code></td><td>Works, or wants to</td></tr><tr><td><code>S</code></td><td>Waits. Normal for most programs.</td></tr><tr><td><code>D</code></td><td>Waits for the disk, and cannot even be ended. Look at the disk or a network drive.</td></tr><tr><td><code>Z</code></td><td><em>Zombie</em>. Finished, but its parent did not notice. A few are harmless.</td></tr><tr><td><code>T</code></td><td>Stopped</td></tr></tbody></table></div><h2 id="strace-finds-missing-files-too">strace finds missing files too</h2><p>A program says only "configuration error". Which file does it want?</p><div class="code-block"><pre><code>strace -f -e trace=openat cat /etc/shop.conf 2&gt;&amp;1 | grep ENOENT</code></pre></div><div class="code-block"><pre><code>openat(AT_FDCWD, "/etc/shop.conf", O_RDONLY) = -1 ENOENT (No such file or directory)</code></pre></div><p><code>-e trace=openat</code> shows only opened files, and <code>-f</code> follows child processes. This works with every program, also when you do not have its code.</p><div class="callout bad"><p class="callout-title"><span>strace slows a program down</span></p><p>A busy program can become many times slower while you look. Use it for a few seconds, and in production only when you know why. Tools with <strong>eBPF</strong>, such as <code>opensnoop</code> and <code>execsnoop</code> from the package <code>bpfcc-tools</code>, see the same almost for free.</p></div><h2 id="in-a-container-or-in-kubernetes">In a container or in Kubernetes</h2><p>Small images have no tools inside, and this is good. Bring the tools with you:</p><div class="code-block"><pre><code>docker run --rm -it --pid container:web --network container:web \
+  --cap-add SYS_PTRACE nicolaka/netshoot
+kubectl debug -it web-6d5f --image=nicolaka/netshoot --target=web</code></pre></div><p>Both start a second container <strong>in the same walls</strong>, with all tools. Your app is not changed. How these walls work, you see in <a href="../container-inside/">Inside a Container</a>.</p><h2 id="do-not-fix-it-before-you-saved-the-evidence">Do not fix it before you saved the evidence</h2><p>A restart helps the users. It also destroys everything that you could learn. If you have 30 seconds, take this first:</p><div class="code-block"><div class="code-top"><span class="filename">evidence.sh</span></div><pre><code>#!/usr/bin/env bash
+# Usage: ./evidence.sh &lt;process number&gt;   Saves the most important facts before a restart.
+set -uo pipefail
+pid="${1:?give a process number}"
+out="evidence-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$out"
+uptime                              &gt; "$out/uptime.txt"
+free -m                             &gt; "$out/memory.txt"
+df -h                               &gt; "$out/disk.txt"
+ps aux --sort=-%cpu | head -n 20    &gt; "$out/processes.txt"
+ss -tnp                             &gt; "$out/connections.txt" 2&gt;&amp;1
+cat "/proc/$pid/status"             &gt; "$out/status.txt"
+ls -l "/proc/$pid/fd"               &gt; "$out/open-files.txt" 2&gt;&amp;1
+command -v py-spy &gt;/dev/null &amp;&amp; py-spy dump --pid "$pid" &gt; "$out/stack.txt" 2&gt;&amp;1
+echo "saved in $out"</code></pre></div><div class="callout cost"><p class="callout-title"><span>Find it, or pay for it</span></p><p>"Take a bigger server" is the most expensive answer. From <code>m7g.large</code> to <code>m7g.2xlarge</code> is about $180 more <strong>each month</strong>, for every server. With Patient 1, a few more visitors with a strange email address fill the big server too. Patient 2 would also fill 32 GB, half an hour later.</p></div><div class="callout plain"><p class="callout-title"><span>Name the illness</span></p><ol><li>Load 35 with 4 processors. <code>top</code> shows 5% processor use, and <code>wa</code> is 90. What do you look at?</li><li>An app is fast in the morning and slow in the evening. After a restart, it is fast again.</li><li>The log says <code>Too many open files</code>. A colleague sets the limit from 1,024 to 100,000. What do you say?</li><li>Every request needs exactly 5.0 seconds since today. The processor is idle.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">The disk. Programs wait for it, and this counts as load. <code>iostat -xz 1</code> shows which disk, <code>pidstat -d 1</code> which program.</li><li value="2">Something grows: a memory leak, open files, or a table without an index. Draw memory and open files over the day.</li><li value="3">It helps for some days. Look with <code>lsof</code> at what is open, and close it in the code.</li><li value="4">Exactly 5 seconds is almost always a timeout, very often DNS: the first name server does not answer, and after 5 seconds the second is asked. Check with <code>time getent hosts example.com</code>.</li></ol></details></div><h2 id="clean-up">Clean up</h2><p>Type <code>exit</code> in the lab. The container and all sick programs are gone.</p><h2 id="summary">Summary</h2><ul><li>Processor, memory, disk, network: ask for each one how busy it is, who waits, and which errors there are.</li><li>Then find the one program, and look inside with a profiler or <code>strace</code>.</li><li>"Available" memory counts, not "free".</li><li>Save the evidence before you restart.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>The load is high, but the processor is idle. What is a probable reason?</summary><p>Programs wait for a slow disk or a network drive. They count as load in Linux too.</p></details><details><summary>How do you find out what a hanging program waits for?</summary><p>strace -p with its number shows the last question to the kernel. ss or lsof shows which connection it is.</p></details><details><summary>Why should you not restart at once?</summary><p>The restart destroys the evidence, and the problem will come back. Save the facts first, it needs only seconds.</p></details></div><h2>Read more about this</h2><ul><li><a href="../linux-admin/">Linux: Users, Services, Disks and Updates</a>: Users, permissions, processes, services, disks and logs on a Linux server.</li><li><a href="../troubleshooting/">Troubleshooting: A Method, and 15 Common Problems</a>: A method for any problem, and the 15 most common AWS problems with their fix.</li><li><a href="../container-inside/">Inside a Container: Build One by Hand</a>: Namespaces, cgroups and layers: build a container by hand, and understand exit code 137.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../incidents/"><div class="dir">Previous</div><div class="title">Incidents: When Production Is Down</div></a><a class="next" href="../troubleshooting/"><div class="dir">Next</div><div class="title">Troubleshooting: A Method, and 15 Common Problems</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

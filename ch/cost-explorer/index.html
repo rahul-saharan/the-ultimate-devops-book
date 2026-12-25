@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cost Explorer: Find Where Money Goes - The Ultimate DevOps Book</title>
+  <meta name="description" content="Filters, groups and forecasts, with seven questions to ask." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Cost Explorer: Find Where Money Goes" />
+  <meta property="og:description" content="Filters, groups and forecasts, with seven questions to ask." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cost-explorer/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cost-explorer/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cost Explorer: Find Where Money Goes", "description": "Filters, groups and forecasts, with seven questions to ask.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cost-explorer/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Cost Explorer: Find Where Money Goes</h1><p>The bill is a list. <strong>Cost Explorer</strong> is a graph that you can ask questions. It shows the last 13 months, and a forecast. If you want to know "Why was Tuesday so expensive?", this is the tool.</p><p>In the console it is free. If you use it with commands or code, each request costs <strong>$0.01</strong>.</p><div class="callout "><p class="callout-title"><span>First time</span></p><p>Open it once to turn it on. It can take up to 24 hours before you see data.</p></div><h2 id="the-three-controls">The three controls</h2><figure class="figure"><ul><li>1. Date range last month, by day</li><li>2. Group by service, Region, usage type</li><li>3. Filter only EC2-Other</li></ul></figure><figure class="figure"><figcaption><strong>Ask your bill a question</strong></figcaption><ol><li><strong>Compare two days.</strong> The table shows it better than the chart: <code>EC2-Other</code> jumped from $0.60 to $7.10.</li><li><strong>Report parameters.</strong> All settings are in this panel on the right.</li><li><strong>Date Range.</strong> Take a time with the jump in the middle.</li><li><strong>Granularity.</strong> <strong>Daily</strong> is the best start. <strong>Hourly</strong> must be turned on, and costs a little.</li><li><strong>Dimension.</strong> This is <strong>Group by</strong>. First <strong>Service</strong>, then <strong>Usage type</strong>, then <strong>Region</strong> or <strong>Linked account</strong>.</li><li><strong>Filter.</strong> Now show only the guilty service, and group by <strong>Usage type</strong>. You see <code>NatGateway-Bytes</code>. Found.</li><li><strong>Costs.</strong> <strong>Unblended</strong> is what is on the bill. <strong>Amortized</strong> spreads yearly payments over all days.</li><li><strong>Save.</strong> Open the same report again next week.</li></ol></figure><ul><li><strong>Date range and granularity:</strong> which days, and one bar per month, day or hour.</li><li><strong>Group by:</strong> how to split the bars in colors.</li><li><strong>Filter:</strong> show only some data.</li></ul><div class="callout plain"><p class="callout-title"><span>The best start</span></p><p>Set: <strong>last 30 days, daily, group by service</strong>. You see a picture of your spending in 10 seconds.</p></div><h2 id="seven-questions-to-ask">Seven questions to ask</h2><h3 id="1-which-service-costs-the-most">1. Which service costs the most?</h3><p>Group by: <strong>Service</strong>. Work on the top three. Forget the small ones.</p><h3 id="2-which-day-did-it-change">2. Which day did it change?</h3><p>Daily view. Look for a <strong>step up</strong>. A step means that someone created something that day. Then look in <a href="../cloudtrail-config/">CloudTrail</a> to see who and what.</p><h3 id="3-what-exactly-inside-a-service">3. What exactly inside a service?</h3><p>Filter: that service. Group by: <strong>Usage type</strong>. This opens boxes like "EC2-Other".</p><h3 id="4-is-there-something-in-a-region-we-do-not-use">4. Is there something in a Region we do not use?</h3><p>Group by: <strong>Region</strong>. You should see only your own Regions, and a small "global" part.</p><h3 id="5-which-account-or-team">5. Which account or team?</h3><p>Group by: <strong>Linked account</strong>, or by a <strong>tag</strong>. See <a href="../tags-allocation/">Tags</a>.</p><h3 id="6-what-do-we-pay-for-data-transfer">6. What do we pay for data transfer?</h3><p>Group by: <strong>Usage type</strong>, and filter with the text <code>DataTransfer</code> or <code>Bytes</code>.</p><h3 id="7-what-will-this-month-cost">7. What will this month cost?</h3><p>Set the end date to the end of this month, or later. Cost Explorer adds a <strong>forecast</strong>, up to 18 months ahead. A forecast is a guess from the past. It does not know your plans.</p><h2 id="read-the-shape-of-the-graph">Read the shape of the graph</h2><div class="table-scroll"><table><thead><tr><th>Shape</th><th>What it usually means</th></tr></thead><tbody><tr><td>Flat, same every day</td><td>Servers that run all the time. Look at size and schedule.</td></tr><tr><td>Step up that stays</td><td>Someone created something and left it</td></tr><tr><td>One high spike</td><td>A one-time job, a bug or an attack</td></tr><tr><td>Slow climb every week</td><td>Storage, logs or backups without an end date</td></tr><tr><td>Low on weekends</td><td>Good. Your schedule works.</td></tr><tr><td>High on day 1 of the month</td><td>Monthly fees, such as support or reserved payments</td></tr></tbody></table></div><h2 id="the-cost-type-unblended-amortized-net">The cost type: unblended, amortized, net</h2><p>In the settings, you can choose how to show cost.</p><div class="table-scroll"><table><thead><tr><th>Name</th><th>Simple meaning</th><th>Use it when</th></tr></thead><tbody><tr><td><strong>Unblended</strong></td><td>What was charged on that day</td><td>Normal use</td></tr><tr><td><strong>Amortized</strong></td><td>A yearly payment is spread over all days</td><td>You have Savings Plans or reserved instances</td></tr><tr><td><strong>Net</strong></td><td>After discounts</td><td>Large companies with special prices</td></tr></tbody></table></div><p>Example: you pay $365 on 1 January for a full year. Unblended shows $365 on one day. Amortized shows $1 each day.</p><h2 id="ask-with-commands">Ask with commands</h2><div class="code-block"><pre><code>aws ce get-cost-and-usage \
+  --time-period Start=2026-11-01,End=2026-12-01 \
+  --granularity MONTHLY \
+  --metrics UnblendedCost \
+  --group-by Type=DIMENSION,Key=SERVICE \
+  --query "ResultsByTime[0].Groups[].[Keys[0],Metrics.UnblendedCost.Amount]" \
+  --output table</code></pre></div><p><code>End</code> is <strong>not</strong> included. So <code>2026-12-01</code> means "until 30 November".</p><p>What is inside EC2-Other?</p><div class="code-block"><pre><code>aws ce get-cost-and-usage \
+  --time-period Start=2026-11-01,End=2026-12-01 \
+  --granularity MONTHLY --metrics UnblendedCost \
+  --filter '{"Dimensions": {"Key": "SERVICE", "Values": ["EC2 - Other"]}}' \
+  --group-by Type=DIMENSION,Key=USAGE_TYPE \
+  --query "ResultsByTime[0].Groups[].[Keys[0],Metrics.UnblendedCost.Amount]" \
+  --output table</code></pre></div><div class="callout cost"><p class="callout-title"><span>Do not put this in a fast loop</span></p><p>Each request costs $0.01. A dashboard that asks every minute makes 43,200 requests a month. That is <strong>$432</strong> to look at your costs. Once a day is enough.</p></div><h2 id="save-your-reports">Save your reports</h2><p>When you have a useful view, choose <strong>Save to report library</strong>. Make these four:</p><ol><li>Daily cost by service, last 30 days</li><li>EC2-Other by usage type</li><li>Cost by Region</li><li>Cost by project tag</li></ol><p>Now your weekly check takes five minutes.</p><h2 id="when-you-need-more-detail">When you need more detail</h2><div class="table-scroll"><table><thead><tr><th>Tool</th><th>What it gives</th><th>Price</th></tr></thead><tbody><tr><td><strong>Cost Explorer</strong></td><td>Graphs</td><td>Free in the console</td></tr><tr><td><strong>Data Exports (CUR 2.0)</strong></td><td>A file with <strong>every</strong> line, each hour, each resource, sent to S3</td><td>You pay only for S3 and queries</td></tr><tr><td><strong>Data Hub</strong> (preview)</td><td>13 months of the same detail, ready to query, with no setup</td><td>Free during the preview, in Virginia</td></tr><tr><td><strong>AI cost dashboard</strong></td><td>Bedrock, Quick and Kiro spending, within minutes</td><td>Free</td></tr></tbody></table></div><p>Most small teams need only Cost Explorer. When you have several teams or a bill over a few thousand dollars, turn on <strong>Data Exports</strong> and read the file with <a href="../analytics/">Athena</a>.</p><div class="callout good"><p class="callout-title"><span>Turn on Data Exports early</span></p><p>The export starts from the day you create it. Turn it on now, so you have history when you need it.</p></div><h2 id="a-real-example">A real example</h2><p>A small team's bill goes from $310 to $395. They follow the steps:</p><ol><li><strong>Daily, by service:</strong> EC2-Other stepped up on the 9th.</li><li><strong>Filter EC2-Other, group by usage type:</strong> <code>NatGateway-Bytes</code> went from 100 GB to about 2,000 GB a month.</li><li><strong>What happened on the 9th?</strong> A new job started. It downloads images from S3 through the NAT gateway.</li><li><strong>Fix:</strong> a free S3 gateway endpoint. Two minutes of work.</li><li><strong>Next day:</strong> the line goes down again. They save about <strong>$85 a month</strong>.</li></ol><p>This is the whole method: <strong>when, what, who, fix, check</strong>.</p><div class="callout plain"><p class="callout-title"><span>What does the graph say?</span></p><ol><li>A small step upwards on the 3rd, and then flat</li><li>A line that climbs a little every day, for months</li><li>One high tower on one day</li><li>Mountains from Monday to Friday, and valleys at the weekend</li><li>The service "EC2-Other" is your largest line. Which button shows you what is inside?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Somebody created something on the 3rd, and it is still running. Look at CloudTrail for this day.</li><li value="2">Something grows: logs, snapshots, old versions in S3. An end date is missing.</li><li value="3">One action: a big query, a data transfer, a payment for a year.</li><li value="4">Healthy. Your system follows your users, or test servers sleep at the weekend.</li><li value="5"><strong>Group by: Usage type</strong>, with a filter for this service.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Start with daily cost by service, for 30 days.</li><li>Use usage type to see inside a service.</li><li>The shape of the graph tells you the kind of problem.</li><li>The console is free. Each API request costs one cent.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your cost graph climbs a little every week and never goes down. What should you check?</summary><p>Storage, logs, snapshots and backups that have no end date.</p></details><details><summary>How do you see what is inside EC2-Other?</summary><p>Filter on EC2-Other and group by usage type.</p></details><details><summary>What does amortized cost do?</summary><p>It spreads a big payment, such as a yearly plan, over all the days it covers.</p></details></div><h2>Read more about this</h2><ul><li><a href="../save-compute/">Save on Servers and Compute</a>: Turn off, right-size, use Graviton, then commit.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../budgets-alerts/"><div class="dir">Previous</div><div class="title">Budgets, Alerts and Spend Limits</div></a><a class="next" href="../tags-allocation/"><div class="dir">Next</div><div class="title">Tags: Who Spent This?</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

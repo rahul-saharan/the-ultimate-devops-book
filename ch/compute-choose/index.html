@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EC2, Lambda or Containers? - The Ultimate DevOps Book</title>
+  <meta name="description" content="A simple decision guide with real price examples." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="EC2, Lambda or Containers?" />
+  <meta property="og:description" content="A simple decision guide with real price examples." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/compute-choose/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/compute-choose/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EC2, Lambda or Containers?", "description": "A simple decision guide with real price examples.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Containers", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/compute-choose/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>EC2, Lambda or Containers?</h1><p>Now you know three ways to run code. This chapter helps you choose.</p><h2 id="the-quick-answer">The quick answer</h2><figure class="figure"><ul><li>No, it needs a special system, GPU, or full control</li></ul></figure><h2 id="side-by-side">Side by side</h2><div class="table-scroll"><table><thead><tr><th></th><th><strong>Lambda</strong></th><th><strong>Fargate</strong></th><th><strong>EC2</strong></th></tr></thead><tbody><tr><td>You manage</td><td>Only code</td><td>Code and container</td><td>Everything</td></tr><tr><td>Cost when idle</td><td>$0</td><td>Full price while tasks run</td><td>Full price while running</td></tr><tr><td>Starts in</td><td>Under a second to a few seconds</td><td>About a minute</td><td>About a minute or two</td></tr><tr><td>Longest run</td><td>15 minutes</td><td>No limit</td><td>No limit</td></tr><tr><td>Scaling</td><td>By itself</td><td>Settings</td><td>Settings and a launch template</td></tr><tr><td>Price per unit of work</td><td>Highest</td><td>Middle</td><td>Lowest, <strong>if it is busy</strong></td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>The money rule</span></p><p><strong>Quiet or uneven work:</strong> Lambda is cheapest. <strong>Steady, busy work:</strong> Fargate or EC2 is cheapest. <strong>Your time also costs money.</strong> One hour of an engineer can cost more than a month of a small server.</p></div><h2 id="the-same-api-at-three-sizes">The same API at three sizes</h2><p>Each request takes 100 ms and needs 512 MB. For Lambda we count ARM compute, requests and an HTTP API. For Fargate and EC2 we count servers and one load balancer at $24 a month.</p><div class="table-scroll"><table><thead><tr><th>Requests per month</th><th>Lambda + HTTP API</th><th>Fargate, ARM + load balancer</th><th>EC2 + load balancer</th></tr></thead><tbody><tr><td><strong>100,000</strong></td><td><strong>$0.10</strong></td><td>2 small tasks: $38</td><td>2 × <code>t4g.micro</code>: $36</td></tr><tr><td><strong>10 million</strong></td><td><strong>$13</strong></td><td>2 small tasks: $38</td><td>2 × <code>t4g.micro</code>: $36</td></tr><tr><td><strong>300 million</strong></td><td>$554</td><td>12 tasks of 1 CPU, 2 GB: <strong>$370</strong></td><td>6 × <code>m7g.large</code>: <strong>$381</strong></td></tr></tbody></table></div><p>How Lambda at 300 million is counted:</p><ol><li>Compute: 300,000,000 × 0.1 s × 0.5 GB = 15 million GB-seconds. Take away 400,000 free. × $0.0000133334 = <strong>$194.67</strong></li><li>Requests: 299 million × $0.20 = <strong>$59.80</strong></li><li>HTTP API: 300 million × $1.00 = <strong>$300.00</strong></li></ol><p>Look at the biggest line. It is the <strong>API</strong>, not Lambda. With a load balancer in front of Lambda, or a function URL, the total would be lower. This is why you must always check <strong>which line</strong> is big.</p><div class="callout "><p class="callout-title"><span>These are rough numbers</span></p><p>The number of servers depends on your code. Test with real traffic before you decide.</p></div><h2 id="what-about-people-cost">What about people cost?</h2><div class="table-scroll"><table><thead><tr><th></th><th>Work each month</th></tr></thead><tbody><tr><td>Lambda</td><td>Almost none. Update the language version every year or two.</td></tr><tr><td>Fargate</td><td>Update the base image</td></tr><tr><td>EC2</td><td>System updates, disk space, security, scaling</td></tr></tbody></table></div><h2 id="can-i-mix-them">Can I mix them?</h2><p>Yes, and most companies do. For example:</p><ul><li>The website runs on Fargate.</li><li>Photo resizing runs on Lambda.</li><li>A special machine-learning job runs on an EC2 server with a GPU.</li></ul><div class="callout bad"><p class="callout-title"><span>Changing everything to save a little</span></p><p>If your EC2 app costs $60 a month and works well, do not spend two months to move it to Lambda. Save the new ideas for new projects.</p></div><h2 id="start-here">Start here</h2><ol><li>New small project: <strong>Lambda</strong>, or <strong>Fargate</strong> if you already have a container.</li><li>The bill grows and traffic is steady: compare with Fargate.</li><li>Fargate costs hundreds of dollars and tasks are always busy: compare with EC2, and look at <a href="../ways-to-pay/">Savings Plans</a>, which work for all three.</li></ol><div class="callout plain"><p class="callout-title"><span>Lambda, Fargate or EC2?</span></p><ol><li>A webhook that is called 200 times a day</li><li>Convert videos. One video needs 40 minutes.</li><li>An API with 5,000 requests a second, day and night</li><li>An old program that needs Windows and a special driver</li><li>A normal web app of a small team with Docker, about 10 requests a second</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Lambda. It costs nothing at this size.</li><li value="2">Fargate or AWS Batch, with Spot. Lambda stops after 15 minutes.</li><li value="3">Fargate or EC2. In the table above, Lambda is the most expensive at 300 million requests a month, and this is 13 billion.</li><li value="4">EC2.</li><li value="5">Fargate. Lambda is possible too, but the team already has containers, and nobody must care for servers.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Lambda is best for quiet and uneven work.</li><li>Fargate is a good middle for normal web apps.</li><li>EC2 is for full control, special hardware, or very steady work.</li><li>Count the whole bill, including the API and load balancer, and your own time.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>An API gets 100,000 requests a month. Which option is cheapest?</summary><p>Lambda. It costs about ten cents, and there is no load balancer to pay for.</p></details><details><summary>Why can Lambda be expensive at very high traffic?</summary><p>You pay for each request and each GB-second, with no discount for keeping it busy. API Gateway also adds a cost per request.</p></details><details><summary>Do Savings Plans work for Lambda and Fargate?</summary><p>Yes. Compute Savings Plans cover EC2, Fargate and Lambda.</p></details></div><h2>Read more about this</h2><ul><li><a href="../save-compute/">Save on Servers and Compute</a>: Turn off, right-size, use Graviton, then commit.</li><li><a href="../architecture-patterns/">Seven Common Designs You Can Copy</a>: Seven designs you will see everywhere, and when to use each.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../ecs-fargate/"><div class="dir">Previous</div><div class="title">ECS and Fargate</div></a><a class="next" href="../k8s-basics/"><div class="dir">Next</div><div class="title">Kubernetes From Zero, on Your Own Laptop</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

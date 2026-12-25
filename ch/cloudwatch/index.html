@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudWatch: See What Is Happening - The Ultimate DevOps Book</title>
+  <meta name="description" content="Metrics, logs, alarms and dashboards." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="CloudWatch: See What Is Happening" />
+  <meta property="og:description" content="Metrics, logs, alarms and dashboards." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloudwatch/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloudwatch/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CloudWatch: See What Is Happening", "description": "Metrics, logs, alarms and dashboards.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Monitoring and Reliability", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloudwatch/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>CloudWatch: See What Is Happening</h1><p>When you drive a car, you look at the speed, the fuel and the warning lights. <strong>Amazon CloudWatch</strong> is this dashboard for AWS. Without it, you learn about problems from angry users.</p><h2 id="the-four-parts">The four parts</h2><figure class="figure"><figcaption><strong>From numbers to a message on your phone</strong></figcaption><ol><li>A <strong>metric</strong> is a number over time, for example errors in 5 minutes.</li><li>You can also count words in the <strong>logs</strong>, such as "ERROR".</li><li>The <strong>alarm</strong> compares the number with your limit.</li><li>You get an email or a message on the phone.</li><li>A <strong>dashboard</strong> shows the important charts and logs on one page.</li></ol></figure><div class="table-scroll"><table><thead><tr><th>Part</th><th>Example</th></tr></thead><tbody><tr><td><strong>Metric</strong></td><td>Processor use is 73% at 10:05</td></tr><tr><td><strong>Log</strong></td><td><code>ERROR: cannot connect to database</code></td></tr><tr><td><strong>Alarm</strong></td><td>Send an email if the processor is over 80% for 10 minutes</td></tr><tr><td><strong>Dashboard</strong></td><td>One page with the 8 graphs that matter</td></tr></tbody></table></div><h2 id="metrics">Metrics</h2><p>Most AWS services send metrics by themselves, free. To read one:</p><div class="code-block"><pre><code>aws cloudwatch get-metric-statistics \
+  --namespace AWS/EC2 --metric-name CPUUtilization \
+  --dimensions Name=InstanceId,Value=i-0abc1234 \
+  --start-time 2026-12-20T00:00:00Z --end-time 2026-12-20T06:00:00Z \
+  --period 300 --statistics Average Maximum</code></pre></div><div class="callout bad"><p class="callout-title"><span>AWS cannot see memory or disk space</span></p><p>EC2 metrics come from outside the server. <strong>Memory use</strong> and <strong>free disk space</strong> are not included. Install the free <strong>CloudWatch agent</strong> on the server to send them. A full disk is one of the most common reasons for a broken server.</p></div><h3 id="average-can-lie">Average can lie</h3><p>100 requests: 98 take 0.1 seconds, and 2 take 10 seconds. The average is 0.3 seconds. This looks fine, but two users waited ten seconds.</p><p>Use <strong>percentiles</strong>. <code>p99</code> means "99% of requests were faster than this". For speed, look at p95 or p99, not at the average.</p><h2 id="the-alarms-you-need">The alarms you need</h2><p>Start with a few alarms that mean <strong>a user has a problem</strong>.</p><div class="table-scroll"><table><thead><tr><th>What</th><th>Metric</th><th>Alarm when</th></tr></thead><tbody><tr><td>Website errors</td><td>ALB <code>HTTPCode_Target_5XX_Count</code></td><td>More than 10 in 5 minutes</td></tr><tr><td>Website slow</td><td>ALB <code>TargetResponseTime</code> p95</td><td>More than 2 seconds for 10 minutes</td></tr><tr><td>No healthy server</td><td>ALB <code>UnHealthyHostCount</code></td><td>More than 0 for 5 minutes</td></tr><tr><td>Database disk</td><td>RDS <code>FreeStorageSpace</code></td><td>Under 10 GB</td></tr><tr><td>Database busy</td><td>RDS <code>CPUUtilization</code></td><td>Over 80% for 15 minutes</td></tr><tr><td>Lambda errors</td><td>Lambda <code>Errors</code></td><td>More than 5 in 5 minutes</td></tr><tr><td>Queue is stuck</td><td>SQS <code>ApproximateAgeOfOldestMessage</code></td><td>Over 10 minutes</td></tr><tr><td>Broken messages</td><td>Dead-letter queue, visible messages</td><td>More than 0</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>Create an alarm</strong></figcaption><ol><li><strong>Statistic.</strong> <strong>Sum</strong> for counts such as errors. <strong>Average</strong> or <strong>p95</strong> for times and percent. The wrong choice is the most common mistake here.</li><li><strong>Period.</strong> One point in the chart for each 5 minutes.</li><li><strong>Static.</strong> A fixed number. <strong>Anomaly detection</strong> learns what is normal at this time of the day.</li><li><strong>2 out of 3.</strong> One short peak does not wake you up.</li><li><strong>Missing data.</strong> No errors means that there is <strong>no data</strong>. Without this setting, the alarm shows "Insufficient data".</li><li><strong>SNS topic.</strong> Sends the email. You must click <strong>Confirm</strong> in the first email, or nothing arrives.</li><li><strong>Description.</strong> Is in the email. Write what to do.</li><li><strong>Create alarm.</strong> $0.10 a month. The first 10 are free.</li></ol></figure><p>Create a place to send the message, and one alarm:</p><div class="code-block"><pre><code>aws sns create-topic --name alerts
+aws sns subscribe --topic-arn arn:aws:sns:us-east-1:111122223333:alerts \
+  --protocol email --notification-endpoint you@example.com
+# open the email and confirm
+
+aws cloudwatch put-metric-alarm \
+  --alarm-name db-disk-low \
+  --namespace AWS/RDS --metric-name FreeStorageSpace \
+  --dimensions Name=DBInstanceIdentifier,Value=shop-db \
+  --statistic Average --period 300 --evaluation-periods 2 \
+  --threshold 10737418240 --comparison-operator LessThanThreshold \
+  --treat-missing-data breaching \
+  --alarm-actions arn:aws:sns:us-east-1:111122223333:alerts</code></pre></div><p><code>10737418240</code> is 10 GB in bytes.</p><p>An alarm has three states: <strong>OK</strong>, <strong>ALARM</strong> and <strong>INSUFFICIENT_DATA</strong> (not enough numbers yet).</p><div class="callout plain"><p class="callout-title"><span>Every alarm needs an action</span></p><p>If you get an alarm and do nothing, change it or delete it. When there are too many alarms, people stop reading them. Then they miss the real one.</p></div><h2 id="logs">Logs</h2><p>Lambda, ECS, API Gateway and many others can write logs here.</p><ul><li>A <strong>log group</strong> is one app, for example <code>/aws/lambda/orders</code>.</li><li>A <strong>log stream</strong> is one source inside it, for example one container.</li></ul><p>Watch logs live in your terminal:</p><div class="code-block"><pre><code>aws logs tail /aws/lambda/orders --follow --since 10m</code></pre></div><p>Set how long to keep them. The default is <strong>forever</strong>:</p><div class="code-block"><pre><code>aws logs put-retention-policy \
+  --log-group-name /aws/lambda/orders --retention-in-days 30</code></pre></div><h3 id="search-with-logs-insights">Search with Logs Insights</h3><figure class="figure"><figcaption><strong>Search in your logs</strong></figcaption><ol><li><strong>Log group.</strong> You can choose up to 50 at the same time.</li><li><strong>Time.</strong> Keep it short. You pay for the data that is read.</li><li><strong>Query.</strong> One step in each line, with <code>|</code> between them.</li><li><strong>Run query.</strong> The result comes in some seconds.</li><li><strong>Save.</strong> Keep your best queries. At 3:00 at night, you will be happy.</li><li><strong>The small chart.</strong> Shows at once when the problem started. Compare it with your last deploy.</li><li><strong>Records scanned.</strong> $0.005 for each GB. 12 MB is nothing. 500 GB is $2.50 <strong>for each click</strong>.</li></ol></figure><p>Open <strong>Logs Insights</strong>, choose the group and a short time, and ask:</p><div class="code-block"><pre><code>fields @timestamp, @message
+| filter @message like /ERROR/
+| sort @timestamp desc
+| limit 50</code></pre></div><p>Which errors happen most?</p><div class="code-block"><pre><code>filter level = "ERROR"
+| stats count(*) as n by message
+| sort n desc
+| limit 10</code></pre></div><p>The second question works because the program writes logs as <strong>JSON</strong>. Always do this:</p><div class="code-block"><div class="code-top"><span class="filename">log.py</span></div><pre><code>import json
+
+def log(level, message, **more):
+    print(json.dumps({"level": level, "message": message, **more}))
+
+log("INFO", "order created", order_id="A17", total=49.90)</code></pre></div><div class="callout bad"><p class="callout-title"><span>Never write secrets in logs</span></p><p>No passwords, no tokens, no card numbers. Logs are read by many people and kept for a long time.</p></div><h2 id="a-dashboard-for-one-app">A dashboard for one app</h2><p>One page, eight graphs, in the order that a request travels:</p><ol><li>Number of requests</li><li>Errors</li><li>Speed (p95)</li><li>Healthy servers</li><li>Processor of the servers</li><li>Processor of the database</li><li>Database connections</li><li>Age of the oldest message in the queue</li></ol><p>Put it on a screen that people can see. The first three dashboards are free.</p><h2 id="x-ray-and-application-signals">X-Ray and Application Signals</h2><p>When one request goes through six services, which one is slow? <strong>Tracing</strong> follows a single request through all of them and shows the time for each step. In AWS, this is <strong>X-Ray</strong>. <strong>Application Signals</strong> builds on this and shows the health of each service. For new code, use the open standard <strong>OpenTelemetry</strong> to send traces.</p><figure class="figure"><figcaption><strong>A trace shows where the time is lost</strong></figcaption><ol><li>API: 12 ms</li><li>Lambda: 40 ms</li><li>Database: 1,850 ms</li></ol></figure><p>You see at once that the database is the slow part.</p><h2 id="a-check-from-outside">A check from outside</h2><p>All your metrics can be green while users cannot open the site, for example because of DNS. <strong>CloudWatch Synthetics</strong> or a <strong>Route 53 health check</strong> visits your site from outside, like a user. Have at least one.</p><h2 id="what-does-it-cost">What does it cost?</h2><div class="table-scroll"><table><thead><tr><th>Item</th><th>Free each month</th><th>After that</th></tr></thead><tbody><tr><td>Metrics from AWS services</td><td>Free</td><td></td></tr><tr><td>Your own metrics</td><td>10</td><td>$0.30 each</td></tr><tr><td>Alarms</td><td>10</td><td>$0.10 each</td></tr><tr><td>Dashboards</td><td>3</td><td>$3.00 each</td></tr><tr><td>Writing logs</td><td>5 GB</td><td><strong>$0.50 per GB</strong></td></tr><tr><td>Keeping logs</td><td>5 GB</td><td>$0.03 per GB-month</td></tr><tr><td>Search with Insights</td><td>5 GB</td><td>$0.005 per GB read</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Two ways it becomes expensive</span></p><ol><li><strong>Too many logs.</strong> 100 GB a day is $1,500 a month.</li><li><strong>Custom metrics with many different labels.</strong> A metric with the label <code>user_id</code> creates one metric <strong>for each user</strong>. 10,000 users × $0.30 = up to $3,000 a month. Put user IDs in logs, never in metric labels.</li></ol></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws cloudwatch delete-alarms --alarm-names db-disk-low
+aws sns delete-topic --topic-arn arn:aws:sns:us-east-1:111122223333:alerts
+aws logs delete-log-group --log-group-name /aws/lambda/orders</code></pre></div><div class="callout plain"><p class="callout-title"><span>Good alarm or bad alarm?</span></p><ol><li>"Email me when the CPU of a server is over 60% for one minute."</li><li>"Call me when more than 5% of the requests fail for 5 minutes."</li><li>An app writes 200 GB of logs a month. What does only the writing cost? Name two ways to pay less.</li><li>The average answer time is 120 ms. But customers complain. Which number do you look at?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Bad. This happens many times a day, and it is no problem. Soon nobody reads the emails.</li><li value="2">Good. Users feel it, and somebody must act.</li><li value="3">(200 − 5) × $0.50 = $97.50. Write less, for example no <code>DEBUG</code> in production, or send big logs of low value to S3 or to the class <em>Infrequent Access</em>, which costs half.</li><li value="4">p95 or p99. If one of 100 requests needs 8 seconds, the average still looks fine.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Metrics are numbers, logs are text, and alarms tell you when to act.</li><li>Install the CloudWatch agent for memory and disk space.</li><li>Look at p95 or p99, not only the average.</li><li>Set log retention, and write logs as JSON.</li><li>Few good alarms are better than many.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why does EC2 not show memory use by default?</summary><p>AWS sees the server from outside. You must install the CloudWatch agent.</p></details><details><summary>What does p99 = 2 seconds mean?</summary><p>99% of requests were faster than 2 seconds, and 1% were slower.</p></details><details><summary>Why should user IDs not be a label on a metric?</summary><p>Each different value becomes its own paid metric.</p></details></div><h2>Read more about this</h2><ul><li><a href="../incidents/">Incidents: When Production Is Down</a>: What to do when production is down: roles, steps, messages and the review after.</li><li><a href="../monitoring-tools/">Monitoring Tools: Which One, and How to Start</a>: CloudWatch, Azure Monitor, Google Cloud, Datadog, New Relic, Grafana Cloud, Sentry and Uptime Kuma: which one, and how to start.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../ansible/"><div class="dir">Previous</div><div class="title">Ansible: Set Up Many Servers the Same Way</div></a><a class="next" href="../observability/"><div class="dir">Next</div><div class="title">Observability: See Inside Your System</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

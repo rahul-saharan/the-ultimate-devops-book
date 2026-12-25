@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appendix F: DevOps Commands on One Page - The Ultimate DevOps Book</title>
+  <meta name="description" content="Linux, Git, Docker, kubectl, Terraform, az and gcloud commands on one page." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Appendix F: DevOps Commands on One Page" />
+  <meta property="og:description" content="Linux, Git, Docker, kubectl, Terraform, az and gcloud commands on one page." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/appendix-devops/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/appendix-devops/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Appendix F: DevOps Commands on One Page", "description": "Linux, Git, Docker, kubectl, Terraform, az and gcloud commands on one page.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Appendices", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/appendix-devops/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Appendix F: DevOps Commands on One Page</h1><p>The commands that you need most. Each block goes from simple to special. For AWS commands, see <a href="../appendix-cli/">AWS CLI commands</a>.</p><h2 id="linux">Linux</h2><div class="code-block"><pre><code># Where am I, what is here?
+pwd; ls -lah; cd /var/log
+tree -L 2
+
+# Read and search
+less app.log                   # q = quit, /word = search
+tail -f app.log                # follow
+grep -rn "timeout" .           # in all files, with line numbers
+find / -name "*.conf" 2&gt;/dev/null
+
+# Who uses the machine?
+uptime; free -h; df -h
+top                            # P = by CPU, M = by memory, q = quit
+du -xh / 2&gt;/dev/null | sort -h | tail
+
+# Services
+systemctl status nginx
+sudo systemctl restart nginx
+journalctl -u nginx --since "10 min ago"
+
+# Network
+ss -ltnp                       # who listens on which port
+curl -v http://localhost:8080
+dig +short example.com
+nc -zv -w 3 db.internal 5432
+
+# Rights
+chmod 640 file; chown app:app file
+id; sudo -l</code></pre></div><h2 id="git">Git</h2><div class="code-block"><pre><code>git status
+git switch -c fix/login        # new branch
+git add -p                     # choose piece by piece
+git commit -m "Fix login"
+git push -u origin fix/login
+
+git pull --rebase
+git log --oneline --graph -20
+git diff main...HEAD           # what is in my branch?
+
+# Repair
+git restore file.txt           # forget my change
+git restore --staged file.txt  # take out of the next commit
+git commit --amend             # change the last commit (not pushed yet)
+git revert 3f9a1c2             # undo a pushed commit
+git stash; git stash pop       # put away for a moment
+git reflog                     # find "lost" commits
+git bisect start               # which commit broke it?</code></pre></div><h2 id="docker">Docker</h2><div class="code-block"><pre><code>docker build -t app:v1 .
+docker run --rm -p 8080:8080 --env-file .env app:v1
+docker ps -a
+docker logs -f --tail 50 app
+docker exec -it app sh
+docker inspect app --format '{{.State.ExitCode}} {{.State.OOMKilled}}'
+docker stats
+
+docker compose up -d --build
+docker compose logs -f api
+docker compose down            # add -v to delete the data too
+
+docker system df               # how much space?
+docker system prune            # delete what is not used</code></pre></div><h2 id="kubectl">kubectl</h2><div class="code-block"><pre><code>kubectl config get-contexts
+kubectl config use-context kind-shop   # check this BEFORE you delete!
+kubectl config set-context --current --namespace shop
+
+kubectl get pods -o wide
+kubectl get all
+kubectl describe pod api-abc           # read the Events at the end
+kubectl logs api-abc --previous        # before the last crash
+kubectl logs -l app=api --tail 20 -f
+kubectl exec -it api-abc -- sh
+kubectl port-forward svc/api 8080:80
+kubectl get events --sort-by .lastTimestamp
+
+kubectl apply -f app.yaml
+kubectl diff -f app.yaml
+kubectl apply -k overlays/prod
+kubectl rollout status deployment/api
+kubectl rollout undo deployment/api
+kubectl rollout restart deployment/api
+kubectl scale deployment/api --replicas 3
+kubectl top pods
+
+kubectl auth can-i delete pods --as system:serviceaccount:shop:api
+kubectl debug -it api-abc --image=busybox:1.37 --target=api
+kubectl explain deployment.spec.strategy</code></pre></div><h2 id="helm">Helm</h2><div class="code-block"><pre><code>helm repo add NAME URL; helm repo update
+helm show values REPO/CHART &gt; values.yaml
+helm upgrade --install api ./chart -n shop -f prod.yaml
+helm list -A
+helm history api -n shop
+helm rollback api 3 -n shop
+helm template api ./chart -f prod.yaml   # only show the YAML
+helm uninstall api -n shop</code></pre></div><h2 id="terraform">Terraform</h2><div class="code-block"><pre><code>terraform init
+terraform fmt -recursive
+terraform validate
+terraform plan -out plan.bin
+terraform apply plan.bin
+terraform output -raw url
+terraform state list
+terraform state show aws_instance.web
+terraform apply -replace=aws_instance.web
+terraform plan -refresh-only   # what changed by hand?
+terraform test
+terraform destroy</code></pre></div><h2 id="ansible">Ansible</h2><div class="code-block"><pre><code>ansible all -i inventory.yaml -m ping
+ansible-playbook -i inventory.yaml site.yaml --check --diff
+ansible-playbook -i inventory.yaml site.yaml --limit web1
+ansible-vault edit secrets.yaml</code></pre></div><h2 id="text-and-data">Text and data</h2><div class="code-block"><pre><code>grep -c ERROR app.log                          # how many lines
+awk '{print $1}' access.log | sort | uniq -c | sort -rn | head
+sed 's/old/new/g' file                         # show it with the change
+jq -r '.items[].name' data.json                # one field from JSON
+yq '.services.web.image' compose.yaml          # the same for YAML</code></pre></div><h2 id="postgresql-psql">PostgreSQL (psql)</h2><div class="code-block"><pre><code>psql "postgres://user@host:5432/shop"
+\dt                      # all tables
+\d orders                # columns and indexes of one table
+\x                       # wide rows under each other
+\q                       # quit</code></pre></div><div class="code-block"><pre><code>EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE customer_id = 7;
+SELECT pid, state, wait_event_type, left(query, 60) FROM pg_stat_activity;
+SELECT pg_cancel_backend(1234);     -- stop one query politely</code></pre></div><h2 id="python">Python</h2><div class="code-block"><pre><code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+uv sync &amp;&amp; uv run pytest               # the same with uv, faster
+ruff check --fix . &amp;&amp; ruff format .
+python3 -m http.server 8000            # a small web server for this folder</code></pre></div><h2 id="a-slow-server">A slow server</h2><div class="code-block"><pre><code>uptime; vmstat 1 5; free -m
+iostat -xz 1 3                         # package: sysstat
+pidstat 1 5                            # which program
+ss -s; ss -tnp state established | head
+sudo strace -f -p PID -e trace=network
+dmesg -T | tail                        # did Linux kill something?</code></pre></div><h2 id="secrets">Secrets</h2><div class="code-block"><pre><code>sops encrypt -i secrets.yaml
+sops edit secrets.yaml
+kubectl create secret generic db --from-literal=password=abc --dry-run=client -o yaml
+gitleaks git .                         # is there a secret in the history?</code></pre></div><h2 id="azure-az">Azure (az)</h2><div class="code-block"><pre><code>az login
+az account show
+az group list -o table
+az resource list -g my-group -o table
+az vm list -d -o table
+az vm deallocate -g my-group -n my-vm    # stop paying for the server
+az storage blob list --account-name NAME -c files --auth-mode login -o table
+az containerapp logs show -g my-group -n app --tail 20
+az group delete -n my-group --yes        # deletes EVERYTHING in it</code></pre></div><h2 id="google-cloud-gcloud">Google Cloud (gcloud)</h2><div class="code-block"><pre><code>gcloud auth login
+gcloud config list
+gcloud projects list
+gcloud compute instances list
+gcloud compute ssh my-vm --zone us-central1-a
+gcloud run services list
+gcloud run services logs read app --region us-central1 --limit 20
+gcloud storage ls gs://my-bucket
+gcloud projects delete my-project        # deletes EVERYTHING in it</code></pre></div><h2 id="exit-codes">Exit codes</h2><div class="table-scroll"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>0</td><td>Everything is fine</td></tr><tr><td>1</td><td>A normal error. Read the log.</td></tr><tr><td>126</td><td>The file is there, but may not run (<code>chmod +x</code>)</td></tr><tr><td>127</td><td>Command not found</td></tr><tr><td>130</td><td>You pressed Ctrl+C</td></tr><tr><td>137</td><td>Killed (SIGKILL). Often: out of memory</td></tr><tr><td>139</td><td>The program crashed (segmentation fault)</td></tr><tr><td>143</td><td>Stopped politely (SIGTERM)</td></tr></tbody></table></div><h2 id="ports">Ports</h2><div class="table-scroll"><table><thead><tr><th>Port</th><th>Used by</th></tr></thead><tbody><tr><td>22</td><td>SSH</td></tr><tr><td>53</td><td>DNS</td></tr><tr><td>80 / 443</td><td>HTTP / HTTPS</td></tr><tr><td>3000</td><td>Grafana, many Node.js apps</td></tr><tr><td>3306 / 5432 / 1433</td><td>MySQL / PostgreSQL / SQL Server</td></tr><tr><td>5672 / 15672</td><td>RabbitMQ / its web page</td></tr><tr><td>6379</td><td>Redis</td></tr><tr><td>6443</td><td>Kubernetes API</td></tr><tr><td>8200</td><td>Vault, OpenBao</td></tr><tr><td>9090</td><td>Prometheus</td></tr><tr><td>9092</td><td>Kafka</td></tr><tr><td>9200</td><td>OpenSearch</td></tr><tr><td>27017</td><td>MongoDB</td></tr></tbody></table></div><h2 id="cron">Cron</h2><div class="code-block"><pre><code> ┌ minute (0-59)
+ │ ┌ hour (0-23)
+ │ │ ┌ day of the month (1-31)
+ │ │ │ ┌ month (1-12)
+ │ │ │ │ ┌ day of the week (0 = Sunday)
+ 30 2 * * 1    every Monday at 02:30
+ */5 * * * *   every 5 minutes
+ 0 9 1 * *     on the first day of each month at 09:00</code></pre></div><p>EventBridge in AWS uses <strong>six</strong> fields, and a <code>?</code>: <code>cron(30 2 ? * MON *)</code>.</p><div class="callout good"><p class="callout-title"><span>Three commands that explain other commands</span></p><p><code>man ls</code>, <code>kubectl explain pod.spec</code>, and <code>tldr tar</code> (install <code>tldr</code> first: short examples in place of long manuals).</p></div><h2 id="summary">Summary</h2><ul><li>Before you delete, check <strong>where</strong> you are: <code>kubectl config current-context</code>, <code>aws sts get-caller-identity</code>, <code>az account show</code>.</li><li>Print this page, or open it in a second window while you work.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../appendix-retired/"><div class="dir">Previous</div><div class="title">Appendix E: Retired Services and Old Advice</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Containers and ECR - The Ultimate DevOps Book</title>
+  <meta name="description" content="What containers solve, how to build one, and where to store it." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Containers and ECR" />
+  <meta property="og:description" content="What containers solve, how to build one, and where to store it." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/containers-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/containers-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Containers and ECR", "description": "What containers solve, how to build one, and where to store it.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Containers", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/containers-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Containers and ECR</h1><p>"It works on my computer, but not on the server." Every developer has said this. <strong>Containers</strong> solve it.</p><p>A <strong>container</strong> is a package with your app and everything it needs: the right language version, libraries and settings. It runs the same everywhere.</p><p>Think of shipping containers. Before them, each box had a different shape and loading a ship took days. Then everyone agreed on one standard box. Trucks, trains and ships all can carry it, and nobody cares what is inside.</p><h2 id="words-to-know">Words to know</h2><div class="table-scroll"><table><thead><tr><th>Word</th><th>Meaning</th><th>In a kitchen</th></tr></thead><tbody><tr><td><strong>Dockerfile</strong></td><td>Text file with the steps to build</td><td>Recipe</td></tr><tr><td><strong>Image</strong></td><td>The finished package, ready to copy</td><td>Frozen meal</td></tr><tr><td><strong>Container</strong></td><td>An image that is running</td><td>The meal on your plate</td></tr><tr><td><strong>Registry</strong></td><td>A store for images</td><td>Freezer</td></tr></tbody></table></div><h2 id="containers-and-virtual-machines">Containers and virtual machines</h2><p>A virtual machine has its own full operating system, so it is large and starts in about a minute. Containers share one, so they are small and start in seconds.</p><h2 id="hands-on-build-an-image">Hands-on: build an image</h2><p>A tiny web app:</p><div class="code-block"><div class="code-top"><span class="filename">app.py</span></div><pre><code>import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class Hello(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Hello from a container\n")
+
+port = int(os.environ.get("PORT", 8080))
+HTTPServer(("0.0.0.0", port), Hello).serve_forever()</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">Dockerfile</span></div><pre><code>FROM python:3.14-slim
+WORKDIR /app
+COPY app.py .
+USER nobody
+EXPOSE 8080
+CMD ["python", "app.py"]</code></pre></div><div class="table-scroll"><table><thead><tr><th>Line</th><th>Meaning</th></tr></thead><tbody><tr><td><code>FROM</code></td><td>Start with a small Linux that has Python</td></tr><tr><td><code>COPY</code></td><td>Put my file inside</td></tr><tr><td><code>USER nobody</code></td><td>Do not run as admin. This is safer.</td></tr><tr><td><code>CMD</code></td><td>What to run at the start</td></tr></tbody></table></div><div class="code-block"><pre><code>docker build -t hello .
+docker run --rm -p 8080:8080 hello</code></pre></div><p>Open <code>http://localhost:8080</code>.</p><h2 id="ecr-the-store-for-your-images">ECR: the store for your images</h2><p><strong>ECR</strong> (Elastic Container Registry) keeps your images in AWS, private and close to your servers.</p><div class="code-block"><pre><code>aws ecr create-repository --repository-name hello \
+  --image-scanning-configuration scanOnPush=true
+
+REG=111122223333.dkr.ecr.us-east-1.amazonaws.com
+aws ecr get-login-password | docker login --username AWS --password-stdin $REG
+
+docker tag hello $REG/hello:v1
+docker push $REG/hello:v1</code></pre></div><div class="callout bad"><p class="callout-title"><span>Wrong processor type</span></p><p>You build on a Mac with an M chip (ARM), and the server is Intel. The app fails with <code>exec format error</code>. Build for the right type: <code>docker build --platform linux/arm64 .</code> for Graviton, or <code>linux/amd64</code> for Intel.</p></div><h2 id="make-images-small">Make images small</h2><p>Small images start faster, are safer, and cost less to store and move.</p><ul><li>Use <code>-slim</code> or <code>-alpine</code> base images.</li><li>Add a <code>.dockerignore</code> file, so <code>.git</code> and test data are not copied.</li><li>Build in one stage, and copy only the result into a clean second stage.</li></ul><h2 id="what-does-it-cost">What does it cost?</h2><div class="callout cost"><p class="callout-title"><span>Cost note</span></p><ul><li>Storage in ECR: <strong>$0.10 per GB-month</strong>.</li><li>Pulling an image in the same Region: free. Through a NAT gateway you still pay the NAT price per GB.</li></ul><p>Every push adds an image, and old ones stay. After a year of daily releases with a 500 MB image, you can have over 100 GB. That is about $10 to $18 a month for images nobody needs. Add a rule that keeps only the last 10:</p></div><div class="code-block"><div class="code-top"><span class="filename">keep10.json</span></div><pre><code>{
+  "rules": [
+    {
+      "rulePriority": 1,
+      "description": "Keep only the last 10 images",
+      "selection": {
+        "tagStatus": "any",
+        "countType": "imageCountMoreThan",
+        "countNumber": 10
+      },
+      "action": { "type": "expire" }
+    }
+  ]
+}</code></pre></div><div class="code-block"><pre><code>aws ecr put-lifecycle-policy --repository-name hello \
+  --lifecycle-policy-text file://keep10.json</code></pre></div><h2 id="where-can-you-run-containers-in-aws">Where can you run containers in AWS?</h2><div class="table-scroll"><table><thead><tr><th>Service</th><th>In one line</th></tr></thead><tbody><tr><td><strong>ECS on Fargate</strong></td><td>Easiest for most teams. No servers.</td></tr><tr><td><strong>ECS on EC2</strong></td><td>You manage the servers. Can be cheaper at large size.</td></tr><tr><td><strong>EKS</strong></td><td>Kubernetes, for teams that need it</td></tr><tr><td><strong>Lambda</strong></td><td>Can run container images too, up to 15 minutes</td></tr></tbody></table></div><p><a href="../ecs-fargate/">ECS and Fargate</a> and <a href="../compute-choose/">EC2, Lambda or Containers?</a> explain them. But first, learn to build good images.</p><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws ecr delete-repository --repository-name hello --force</code></pre></div><div class="callout plain"><p class="callout-title"><span>Find the reason</span></p><ol><li><code>docker run hello</code> works on your new Mac, but on the server it says <code>exec format error</code>.</li><li>You change your code, start the container again, and see the old version.</li><li>An app writes uploads into the folder <code>/uploads</code> inside the container. After an update, all of them are gone.</li><li>In ECR there are 400 old images of 300 MB each, and $0.10 a GB. What does this cost, and what do you do?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">The Mac has an ARM processor, the server an Intel or AMD one. Build with <code>--platform linux/amd64</code>, or for both.</li><li value="2">The code is <strong>inside</strong> the image. Build a new image, and start a container from it.</li><li value="3">A container is thrown away with its files. Use a volume, or better S3.</li><li value="4">120 GB × $0.10 = $12 a month. In reality less, because images share layers. A lifecycle rule keeps only the last ten.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A container packs an app with everything it needs.</li><li>Dockerfile makes an image, and an image runs as a container.</li><li>Store images in ECR and keep only the last few.</li><li>Keep images small, and build for the right processor.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between an image and a container?</summary><p>An image is the finished package. A container is that image running.</p></details><details><summary>You see exec format error. What is wrong?</summary><p>The image was built for a different processor type, such as ARM and not Intel.</p></details><details><summary>Why add a lifecycle policy to ECR?</summary><p>Each release leaves an old image. Without a rule, you pay to store all of them.</p></details></div><h2>Read more about this</h2><ul><li><a href="../ecs-fargate/">ECS and Fargate</a>: Run containers on AWS without managing servers.</li><li><a href="../k8s-basics/">Kubernetes From Zero, on Your Own Laptop</a>: Kubernetes from zero on your own computer: pods, deployments and services.</li><li><a href="../one-app-2/">One App 2: The Pipeline</a>: GitHub Actions tests, builds, scans and saves each version by itself.</li><li><a href="../container-inside/">Inside a Container: Build One by Hand</a>: Namespaces, cgroups and layers: build a container by hand, and understand exit code 137.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../ses-email/"><div class="dir">Previous</div><div class="title">SES: Send Emails That Arrive</div></a><a class="next" href="../docker-deep/"><div class="dir">Next</div><div class="title">Docker in Practice: Good Images and Docker Compose</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

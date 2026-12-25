@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deploy to Every Cloud From CI - The Ultimate DevOps Book</title>
+  <meta name="description" content="Deploy from a pipeline to a server, AWS, Azure, Google Cloud, Cloudflare and Kubernetes, without stored passwords." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Deploy to Every Cloud From CI" />
+  <meta property="og:description" content="Deploy from a pipeline to a server, AWS, Azure, Google Cloud, Cloudflare and Kubernetes, without stored passwords." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd-deploy/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd-deploy/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deploy to Every Cloud From CI", "description": "Deploy from a pipeline to a server, AWS, Azure, Google Cloud, Cloudflare and Kubernetes, without stored passwords.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "CI/CD: From Code to Users", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd-deploy/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Deploy to Every Cloud From CI</h1><p>The test is green and the image is stored. Now comes the last station: put it online. This chapter has a ready recipe for each place: your own server, AWS, Azure, Google Cloud, Kubernetes, and the small platforms.</p><p>The examples use GitHub Actions. On GitLab, Bitbucket or Azure Pipelines, the commands are the same. Only the login part looks different.</p><h2 id="the-most-important-question-how-does-the-pipeline-log-in">The most important question: how does the pipeline log in?</h2><p>Your pipeline must have rights in your cloud. There are two ways:</p><div class="table-scroll"><table><thead><tr><th></th><th>Long-term key</th><th>OIDC</th></tr></thead><tbody><tr><td>What is it?</td><td>A password, saved as a secret</td><td>A short ticket, new for each run</td></tr><tr><td>If somebody steals it</td><td>Works for years</td><td>Useless after some minutes</td></tr><tr><td>Do you have to change it?</td><td>Every few months</td><td>Never</td></tr><tr><td>Use it for</td><td>Only if there is no other way</td><td><strong>Everything that can do it</strong></td></tr></tbody></table></div><figure class="figure"><figcaption><strong>Login without a password (OIDC)</strong></figcaption><ol><li>GitHub gives the job a signed ticket: "This is the repository <code>my-name/shop</code>, branch <code>main</code>."</li><li>The pipeline shows the ticket to the cloud.</li><li>The cloud checks the signature, and then your rule: only <strong>this</strong> repository, only <strong>this</strong> branch.</li><li>It gives back rights that end after a short time. Nothing is saved anywhere.</li></ol></figure><p>You set it up <strong>once</strong> for each cloud. The rule about the repository is the lock on the door. New repositories have numbers in the name of the ticket. Get your exact line with the GitHub CLI, you need it below:</p><div class="code-block"><pre><code>gh api repos/my-name/shop \
+  --jq '"repo:\(.owner.login)@\(.owner.id)/\(.name)@\(.id):ref:refs/heads/main"'</code></pre></div><div class="code-block"><pre><code>repo:my-name@123456/shop@456789:ref:refs/heads/main</code></pre></div><div class="callout "><p class="callout-title"><span>If a job uses an environment</span></p><p>With <code>environment: production</code> in the job, the ticket ends with <code>:environment:production</code>, and not with the branch. The rule in the cloud must say exactly the same. This is the most common reason for a failed login.</p></div><h2 id="1-your-own-server-with-ssh">1. Your own server, with SSH</h2><p>For a VPS, an EC2 server or a computer at home. The server needs Docker, and a <code>compose.yaml</code> that says <code>image: ghcr.io/my-name/shop:${VERSION}</code>.</p><p><strong>Once, on the server:</strong> make a user only for deploys, and a key only for this job:</p><div class="code-block"><pre><code>sudo adduser --disabled-password --gecos "" deploy
+sudo usermod -aG docker deploy
+ssh-keygen -t ed25519 -f deploy_key -N "" -C "github-deploy"
+sudo install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+sudo install -m 600 -o deploy -g deploy deploy_key.pub /home/deploy/.ssh/authorized_keys
+ssh-keyscan -t ed25519 shop.example.com</code></pre></div><p>Save three secrets in GitHub: <code>SSH_KEY</code> (the file <code>deploy_key</code>), <code>SSH_HOST</code>, and <code>SSH_KNOWN_HOSTS</code> (the output of the last command). Then delete <code>deploy_key</code> from your computer.</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/server.yaml</span></div><pre><code>name: deploy to my server
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency: production
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    env:
+      HOST: ${{ secrets.SSH_HOST }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prepare SSH
+        run: |
+          install -d -m 700 ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" &gt; ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" &gt; ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519
+      - name: Deploy
+        run: |
+          scp compose.yaml "deploy@$HOST:shop/compose.yaml"
+          ssh "deploy@$HOST" "cd shop &amp;&amp; echo VERSION=$GITHUB_SHA &gt; .env \
+            &amp;&amp; docker compose pull -q &amp;&amp; docker compose up -d --wait --wait-timeout 60"</code></pre></div><p><code>--wait</code> waits until the health checks of your containers are green, and gives an error if not. To go back, run the workflow of an older commit again.</p><div class="callout bad"><p class="callout-title"><span>A user in the group docker is like root</span></p><p>Whoever has this key owns the server. Keep it only in the environment <code>production</code>, and let the firewall accept SSH only where you need it. A safer way for a server without an open SSH port is a self-hosted runner, or a <a href="../home-cloud/">tunnel</a>.</p></div><h2 id="2-aws">2. AWS</h2><p><strong>Once:</strong> the OIDC provider and a role. The complete steps are in <a href="../cicd/">CI/CD: Deploy Without Fear</a>. In short:</p><div class="code-block"><pre><code>aws iam create-open-id-connect-provider \
+  --url https://token.actions.githubusercontent.com --client-id-list sts.amazonaws.com</code></pre></div><p>Then a role with the trust rule for your repository, and small rights for the job. Every AWS job begins with this login:</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/aws.yaml</span></div><pre><code>name: deploy to aws
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+concurrency: production
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/github-deploy
+          aws-region: us-east-1
+      - run: ./deploy.sh</code></pre></div><p>What is in <code>deploy.sh</code>? It depends on the service:</p><div class="table-scroll"><table><thead><tr><th>Target</th><th>Commands</th></tr></thead><tbody><tr><td><strong>Website</strong> (S3 and CloudFront)</td><td><code>aws s3 sync dist/ s3://my-site --delete</code>, then <code>aws cloudfront create-invalidation --distribution-id E1EXAMPLE --paths &quot;/*&quot;</code></td></tr><tr><td><strong>Lambda</strong> (zip)</td><td><code>aws lambda update-function-code --function-name orders --zip-file fileb://app.zip --publish</code></td></tr><tr><td><strong>Lambda</strong> (container)</td><td><code>aws lambda update-function-code --function-name orders --image-uri &quot;$IMAGE&quot; --publish</code></td></tr><tr><td><strong>ECS Fargate</strong></td><td>The two actions <code>amazon-ecs-render-task-definition</code> and <code>amazon-ecs-deploy-task-definition</code>. See <a href="../project-container-pipeline/">Project 6</a>.</td></tr><tr><td><strong>CloudFormation</strong> or <strong>SAM</strong></td><td><code>aws cloudformation deploy --stack-name shop --template-file app.yaml</code></td></tr><tr><td><strong>EC2 servers</strong></td><td><code>aws ssm send-command</code> to all servers with one tag, or a new AMI with an instance refresh</td></tr><tr><td><strong>EKS</strong></td><td><code>aws eks update-kubeconfig --name shop</code>, then as in part 5</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>The command is done, but the deploy is not</span></p><p><code>aws ecs update-service</code> returns after one second. The new version may still crash after that, and your pipeline is green. Always wait and check: <code>aws ecs wait services-stable --cluster shop --services api</code>, then a smoke test.</p></div><h2 id="3-azure">3. Azure</h2><p><strong>Once:</strong> an app registration that trusts your repository.</p><div class="code-block"><pre><code>APP=$(az ad app create --display-name github-shop --query appId -o tsv)
+az ad sp create --id "$APP"
+
+cat &gt; cred.json &lt;&lt;'JSON'
+{
+  "name": "main",
+  "issuer": "https://token.actions.githubusercontent.com",
+  "subject": "repo:my-name@123456/shop@456789:ref:refs/heads/main",
+  "audiences": ["api://AzureADTokenExchange"]
+}
+JSON
+az ad app federated-credential create --id "$APP" --parameters cred.json
+
+SUB=$(az account show --query id -o tsv)
+az role assignment create --assignee "$APP" --role Contributor \
+  --scope "/subscriptions/$SUB/resourceGroups/shop-rg"
+echo "client: $APP  tenant: $(az account show --query tenantId -o tsv)  subscription: $SUB"</code></pre></div><p>Save the three values as <strong>variables</strong> in GitHub. They are not secret. The rights are only for one resource group.</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/azure.yaml</span></div><pre><code>name: deploy to azure
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+concurrency: production
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Update the container app
+        run: |
+          az containerapp update -g shop-rg -n shop \
+            --image "ghcr.io/my-name/shop:$GITHUB_SHA" \
+            --query properties.configuration.ingress.fqdn -o tsv</code></pre></div><div class="table-scroll"><table><thead><tr><th>Target</th><th>Command</th></tr></thead><tbody><tr><td><strong>Container Apps</strong></td><td><code>az containerapp update</code> (above)</td></tr><tr><td><strong>App Service</strong></td><td><code>az webapp deploy -g shop-rg -n shop --src-path app.zip</code>, or the action <code>azure/webapps-deploy</code></td></tr><tr><td><strong>Functions</strong></td><td><code>az functionapp deployment source config-zip -g shop-rg -n shop --src app.zip</code></td></tr><tr><td><strong>Static Web Apps</strong></td><td>The portal writes a workflow file for you when you connect the repository</td></tr><tr><td><strong>AKS</strong></td><td><code>az aks get-credentials -g shop-rg -n shop</code>, then as in part 5</td></tr></tbody></table></div><h2 id="4-google-cloud">4. Google Cloud</h2><p><strong>Once:</strong> a <em>workload identity pool</em> that trusts GitHub, and a service account that the pipeline may use.</p><div class="code-block"><pre><code>PROJECT=$(gcloud config get-value project)
+NUMBER=$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')
+
+gcloud iam workload-identity-pools create github --location=global
+gcloud iam workload-identity-pools providers create-oidc github \
+  --location=global --workload-identity-pool=github \
+  --issuer-uri="https://token.actions.githubusercontent.com/" \
+  --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository" \
+  --attribute-condition="assertion.repository_id == '456789' &amp;&amp; assertion.ref == 'refs/heads/main'"
+
+gcloud iam service-accounts create deployer
+SA="deployer@$PROJECT.iam.gserviceaccount.com"
+for role in roles/run.developer roles/iam.serviceAccountUser roles/artifactregistry.writer; do
+  gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA" --role="$role"
+done
+gcloud iam service-accounts add-iam-policy-binding "$SA" --role=roles/iam.workloadIdentityUser \
+  --member="principalSet://iam.googleapis.com/projects/$NUMBER/locations/global/workloadIdentityPools/github/attribute.repository/my-name/shop"</code></pre></div><p><code>--attribute-condition</code> is the lock. <code>456789</code> is the number of your repository, from the command at the start.</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/google.yaml</span></div><pre><code>name: deploy to google
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+concurrency: production
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/123456789012/locations/global/workloadIdentityPools/github/providers/github
+          service_account: deployer@my-project.iam.gserviceaccount.com
+      - id: deploy
+        uses: google-github-actions/deploy-cloudrun@v3
+        with:
+          service: shop
+          region: us-central1
+          image: us-central1-docker.pkg.dev/my-project/apps/shop:${{ github.sha }}
+      - run: curl -fsS "${{ steps.deploy.outputs.url }}/health"</code></pre></div><div class="table-scroll"><table><thead><tr><th>Target</th><th>How</th></tr></thead><tbody><tr><td><strong>Cloud Run</strong></td><td>The action above, or <code>gcloud run deploy shop --image &quot;$IMAGE&quot; --region us-central1</code></td></tr><tr><td><strong>Cloud Run functions</strong></td><td><code>gcloud functions deploy</code></td></tr><tr><td><strong>Firebase Hosting</strong></td><td><code>npx firebase-tools deploy --only hosting</code></td></tr><tr><td><strong>GKE</strong></td><td><code>gcloud container clusters get-credentials shop --location us-central1</code>, then as in part 5</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>A new version without visitors</span></p><p><code>gcloud run deploy --no-traffic --tag next</code> starts the new version under its own address. Test it there, and then send the users: <code>gcloud run services update-traffic shop --to-latest</code>.</p></div><h2 id="5-any-kubernetes-cluster">5. Any Kubernetes cluster</h2><p>There are two directions, and this is an important decision:</p><div class="table-scroll"><table><thead><tr><th></th><th><strong>Push:</strong> the pipeline goes to the cluster</th><th><strong>Pull:</strong> the cluster looks at Git (GitOps)</th></tr></thead><tbody><tr><td>Who has the rights?</td><td>The CI service needs a key for the cluster</td><td>Nobody outside. The cluster reads Git.</td></tr><tr><td>Is the cluster private?</td><td>Difficult</td><td>No problem</td></tr><tr><td>Somebody changed something by hand</td><td>Nobody notices</td><td>Argo CD shows it, and can repair it</td></tr><tr><td>Go back</td><td>Run an old pipeline</td><td><code>git revert</code></td></tr><tr><td>Good for</td><td>One small cluster, learning</td><td>Teams and production</td></tr></tbody></table></div><p><strong>Push</strong> in its simplest form:</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/k8s.yaml</span></div><pre><code>name: deploy to kubernetes
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency: production
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: azure/setup-helm@v5
+      - name: Log in to the cluster
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/kube"
+          echo "${{ secrets.KUBECONFIG }}" &gt; "$RUNNER_TEMP/kube"
+          echo "KUBECONFIG=$RUNNER_TEMP/kube" &gt;&gt; "$GITHUB_ENV"
+      - run: |
+          helm upgrade --install shop ./chart --namespace shop --create-namespace \
+            --set image.tag="$GITHUB_SHA" --rollback-on-failure --timeout 5m</code></pre></div><p><code>--rollback-on-failure</code> goes back by itself, if the new Pods do not become ready. In Helm 3, this option was called <code>--atomic</code>.</p><p><strong>Pull</strong> is what most companies want today. The pipeline only changes <strong>one line in Git</strong>, the version, and Argo CD does the rest. We build it completely in <a href="../one-app-3/">One App 3: GitOps</a>.</p><h2 id="6-small-platforms">6. Small platforms</h2><div class="table-scroll"><table><thead><tr><th>Platform</th><th>In the pipeline</th><th>Secret</th></tr></thead><tbody><tr><td><strong>Vercel</strong></td><td><code>npx vercel deploy --prod --token &quot;$VERCEL_TOKEN&quot;</code></td><td>Token</td></tr><tr><td><strong>Netlify</strong></td><td><code>npx netlify-cli deploy --prod --dir dist</code></td><td><code>NETLIFY_AUTH_TOKEN</code>, <code>NETLIFY_SITE_ID</code></td></tr><tr><td><strong>Cloudflare</strong></td><td>The action <code>cloudflare/wrangler-action@v4</code> with <code>command: deploy</code></td><td>API token</td></tr><tr><td><strong>Fly.io</strong></td><td><code>flyctl deploy --remote-only</code></td><td><code>FLY_API_TOKEN</code></td></tr><tr><td><strong>Render</strong></td><td><code>curl -fsS &quot;$RENDER_DEPLOY_HOOK&quot;</code></td><td>The address itself is the secret</td></tr><tr><td><strong>GitHub Pages</strong></td><td><code>actions/upload-pages-artifact</code> and <code>actions/deploy-pages</code></td><td>None</td></tr></tbody></table></div><h2 id="test-first-then-production">Test first, then production</h2><p>Real teams deploy the same image two times:</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/two-steps.yaml</span></div><pre><code>name: test, then production
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test-env:
+    runs-on: ubuntu-latest
+    environment: test
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./deploy.sh "$GITHUB_SHA"
+        env:
+          TARGET: ${{ vars.TARGET }}
+      - run: ./smoke.sh "${{ vars.URL }}"
+
+  production:
+    needs: test-env
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./deploy.sh "$GITHUB_SHA"
+        env:
+          TARGET: ${{ vars.TARGET }}
+      - run: ./smoke.sh "${{ vars.URL }}"</code></pre></div><p><code>TARGET</code> and <code>URL</code> have the same name in both environments, but another value. If you add a <strong>required reviewer</strong> to the environment <code>production</code>, the pipeline waits there until a person says yes.</p><h2 id="if-the-login-fails">If the login fails</h2><div class="table-scroll"><table><thead><tr><th>Message</th><th>Look at</th></tr></thead><tbody><tr><td>AWS: <code>Not authorized to perform sts:AssumeRoleWithWebIdentity</code></td><td>The <code>sub</code> line in the trust policy. Branch or environment? With or without numbers?</td></tr><tr><td>AWS: <code>Could not load credentials from any providers</code></td><td><code>permissions: id-token: write</code> is missing</td></tr><tr><td>Azure: <code>AADSTS70021</code> or <code>AADSTS700213</code> "No matching federated identity record"</td><td>The <code>subject</code> in <code>cred.json</code> must be the same, letter by letter</td></tr><tr><td>Google: <code>Unauthorized … rejected by the attribute condition</code></td><td>Number of the repository, or the branch</td></tr><tr><td><code>denied</code> when you push an image</td><td><code>packages: write</code> for GitHub, or the role of the registry</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>The smallest real deploy</span></p><p>Take a small website, and publish it with GitHub Pages <strong>from a workflow</strong>. You need no cloud account and no secret. Then add one test that must be green before the deploy job starts (<code>needs: test</code>).</p><details class="answers"><summary>What to look for</summary><p>In the settings of the repository, under <strong>Pages</strong>, the source must be <strong>GitHub Actions</strong>. The deploy job needs <code>permissions: pages: write</code> and <code>id-token: write</code>. If the test is red, the deploy job shows "skipped", and the old page stays online. This is exactly what you want.</p></details></div><h2 id="summary">Summary</h2><ul><li>Set up OIDC once for each cloud. Then no key is stored.</li><li>The rule about repository and branch is the lock. Make it narrow.</li><li>After the deploy, <strong>wait</strong> until the new version is healthy, then run a smoke test.</li><li>For Kubernetes in a team, let the cluster pull from Git.</li><li>The same image goes to test, and then to production.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why is OIDC safer than an access key in the secrets of GitHub?</summary><p>Nothing is stored. Each run gets rights for some minutes, and only for one repository and branch.</p></details><details><summary>Your pipeline is green, but the new ECS version crashes. What was missing?</summary><p>The pipeline did not wait until the service was stable, and it had no smoke test.</p></details><details><summary>What is the difference between push and pull deploys in Kubernetes?</summary><p>Push: the pipeline has a key and changes the cluster. Pull: a tool inside the cluster reads Git and changes the cluster itself.</p></details></div><h2>Read more about this</h2><ul><li><a href="../deploy-strategies/">Deploy Strategies: New Versions Without Fear</a>: Rolling, blue/green, canary and feature flags, and how to go back in one minute.</li><li><a href="../iam-roles/">Roles and Temporary Access</a>: How servers, functions and people get access without saved passwords.</li><li><a href="../one-app-4/">One App 4: A Bad Day</a>: Break the shop on purpose: alarm, git revert, and a repair that lasts.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cicd-platforms/"><div class="dir">Previous</div><div class="title">The Same Pipeline on Every Platform</div></a><a class="next" href="../versions-releases/"><div class="dir">Next</div><div class="title">Versions, Releases and Package Stores</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

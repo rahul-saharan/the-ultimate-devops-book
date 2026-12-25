@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudFormation: Your Setup as Code - The Ultimate DevOps Book</title>
+  <meta name="description" content="Create, change and delete everything from one file." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="CloudFormation: Your Setup as Code" />
+  <meta property="og:description" content="Create, change and delete everything from one file." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloudformation/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloudformation/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CloudFormation: Your Setup as Code", "description": "Create, change and delete everything from one file.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Terraform and Setup as Code", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cloudformation/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>CloudFormation: Your Setup as Code</h1><p>Until now, you created things by clicking or with commands. This has problems:</p><ul><li>Can you create the <strong>same</strong> setup again next month?</li><li>Who remembers which boxes you ticked?</li><li>How do you delete <strong>everything</strong>, with nothing forgotten?</li></ul><p>The answer is <strong>Infrastructure as Code</strong> (IaC). You write a file that says what you want. AWS builds it. Think of a recipe: with the recipe, anyone can cook the same meal again.</p><h2 id="how-it-works">How it works</h2><figure class="figure"><ul><li>Template a YAML file</li><li>Stack all your resources</li></ul></figure><ul><li><strong>Template:</strong> the file with your recipe.</li><li><strong>Stack:</strong> the real things that were created from it. One stack = one group. Delete the stack, and all of it goes away.</li></ul><p>You say <strong>what</strong> you want, not <strong>how</strong>. CloudFormation finds the right order.</p><h2 id="your-first-template">Your first template</h2><p>A private, encrypted bucket that cleans itself:</p><div class="code-block"><div class="code-top"><span class="filename">bucket.yaml</span></div><pre><code>AWSTemplateFormatVersion: "2010-09-09"
+Description: My first stack - a private bucket
+
+Parameters:
+  Env:
+    Type: String
+    Default: test
+    AllowedValues: [test, production]
+
+Resources:
+  Files:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: delete-temporary-files
+            Status: Enabled
+            Prefix: tmp/
+            ExpirationInDays: 7
+      Tags:
+        - Key: env
+          Value: !Ref Env
+
+Outputs:
+  BucketName:
+    Value: !Ref Files</code></pre></div><p>The four parts:</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Parameters</code></td><td>Questions that you can answer differently each time</td></tr><tr><td><code>Resources</code></td><td>The things to create. <strong>The only part you must have.</strong></td></tr><tr><td><code>Outputs</code></td><td>Values to show at the end</td></tr><tr><td><code>DeletionPolicy: Retain</code></td><td>Keep this bucket, even if the stack is deleted</td></tr></tbody></table></div><p>Create the stack:</p><div class="code-block"><pre><code>aws cloudformation deploy \
+  --template-file bucket.yaml \
+  --stack-name my-first-stack \
+  --parameter-overrides Env=test</code></pre></div><div class="code-block"><pre><code>Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - my-first-stack</code></pre></div><p>Change something in the file, for example <code>7</code> to <code>14</code> days. Run the <strong>same command</strong> again. CloudFormation changes only the difference.</p><h3 id="the-same-in-the-console">The same in the console</h3><figure class="figure"><figcaption><strong>The page of a stack</strong></figcaption><ol><li><strong>Delete.</strong> Deletes <strong>everything</strong> that the stack created. Things with <code>DeletionPolicy: Retain</code> stay.</li><li><strong>Update.</strong> Give it a new template. Always look at the <strong>change set</strong> before you say yes.</li><li><strong>Stack actions.</strong> <strong>Detect drift</strong> shows what somebody changed by hand. <strong>Edit termination protection</strong> protects the stack.</li><li><strong>Events.</strong> What happened, newest on top. Look here when something fails.</li><li><strong>Resources.</strong> All things of this stack, with links.</li><li><strong>Outputs.</strong> The values that you need, such as the address of the website.</li><li><strong>The first error.</strong> Read from the <strong>bottom</strong> to the top, and stop at the first <code>CREATE_FAILED</code>. All other red lines are only results of this one.</li></ol></figure><h2 id="connect-resources-together">Connect resources together</h2><div class="table-scroll"><table><thead><tr><th>Code</th><th>Gives</th></tr></thead><tbody><tr><td><code>!Ref WebServer</code></td><td>The ID or name of a resource, or the value of a parameter</td></tr><tr><td><code>!GetAtt WebServer.PrivateIp</code></td><td>One detail of a resource</td></tr><tr><td><code>!Sub &quot;logs-${AWS::AccountId}&quot;</code></td><td>Text with values inside</td></tr><tr><td><code>!ImportValue shared-vpc-id</code></td><td>A value from another stack</td></tr></tbody></table></div><p>Because the security group uses <code>!Ref Vpc</code>, CloudFormation knows that it must create the VPC first.</p><h2 id="look-before-you-change">Look before you change</h2><p>Some changes are harmless. Others <strong>replace</strong> a resource: AWS creates a new one and deletes the old one. For a database, that means <strong>losing the data</strong>.</p><p>Always look first with a <strong>change set</strong>:</p><div class="code-block"><pre><code>aws cloudformation deploy --template-file bucket.yaml \
+  --stack-name my-first-stack --no-execute-changeset
+
+aws cloudformation describe-change-set --stack-name my-first-stack \
+  --change-set-name CHANGE_SET_ARN_FROM_ABOVE \
+  --query "Changes[].ResourceChange.[Action,LogicalResourceId,Replacement]" --output table</code></pre></div><p>If you see <code>Replacement: True</code> next to a database, <strong>stop</strong> and think.</p><div class="callout plain"><p class="callout-title"><span>Protect important data</span></p><p>For databases and buckets, set <code>DeletionPolicy: Retain</code> or <code>Snapshot</code>, and also <code>UpdateReplacePolicy</code>. For production stacks, turn on <strong>termination protection</strong>: <code>aws cloudformation update-termination-protection --stack-name shop --enable-termination-protection</code></p></div><h2 id="when-something-fails">When something fails</h2><p>If one resource cannot be created, CloudFormation goes <strong>back</strong> to the state before. This is called <strong>rollback</strong>. Your account is not left half-built.</p><p>To find the reason, look at the <strong>first</strong> error, not the last:</p><div class="code-block"><pre><code>aws cloudformation describe-stack-events --stack-name my-first-stack \
+  --query "StackEvents[?contains(ResourceStatus,'FAILED')].[LogicalResourceId,ResourceStatusReason]" \
+  --output table</code></pre></div><div class="table-scroll"><table><thead><tr><th>Message</th><th>Usually means</th></tr></thead><tbody><tr><td><code>already exists</code></td><td>You chose a fixed name that is used. Do not set names. Let AWS choose.</td></tr><tr><td><code>not authorized</code></td><td>Your user has no permission for this service</td></tr><tr><td><code>CAPABILITY_IAM</code></td><td>The template creates IAM roles. Add <code>--capabilities CAPABILITY_IAM</code>.</td></tr><tr><td><code>DELETE_FAILED</code> on a bucket</td><td>The bucket is not empty</td></tr></tbody></table></div><h2 id="drift-someone-clicked">Drift: someone clicked</h2><p>If someone changes a resource by hand, the template and reality are different. This is <strong>drift</strong>. CloudFormation can find it:</p><div class="code-block"><pre><code>aws cloudformation detect-stack-drift --stack-name my-first-stack
+aws cloudformation describe-stack-resource-drifts --stack-name my-first-stack \
+  --stack-resource-drift-status-filters MODIFIED DELETED</code></pre></div><div class="callout bad"><p class="callout-title"><span>Fixing things quickly by hand</span></p><p>If a stack created it, change it only through the stack. If not, the next update can remove your change, or fail.</p></div><h2 id="good-habits">Good habits</h2><ul><li>Keep templates in <strong>Git</strong>. Then you see who changed what.</li><li>Check templates before you use them: <code>cfn-lint bucket.yaml</code> (free tool).</li><li>Use <strong>small stacks</strong>: network, database, app. Then a mistake in the app cannot delete the database.</li><li>Never write passwords in templates.</li><li>Put tags on the stack. They go to its resources.</li></ul><h2 id="i-already-have-things-that-i-clicked">I already have things that I clicked</h2><p>The <strong>IaC generator</strong> in the CloudFormation console can scan your account and write a template for existing resources. It is not perfect, but it is a good start.</p><h2 id="what-does-it-cost">What does it cost?</h2><p>CloudFormation is <strong>free</strong> for AWS resources. You pay only for what it creates.</p><div class="callout cost"><p class="callout-title"><span>It saves money too</span></p><p>Practice with a stack, and delete the stack at the end. Nothing is forgotten: no disk, no IP address, no NAT gateway. This is the best habit against surprise bills.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws cloudformation delete-stack --stack-name my-first-stack</code></pre></div><p>The bucket stays, because we wrote <code>Retain</code>. Find its name with <code>aws s3 ls</code>, and delete it with <code>aws s3 rb s3://BUCKET_NAME --force</code>.</p><div class="callout plain"><p class="callout-title"><span>Look into the change set</span></p><ol><li>A change set shows <code>Modify</code>, <code>Replacement: True</code> for your RDS database. What will happen?</li><li>A stack is in the state <code>ROLLBACK_COMPLETE</code>. Your next deploy fails. What must you do?</li><li>You delete a stack, and get <code>DELETE_FAILED</code> for an S3 bucket.</li><li>A colleague changed a security group in the console. How do you find this, and what do you do?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">A <strong>new, empty</strong> database is created, and the old one is deleted. Stop. Look for the property that causes it, and make a snapshot first.</li><li value="2">This state exists only after a failed <strong>first</strong> creation. Delete the stack and create it again. Read the <strong>first</strong> error in the events, not the last.</li><li value="3">The bucket is not empty. Empty it, all versions too, and delete the stack again.</li><li value="4">Drift detection shows it. Put the change into the template if it was right, or deploy again to remove it.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A template is a recipe, and a stack is the result.</li><li>Run the same command to create and to update.</li><li>Look at the change set, and watch for <code>Replacement</code>.</li><li>Protect data with <code>Retain</code> or <code>Snapshot</code>.</li><li>Delete a stack, and everything in it goes away.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You need the same setup for test and production. What do you use?</summary><p>The same template with a different parameter, as two stacks.</p></details><details><summary>What does Replacement: True mean in a change set?</summary><p>AWS will create a new resource and delete the old one. For a database, you could lose data.</p></details><details><summary>A stack failed. Which error should you read?</summary><p>The first FAILED event, because later errors are often only a result of it.</p></details></div><h2>Read more about this</h2><ul><li><a href="../terraform-start/">Terraform: From the First File to a Web Server</a>: Terraform from the first file to a working web server, step by step.</li><li><a href="../project-cost-guard/">Project 4: A Robot That Watches Your Bill</a>: A budget, daily cost email, and servers that stop at night.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../devsecops/"><div class="dir">Previous</div><div class="title">Security in the Pipeline (DevSecOps)</div></a><a class="next" href="../cdk-terraform/"><div class="dir">Next</div><div class="title">CDK and Terraform: Other Ways to Write It</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

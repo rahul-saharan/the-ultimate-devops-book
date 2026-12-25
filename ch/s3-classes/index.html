@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S3 Storage Classes and Lifecycle - The Ultimate DevOps Book</title>
+  <meta name="description" content="Move old files to cheaper storage automatically." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="S3 Storage Classes and Lifecycle" />
+  <meta property="og:description" content="Move old files to cheaper storage automatically." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/s3-classes/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/s3-classes/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "S3 Storage Classes and Lifecycle", "description": "Move old files to cheaper storage automatically.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Storage", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/s3-classes/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>S3 Storage Classes and Lifecycle</h1><p>You keep daily clothes in the cupboard and winter clothes in a box under the bed. S3 works the same way. Files you use often go in a fast, easy place. Old files go in a cheap, slow place.</p><h2 id="the-classes">The classes</h2><p>Prices are per GB-month in Virginia:</p><div class="table-scroll"><table><thead><tr><th>Class</th><th>Price</th><th>Get a file in</th><th>Minimum time</th><th>Best for</th></tr></thead><tbody><tr><td><strong>Standard</strong></td><td>$0.023</td><td>Instantly</td><td>None</td><td>Files used often</td></tr><tr><td><strong>Intelligent-Tiering</strong></td><td>$0.023 to $0.004, automatic</td><td>Instantly</td><td>None</td><td>When you are not sure</td></tr><tr><td><strong>Standard-IA</strong></td><td>$0.0125</td><td>Instantly</td><td>30 days</td><td>Used about once a month</td></tr><tr><td><strong>One Zone-IA</strong></td><td>$0.01</td><td>Instantly</td><td>30 days</td><td>Copies that you can make again</td></tr><tr><td><strong>Glacier Instant</strong></td><td>$0.004</td><td>Instantly</td><td>90 days</td><td>Used a few times a year</td></tr><tr><td><strong>Glacier Flexible</strong></td><td>$0.0036</td><td>Minutes to hours</td><td>90 days</td><td>Backups</td></tr><tr><td><strong>Glacier Deep Archive</strong></td><td>$0.00099</td><td>12 hours or more</td><td>180 days</td><td>Legal records for years</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>IA</span></p><p><strong>IA</strong> means <strong>infrequent access</strong>: files you do not open often.</p></div><p>For <strong>1 TB</strong> for one month:</p><div class="table-scroll"><table><thead><tr><th>Class</th><th>Cost</th></tr></thead><tbody><tr><td>Standard</td><td>$23.55</td></tr><tr><td>Standard-IA</td><td>$12.80</td></tr><tr><td>Glacier Instant</td><td>$4.10</td></tr><tr><td>Deep Archive</td><td>$1.01</td></tr></tbody></table></div><h2 id="the-cheap-classes-have-rules">The cheap classes have rules</h2><p>Cheap storage has extra charges when you <strong>use</strong> the files:</p><ol><li><strong>Reading costs money.</strong> Standard-IA: $0.01 per GB. Glacier Instant: $0.03 per GB.</li><li><strong>Minimum time.</strong> If you delete a Glacier Instant file after 10 days, you pay for 90.</li><li><strong>Small files.</strong> In Standard-IA and Glacier Instant, a file smaller than 128 KB is charged as 128 KB.</li><li><strong>Moving costs money.</strong> Standard-IA: $0.01 per 1,000 files. Deep Archive: $0.05 per 1,000 files.</li></ol><div class="callout bad"><p class="callout-title"><span>Moving millions of tiny files</span></p><p>Moving 10 million files to Deep Archive costs <strong>$500</strong> in requests. If each file is 10 KB, the total is only about 95 GB, which costs $2.20 a month in Standard. It would take many years to win the money back. Move <strong>big</strong> files, not tiny ones.</p></div><h2 id="not-sure-use-intelligent-tiering">Not sure? Use Intelligent-Tiering</h2><p>S3 watches each file. If nobody opens it for 30 days, S3 moves it to a cheaper level. After 90 days, to an even cheaper one. If someone opens it, it moves back. There is <strong>no charge for reading</strong>.</p><p>The cost is $0.0025 per 1,000 files each month for watching. Files under 128 KB are not watched and stay at the Standard price.</p><div class="callout plain"><p class="callout-title"><span>A simple choice</span></p><ul><li>You know the pattern: use lifecycle rules.</li><li>You do not know the pattern: use Intelligent-Tiering.</li></ul></div><h2 id="lifecycle-rules-automatic-moving-and-deleting">Lifecycle rules: automatic moving and deleting</h2><p>In the console, open the bucket, then the tab <strong>Management</strong>, then <strong>Create lifecycle rule</strong>:</p><figure class="figure"><figcaption><strong>Files that move and disappear by themselves</strong></figcaption><ol><li><strong>Name.</strong> Write what the rule does.</li><li><strong>Scope.</strong> With <strong>Apply to all objects</strong>, the rule also deletes files that you want to keep. Use a prefix.</li><li><strong>Transition.</strong> Moves files to a cheaper class. Each move costs a little for each file. For millions of tiny files it can be more expensive than leaving them.</li><li><strong>Expire.</strong> Deletes the files after this number of days.</li><li><strong>Noncurrent versions.</strong> Versioning is on? Then old versions stay for ever, if you do not check this.</li><li><strong>Incomplete uploads.</strong> Broken uploads are invisible, but you pay for them. Every bucket should have this rule.</li><li><strong>Create rule.</strong> S3 runs the rules one time a day. Be patient.</li></ol></figure><p>The same rule as a file:</p><div class="code-block"><div class="code-top"><span class="filename">lifecycle.json</span></div><pre><code>{
+  "Rules": [
+    {
+      "ID": "logs",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "logs/" },
+      "Transitions": [
+        { "Days": 30, "StorageClass": "STANDARD_IA" },
+        { "Days": 90, "StorageClass": "GLACIER_IR" }
+      ],
+      "Expiration": { "Days": 365 }
+    },
+    {
+      "ID": "clean-everything",
+      "Status": "Enabled",
+      "Filter": {},
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 30 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
+    }
+  ]
+}</code></pre></div><div class="code-block"><pre><code>aws s3api put-bucket-lifecycle-configuration \
+  --bucket my-bucket-name \
+  --lifecycle-configuration file://lifecycle.json</code></pre></div><p>In simple words:</p><ul><li>Log files move to IA after 30 days, to Glacier Instant after 90, and are deleted after one year.</li><li>Old versions are deleted after 30 days.</li><li><strong>Unfinished uploads</strong> are deleted after 7 days.</li></ul><figure class="figure"><ul><li>Day 0: Standard</li><li>Day 30: Standard-IA</li><li>Day 90: Glacier Instant</li><li>Day 365: deleted</li></ul></figure><div class="callout cost"><p class="callout-title"><span>Add the second rule to every bucket</span></p><p>When a big upload fails in the middle, its parts stay in the bucket. You <strong>cannot see them</strong> in the normal file list, but you pay for them. The <code>AbortIncompleteMultipartUpload</code> rule cleans them. It is free and has no downside for normal use.</p></div><div class="callout bad"><p class="callout-title"><span>Test on one folder first</span></p><p>A lifecycle rule with <code>Expiration</code> deletes files. A wrong prefix can delete the wrong files. Try it on a small prefix, and keep versioning on.</p></div><h2 id="find-where-the-money-is">Find where the money is</h2><p><strong>S3 Storage Lens</strong> (free basic version) shows all your buckets: size, old versions, unfinished uploads and storage classes. Open <strong>S3</strong>, then <strong>Storage Lens</strong>. Look for:</p><ul><li>Buckets with a lot of <strong>noncurrent version</strong> bytes</li><li>Buckets with <strong>incomplete multipart upload</strong> bytes</li><li>Large buckets with 100% Standard</li></ul><div class="callout plain"><p class="callout-title"><span>Choose the class</span></p><ol><li>Photos of a shop, seen every day</li><li>Log files that you need for 30 days, and that the law wants for one year</li><li>Backups, 2 TB, hopefully never needed, but the restore may take 12 hours</li><li>50 million tiny files of 2 KB, old. Should you move them to a cheaper class?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Standard.</li><li value="2">A lifecycle rule: Standard for 30 days, then Glacier Instant or Flexible, and delete after 365 days.</li><li value="3">Glacier Deep Archive: about $2 a month for 2 TB, and $47 in Standard.</li><li value="4">No. Each move is a request that costs money. The cheap classes also count at least 128 KB for each file, or add 40 KB to it. Pack them into large archives, or delete them.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Old and rarely used files should move to cheaper classes.</li><li>Cheap classes charge for reading, and have a minimum time.</li><li>Do not move tiny files.</li><li>Every bucket needs a rule for old versions and unfinished uploads.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You do not know how often files will be opened. Which class is a safe choice?</summary><p>Intelligent-Tiering. It moves files by itself and does not charge for reading.</p></details><details><summary>You put a file in Glacier Instant and delete it after 5 days. How long do you pay for?</summary><p>90 days, which is the minimum.</p></details><details><summary>Which hidden thing can fill a bucket without showing in the file list?</summary><p>Unfinished multipart uploads. Old versions are also not shown in the normal list.</p></details></div><h2>Read more about this</h2><ul><li><a href="../save-storage-db/">Save on Storage and Databases</a>: Clean disks and snapshots, move old files, and right-size databases.</li><li><a href="../analytics/">Data Analytics: Athena, Glue, Kinesis and Redshift</a>: Athena, Glue, Kinesis, Redshift and QuickSight in one simple map.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../s3-security/"><div class="dir">Previous</div><div class="title">Keep S3 Private</div></a><a class="next" href="../efs-backup/"><div class="dir">Next</div><div class="title">Shared Files and Backups</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

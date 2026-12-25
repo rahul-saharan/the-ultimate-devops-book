@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElastiCache: A Fast Memory Layer - The Ultimate DevOps Book</title>
+  <meta name="description" content="Use a cache to make apps faster and databases cheaper." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="ElastiCache: A Fast Memory Layer" />
+  <meta property="og:description" content="Use a cache to make apps faster and databases cheaper." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/elasticache/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/elasticache/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "ElastiCache: A Fast Memory Layer", "description": "Use a cache to make apps faster and databases cheaper.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Databases", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/elasticache/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>ElastiCache: A Fast Memory Layer</h1><p>A database reads from disk. A <strong>cache</strong> keeps answers in memory, so it is much faster. <strong>ElastiCache</strong> is the AWS service that runs a cache for you.</p><p>Think of a shopkeeper. The first customer asks, "What is the price of rice?" The shopkeeper walks to the store room to check. For the next 50 customers, they simply remember.</p><h2 id="which-engine">Which engine?</h2><div class="table-scroll"><table><thead><tr><th>Engine</th><th>In one line</th></tr></thead><tbody><tr><td><strong>Valkey</strong></td><td>Open source, made from Redis. <strong>Cheapest. Use this one for new work.</strong></td></tr><tr><td><strong>Redis OSS</strong></td><td>The older name. Same commands.</td></tr><tr><td><strong>Memcached</strong></td><td>Very simple. No lists, no copies.</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Cost note</span></p><p>A <code>cache.t4g.micro</code> with Valkey costs $0.0128 per hour (about <strong>$9.34 a month</strong>). The same size with Redis costs $0.016 per hour (about $11.68). Your app needs little or no change to use Valkey.</p></div><p>There is also <strong>ElastiCache Serverless</strong>. It has no size to choose. You pay for stored data and for work done, with a small monthly minimum.</p><h2 id="the-most-common-pattern">The most common pattern</h2><p>This is called <strong>cache-aside</strong>. In Python:</p><div class="code-block"><div class="code-top"><span class="filename">products.py</span></div><pre><code>import json
+import valkey   # pip install valkey
+
+cache = valkey.Valkey(host="my-cache.abc123.use1.cache.amazonaws.com",
+                      port=6379, ssl=True, decode_responses=True)
+
+def get_product(product_id, db):
+    key = f"product:{product_id}"
+
+    saved = cache.get(key)
+    if saved:
+        return json.loads(saved)          # found in memory
+
+    product = db.load_product(product_id)  # slow: ask the database
+    cache.set(key, json.dumps(product), ex=300)  # remember for 5 minutes
+    return product</code></pre></div><div class="callout "><p class="callout-title"><span>TTL</span></p><p><strong>Time to live:</strong> how long the cache remembers. <code>ex=300</code> means 300 seconds.</p></div><h2 id="good-and-bad-things-to-cache">Good and bad things to cache</h2><div class="table-scroll"><table><thead><tr><th>Good</th><th>Bad</th></tr></thead><tbody><tr><td>Product details, menus, settings</td><td>Bank balance</td></tr><tr><td>Results of slow reports</td><td>Data that changes every second</td></tr><tr><td>Login sessions</td><td>The <strong>only</strong> copy of anything important</td></tr><tr><td>Top 10 lists</td><td>Something you read once a day</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>A cache can lose everything</span></p><p>Memory can be cleared at any time. Your app must still work with an empty cache, only slower. The real data stays in the database.</p></div><h2 id="two-hard-problems">Two hard problems</h2><p><strong>Old data.</strong> The price changed, but the cache remembers the old one. Fix: use a short TTL, and delete the cache key when you change the data.</p><p><strong>Everyone at once.</strong> A popular key expires, and 1,000 users ask the database in the same second. Fix: add a little random time to each TTL, so keys do not expire together.</p><h2 id="a-cache-can-save-money">A cache can save money</h2><p>Suppose your database is busy with the same questions. You plan to move from <code>db.m7g.large</code> ($122.64 a month) to the next size, which costs about double. A small cache for $9 to $25 a month may remove most of those reads, and you can stay on the smaller database.</p><div class="callout bad"><p class="callout-title"><span>Adding a cache too early</span></p><p>A cache is one more thing to pay for and to debug. First check for a missing index. If the database is not busy, you do not need a cache.</p></div><h2 id="keep-it-safe">Keep it safe</h2><ul><li>Put it in a <strong>private subnet</strong>.</li><li>The security group allows port 6379 <strong>only from your app</strong>.</li><li>Turn on encryption and a password or IAM login.</li></ul><p>A cache that is open to the internet is found and used by attackers within hours.</p><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws elasticache delete-replication-group --replication-group-id my-cache</code></pre></div><p>You cannot stop a cache. You can only delete it. Delete test caches at the end of the day.</p><div class="callout plain"><p class="callout-title"><span>Cache, or not?</span></p><ol><li>A product page needs 80 ms, and the query has no index. Do you add a cache?</li><li>The price of a product changes. For five minutes, some users see the old price. Name two ways to repair this.</li><li>You save the shopping carts only in the cache. The node is replaced at night. What happens?</li><li>After a restart, the cache is empty. All 2,000 users ask the database at the same moment. What is this called, and what helps?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Not yet. Add the index first. Maybe it then needs 1 ms, for no money.</li><li value="2">Delete the key when the price changes, or use a shorter TTL.</li><li value="3">All carts are gone. A cache is never the only copy, or it needs replicas and backups.</li><li value="4">A <em>stampede</em>. Let only one request rebuild the value, give the keys slightly different TTLs, or fill the most important keys at the start.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A cache keeps answers in memory for speed.</li><li>Use Valkey for new projects. It is the cheapest.</li><li>Always set a TTL, and never keep the only copy in a cache.</li><li>Try an index first. Add a cache when reading is really the problem.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What should your app do when the cache is empty?</summary><p>Work normally by reading from the database, only slower.</p></details><details><summary>Users see an old price for 5 minutes. Name two fixes.</summary><p>Use a shorter TTL, or delete the cache key when the price changes.</p></details><details><summary>Can you stop a cache at night to save money, like EC2?</summary><p>No. You can only delete it and create it again.</p></details></div><h2>Read more about this</h2><ul><li><a href="../scaling-story/">From 1 User to 1 Million</a>: One app grows step by step, with the monthly cost at each step.</li><li><a href="../queues-kafka/">Queues Without AWS: RabbitMQ and Kafka</a>: Workers, dead letters, partitions, consumer groups and lag, with RabbitMQ and Kafka on your computer.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../dynamodb/"><div class="dir">Previous</div><div class="title">DynamoDB: Fast NoSQL</div></a><a class="next" href="../db-operate/"><div class="dir">Next</div><div class="title">Run a Database: Speed, Locks and Backups</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

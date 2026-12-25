@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubernetes: When Pods Do Not Start - The Ultimate DevOps Book</title>
+  <meta name="description" content="Pods that do not start: read the status, find the reason, repair it." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Kubernetes: When Pods Do Not Start" />
+  <meta property="og:description" content="Pods that do not start: read the status, find the reason, repair it." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-debug/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-debug/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kubernetes: When Pods Do Not Start", "description": "Pods that do not start: read the status, find the reason, repair it.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Kubernetes", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-debug/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Kubernetes: When Pods Do Not Start</h1><p>Something is red. You have ten minutes. This chapter gives you a map from the word that you see to the reason and the fix.</p><h2 id="always-the-same-three-commands">Always the same three commands</h2><div class="code-block"><pre><code>kubectl get pods
+kubectl describe pod NAME
+kubectl logs NAME --previous</code></pre></div><ol><li><strong>get</strong> shows the word: <code>Pending</code>, <code>CrashLoopBackOff</code>...</li><li><strong>describe</strong> shows the <strong>events</strong> at the end. Kubernetes writes there what it tried.</li><li><strong>logs</strong> shows what your app said. <code>--previous</code> shows the container that already died.</li></ol><div class="callout plain"><p class="callout-title"><span>Events or logs?</span></p><p>The container never started? Look at the <strong>events</strong>. It started and then died? Look at the <strong>logs</strong>.</p></div><h2 id="the-map">The map</h2><h2 id="pending-no-place-for-the-pod">Pending: no place for the pod</h2><div class="code-block"><pre><code>Events:
+  Warning  FailedScheduling  0/3 nodes are available: 3 Insufficient memory.</code></pre></div><div class="table-scroll"><table><thead><tr><th>Event says</th><th>Reason</th><th>Fix</th></tr></thead><tbody><tr><td><code>Insufficient cpu</code> or <code>memory</code></td><td>The request is too large, or the nodes are full</td><td>Smaller request, or more nodes</td></tr><tr><td><code>didn&#x27;t match node selector</code></td><td>You asked for a special node that does not exist</td><td>Check <code>nodeSelector</code></td></tr><tr><td><code>had untolerated taint</code></td><td>The nodes are reserved for others</td><td>Add a toleration, or use other nodes</td></tr><tr><td><code>unbound PersistentVolumeClaims</code></td><td>The disk could not be created</td><td><code>kubectl describe pvc</code></td></tr></tbody></table></div><h2 id="imagepullbackoff-no-image">ImagePullBackOff: no image</h2><div class="table-scroll"><table><thead><tr><th>Reason</th><th>How you see it</th></tr></thead><tbody><tr><td>Typing mistake in the name or tag</td><td><code>not found</code></td></tr><tr><td>Private registry, no login</td><td><code>unauthorized</code> or <code>403</code></td></tr><tr><td>In kind: you forgot to load it</td><td><code>not found</code> for a local image</td></tr><tr><td>Node without a way to the internet</td><td><code>i/o timeout</code></td></tr></tbody></table></div><p>On EKS, the <strong>node role</strong> needs permission to read from ECR.</p><h2 id="crashloopbackoff-the-app-starts-and-dies">CrashLoopBackOff: the app starts and dies</h2><p>Kubernetes starts it again and again, and waits longer each time: 10 seconds, 20, 40, up to 5 minutes.</p><div class="code-block"><pre><code>kubectl logs shop-api-5f6d8b7c9-4hj2k --previous
+kubectl get pod shop-api-5f6d8b7c9-4hj2k \
+  -o jsonpath='{.status.containerStatuses[0].lastState.terminated}'</code></pre></div><div class="table-scroll"><table><thead><tr><th>Exit code</th><th>Usual reason</th></tr></thead><tbody><tr><td><strong>0</strong></td><td>The program ended normally. A server must not end. Is it the right command?</td></tr><tr><td><strong>1</strong></td><td>An error in your app. Read the logs: a missing setting, a wrong password.</td></tr><tr><td><strong>126 / 127</strong></td><td>The command cannot run, or does not exist</td></tr><tr><td><strong>137</strong></td><td>Killed. With <code>OOMKilled</code>: not enough memory.</td></tr><tr><td><strong>139</strong></td><td>The program crashed deep inside (segmentation fault)</td></tr><tr><td><strong>143</strong></td><td>It was asked to stop (<code>SIGTERM</code>), often after a failed liveness check</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>The liveness check that kills a healthy app</span></p><p>The app needs 40 seconds to start. The liveness probe begins after 10 seconds, fails three times, and Kubernetes restarts the app. For ever. Look at the events: <code>Liveness probe failed</code>. Add a <strong>startup probe</strong>.</p></div><h2 id="running-but-01">Running, but 0/1</h2><p>The app lives, but the readiness probe says no. Ask the pod yourself:</p><div class="code-block"><pre><code>kubectl port-forward pod/shop-api-5f6d8b7c9-4hj2k 9000:8080
+curl -i http://localhost:9000/ready</code></pre></div><p>Common reasons: wrong path or port in the probe, or the database cannot be reached.</p><h2 id="running-11-but-nobody-can-connect">Running 1/1, but nobody can connect</h2><p>Go from the inside to the outside:</p><figure class="figure"><figcaption><strong>Test one step after the other</strong></figcaption><ol><li>1. Pod: port-forward pod</li><li>2. Service: has endpoints?</li><li>3. Gateway: rules, class</li><li>4. Outside: DNS, firewall</li></ol></figure><div class="code-block"><pre><code>kubectl get endpointslices -l kubernetes.io/service-name=shop-api</code></pre></div><ul><li><strong>No addresses?</strong> The labels do not match, or no pod is ready.</li><li><strong>Addresses, but no answer?</strong> <code>targetPort</code> is wrong. It must be the port on which the app listens.</li></ul><p>From inside the cluster:</p><div class="code-block"><pre><code>kubectl run test --rm -it --image=busybox --restart=Never -- wget -qO- http://shop-api</code></pre></div><h2 id="a-container-without-a-shell">A container without a shell</h2><p>Small images have no <code>bash</code> and no <code>curl</code>. Bring your own tools with a <strong>debug container</strong>:</p><div class="code-block"><pre><code>kubectl debug -it shop-api-5f6d8b7c9-4hj2k --image=busybox --target=api -- sh</code></pre></div><p>It starts next to your app, in the same network. When you leave, your app was never changed.</p><h2 id="the-whole-cluster-at-a-glance">The whole cluster at a glance</h2><div class="code-block"><pre><code>kubectl get events -A --sort-by=.lastTimestamp | tail -20
+kubectl get pods -A | grep -vE 'Running|Completed'
+kubectl top nodes
+kubectl describe node NAME | grep -A8 "Allocated resources"</code></pre></div><h2 id="five-more-classic-problems">Five more classic problems</h2><div class="table-scroll"><table><thead><tr><th>You see</th><th>Reason</th></tr></thead><tbody><tr><td>Pod stays in <code>Terminating</code></td><td>The app ignores <code>SIGTERM</code>, or a volume does not let go</td></tr><tr><td><code>CreateContainerConfigError</code></td><td>A ConfigMap or Secret does not exist</td></tr><tr><td>The old version still runs</td><td>You used the same tag again. Use a new tag for each build.</td></tr><tr><td>Everything is slow after an update</td><td>No CPU request, so the pods sit on a full node</td></tr><tr><td><code>the server could not find the requested resource</code></td><td>An old <code>apiVersion</code>. Check it with <code>kubectl explain</code>.</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>A better screen</span></p><p>The free program <strong>k9s</strong> shows the cluster in the terminal, with keys for logs, shell and describe. You will love it.</p></div><div class="callout plain"><p class="callout-title"><span>Break it five times</span></p><p>In your kind cluster, make each error on purpose, look at the word, and find the message:</p><ol><li>Image <code>shop-api:v99</code></li><li>Memory limit <code>10Mi</code></li><li>CPU request <code>100</code></li><li>A readiness probe on port <code>9000</code></li><li>Service with <code>targetPort: 9999</code></li></ol><p>When you have seen them once in peace, you recognize them at night.</p><details class="answers"><summary>Answers</summary><ol><li value="1"><code>ErrImagePull</code>, then <code>ImagePullBackOff</code>.</li><li value="2"><code>Error</code> or <code>CrashLoopBackOff</code> with exit code 137, and no logs. With so little memory, the program dies before its first word. With a little more, you see <code>OOMKilled</code>.</li><li value="3"><code>Pending</code>: "Insufficient cpu".</li><li value="4"><code>Running</code>, but <code>0/1</code> ready: "Readiness probe failed … connection refused". It gets no visitors.</li><li value="5">Everything is green, but the visitors get "connection refused". This one is the worst, because no Pod complains.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li><code>get</code>, <code>describe</code>, <code>logs --previous</code>. In this order.</li><li>Pending: no place. ImagePull: name or login. CrashLoop: the app dies. 0/1: readiness.</li><li>137 means killed, usually because of memory.</li><li>No connection: pod, service, gateway, outside.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A pod is Pending. Are the logs useful?</summary><p>No. The container never started. Read the events with kubectl describe.</p></details><details><summary>The exit code is 137 and the reason is OOMKilled. What do you do?</summary><p>Give the container more memory, or find out why it uses so much.</p></details><details><summary>The Service has no endpoints. Name two reasons.</summary><p>The labels do not match, or no pod is ready.</p></details><details><summary>How do you get tools into a container that has no shell?</summary><p>kubectl debug adds a temporary container next to it.</p></details></div><h2>Read more about this</h2><ul><li><a href="../troubleshooting/">Troubleshooting: A Method, and 15 Common Problems</a>: A method for any problem, and the 15 most common AWS problems with their fix.</li><li><a href="../appendix-devops/">Appendix F: DevOps Commands on One Page</a>: Linux, Git, Docker, kubectl, Terraform, az and gcloud commands on one page.</li><li><a href="../k8s-inside/">Inside Kubernetes: What Happens After &quot;apply&quot;</a>: What happens inside when you type kubectl apply: API server, etcd, scheduler, controllers and kubelet.</li><li><a href="../repair-lab-k8s/">Repair Lab 2: Eight Broken Clusters</a>: Eight broken Kubernetes apps on your computer: images, probes, memory, DNS, network rules and rights.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../k8s-network-storage/"><div class="dir">Previous</div><div class="title">Kubernetes: Network and Storage</div></a><a class="next" href="../k8s-security/"><div class="dir">Next</div><div class="title">Kubernetes Security: Close the Doors</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

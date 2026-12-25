@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keep S3 Private - The Ultimate DevOps Book</title>
+  <meta name="description" content="Stop data leaks with Block Public Access, policies and encryption." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Keep S3 Private" />
+  <meta property="og:description" content="Stop data leaks with Block Public Access, policies and encryption." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/s3-security/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/s3-security/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Keep S3 Private", "description": "Stop data leaks with Block Public Access, policies and encryption.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Storage", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/s3-security/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Keep S3 Private</h1><p>Many famous data leaks happened because a company left an S3 bucket open. AWS has changed the defaults to protect you. This chapter shows how to keep it that way.</p><h2 id="what-is-safe-by-default">What is safe by default</h2><p>New buckets today start with:</p><ul><li><strong>Block Public Access:</strong> on. Nobody can make files public by mistake.</li><li><strong>Encryption:</strong> on. Every new object is encrypted.</li><li><strong>ACLs</strong> (an old permission system): off.</li></ul><div class="callout plain"><p class="callout-title"><span>The best security rule for S3</span></p><p>Leave the defaults alone. Almost nobody needs a public bucket. For websites, use CloudFront in front of a <strong>private</strong> bucket.</p></div><p>Turn on the block for the <strong>whole account</strong>, so every bucket is covered:</p><div class="code-block"><pre><code>aws s3control put-public-access-block \
+  --account-id 111122223333 \
+  --public-access-block-configuration \
+  BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true</code></pre></div><h2 id="who-can-open-a-file">Who can open a file?</h2><ul><li>An <strong>IAM policy</strong> says what <strong>your people and apps</strong> can do.</li><li>A <strong>bucket policy</strong> is attached to the bucket. Use it to allow <strong>CloudFront or another account</strong>, or to add strict rules for everyone.</li></ul><p>If the request comes from <strong>another</strong> AWS account, both sides must allow it.</p><h3 id="the-tab-permissions">The tab Permissions</h3><figure class="figure"><figcaption><strong>Who can read this bucket?</strong></figcaption><ol><li><strong>Access finding.</strong> Access Analyzer tells you if somebody from outside can read the bucket.</li><li><strong>Edit Block public access.</strong> If you turn it off, AWS asks you to type <code>confirm</code>. Stop here, and ask yourself: why do I need this?</li><li><strong>Edit bucket policy.</strong> Rules for this bucket. A wrong <code>Deny</code> can lock out <strong>everybody</strong>, also you.</li><li><strong>Bucket owner enforced.</strong> All files belong to you, also files that others upload.</li><li><strong>CORS.</strong> Only for browsers: which websites may load files from here with JavaScript.</li></ol></figure><h2 id="useful-bucket-policies">Useful bucket policies</h2><p><strong>Only HTTPS.</strong> Refuse requests that are not encrypted on the way:</p><div class="code-block"><div class="code-top"><span class="filename">https-only.json</span></div><pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OnlyHTTPS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::my-bucket-name",
+        "arn:aws:s3:::my-bucket-name/*"
+      ],
+      "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+    }
+  ]
+}</code></pre></div><p><strong>Only my CloudFront.</strong> Used for websites:</p><div class="code-block"><div class="code-top"><span class="filename">only-cloudfront.json</span></div><pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowMyCloudFront",
+      "Effect": "Allow",
+      "Principal": { "Service": "cloudfront.amazonaws.com" },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::my-bucket-name/*",
+      "Condition": {
+        "StringEquals": {
+          "AWS:SourceArn": "arn:aws:cloudfront::111122223333:distribution/E1ABCDEF2GHIJ"
+        }
+      }
+    }
+  ]
+}</code></pre></div><div class="code-block"><pre><code>aws s3api put-bucket-policy --bucket my-bucket-name --policy file://https-only.json</code></pre></div><div class="callout bad"><p class="callout-title"><span><code>&quot;Principal&quot;: &quot;*&quot;</code> with Allow</span></p><p>This means <strong>everyone on the internet</strong>. With <code>Deny</code> it is fine, because it blocks everyone. With <code>Allow</code> it makes your files public.</p></div><h2 id="encryption-three-choices">Encryption: three choices</h2><div class="table-scroll"><table><thead><tr><th>Name</th><th>Who holds the key</th><th>Extra cost</th><th>Use</th></tr></thead><tbody><tr><td><strong>SSE-S3</strong></td><td>S3 does everything</td><td>Free</td><td>Default. Good for most data.</td></tr><tr><td><strong>SSE-KMS</strong></td><td>A key in AWS KMS. You see who used it.</td><td>$1 per month for your own key, plus requests</td><td>Private customer data</td></tr><tr><td><strong>Client side</strong></td><td>You encrypt before the upload</td><td>Your own work</td><td>Very special rules</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>KMS and many small files</span></p><p>With SSE-KMS, each upload and download can make a KMS request ($0.03 per 10,000). For busy buckets, turn on <strong>S3 Bucket Keys</strong>. AWS says this can reduce KMS request costs by up to 99%.</p></div><h2 id="protect-against-deletion">Protect against deletion</h2><ul><li><strong>Versioning</strong> keeps old copies.</li><li><strong>Object Lock</strong> makes files impossible to change or delete until a date. It protects backups from ransomware.</li><li><strong>A copy in another account</strong> protects you if one account is hacked.</li></ul><div class="callout bad"><p class="callout-title"><span>Object Lock in compliance mode</span></p><p>In <strong>compliance</strong> mode, nobody can delete the file before the date. Not you, and not the root user. You must pay for the storage until then. Test with short times first.</p></div><h2 id="check-your-buckets">Check your buckets</h2><div class="code-block"><pre><code>for b in $(aws s3api list-buckets --query "Buckets[].Name" --output text); do
+  echo "== $b"
+  aws s3api get-public-access-block --bucket "$b" \
+    --query "PublicAccessBlockConfiguration" --output text 2&gt;/dev/null \
+    || echo "NO BLOCK - check this bucket"
+done</code></pre></div><p>You want to see <code>True</code> four times for each bucket.</p><div class="callout plain"><p class="callout-title"><span>Is this bucket safe?</span></p><ol><li>The policy has <code>&quot;Effect&quot;: &quot;Allow&quot;, &quot;Principal&quot;: &quot;*&quot;, &quot;Action&quot;: &quot;s3:GetObject&quot;</code>. Block Public Access is <strong>on</strong>. Can strangers read the files?</li><li>The same policy, but with a condition: only from your CloudFront distribution. Is this public?</li><li>A colleague needs to delete old files, and deletes the wrong folder. What would have helped?</li><li>Somebody wants to pay extra for encryption with an own KMS key, "because it is safer". When is this useful?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">No. Block Public Access wins. But repair the policy, because one click could open everything.</li><li value="2">No. This is the right way for a website.</li><li value="3">Versioning. Then a delete is only a mark, and you can take the file back. For very important data, add Object Lock.</li><li value="4">When you must control <strong>who</strong> may use the key, or a rule asks for it. The normal encryption is free, and already protects the disks.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Keep Block Public Access on, for the whole account.</li><li>For websites, keep the bucket private and use CloudFront.</li><li>An Allow with Principal <code>*</code> makes files public.</li><li>Normal encryption is free and already on.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Do you need a public bucket to host a website?</summary><p>No. Keep it private and let only CloudFront read it.</p></details><details><summary>What does Principal * with Effect Allow mean?</summary><p>Everyone on the internet is allowed.</p></details><details><summary>Which setting stops people from making buckets public by mistake?</summary><p>Block Public Access.</p></details></div><h2>Read more about this</h2><ul><li><a href="../iam-policies/">Reading and Writing IAM Policies</a>: Understand every line of a policy, and how AWS decides yes or no.</li><li><a href="../security-checklist/">Security Checklist: 20 Things To Do Today</a>: 20 checks to do today, this week and every month.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../s3-basics/"><div class="dir">Previous</div><div class="title">S3: Store Any File</div></a><a class="next" href="../s3-classes/"><div class="dir">Next</div><div class="title">S3 Storage Classes and Lifecycle</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

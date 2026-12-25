@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Your AWS Account Safely - The Ultimate DevOps Book</title>
+  <meta name="description" content="Create an account, protect it, and set a cost alert before anything else." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Open Your AWS Account Safely" />
+  <meta property="og:description" content="Create an account, protect it, and set a cost alert before anything else." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aws-account/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aws-account/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Open Your AWS Account Safely", "description": "Create an account, protect it, and set a cost alert before anything else.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Start With AWS", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aws-account/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Open Your AWS Account Safely</h1><p>In this chapter you open an account, protect it, and set a cost alert. Do all of this <strong>before</strong> you create any server. It takes about 20 minutes and it can save you a lot of money.</p><h2 id="two-ways-to-sign-up">Two ways to sign up</h2><p>Since late 2026, AWS has two sign-up paths. AWS is opening the new one step by step, so you may not see it yet.</p><div class="table-scroll"><table><thead><tr><th></th><th><strong>Sign up (new)</strong></th><th><strong>Sign up (advanced)</strong></th></tr></thead><tbody><tr><td>Best for</td><td>Beginners, small projects</td><td>Companies, people who need every service</td></tr><tr><td>Sign in with</td><td>Email, Google, GitHub, Apple or Amazon</td><td>Email and password</td></tr><tr><td>Region</td><td>AWS picks one for you</td><td>You choose</td></tr><tr><td><strong>Monthly spend limit that stops your project</strong></td><td><strong>Yes</strong> (paid plan)</td><td>No</td></tr><tr><td>Savings Plans, AWS Marketplace, all settings</td><td>No, until you turn on advanced features</td><td>Yes</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Which one should a beginner choose?</span></p><p>If you can use the <strong>new</strong> sign-up, choose it. Its <strong>spend limit</strong> can pause your project when your cost reaches your limit. The classic account has no simple "stop at $20" switch. You can turn on advanced features later, but you cannot go back.</p></div><p>Some chapters in this book, such as building your own network in many Regions, need the advanced features. You can still read them and use the ideas.</p><h2 id="free-plan-or-paid-plan">Free plan or paid plan</h2><p>New customers start on the <strong>free plan</strong> in the new sign-up. In the advanced sign-up you choose.</p><div class="table-scroll"><table><thead><tr><th></th><th>Free plan</th><th>Paid plan</th></tr></thead><tbody><tr><td>Credits for new customers</td><td>$100 at sign-up, and up to $100 more for small tasks</td><td>The same</td></tr><tr><td>Can you be charged?</td><td><strong>No</strong>, until you upgrade</td><td>Yes, after credits are used</td></tr><tr><td>Ends</td><td>After 6 months, or when credits run out</td><td>Does not end</td></tr><tr><td>Services</td><td>Most, but not all</td><td>All</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>When the free plan ends</span></p><p>Your account is closed and you lose access. AWS keeps your data for <strong>90 days</strong>. If you upgrade to a paid plan in that time, you get it back. After that, it is deleted forever. Put a reminder in your calendar for month five.</p></div><p>All the details are in <a href="../free-tier/">The Free Tier, Explained</a>.</p><h2 id="steps-to-sign-up">Steps to sign up</h2><ol><li>Go to <a href="https://aws.amazon.com">aws.amazon.com</a> and choose <strong>Create account</strong>.</li><li>Enter your email, or choose Google or GitHub if you see that option. Use an email that you will not lose.</li><li>Verify the email with the code.</li><li>Create a strong password. Use a password manager.</li><li>Enter your name and address. The address is used for tax and for your Region.</li><li>Most new customers do not need a card for the free plan. AWS may ask for one to check who you are. It can hold about $1 for a few days, and then releases it.</li></ol><h2 id="protect-the-account">Protect the account</h2><p>The first login is called the <strong>root user</strong>. It can do anything, including closing the account. Thieves want it, because they can start hundreds of big servers and leave you the bill.</p><div class="callout "><p class="callout-title"><span>MFA</span></p><p><strong>Multi-factor authentication</strong> means you need two things to log in: your password, and a code or key from your phone or device. If someone steals your password, they still cannot get in.</p></div><p><strong>Turn on MFA now</strong>, for your main login. Open the menu with your account name, then <strong>Security credentials</strong>, then <strong>Assign MFA device</strong>. A passkey or an authenticator app is fine.</p><figure class="figure"><figcaption><strong>Protect the root user</strong></figcaption><ol><li><strong>The warning.</strong> It disappears when you are finished.</li><li><strong>Assign MFA device.</strong> Start here. You can add up to 8 devices.</li><li><strong>Device name.</strong> Any name, so that you know later which phone it is.</li><li><strong>Passkey or security key.</strong> Your fingerprint, your face, or a USB key. It is the easiest and the strongest way.</li><li><strong>Authenticator app.</strong> An app on your phone shows a new number every 30 seconds. You scan a QR code, and type two numbers, one after the other.</li><li><strong>Create access key.</strong> Do <strong>not</strong> press this as root. If such a key leaks, the thief owns your account.</li></ol></figure><div class="callout good"><p class="callout-title"><span>Add two devices</span></p><p>You lose your phone, and you cannot log in. Add a second device today: another phone, or a security key in a drawer.</p></div><p>Two more rules:</p><ul><li><strong>Never create access keys for the root user.</strong> An access key is a password for programs.</li><li>In an advanced account, create a separate admin user for daily work and stop using root. <a href="../iam-basics/">IAM in Simple Words</a> shows how.</li></ul><h2 id="set-a-cost-alert-right-now">Set a cost alert right now</h2><p><strong>On the new sign-up with a paid plan:</strong> open <a href="https://settings.aws.com">settings.aws.com</a>, go to <strong>Billing</strong>, and set a <strong>spend limit</strong> for your project. The smallest limit is $20 a month. You get warnings at 50%, 75% and 90%.</p><p><strong>On any account:</strong> create a budget. It is free.</p><ol><li>In the console search bar, type <strong>Billing</strong> and open <strong>Billing and Cost Management</strong>.</li><li>Choose <strong>Budgets</strong>, then <strong>Create budget</strong>.</li><li>Choose the template <strong>Zero spend budget</strong>. It emails you as soon as you spend more than $0.01.</li><li>Enter your email and choose <strong>Create</strong>.</li><li>Create a second one with <strong>Monthly cost budget</strong>, for example $10.</li></ol><div class="callout bad"><p class="callout-title"><span>A budget is an alarm, not a wall</span></p><p>A normal budget only sends an email. It does <strong>not</strong> stop your servers. Also, cost data can be many hours late. You still need to turn things off yourself.</p></div><h2 id="clean-up-after-every-practice">Clean up after every practice</h2><p>Most beginner bills come from one thing: a resource that was left running. After each practice, delete what you made. Every hands-on chapter in this book ends with a <strong>Clean up</strong> section. Please do it each time.</p><div class="callout plain"><p class="callout-title"><span>Check your own account</span></p><ol><li>Log out, and log in again. Were you asked for a second device?</li><li>Open <strong>IAM</strong> and look at the security recommendations. Is there an access key for root?</li><li>Open <strong>Budgets</strong>. Is there a budget, and is your email address right?</li><li>Imagine that your phone falls into the water tonight. How do you log in tomorrow?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">It must be <strong>yes</strong>. If not, stop here and turn on MFA.</li><li value="2">It must say that root has <strong>no</strong> active access keys. If there is one, delete it.</li><li value="3">A good start is $5, with a warning at 80% and one for the forecast.</li><li value="4">With your second device. If you do not have one, add it now. Without it, you must prove to AWS who you are, and this can take days.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Use the new sign-up if you can. Its spend limit is the best protection for beginners.</li><li>The free plan cannot charge you, but it ends after 6 months or when credits finish.</li><li>Turn on MFA. Never make access keys for root.</li><li>Set a budget before you create anything.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the root user?</summary><p>The first login of the account. It can do everything, so protect it with MFA and avoid daily use.</p></details><details><summary>Does an AWS Budget stop your servers when you pass the limit?</summary><p>No. A normal budget only sends an alert. A spend limit in the new sign-up can pause the project.</p></details><details><summary>What happens to your data when the free plan ends?</summary><p>You lose access, and AWS keeps the data for 90 days. Upgrade in that time to get it back.</p></details></div><h2>Read more about this</h2><ul><li><a href="../budgets-alerts/">Budgets, Alerts and Spend Limits</a>: Get a warning early, and stop spending automatically.</li><li><a href="../security-checklist/">Security Checklist: 20 Things To Do Today</a>: 20 checks to do today, this week and every month.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../multi-cloud/"><div class="dir">Previous</div><div class="title">Multi-Cloud: One Cloud or More?</div></a><a class="next" href="../console-tour/"><div class="dir">Next</div><div class="title">A Tour of the AWS Console: What Every Button Does</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

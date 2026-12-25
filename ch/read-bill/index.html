@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read Your Bill Line by Line - The Ultimate DevOps Book</title>
+  <meta name="description" content="Find what cost money, where, and why. Invoices, tax and payments." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Read Your Bill Line by Line" />
+  <meta property="og:description" content="Find what cost money, where, and why. Invoices, tax and payments." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/read-bill/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/read-bill/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Read Your Bill Line by Line", "description": "Find what cost money, where, and why. Invoices, tax and payments.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/read-bill/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Read Your Bill Line by Line</h1><p>Many people see only the total and feel afraid. In this chapter you learn to find <strong>what</strong> cost money, <strong>where</strong>, and <strong>why</strong>. After it, no line on the bill should be a mystery.</p><h2 id="where-is-the-bill">Where is the bill?</h2><p>Open <strong>Billing and Cost Management</strong> in the console. You will use four pages:</p><div class="table-scroll"><table><thead><tr><th>Page</th><th>It answers</th></tr></thead><tbody><tr><td><strong>Home</strong></td><td>How much this month, and how much by the end of the month?</td></tr><tr><td><strong>Bills</strong></td><td>Which service, which Region, which exact charge?</td></tr><tr><td><strong>Payments</strong></td><td>Is there an unpaid invoice? Which card is used?</td></tr><tr><td><strong>Credits</strong></td><td>How many credits are left, and when do they expire?</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>"You need permissions"</span></p><p>If you see this message, you are not root and billing access is off. Log in as root once, open the <strong>Account</strong> page, and activate <strong>IAM user and role access to Billing information</strong>. Then give the user the <code>Billing</code> policy.</p></div><figure class="figure"><figcaption><strong>The first page of Billing</strong></figcaption><ol><li><strong>Bills.</strong> Every line of every month.</li><li><strong>Payments.</strong> If a payment failed, you see it here. Unpaid bills can close your account.</li><li><strong>Credits.</strong> What is left, and <strong>until when</strong>.</li><li><strong>Month-to-date.</strong> What you used so far. It can be one day old.</li><li><strong>Forecast.</strong> The most useful number on this page. Is it much higher than last month? Then look now, not at the end of the month.</li><li><strong>Cost monitor.</strong> Budgets and strange jumps.</li><li><strong>Recommended actions.</strong> AWS shows how you can save, for example a disk that nobody uses.</li></ol></figure><h2 id="four-numbers-that-look-similar">Four numbers that look similar</h2><div class="table-scroll"><table><thead><tr><th>Number</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Month-to-date cost</strong></td><td>What you used so far this month</td></tr><tr><td><strong>Forecast</strong></td><td>What AWS thinks the full month will cost</td></tr><tr><td><strong>Last month total</strong></td><td>The final bill</td></tr><tr><td><strong>Amount due</strong></td><td>What you must pay now</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>The numbers are late</span></p><p>Cost data is <strong>not live</strong>. It usually appears within 24 hours, and some services take longer. If you delete a server now, today's bill does not go down at once. Check again tomorrow.</p></div><h2 id="open-the-bill-step-by-step">Open the bill, step by step</h2><ol><li>Open <strong>Bills</strong> and choose the month.</li><li>Go to <strong>Charges by service</strong>. Sort by amount, from big to small.</li><li>Open the top service. You see the <strong>Regions</strong>.</li><li>Open a Region. You see each <strong>line</strong>.</li></ol><p>Example:</p><div class="code-block"><pre><code>Elastic Compute Cloud                                         $81.42
+  US East (N. Virginia)                                       $48.57
+    NatGateway
+      $0.045 per NAT Gateway Hour            730.000 Hrs      $32.85
+      $0.045 per GB Data Processed           114.000 GB        $5.13
+    Elastic Block Store
+      $0.08 per GB-month of gp3 storage      132.375 GB-Mo    $10.59
+  Asia Pacific (Mumbai)                                       $32.85
+    ...</code></pre></div><p>Two surprises are here:</p><ol><li>The big cost is under "Elastic Compute Cloud", but it is <strong>not a server</strong>. It is a NAT gateway.</li><li>There is a cost in <strong>Mumbai</strong>. Did you know that you had something there?</li></ol><h2 id="how-to-read-one-line">How to read one line</h2><div class="code-block"><pre><code>$0.045 per NAT Gateway Hour     730.000 Hrs     $32.85
+   |            |                    |             |
+ price       what it is          how much       price × how much</code></pre></div><p>Each line has a price, a quantity and a total. If the quantity is <strong>730 hours</strong>, one thing ran all month. If it is <strong>1,460 hours</strong>, two things ran all month. This is a very useful trick: <strong>hours ÷ 730 = how many</strong>.</p><h2 id="usage-type-the-secret-code">Usage type: the secret code</h2><p>In Cost Explorer and reports, each charge has a <strong>usage type</strong>. It looks strange, but it is easy to read.</p><div class="table-scroll"><table><thead><tr><th>Usage type</th><th>Means</th></tr></thead><tbody><tr><td><code>BoxUsage:t3.micro</code></td><td>A normal (on-demand) t3.micro server</td></tr><tr><td><code>SpotUsage:m7g.large</code></td><td>A Spot server</td></tr><tr><td><code>EBS:VolumeUsage.gp3</code></td><td>gp3 disk space</td></tr><tr><td><code>EBS:SnapshotUsage</code></td><td>Disk backups</td></tr><tr><td><code>NatGateway-Hours</code>, <code>NatGateway-Bytes</code></td><td>NAT gateway time, and data</td></tr><tr><td><code>PublicIPv4:InUseAddress</code>, <code>PublicIPv4:IdleAddress</code></td><td>Public IPs, used and unused</td></tr><tr><td><code>LoadBalancerUsage</code>, <code>LCUUsage</code></td><td>Load balancer time, and how busy it is</td></tr><tr><td><code>DataTransfer-Out-Bytes</code></td><td>Data to the internet</td></tr><tr><td><code>DataTransfer-Regional-Bytes</code></td><td>Data between zones</td></tr><tr><td><code>TimedStorage-ByteHrs</code></td><td>Stored data in S3 or CloudWatch Logs</td></tr><tr><td><code>DataProcessing-Bytes</code></td><td>Logs written to CloudWatch</td></tr><tr><td><code>Requests-Tier1</code>, <code>Requests-Tier2</code></td><td>S3 uploads and lists, and S3 downloads</td></tr></tbody></table></div><p>The start of the code is the <strong>Region</strong>. No letters means Virginia. <code>USE2</code> is Ohio, <code>USW2</code> is Oregon, <code>APS3</code> is Mumbai, <code>APS1</code> is Singapore, <code>EU</code> is Ireland. So <code>APS3-BoxUsage:t3.micro</code> is a small server in Mumbai.</p><div class="callout bad"><p class="callout-title"><span>Mumbai is APS3, not APS1</span></p><p>The Region code is <code>ap-south-1</code>, but the billing code is <code>APS3</code>. <code>APS1</code> is Singapore (<code>ap-southeast-1</code>).</p></div><h2 id="ec2-other-what-is-that">"EC2-Other": what is that?</h2><p>In Cost Explorer, one of the biggest lines is often <strong>EC2-Other</strong>. It is everything around servers, but not the servers:</p><ul><li>EBS disks and snapshots</li><li>NAT gateways</li><li>Data between zones</li><li>Elastic IP addresses that are not in use</li><li>Extra CPU credits for T servers</li></ul><p>To see which one, group by <strong>usage type</strong>. The chapter <a href="../cost-explorer/">Cost Explorer</a> shows how.</p><h2 id="tax-currency-and-invoices">Tax, currency and invoices</h2><ul><li><strong>Tax</strong> (VAT, GST or sales tax) is added on top. Add your tax number under <strong>Tax settings</strong>, so that the invoice is correct for your company.</li><li>Prices are in US dollars. AWS can charge some cards in your own currency. You can choose it under <strong>Payment preferences</strong>. Your bank may add its own exchange fee.</li><li>In some countries, the invoice comes from a local AWS company.</li><li>Download the <strong>PDF invoice</strong> from <strong>Bills</strong> or <strong>Payments</strong> after the month is closed.</li></ul><h2 id="if-a-payment-fails">If a payment fails</h2><p>Do not ignore it. AWS sends emails, and after some time it can <strong>suspend</strong> the account. Then your website stops.</p><ol><li>Open <strong>Payments</strong> and look for unpaid invoices.</li><li>Update your card under <strong>Payment preferences</strong>.</li><li>Choose <strong>Complete payment</strong> and pay again.</li><li>If you cannot pay now, open a support case about billing. It is free on every support plan.</li></ol><div class="callout good"><p class="callout-title"><span>Use a good email address</span></p><p>AWS sends bill and security messages to the root email. For a company, use a shared address, such as <code>aws@company.com</code>, and add <strong>alternate contacts</strong> for billing and security on the Account page.</p></div><h2 id="do-this-now-a-10-minute-bill-reading">Do this now: a 10-minute bill reading</h2><ol><li>Open last month's bill.</li><li>Write down the top five services.</li><li>For each one, write one sentence: "This is for ...".</li><li>If you cannot finish a sentence, you have found something to check.</li><li>Look at the Region list. Is there a Region you do not use?</li></ol><div class="callout plain"><p class="callout-title"><span>Read these lines</span></p><ol><li><code>APS3-BoxUsage:t3.micro   1,460 hours</code></li><li><code>EU-NatGateway-Bytes   900 GB</code></li><li><code>EBS:VolumeUsage.gp2   500 GB-Mo</code>, but you have only one server with 30 GB</li><li><code>PublicIPv4:IdleAddress   2,190 hours</code></li><li>"Month-to-date" is $40 on the 10th. The forecast says $120. Is this a problem?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Two small servers in Mumbai, the whole month: 1,460 ÷ 730 =</li><li value="2">2. 900 GB went through a NAT gateway in Ireland, about $40 to $45.</li><li value="3">Old disks that belong to no server. Look for <code>available</code>. And <code>gp2</code> is the old type.</li><li value="4">Three public addresses that nobody uses, $10.95 a month. Give them back.</li><li value="5">No, the days are all the same: $4 a day, $120 a month. It is a problem if you expected $40. Then look for what is running.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li><strong>Bills</strong> shows service, then Region, then each line.</li><li>Hours ÷ 730 tells you how many things were running.</li><li>"EC2-Other" is disks, NAT gateways and data, not servers.</li><li>Cost data can be a day late.</li><li>A failed payment can stop your account, so act quickly.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A line says 2,190 hours of db.t4g.micro in one month. How many databases ran all month?</summary><p>Three. 2,190 ÷ 730 = 3.</p></details><details><summary>What does APS3-NatGateway-Hours mean?</summary><p>Time for a NAT gateway in Mumbai.</p></details><details><summary>You deleted a server an hour ago, but the bill did not change. Is something wrong?</summary><p>Probably not. Billing data can take 24 hours or more to update.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cost-explorer/">Cost Explorer: Find Where Money Goes</a>: Filters, groups and forecasts, with seven questions to ask.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../free-tier/"><div class="dir">Previous</div><div class="title">The Free Tier, Explained</div></a><a class="next" href="../budgets-alerts/"><div class="dir">Next</div><div class="title">Budgets, Alerts and Spend Limits</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

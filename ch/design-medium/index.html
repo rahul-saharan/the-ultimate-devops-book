@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eight Designs for a Growing Product - The Ultimate DevOps Book</title>
+  <meta name="description" content="Eight designs for a growing product: cache, CDN, read copies, queues, events, gateway, search and many customers." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Eight Designs for a Growing Product" />
+  <meta property="og:description" content="Eight designs for a growing product: cache, CDN, read copies, queues, events, gateway, search and many customers." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/design-medium/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/design-medium/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Eight Designs for a Growing Product", "description": "Eight designs for a growing product: cache, CDN, read copies, queues, events, gateway, search and many customers.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Good Architecture", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/design-medium/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Eight Designs for a Growing Product</h1><p>It works. More people come, more colleagues write code, and the simple design has its first pains. This chapter shows eight designs for exactly these pains. You add <strong>one at a time</strong>, and only when you feel the pain.</p><div class="table-scroll"><table><thead><tr><th>Pain</th><th>Design</th></tr></thead><tbody><tr><td>The database is always asked the same things</td><td>1. Cache-aside</td></tr><tr><td>Pictures and videos make the servers slow</td><td>2. CDN and direct upload</td></tr><tr><td>Too many people read</td><td>3. Read copies</td></tr><tr><td>Everybody comes at the same minute</td><td>4. Queue with a safety net</td></tr><tr><td>One event, many teams want to know</td><td>5. Publish and subscribe</td></tr><tr><td>Twenty services, twenty doors</td><td>6. API gateway</td></tr><tr><td>"LIKE '%word%'" takes 9 seconds</td><td>7. A search engine</td></tr><tr><td>500 companies use the same app</td><td>8. Many customers, one system</td></tr></tbody></table></div><h2 id="1-cache-aside-do-not-ask-twice">1. Cache-aside: do not ask twice</h2><figure class="figure"><figcaption><strong>First the cache, then the database</strong></figcaption><ol><li>The app asks the cache. In 90 of 100 cases the answer is there, in 1 ms.</li><li>Only if not, it asks the database, and <strong>writes the answer into the cache</strong> for the next one.</li></ol></figure><div class="code-block"><pre><code>async function book(id) {
+  const hit = await cache.get(`book:${id}`);
+  if (hit) return JSON.parse(hit);
+  const row = await db.one('SELECT * FROM books WHERE id = $1', [id]);
+  await cache.set(`book:${id}`, JSON.stringify(row), { EX: 300 });   // forget after 5 minutes
+  return row;
+}</code></pre></div><p><strong>The weak points.</strong> <em>Old answers:</em> for five minutes, some people see the old price. Delete the key when you change the price. <em>The herd:</em> the most popular key ends, and 500 requests go to the database at once. Let only one of them ask, and add a random number of seconds to each time. <em>Never needed:</em> if the cache dies, the app must go on, only slower.</p><p><strong>Price:</strong> from $9 a month. It often saves a bigger database for $100. More in <a href="../elasticache/">ElastiCache</a>.</p><h2 id="2-cdn-and-direct-upload-big-files-never-touch-the-server">2. CDN and direct upload: big files never touch the server</h2><figure class="figure"><figcaption><strong>The server only gives permission</strong></figcaption><ol><li>The phone asks: may I upload a photo? The app checks the user, and gives back a <strong>signed address</strong>. It works for five minutes and for one file.</li><li>The phone sends the photo <strong>directly</strong> into the bucket. Your server never sees the 8 MB.</li><li>The new file starts a small function. It makes three sizes.</li><li>Readers get the small pictures from the CDN.</li></ol></figure><p>Without this, 50 people who upload a video at the same time keep all your servers busy, only with moving bytes.</p><p><strong>Weak point:</strong> the file is in the bucket <strong>before</strong> you have looked at it. Put new files into a folder <code>incoming/</code>, check them (size, type, virus), and only then move them. <strong>Price:</strong> almost only storage. You build it in <a href="../project-image-pipeline/">Project 5</a>.</p><h2 id="3-read-copies-one-writes-many-read">3. Read copies: one writes, many read</h2><figure class="figure"><figcaption><strong>One head, several copies</strong></figcaption><ol><li>App</li><li>Main database: takes all writes</li><li>Copy 1: reads</li><li>Copy 2: reads</li><li>Reports: heavy questions</li><li>Copy 3: only reports</li></ol></figure><p>In most apps, 95% of all questions only read. Copies take these. One more copy only for reports, so that the boss cannot stop the shop on Monday morning.</p><p><strong>Weak point:</strong> the copy is some milliseconds, sometimes seconds <strong>behind</strong>. A customer changes their address, the page loads again, and the old address is there. Rule: after a write, this user reads from the <strong>main</strong> database for a few seconds.</p><p><strong>Price:</strong> each copy costs as much as a database of this size. First try an index and a cache.</p><h2 id="4-queue-with-a-safety-net">4. Queue with a safety net</h2><figure class="figure"><figcaption><strong>The queue takes the wave</strong></figcaption><ol><li>10,000 orders in one minute? The app only writes them into the queue.</li><li>The workers take one after the other, at their own speed. The long queue starts more workers.</li><li>The bank is down? The message goes back into the queue, and is tried again later.</li><li>After five tries it goes to the <strong>dead letters</strong>. So one broken message does not stop all others.</li><li>One dead letter is an alarm. A person looks at it.</li></ol></figure><p>This is design 5 of <a href="../design-basic/">the basic chapter</a>, grown up.</p><p><strong>Two rules that you must never forget:</strong></p><ol><li><strong>Every message can come twice.</strong> So the work must be <strong>idempotent</strong>: doing it twice has the same result as once. Save the number of the order, and look first: did I already do this one?</li><li><strong>Wait longer after each try:</strong> 1 second, 2, 4, 8, plus a random bit. Otherwise your own workers knock down the bank that is just getting up.</li></ol><p><strong>Price:</strong> SQS costs $0.40 for a million messages. More in <a href="../sqs/">SQS</a>.</p><h2 id="5-publish-and-subscribe-tell-it-once">5. Publish and subscribe: tell it once</h2><figure class="figure"><figcaption><strong>One event, many readers</strong></figcaption><ol><li>Orders: says what happened</li><li>Event bus: order.paid</li><li>Mail: sends the invoice</li><li>Warehouse: packs the box</li><li>Statistics: new since May</li></ol></figure><p>The order service says: <em>"Order 1001 is paid."</em> It does not know who listens. In May, the statistics team wants the same news. They connect themselves. <strong>Nobody in the order team changes anything.</strong></p><p>The difference to a queue: a queue has <strong>one</strong> reader for each message. Here, <strong>everybody</strong> who is interested gets a copy. Usually each reader has an own queue behind the bus.</p><p><strong>Weak point:</strong> nobody sees any more what happens after an order. Write down who sends and who reads. And use a <a href="../logs-traces/">trace ID</a>.</p><p><strong>An event is a fact in the past:</strong> <code>order.paid</code>. It is not a command: <code>send_email</code>. If you find commands in your events, you built a function call with extra steps.</p><h2 id="6-api-gateway-one-door-for-many-services">6. API gateway: one door for many services</h2><figure class="figure"><figcaption><strong>One door, and a friendly face for each app</strong></figcaption><ol><li>One address for everything. The gateway checks the <strong>login</strong>, and stops people who ask 1,000 times a second.</li><li>It looks at the path, and sends <code>/books</code> to the book service.</li><li>The phone has a small screen and slow internet. A <strong>BFF</strong> ("backend for frontend") asks three services and gives one small answer.</li></ol></figure><p>Without a gateway, each of twenty services has its own login check, its own limits and its own mistakes.</p><p><strong>Weak point:</strong> no business rules in the gateway. If prices are calculated there one day, you have a new monolith, and nobody can test it. <strong>Tools:</strong> <a href="../api-gateway/">API Gateway</a> (AWS), API Management (Azure), Apigee (Google), Kong, Envoy, Traefik.</p><h2 id="7-search-a-second-copy-made-for-finding">7. Search: a second copy, made for finding</h2><figure class="figure"><figcaption><strong>The database knows, the search finds</strong></figcaption><ol><li>App</li><li>Database: write: the truth</li><li>Changes</li><li>Search engine: find: words, typos</li></ol></figure><p>A database is bad at <em>"find 'kubernets' with a typo, best results first, only under $40"</em>. A search engine is made for it: OpenSearch, Elasticsearch, Meilisearch, Typesense.</p><p><strong>The rule:</strong> the database is the <strong>truth</strong>. The search engine is only a copy. If it breaks, you delete it and fill it again from the database. Never write only into the search engine.</p><p><strong>First try this:</strong> PostgreSQL can search in text by itself (<code>tsvector</code>, and <code>pg_trgm</code> for typos). For up to about one million rows this is enough, and it costs nothing. OpenSearch in AWS starts at about $30 a month, and a safe setup with several nodes costs $100 and more.</p><h2 id="8-many-customers-one-system-saas">8. Many customers, one system (SaaS)</h2><p>You sell one app to 500 companies. Company A must <strong>never</strong> see the data of company B.</p><figure class="figure"><figcaption><strong>Three ways to separate customers</strong></figcaption><ol><li>One app</li><li>One table: tenant_id</li><li>One app</li><li>One database: 500 schemas</li><li>App for A: App for B</li><li>Database A: Database B</li></ol></figure><div class="table-scroll"><table><thead><tr><th></th><th>Shared table</th><th>Own schema or database</th><th>Own system</th></tr></thead><tbody><tr><td>Price for each customer</td><td>Cents</td><td>A few dollars</td><td>$50 and more</td></tr><tr><td>Work for you</td><td>Little</td><td>Some</td><td>Much: 500 updates</td></tr><tr><td>Wall between customers</td><td>Your code</td><td>Good</td><td>Very strong</td></tr><tr><td>One big customer disturbs others</td><td>Yes</td><td>A bit</td><td>No</td></tr><tr><td>Take it for</td><td>Many small customers</td><td>Middle</td><td>Banks, hospitals, who pay for it</td></tr></tbody></table></div><p>Most products start with the <strong>shared table</strong>. Then one forgotten <code>WHERE tenant_id = ...</code> is a disaster. So let the <strong>database</strong> check it, not only your code. PostgreSQL can do this:</p><div class="code-block"><div class="code-top"><span class="filename">rls.sql</span></div><pre><code>CREATE TABLE invoices (
+  id        integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  tenant_id text    NOT NULL,
+  amount    integer NOT NULL
+);
+CREATE INDEX ON invoices (tenant_id);
+INSERT INTO invoices (tenant_id, amount) VALUES ('anna-ltd', 100), ('anna-ltd', 250), ('ben-inc', 900);
+
+-- The wall: each customer sees only their own rows
+ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_rows ON invoices
+  USING (tenant_id = current_setting('app.tenant'));
+
+-- The app logs in as a normal user, not as the owner
+CREATE ROLE app LOGIN PASSWORD 'test';
+GRANT SELECT, INSERT ON invoices TO app;</code></pre></div><p>Try it as this user:</p><div class="code-block"><pre><code>BEGIN;
+SET LOCAL app.tenant = 'anna-ltd';
+SELECT * FROM invoices;          -- no WHERE, and still only their own rows
+INSERT INTO invoices (tenant_id, amount) VALUES ('ben-inc', 1);</code></pre></div><div class="code-block"><pre><code> id | tenant_id | amount
+----+-----------+--------
+  1 | anna-ltd  |    100
+  2 | anna-ltd  |    250
+
+ERROR:  new row violates row-level security policy for table "invoices"</code></pre></div><p>A developer can now forget the <code>WHERE</code>, and still nobody sees foreign data.</p><div class="callout bad"><p class="callout-title"><span>The owner of the table goes through the wall</span></p><p>The rule does not count for the owner of the table and for superusers. So the app needs its own user, like <code>app</code> here. Many people miss this line, and the wall is only painted.</p></div><h2 id="how-the-designs-grow-together">How the designs grow together</h2><figure class="figure"><figcaption><strong>A product after three years</strong></figcaption><ol><li>Users</li><li>CDN</li><li>Files</li><li>API gateway</li><li>App: many copies</li><li>Cache</li><li>Database: and copy</li><li>Event bus</li><li>Workers</li><li>Search</li></ol></figure><p>Nobody planned this picture on the first day. Each box came when a pain was there. That is how good systems are made.</p><div class="callout cost"><p class="callout-title"><span>Order by price</span></p><p>Cheap and often enough: an <strong>index</strong> ($0), a <strong>CDN</strong> ($0 to start), a <strong>cache</strong> ($9), a <strong>queue</strong> (cents). Expensive: a bigger database, read copies, a search cluster. Always go from left to right.</p></div><div class="callout plain"><p class="callout-title"><span>Which design?</span></p><ol><li>A ticket shop sells 20,000 tickets, all in the first two minutes.</li><li>The page "most popular books" takes 4 seconds, and shows the same for everybody.</li><li>A hospital wants to buy your app, but "our data must be alone".</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Queue: take all wishes, work one after the other, and tell each person their place in the line.</li><li value="2">Cache-aside, with 5 minutes. Or make the result once a minute with a small job.</li><li value="3">An own system for this customer, at its own price, from the same code with <a href="../terraform-production/">Terraform</a>.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>One design for each pain, and only when it hurts.</li><li>A cache may always die. A search engine may always be filled again. The database is the truth.</li><li>Messages come twice. Make the work idempotent.</li><li>Events are facts in the past, and the sender does not know the readers.</li><li>Let the database build the wall between customers.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between a queue and publish/subscribe?</summary><p>In a queue, one worker gets each message. With publish/subscribe, everybody who is interested gets a copy.</p></details><details><summary>A customer changes their address and sees the old one. Which design causes this, and what helps?</summary><p>Read copies, which are a bit behind. After a write, let this user read from the main database for some seconds.</p></details><details><summary>Your cache server dies. What must happen?</summary><p>The app goes on and asks the database, only slower. If the app stops, the cache was built in the wrong way.</p></details></div><h2>Read more about this</h2><ul><li><a href="../architecture-patterns/">Seven Common Designs You Can Copy</a>: Seven designs you will see everywhere, and when to use each.</li><li><a href="../sqs/">SQS: Queues</a>: Let work wait in line so nothing is lost.</li><li><a href="../queues-kafka/">Queues Without AWS: RabbitMQ and Kafka</a>: Workers, dead letters, partitions, consumer groups and lag, with RabbitMQ and Kafka on your computer.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../design-basic/"><div class="dir">Previous</div><div class="title">Seven Basic Designs: From One Server to Three Layers</div></a><a class="next" href="../design-advanced/"><div class="dir">Next</div><div class="title">Ten Designs for Big Systems</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

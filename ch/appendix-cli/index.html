@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appendix B: Commands You Will Use Often - The Ultimate DevOps Book</title>
+  <meta name="description" content="The commands you will use most, ready to copy." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Appendix B: Commands You Will Use Often" />
+  <meta property="og:description" content="The commands you will use most, ready to copy." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/appendix-cli/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/appendix-cli/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Appendix B: Commands You Will Use Often", "description": "The commands you will use most, ready to copy.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Appendices", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/appendix-cli/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Appendix B: Commands You Will Use Often</h1><p>Copy, change the names and run. Commands marked with ⚠️ <strong>delete or stop</strong> something.</p><h2 id="who-and-where-am-i">Who and where am I?</h2><div class="code-block"><pre><code>aws login                         # log in with the browser
+aws sts get-caller-identity       # which user and account?
+aws configure get region          # which Region?
+aws configure list                # where do the settings come from?</code></pre></div><h2 id="options-for-every-command">Options for every command</h2><div class="table-scroll"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--region eu-west-1</code></td><td>Use another Region once</td></tr><tr><td><code>--profile work</code></td><td>Use another account</td></tr><tr><td><code>--output table</code></td><td>Easy to read</td></tr><tr><td><code>--output text</code></td><td>Good for scripts</td></tr><tr><td><code>--query &quot;...&quot;</code></td><td>Show only some fields</td></tr><tr><td><code>--dry-run</code></td><td>EC2 only: check permission, do nothing</td></tr><tr><td><code>--no-cli-pager</code></td><td>Do not open the pager</td></tr><tr><td><code>help</code></td><td><code>aws ec2 run-instances help</code></td></tr></tbody></table></div><h2 id="s3">S3</h2><div class="code-block"><pre><code>aws s3 ls                                     # list buckets
+aws s3 ls s3://my-bucket --recursive --human-readable --summarize
+aws s3 cp file.txt s3://my-bucket/
+aws s3 sync ./folder s3://my-bucket/folder    # only changes
+aws s3 presign s3://my-bucket/file.pdf --expires-in 3600
+aws s3 rm s3://my-bucket/old/ --recursive --dryrun
+aws s3 rm s3://my-bucket/old/ --recursive     # ⚠️ deletes</code></pre></div><h2 id="ec2">EC2</h2><div class="code-block"><pre><code>aws ec2 describe-instances --output table \
+  --query "Reservations[].Instances[].[InstanceId,InstanceType,State.Name,PublicIpAddress]"
+aws ssm start-session --target i-0abc1234          # log in without SSH
+aws ec2 start-instances --instance-ids i-0abc1234
+aws ec2 stop-instances --instance-ids i-0abc1234       # ⚠️
+aws ec2 terminate-instances --instance-ids i-0abc1234  # ⚠️ deletes
+aws ec2 describe-instance-types --instance-types t4g.small \
+  --query "InstanceTypes[].[VCpuInfo.DefaultVCpus,MemoryInfo.SizeInMiB]"</code></pre></div><p>Latest Amazon Linux image for ARM:</p><div class="code-block"><pre><code>aws ssm get-parameter --query Parameter.Value --output text \
+  --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64</code></pre></div><h2 id="network">Network</h2><div class="code-block"><pre><code>aws ec2 describe-vpcs --query "Vpcs[].[VpcId,CidrBlock,IsDefault]" --output table
+aws ec2 describe-subnets --output table \
+  --query "Subnets[].[SubnetId,AvailabilityZone,CidrBlock,MapPublicIpOnLaunch]"
+aws ec2 describe-nat-gateways --query "NatGateways[].[NatGatewayId,State]" --output table
+aws ec2 authorize-security-group-ingress --group-id sg-0abc1234 \
+  --protocol tcp --port 443 --cidr 0.0.0.0/0</code></pre></div><h2 id="lambda-and-logs">Lambda and logs</h2><div class="code-block"><pre><code>aws lambda list-functions --query "Functions[].[FunctionName,Runtime]" --output table
+aws lambda invoke --function-name my-function \
+  --cli-binary-format raw-in-base64-out --payload '{"name":"Asha"}' out.json
+aws lambda update-function-code --function-name my-function --zip-file fileb://code.zip
+aws lambda put-function-concurrency --function-name my-function \
+  --reserved-concurrent-executions 0               # ⚠️ stops the function
+aws logs tail /aws/lambda/my-function --follow --since 15m</code></pre></div><h2 id="databases">Databases</h2><div class="code-block"><pre><code>aws rds describe-db-instances --output table \
+  --query "DBInstances[].[DBInstanceIdentifier,DBInstanceClass,DBInstanceStatus]"
+aws rds create-db-snapshot --db-instance-identifier shop-db \
+  --db-snapshot-identifier shop-db-before-change
+aws dynamodb list-tables
+aws dynamodb get-item --table-name shop --key '{"pk":{"S":"USER#1"},"sk":{"S":"PROFILE"}}'</code></pre></div><h2 id="containers">Containers</h2><div class="code-block"><pre><code>aws ecr get-login-password | docker login --username AWS \
+  --password-stdin 111122223333.dkr.ecr.us-east-1.amazonaws.com
+aws ecs list-services --cluster web
+aws ecs update-service --cluster web --service shop --force-new-deployment
+aws ecs update-service --cluster web --service shop --desired-count 0   # ⚠️</code></pre></div><h2 id="stacks">Stacks</h2><div class="code-block"><pre><code>aws cloudformation deploy --template-file app.yaml --stack-name app \
+  --capabilities CAPABILITY_IAM
+aws cloudformation list-stacks --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE \
+  --query "StackSummaries[].StackName"
+aws cloudformation delete-stack --stack-name app       # ⚠️ deletes everything in it</code></pre></div><h2 id="cost">Cost</h2><div class="code-block"><pre><code># this month, by service ($0.01 for each request)
+aws ce get-cost-and-usage --granularity MONTHLY --metrics UnblendedCost \
+  --time-period Start=$(date +%Y-%m-01),End=$(date -d tomorrow +%Y-%m-%d) \
+  --group-by Type=DIMENSION,Key=SERVICE --output table \
+  --query "ResultsByTime[0].Groups[].[Keys[0],Metrics.UnblendedCost.Amount]"
+
+aws budgets describe-budgets --account-id 111122223333 \
+  --query "Budgets[].[BudgetName,BudgetLimit.Amount,CalculatedSpend.ActualSpend.Amount]"</code></pre></div><p>On a Mac, use <code>$(date -v+1d +%Y-%m-%d)</code> for tomorrow.</p><h2 id="query-in-five-examples"><code>--query</code> in five examples</h2><div class="table-scroll"><table><thead><tr><th>You write</th><th>You get</th></tr></thead><tbody><tr><td><code>Vpcs[0].VpcId</code></td><td>The first one</td></tr><tr><td><code>Vpcs[].VpcId</code></td><td>All of them</td></tr><tr><td><code>Vpcs[].[VpcId,CidrBlock]</code></td><td>Two fields of each</td></tr><tr><td><code>Volumes[?Size&gt;`100`].VolumeId</code></td><td>Only those over 100 GB</td></tr><tr><td><code>length(Vpcs)</code></td><td>How many</td></tr></tbody></table></div><h2 id="common-errors">Common errors</h2><div class="table-scroll"><table><thead><tr><th>Message</th><th>Meaning</th></tr></thead><tbody><tr><td><code>Unable to locate credentials</code></td><td>You are not logged in. Run <code>aws login</code>.</td></tr><tr><td><code>ExpiredToken</code></td><td>The login is too old. Log in again.</td></tr><tr><td><code>AccessDenied</code> / <code>UnauthorizedOperation</code></td><td>Your user or role does not have this permission</td></tr><tr><td><code>You must specify a region</code></td><td>Run <code>aws configure set region us-east-1</code></td></tr><tr><td><code>ThrottlingException</code></td><td>Too many requests. Wait and try again.</td></tr><tr><td><code>InvalidAMIID.NotFound</code></td><td>The image is in another Region</td></tr><tr><td><code>VcpuLimitExceeded</code></td><td>Ask for a higher limit in Service Quotas</td></tr></tbody></table></div><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../appendix-services/"><div class="dir">Previous</div><div class="title">Appendix A: Every Important Service in One Line</div></a><a class="next" href="../appendix-prices/"><div class="dir">Next</div><div class="title">Appendix C: Price List for Quick Estimates</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

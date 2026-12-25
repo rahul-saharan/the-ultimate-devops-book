@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repair Lab 1: Eight Broken Systems - The Ultimate DevOps Book</title>
+  <meta name="description" content="Eight broken Linux and Docker systems. Find the reason, repair them, and let a script check you." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Repair Lab 1: Eight Broken Systems" />
+  <meta property="og:description" content="Eight broken Linux and Docker systems. Find the reason, repair them, and let a script check you." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/repair-lab/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/repair-lab/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Repair Lab 1: Eight Broken Systems", "description": "Eight broken Linux and Docker systems. Find the reason, repair them, and let a script check you.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/repair-lab/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Repair Lab 1: Eight Broken Systems</h1><p>Tutorials always work. Real systems do not. The fastest way to become good is to <strong>repair broken things</strong>, many times, without fear. In this lab, a script breaks a small shop in eight ways that I see again and again in real teams. You find the reason and repair it. Then the script checks your work.</p><p>Everything runs in Docker on your computer. It costs nothing, and you cannot destroy anything else.</p><h2 id="how-to-work">How to work</h2><figure class="figure"><figcaption><strong>The same round for each case. Do not guess.</strong></figcaption><ol><li>First look, and touch nothing. What does the user see? What do the logs say?</li><li>Say <strong>one</strong> idea aloud: "I think the port is wrong."</li><li>Find a command that shows if you are right. If not, take the next idea.</li><li>Change one thing. Then run the check.</li></ol></figure><ul><li>Set a clock: <strong>15 minutes</strong> for each case. Then open the first hint.</li><li>Write down for each case: <em>what I saw, what it was, how I found it</em>. After eight cases, you have your own small book of problems. This is also perfect for an interview.</li><li>Do not read the script before. It would be like reading the last page of a crime novel first.</li></ul><div class="callout good"><p class="callout-title"><span>Five commands solve most of these cases</span></p><p><code>docker compose ps -a</code>, <code>docker compose logs</code>, <code>docker compose exec NAME sh</code>, <code>docker inspect NAME</code>, and <code>curl -v</code>.</p></div><h2 id="set-up">Set up</h2><p>You need Docker with Compose, from <a href="../your-computer/">Prepare Your Computer</a>. Make a folder <code>~/book/repair</code>, and save this script there. It is long, because it holds all eight cases:</p><div class="code-block"><div class="code-top"><span class="filename">lab.sh</span></div><pre><code>#!/usr/bin/env bash
+# The repair lab:   ./lab.sh start 3   then repair it   ./lab.sh check 3   ./lab.sh stop
+set -euo pipefail
+cd "$(dirname "$0")"
+
+compose() { docker compose -p lab -f "case-$1/compose.yaml" "${@:2}"; }
+file() { cat &gt; "case-$n/$1"; }          # writes the text after it into a file of this case
+ask() { curl -fsS -m 5 "$@" | grep -q "shop is open"; }
+
+app() {
+  file app.py &lt;&lt;'EOF'
+import os
+import socket
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+
+class Shop(BaseHTTPRequestHandler):
+    def do_GET(self):
+        status, text = 200, "shop is open"
+        if os.environ.get("DB_HOST"):
+            try:
+                socket.create_connection((os.environ["DB_HOST"], 5432), 2).close()
+            except OSError as error:
+                status, text = 500, f"no database: {error}"
+        self.send_response(status)
+        self.end_headers()
+        self.wfile.write(f"{text}\n".encode())
+
+
+HTTPServer((os.environ.get("HOST", "0.0.0.0"), 8000), Shop).serve_forever()
+EOF
+}
+
+case_1() {
+  app
+  file compose.yaml &lt;&lt;'EOF'
+services:
+  shop:
+    image: python:3.14-slim
+    command: python -u /app.py
+    volumes: ["./app.py:/app.py:ro"]
+    environment:
+      HOST: "127.0.0.1"
+    ports: ["127.0.0.1:8001:8000"]
+EOF
+}
+
+case_2() {
+  app
+  file nginx.conf &lt;&lt;'EOF'
+server {
+  listen 80;
+  location / { proxy_pass http://shop:8080; }
+}
+EOF
+  file compose.yaml &lt;&lt;'EOF'
+services:
+  shop:
+    image: python:3.14-slim
+    command: python -u /app.py
+    volumes: ["./app.py:/app.py:ro"]
+  proxy:
+    image: nginx:1.29-alpine
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    ports: ["127.0.0.1:8001:80"]
+    depends_on: [shop]
+EOF
+}
+
+case_3() {
+  app
+  file compose.yaml &lt;&lt;'EOF'
+services:
+  shop:
+    image: python:3.14-slim
+    command: python -u /app.py
+    volumes: ["./app.py:/app.py:ro"]
+    environment:
+      DB_HOST: db
+    ports: ["127.0.0.1:8001:8000"]
+    networks: [front]
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: learn
+    networks: [back]
+networks:
+  front:
+  back:
+EOF
+}
+
+case_4() {
+  file compose.yaml &lt;&lt;'EOF'
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: old-password
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: pg_isready -U postgres -h 127.0.0.1
+      interval: 1s
+      retries: 30
+volumes:
+  data:
+EOF
+  compose 4 up -d --wait --quiet-pull 2&gt;/dev/null
+  sed -i 's/old-password/new-password/' case-4/compose.yaml
+}
+
+case_5() {
+  file worker.py &lt;&lt;'EOF'
+import os
+import time
+
+log = open("/data/app.log", "w")
+log.write("x" * 20_900_000)
+log.flush()
+os.remove("/data/app.log")          # somebody "cleaned up" while the program runs
+while True:
+    try:
+        with open("/data/orders.txt", "w") as orders:
+            orders.write("order\n" * 40_000)
+        print("order saved")
+    except OSError as error:
+        print("cannot save the order:", error)
+    time.sleep(1)
+EOF
+  file compose.yaml &lt;&lt;'EOF'
+services:
+  worker:
+    image: python:3.14-slim
+    command: python -u /worker.py
+    volumes: ["./worker.py:/worker.py:ro"]
+    tmpfs: ["/data:size=20m"]
+EOF
+}
+
+case_6() {
+  printf '#!/bin/sh\r\necho "shop is open"\r\nexec sleep 3600\r\n' | file start.sh
+  chmod +x case-6/start.sh
+  file compose.yaml &lt;&lt;'EOF'
+services:
+  shop:
+    image: nginx:1.29-alpine
+    command: /start.sh
+    volumes: ["./start.sh:/start.sh:ro"]
+EOF
+}
+
+case_7() {
+  file compose.yaml &lt;&lt;'EOF'
+services:
+  uploads:
+    image: python:3.14-slim
+    user: "1000"
+    command: sleep infinity
+    init: true
+    volumes: ["photos:/uploads"]
+volumes:
+  photos:
+EOF
+}
+
+case_8() {
+  file make-cert.sh &lt;&lt;'EOF'
+# usage: sh make-cert.sh &lt;first day&gt; &lt;last day&gt;     for example 20260101 20260201
+openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=localhost -addext subjectAltName=DNS:localhost \
+  -not_before "${1}000000Z" -not_after "${2}000000Z" -keyout /certs/key.pem -out /certs/cert.pem 2&gt;/dev/null
+chmod 644 /certs/key.pem
+EOF
+  file nginx.conf &lt;&lt;'EOF'
+server {
+  listen 443 ssl;
+  ssl_certificate /certs/cert.pem;
+  ssl_certificate_key /certs/key.pem;
+  location / { return 200 "shop is open\n"; }
+}
+EOF
+  file compose.yaml &lt;&lt;'EOF'
+services:
+  proxy:
+    image: nginx:1.29-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/certs
+      - ./make-cert.sh:/make-cert.sh:ro
+    ports: ["127.0.0.1:8001:443"]
+EOF
+  mkdir -p case-8/certs
+  compose 8 run --rm -T --quiet-pull proxy sh -c 'apk add -q openssl &amp;&amp; sh /make-cert.sh 20260101 20260201' 2&gt;/dev/null
+}
+
+check_1() { ask http://localhost:8001; }
+check_2() { ask http://localhost:8001; }
+check_3() { ask http://localhost:8001; }
+check_4() { compose 4 exec -T -e PGPASSWORD=new-password db psql -h db -U postgres -tc "SELECT 'in'" | grep -q in; }
+check_5() { sleep 2; compose 5 logs --tail 1 worker | grep "order"; compose 5 logs --tail 1 worker | grep -q "order saved"; }
+check_6() { sleep 1; compose 6 logs shop | grep -q "shop is open"; }
+check_7() { compose 7 exec -T uploads sh -c 'echo photo &gt; /uploads/a.jpg'; }
+check_8() { ask --cacert case-8/certs/cert.pem https://localhost:8001; }
+
+stop() { docker compose -p lab down -v -t 1 --remove-orphans 2&gt;/dev/null; }
+
+n="${2:-0}"
+case "${1:-}-$n" in
+  start-[1-8])
+    stop
+    mkdir -p "case-$n"
+    "case_$n"
+    compose "$n" up -d --quiet-pull 2&gt;/dev/null || true
+    echo "Case $n is ready, and broken. Look into the folder case-$n." ;;
+  check-[1-8])
+    if "check_$n"; then echo "REPAIRED. Well done!"; else echo "Still broken."; exit 1; fi ;;
+  stop-*) stop; echo "All clean." ;;
+  *) echo "usage: ./lab.sh start 1..8 | check 1..8 | stop"; exit 2 ;;
+esac</code></pre></div><div class="code-block"><pre><code>cd ~/book/repair
+chmod +x lab.sh
+./lab.sh start 1</code></pre></div><div class="code-block"><pre><code>Case 1 is ready, and broken. Look into the folder case-1.</code></pre></div><p>For each case, go into its folder in a second terminal. The project has the name <code>lab</code>, so say this one time in that terminal:</p><div class="code-block"><pre><code>cd ~/book/repair/case-1
+export COMPOSE_PROJECT_NAME=lab
+docker compose ps -a</code></pre></div><p>After you change <code>compose.yaml</code>, run <code>docker compose up -d</code> again. Then go back and check: <code>./lab.sh check 1</code>.</p><div class="callout "><p class="callout-title"><span>When you are done</span></p><p><code>./lab.sh stop</code> removes all containers and data of the lab. <code>start</code> does this too, before each case.</p></div><h2 id="case-1-nobody-comes-in">Case 1: Nobody comes in</h2><blockquote><p>"The container runs. The log shows no error. But <code>http://localhost:8001</code> does not open."</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>Test from two places: from your computer with curl, and from inside the container: <code>docker compose exec shop python -c &quot;import urllib.request; print(urllib.request.urlopen(&#x27;http://localhost:8000&#x27;).read())&quot;</code>. One works, one does not. What is the difference?</p></details><details><summary>Hint 2: What does it mean?</summary><p>The app answers only to visitors from inside its own container. Look at the address on which it listens, in compose.yaml.</p></details><details><summary>Solution</summary><p>HOST is 127.0.0.1. Inside a container, this means "only me". Change it to 0.0.0.0, which means "every network card", and run <code>docker compose up -d</code>. This is the most common mistake of people who are new to containers.</p></details></div><h2 id="case-2-error-502">Case 2: Error 502</h2><blockquote><p>"Since the change of this morning, the shop shows <em>502 Bad Gateway</em>."</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>502 comes from the proxy. It says: "the one behind me did not answer". So the proxy is alive. Read its log: <code>docker compose logs proxy</code>.</p></details><details><summary>Hint 2: What does it mean?</summary><p>The log says "connect() failed (111: Connection refused) while connecting to upstream", with an address and a port. Refused means: the computer is there, but nobody listens on this port. On which port does the shop listen?</p></details><details><summary>Solution</summary><p>The app listens on 8000, but <code>nginx.conf</code> sends to <code>shop:8080</code>. Change it to 8000, and run <code>docker compose restart proxy</code>. Nginx reads its settings only at the start or after a reload.</p></details></div><h2 id="case-3-no-database">Case 3: No database</h2><blockquote><p>"The shop says: <em>no database</em>. But the database runs, I can see it in <code>docker compose ps</code>!"</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>Read the complete error: <code>curl http://localhost:8001</code>. It speaks about a name, not about a password. Can the shop find the name "db"? Test it: <code>docker compose exec shop python -c &quot;import socket; print(socket.gethostbyname(&#x27;db&#x27;))&quot;</code>.</p></details><details><summary>Hint 2: What does it mean?</summary><p>"Name or service not known" means that DNS does not know the name. Containers find each other by name only if they are in the same network. Look at docker inspect lab-shop-1, or at the networks in compose.yaml.</p></details><details><summary>Solution</summary><p>The shop is only in the network front, and the database only in back. Give the shop both: <code>networks: [front, back]</code>. Then <code>docker compose up -d</code>. The idea of two networks is good, because visitors never reach the database. But somebody must stand in both.</p></details></div><h2 id="case-4-the-new-password-does-not-work">Case 4: The new password does not work</h2><blockquote><p>"Security wanted a new database password. I changed it in <code>compose.yaml</code> and started again. Now: <em>password authentication failed</em>. The file is right, I checked it five times!"</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>Read the first lines of <code>docker compose logs db</code>. One line says: "PostgreSQL Database directory appears to contain a database; Skipping initialization".</p></details><details><summary>Hint 2: What does it mean?</summary><p>POSTGRES_PASSWORD is used only one time, when the database is empty. Where does the old password live? Not in the file, but in the data, and the data is in a volume that survives.</p></details><details><summary>Solution</summary><p>Change the password inside the database: <code>docker compose exec db psql -U postgres -c &quot;ALTER USER postgres PASSWORD &#x27;new-password&#x27;&quot;</code>. Inside the container, this works without a password. Deleting the volume would "help" too, but then all data is gone. Many people learned this the hard way.</p></details></div><h2 id="case-5-the-disk-is-full-but-there-is-nothing-on-it">Case 5: The disk is full, but there is nothing on it</h2><blockquote><p>"Orders are not saved: <em>No space left on device</em>. I looked into <code>/data</code>. The folder is almost empty!"</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>Compare two answers: <code>docker compose exec worker df -h /data</code>, and <code>docker compose exec worker du -sh /data</code>. One says "full", the other says "almost nothing". Who uses the space?</p></details><details><summary>Hint 2: What does it mean?</summary><p>A deleted file keeps its space as long as a program has it open. Look for it: <code>docker compose exec worker ls -l /proc/1/fd</code>. One line ends with "(deleted)".</p></details><details><summary>Solution</summary><p>Empty the open file through its number: <code>docker compose exec worker sh -c &#x27;: &gt; /proc/1/fd/3&#x27;</code>. On a server, a restart of the program helps too. The real repair: do not delete logs by hand. Use logrotate, or write to standard output, so that Docker or the cloud takes care of it. On a normal server, sudo lsof +L1 lists all such files.</p></details></div><h2 id="case-6-the-file-is-there-but-it-is-not-found">Case 6: The file is there, but it is "not found"</h2><blockquote><p>"The container starts and stops. The log says that my script was not found. But I can see it in the folder!"</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p><code>docker compose logs shop</code> says "exec /start.sh: no such file or directory" or "not found". The file is there, so who is missing? Look at the first line of the script, with all invisible signs: <code>cat -A start.sh</code>.</p></details><details><summary>Hint 2: What does it mean?</summary><p>Each line ends with ^M$. The file was saved on Windows, with other line ends. Linux now looks for a program with the name "/bin/sh" plus an invisible sign. This program does not exist.</p></details><details><summary>Solution</summary><p>Remove the signs: <code>sed -i &#x27;s/\r$//&#x27; start.sh</code>, and then <code>docker compose up -d</code>. So that it never comes back, put a file <code>.gitattributes</code> into the repository, with the line: <code>*.sh text eol=lf</code>.</p></details></div><h2 id="case-7-permission-denied">Case 7: Permission denied</h2><blockquote><p>"Uploading photos worked on my laptop. On the server it says <em>Permission denied</em>. I will just run it as root."</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>Who am I, and to whom does the folder belong? <code>docker compose exec uploads id</code>, and <code>docker compose exec uploads ls -ld /uploads</code>.</p></details><details><summary>Hint 2: What does it mean?</summary><p>The app runs as user 1000. The folder belongs to root, and others may only read. New volumes belong to root if the image has no such folder.</p></details><details><summary>Solution</summary><p>Give the folder to the user of the app, one time: <code>docker compose exec -u root uploads chown 1000 /uploads</code>. Better for ever: in the Dockerfile, write <code>RUN mkdir /uploads &amp;&amp; chown 1000 /uploads</code>. A new volume then takes these rights. Running as root is not a repair. It makes a small problem into a big one.</p></details></div><h2 id="case-8-yesterday-it-worked">Case 8: Yesterday it worked</h2><blockquote><p>"Nobody changed anything! But since this morning, all browsers show a big red warning."</p></blockquote><p>Look at <code>https://localhost:8001</code>. In the folder of this case, there is also a small script <code>make-cert.sh</code>.</p><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>"Nobody changed anything" often means: something ended by itself. Ask for the certificate: openssl s_client -connect localhost:8001 &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -dates.</p></details><details><summary>Hint 2: What does it mean?</summary><p>notAfter is in the past. The certificate is expired. You need a new one, and the proxy must load it.</p></details><details><summary>Solution</summary><p><code>docker compose exec proxy sh</code>, then <code>apk add openssl</code>, then sh /make-cert.sh with a start day of yesterday and an end day in three months, for example <code>sh /make-cert.sh 20261224 20270324</code>, and <code>nginx -s reload</code>. Many people forget the reload: the new file is there, but nginx still has the old one in memory. In real life, Caddy, Certbot or ACM renews it. And an alarm tells you 20 days before the end.</p></details></div><h2 id="what-did-you-see">What did you see?</h2><p>Look at your notes. Most of the eight cases have the same roots as real incidents:</p><div class="table-scroll"><table><thead><tr><th>Root</th><th>Cases</th><th>A good first question</th></tr></thead><tbody><tr><td>The address or port is wrong</td><td>1, 2</td><td>Who listens where?</td></tr><tr><td>Two things cannot see each other</td><td>3</td><td>Can I find the name? Can I reach the port?</td></tr><tr><td>The data remembers more than the file</td><td>4</td><td>What is really stored?</td></tr><tr><td>Something is invisible</td><td>5, 6</td><td>Do two tools say different things?</td></tr><tr><td>Rights</td><td>7</td><td>Who am I, and whose is it?</td></tr><tr><td>Time</td><td>8</td><td>What can end by itself?</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>"It does not work" is not a description</span></p><p>Before you search, make the sentence exact: <em>what</em> do I do, <em>what</em> do I expect, <em>what</em> do I see? In half of the cases, the answer is already in the third part.</p></div><div class="callout plain"><p class="callout-title"><span>Build case 9</span></p><p>Think of a problem that you had yourself. Add it to the script: a function <code>case_9</code>, which writes the files, and a function <code>check_9</code>. Then give it to a friend, and watch in silence how they search. You will learn as much as they do.</p><details class="answers"><summary>Answers</summary><p>There is no single right answer. Good ideas: a wrong time zone in a cron job, a <code>.env</code> file with quotes around the value, a health check on the wrong path, two services that want the same port, or an image for another processor type. Change <code>[1-8]</code> to <code>[1-9]</code> in the last part of the script.</p></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>./lab.sh stop</code></pre></div><h2 id="summary">Summary</h2><ul><li>First look, then one idea, then a test for this idea.</li><li>502 means that the proxy lives, and the one behind it does not answer.</li><li>Volumes remember. Deleted files can still use space. Certificates end by themselves.</li><li>Never "repair" with root or with deleting data.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>df says that the disk is full, but du finds almost nothing. What is it?</summary><p>A deleted file that a program still has open. Restart the program, or empty the file through /proc.</p></details><details><summary>A container answers inside, but not from outside. What do you check first?</summary><p>The address on which the app listens. 127.0.0.1 is only for itself. It must be 0.0.0.0.</p></details><details><summary>What is better than "chmod 777" or "run as root"?</summary><p>Find out which user the app has, and give exactly this user the folder.</p></details></div><h2>Read more about this</h2><ul><li><a href="../troubleshooting/">Troubleshooting: A Method, and 15 Common Problems</a>: A method for any problem, and the 15 most common AWS problems with their fix.</li><li><a href="../debug-linux/">When a Server Is Slow: Look Inside Linux</a>: Find the reason for a slow server: CPU, memory, disk, network and system calls.</li><li><a href="../repair-lab-k8s/">Repair Lab 2: Eight Broken Clusters</a>: Eight broken Kubernetes apps on your computer: images, probes, memory, DNS, network rules and rights.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../project-three-clouds/"><div class="dir">Previous</div><div class="title">Project 10: One App on Three Clouds</div></a><a class="next" href="../repair-lab-k8s/"><div class="dir">Next</div><div class="title">Repair Lab 2: Eight Broken Clusters</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

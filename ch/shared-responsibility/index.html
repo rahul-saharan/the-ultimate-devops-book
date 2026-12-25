@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who Protects What? - The Ultimate DevOps Book</title>
+  <meta name="description" content="What AWS secures for you and what you must secure yourself." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Who Protects What?" />
+  <meta property="og:description" content="What AWS secures for you and what you must secure yourself." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/shared-responsibility/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/shared-responsibility/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Who Protects What?", "description": "What AWS secures for you and what you must secure yourself.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/shared-responsibility/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Who Protects What?</h1><p>Security in AWS is a shared job. AWS does one half, and you do the other half. Most cloud security problems happen because someone thought AWS was doing <strong>their</strong> half.</p><h2 id="think-about-renting-a-flat">Think about renting a flat</h2><p>The building owner is responsible for strong walls, the main gate and safe wiring. You are responsible for locking your own door and for who gets a key.</p><p>If you leave your door open and someone steals your TV, it is not the owner's fault. AWS works the same way.</p><h2 id="it-changes-with-the-service">It changes with the service</h2><p>The more AWS manages, the less you have to do.</p><div class="table-scroll"><table><thead><tr><th>Job</th><th>EC2 (server)</th><th>RDS (database)</th><th>S3 or Lambda</th></tr></thead><tbody><tr><td>Building, power, hardware</td><td>AWS</td><td>AWS</td><td>AWS</td></tr><tr><td>Operating system updates</td><td><strong>You</strong></td><td>AWS</td><td>AWS</td></tr><tr><td>Database or runtime updates</td><td><strong>You</strong></td><td>AWS, at a time you choose</td><td>AWS</td></tr><tr><td>Network rules</td><td><strong>You</strong></td><td><strong>You</strong></td><td><strong>You</strong>, where it applies</td></tr><tr><td>Who can access</td><td><strong>You</strong></td><td><strong>You</strong></td><td><strong>You</strong></td></tr><tr><td>Your data and backups</td><td><strong>You</strong></td><td><strong>You</strong> set them, AWS runs them</td><td><strong>You</strong></td></tr></tbody></table></div><p>Look at the last three rows. <strong>Access and data are always your job</strong>, with every service.</p><div class="callout plain"><p class="callout-title"><span>Two jobs that are always yours</span></p><ol><li>Decide <strong>who</strong> can access what.</li><li>Protect <strong>your data</strong>: keep it private, encrypt it, and back it up.</li></ol></div><h2 id="five-real-examples">Five real examples</h2><div class="table-scroll"><table><thead><tr><th>What happened</th><th>Whose job was it?</th></tr></thead><tbody><tr><td>A disk in the data center broke</td><td>AWS. You do not even notice.</td></tr><tr><td>A private S3 bucket was made public by mistake</td><td>Yours</td></tr><tr><td>An access key was put on GitHub</td><td>Yours</td></tr><tr><td>An EC2 server was hacked through old software</td><td>Yours</td></tr><tr><td>A person walked into the data center</td><td>AWS</td></tr></tbody></table></div><h2 id="cost-is-your-job-too">Cost is your job too</h2><p>AWS will happily run anything you ask for. It does not know that you forgot a test server. Watching your spending is <strong>always</strong> your responsibility. AWS gives you tools, but you must turn them on. See <a href="../budgets-alerts/">Budgets, Alerts and Spend Limits</a>.</p><h2 id="your-first-five-security-habits">Your first five security habits</h2><ol><li>Turn on MFA for every person.</li><li>Give each person only the access they need.</li><li>Never write passwords or keys in code.</li><li>Keep S3 buckets and databases private.</li><li>Install updates on your EC2 servers, or use services where AWS does it for you.</li></ol><div class="callout plain"><p class="callout-title"><span>Whose job is it?</span></p><p>Say for each: AWS or you?</p><ol><li>A disk in the data center breaks.</li><li>Your admin uses the password <code>Shop2026</code>.</li><li>PostgreSQL on RDS needs a security update.</li><li>PostgreSQL that you installed on EC2 needs a security update.</li><li>Somebody deletes the production table by mistake.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">AWS.</li><li value="2">You.</li><li value="3">AWS installs it, but <strong>you</strong> choose the time window, and you must allow the update.</li><li value="4">You.</li><li value="5">You. AWS does exactly what your login says. That is why backups and small permissions are your job, also with managed services.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>AWS protects the cloud itself. You protect what you put in it.</li><li>Access and data are always your responsibility.</li><li>Managed services move work from you to AWS.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Who installs Linux security updates on your EC2 server?</summary><p>You do. AWS looks after the hardware, not the operating system inside your server.</p></details><details><summary>Who installs operating system updates for an RDS database?</summary><p>AWS does. You choose the time window for them.</p></details><details><summary>A bucket became public because of a wrong setting. Is that AWS's fault?</summary><p>No. Who can access your data is always your responsibility.</p></details></div><h2>Read more about this</h2><ul><li><a href="../security-checklist/">Security Checklist: 20 Things To Do Today</a>: 20 checks to do today, this week and every month.</li><li><a href="../iam-basics/">IAM in Simple Words</a>: Users, groups, roles and policies: who can do what in your account.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../regions-azs/"><div class="dir">Previous</div><div class="title">Regions, Availability Zones and Edge</div></a><a class="next" href="../linux-basics/"><div class="dir">Next</div><div class="title">Linux: The First Commands</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

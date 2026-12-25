@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Analytics: Athena, Glue, Kinesis and Redshift - The Ultimate DevOps Book</title>
+  <meta name="description" content="Athena, Glue, Kinesis, Redshift and QuickSight in one simple map." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Data Analytics: Athena, Glue, Kinesis and Redshift" />
+  <meta property="og:description" content="Athena, Glue, Kinesis, Redshift and QuickSight in one simple map." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/analytics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/analytics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Data Analytics: Athena, Glue, Kinesis and Redshift", "description": "Athena, Glue, Kinesis, Redshift and QuickSight in one simple map.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Data, AI and Platforms", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/analytics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Data Analytics: Athena, Glue, Kinesis and Redshift</h1><p>Your app creates data all day: orders, clicks, logs. How do you ask questions like "Which product sold best last month?" You could ask your main database. But a heavy question can make the shop slow for everyone. So we copy the data to a place made for questions.</p><h2 id="the-big-picture">The big picture</h2><figure class="figure"><figcaption><strong>From raw events to a chart</strong></figcaption><ol><li>Clicks, orders and logs arrive all day, and are saved in S3. This is cheap.</li><li>Glue cleans the data, and remembers which tables exist.</li><li>For some questions a day: Athena. You pay for each question.</li><li>For many heavy questions all day: Redshift.</li></ol></figure><div class="callout "><p class="callout-title"><span>Data lake</span></p><p>A <strong>data lake</strong> is a simple idea: put all your data as files in one S3 bucket, and let different tools read it.</p></div><div class="table-scroll"><table><thead><tr><th>Service</th><th>Simple meaning</th></tr></thead><tbody><tr><td><strong>Athena</strong></td><td>Ask questions with SQL about files in S3. No server.</td></tr><tr><td><strong>Glue</strong></td><td>Keeps the list of tables (the <strong>Data Catalog</strong>), and cleans data</td></tr><tr><td><strong>Kinesis Data Streams</strong></td><td>A river of events that several programs can read</td></tr><tr><td><strong>Data Firehose</strong></td><td>Takes events and saves them to S3. The simple one.</td></tr><tr><td><strong>Redshift</strong></td><td>A large database only for analysis (a data warehouse)</td></tr><tr><td><strong>QuickSight</strong></td><td>Charts and dashboards. AWS now offers it as part of <strong>Amazon Quick</strong>.</td></tr></tbody></table></div><p><strong>Start with S3 and Athena.</strong> Add the others only when you need them.</p><h2 id="athena-your-first-question-in-10-minutes">Athena: your first question in 10 minutes</h2><h3 id="1-put-a-file-in-s3">1. Put a file in S3</h3><div class="code-block"><div class="code-top"><span class="filename">orders.csv</span></div><pre><code>order_id,day,country,amount
+1,2026-12-01,IN,20.50
+2,2026-12-01,DE,99.00
+3,2026-12-02,IN,15.00</code></pre></div><div class="code-block"><pre><code>aws s3 cp orders.csv s3://my-data-111122223333/orders/orders.csv</code></pre></div><h3 id="2-tell-athena-what-the-columns-are">2. Tell Athena what the columns are</h3><p>Open the Athena console. The first time, choose a bucket for the results. Then run each of these:</p><div class="code-block"><pre><code>CREATE DATABASE shop;</code></pre></div><div class="code-block"><pre><code>CREATE EXTERNAL TABLE shop.orders (
+  order_id int,
+  day      string,
+  country  string,
+  amount   double
+)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
+LOCATION 's3://my-data-111122223333/orders/'
+TBLPROPERTIES ('skip.header.line.count' = '1');</code></pre></div><p>"External" means that the data stays in your file. Athena only knows how to read it.</p><h3 id="3-ask">3. Ask</h3><div class="code-block"><pre><code>SELECT country, count(*) AS orders, sum(amount) AS total
+FROM shop.orders
+GROUP BY country
+ORDER BY total DESC;</code></pre></div><div class="code-block"><pre><code>country   orders   total
+DE        1        99.0
+IN        2        35.5</code></pre></div><p>You just analyzed data without any server.</p><h2 id="make-it-cheap-and-fast">Make it cheap and fast</h2><p>Athena costs <strong>$5 for each TB that it reads</strong>. So read less.</p><div class="table-scroll"><table><thead><tr><th>Trick</th><th>Why it helps</th></tr></thead><tbody><tr><td><strong>Parquet</strong> and not CSV</td><td>Parquet stores columns separately. Athena reads only the columns you ask for.</td></tr><tr><td><strong>Compress</strong> the files</td><td>Smaller files, less to read</td></tr><tr><td><strong>Partitions</strong></td><td>Folders such as <code>day=2026-12-01/</code>. Athena opens only the days you need.</td></tr><tr><td><strong>No <code>SELECT *</code></strong></td><td>Ask only for the columns you need</td></tr><tr><td><strong>Not too many tiny files</strong></td><td>Files of 100 MB or more are better</td></tr></tbody></table></div><p>Athena can change CSV to Parquet with one query:</p><div class="code-block"><pre><code>CREATE TABLE shop.orders_fast
+WITH (format = 'PARQUET', partitioned_by = ARRAY['day']) AS
+SELECT order_id, country, amount, day
+FROM shop.orders;</code></pre></div><p>100 GB of CSV costs about $0.49 for each question. As Parquet with partitions, the same question often reads 5 GB or less: <strong>$0.02</strong>.</p><div class="callout cost"><p class="callout-title"><span>Set a limit</span></p><p>A dashboard that runs the $0.49 question every minute costs over <strong>$21,000 a month</strong>. In Athena, open your <strong>workgroup</strong> and set a limit for <strong>data usage per query</strong>, for example 100 GB. A question that reads more is stopped.</p></div><div class="callout good"><p class="callout-title"><span>Tables that you can change</span></p><p>Normal files are hard to update. <strong>Apache Iceberg</strong> tables let you use <code>UPDATE</code> and <code>DELETE</code> in S3. <strong>S3 Tables</strong> is a type of bucket that looks after Iceberg tables for you.</p></div><h2 id="glue">Glue</h2><ul><li><strong>Crawler:</strong> looks at your files and creates the tables for you. It costs $0.44 per DPU-hour, for some minutes. Do not run it every five minutes.</li><li><strong>ETL jobs:</strong> programs in Python or Spark that clean large data. (<strong>ETL</strong> means extract, transform, load.)</li><li><strong>Data Catalog:</strong> the list of tables. The first million objects are free.</li></ul><p>For small jobs under 15 minutes, a <a href="../lambda/">Lambda</a> function is simpler and cheaper.</p><h2 id="kinesis-and-firehose">Kinesis and Firehose</h2><div class="table-scroll"><table><thead><tr><th></th><th><strong>Data Firehose</strong></th><th><strong>Kinesis Data Streams</strong></th></tr></thead><tbody><tr><td>Idea</td><td>A pipe into S3</td><td>A river that many can read</td></tr><tr><td>Code needed</td><td>None</td><td>You write readers</td></tr><tr><td>Speed</td><td>About a minute</td><td>Under a second</td></tr><tr><td>Read old events again</td><td>No</td><td>Yes</td></tr><tr><td>Use it for</td><td>Saving logs and clicks</td><td>Live prices, fraud checks</td></tr></tbody></table></div><p><strong>Start with Firehose.</strong> Many people build a stream and only need a pipe.</p><p>If your team already uses <strong>Kafka</strong>, look at <strong>Amazon MSK</strong>. It is powerful, and it is not cheap.</p><h2 id="redshift">Redshift</h2><p>Redshift is for <strong>many people with many heavy questions</strong> every day, over terabytes.</p><ul><li><strong>Redshift Serverless:</strong> starts when someone asks, and you pay for the seconds. Set a maximum.</li><li><strong>Provisioned:</strong> servers that always run.</li></ul><div class="table-scroll"><table><thead><tr><th>Question</th><th>Athena</th><th>Redshift</th></tr></thead><tbody><tr><td>Some questions a day</td><td><strong>Yes</strong></td><td>Too much</td></tr><tr><td>50 people with dashboards all day</td><td>Slow and costly</td><td><strong>Yes</strong></td></tr><tr><td>Setup</td><td>Nothing</td><td>Some</td></tr><tr><td>You pay for</td><td>Data read</td><td>Time running</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>A forgotten Redshift cluster</span></p><p>A provisioned cluster runs day and night, also when nobody asks anything. Pause it at night, or use Serverless.</p></div><h2 id="copy-data-from-your-database">Copy data from your database</h2><ul><li><strong>Zero-ETL:</strong> Aurora, RDS and DynamoDB can copy data to Redshift by themselves, with no code.</li><li><strong>Export to S3:</strong> a DynamoDB table or an RDS snapshot can be written to S3 as files.</li><li><strong>DMS:</strong> a service to move or copy databases.</li></ul><h2 id="what-does-it-cost-a-small-company">What does it cost? A small company</h2><div class="table-scroll"><table><thead><tr><th>Part</th><th>Per month</th></tr></thead><tbody><tr><td>200 GB in S3</td><td>$4.60</td></tr><tr><td>Athena, 300 questions with 5 GB each</td><td>$7.32</td></tr><tr><td>Glue crawler, 10 minutes a day</td><td>about $4.50</td></tr><tr><td><strong>Total</strong></td><td><strong>about $16</strong></td></tr></tbody></table></div><h2 id="clean-up">Clean up</h2><p>In Athena, run <code>DROP DATABASE shop CASCADE;</code>. This removes the table names, not the files. Then delete the files:</p><div class="code-block"><pre><code>aws s3 rm s3://my-data-111122223333/ --recursive</code></pre></div><div class="callout plain"><p class="callout-title"><span>Pay less for the same answer</span></p><ol><li>A table has 2 TB of CSV. A query reads everything. What does it cost, at $5 for each TB?</li><li>The same data in Parquet has 300 GB, and the query needs only 2 of 20 columns. About how much does it cost now?</li><li>It is also cut into days, and you ask only for yesterday (1 of 365 days). And now?</li><li>A dashboard asks the same question every minute. What do you change?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">$10 for each run.</li><li value="2">It reads about 30 GB: $0.15.</li><li value="3">Less than 100 MB: a small part of one cent. Athena counts at least 10 MB for each query.</li><li value="4">1,440 runs a day. Keep the result for one hour (<em>query result reuse</em>), or calculate a small table one time each hour. Ask who really looks at it every minute.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Put data in S3, and ask questions with Athena.</li><li>Parquet, compression and partitions make it up to 20 times cheaper.</li><li>Set a limit per query in the workgroup.</li><li>Firehose is a pipe, Kinesis is a river, and Redshift is for heavy daily analysis.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What do you pay for in Athena?</summary><p>For the data it reads: $5 per TB.</p></details><details><summary>Why is Parquet cheaper than CSV?</summary><p>Athena reads only the columns it needs, and the files are smaller.</p></details><details><summary>You only want to save click events in S3. Firehose or Kinesis Data Streams?</summary><p>Firehose.</p></details></div><h2>Read more about this</h2><ul><li><a href="../s3-classes/">S3 Storage Classes and Lifecycle</a>: Move old files to cheaper storage automatically.</li><li><a href="../sql-basics/">SQL: Talk to a Database</a>: Tables, SELECT, JOIN, GROUP BY, transactions and safe changes, with a real PostgreSQL.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../one-app-6/"><div class="dir">Previous</div><div class="title">One App 6: Into the Real Cloud</div></a><a class="next" href="../ai-bedrock/"><div class="dir">Next</div><div class="title">Bedrock: Add AI to Your App</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

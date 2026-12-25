@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Gateway: A Door for Your Code - The Ultimate DevOps Book</title>
+  <meta name="description" content="Turn a Lambda function into a web address." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="API Gateway: A Door for Your Code" />
+  <meta property="og:description" content="Turn a Lambda function into a web address." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/api-gateway/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/api-gateway/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "API Gateway: A Door for Your Code", "description": "Turn a Lambda function into a web address.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Serverless and Messaging", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/api-gateway/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>API Gateway: A Door for Your Code</h1><p>Your Lambda function has no web address. <strong>API Gateway</strong> gives it one, and checks each visitor at the door.</p><div class="callout "><p class="callout-title"><span>API</span></p><p>An <strong>API</strong> is a way for programs to talk to each other. A phone app asks <code>GET /orders/42</code>, and the API sends back the order.</p></div><h2 id="what-the-door-can-do">What the door can do</h2><ul><li>Give a public HTTPS address</li><li>Send each path to the right function: <code>/orders</code> here, <code>/users</code> there</li><li>Check the login token</li><li>Slow down people who ask too often (<strong>throttling</strong>)</li><li>Use your own domain name</li></ul><figure class="figure"><figcaption><strong>One door, many functions</strong></figcaption><ol><li>The app knows only one address.</li><li><code>GET /notes</code> goes to the function that reads.</li><li><code>POST /notes</code> goes to the function that writes. The door also checks the login and the speed limit.</li><li>The functions work with the table.</li></ol></figure><h2 id="four-doors-to-choose-from">Four doors to choose from</h2><div class="table-scroll"><table><thead><tr><th>Door</th><th>Price per million requests</th><th>Use it when</th></tr></thead><tbody><tr><td><strong>HTTP API</strong></td><td>$1.00</td><td>Almost always. Simple, fast and cheap.</td></tr><tr><td><strong>REST API</strong></td><td>$3.50</td><td>You need extra features: API keys with usage plans, built-in cache, request checking</td></tr><tr><td><strong>WebSocket API</strong></td><td>$1.00 per million messages, plus connection minutes</td><td>Chat, live scores</td></tr><tr><td><strong>Lambda function URL</strong></td><td>Free (you pay only Lambda)</td><td>One function, simple needs</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>The first money decision</span></p><p>Many tutorials use a REST API by habit. An HTTP API does the same for most projects and costs <strong>71% less</strong>.</p></div><h2 id="hands-on-an-http-api-in-one-command">Hands-on: an HTTP API in one command</h2><div class="code-block"><pre><code>aws apigatewayv2 create-api \
+  --name hello-api \
+  --protocol-type HTTP \
+  --target arn:aws:lambda:us-east-1:111122223333:function:hello
+
+aws lambda add-permission \
+  --function-name hello \
+  --statement-id allow-api \
+  --action lambda:InvokeFunction \
+  --principal apigateway.amazonaws.com \
+  --source-arn "arn:aws:execute-api:us-east-1:111122223333:abc123/*"</code></pre></div><p>Replace <code>abc123</code> with the <code>ApiId</code> from the first answer. The first command also returns <code>ApiEndpoint</code>. Open it in your browser.</p><h3 id="the-same-in-the-console">The same in the console</h3><figure class="figure"><figcaption><strong>An HTTP API</strong></figcaption><ol><li><strong>CORS.</strong> Which websites may call your API from the browser.</li><li><strong>Deploy.</strong> Needed only if automatic deployment is off.</li><li><strong>Stage.</strong> A version of the API with its own address. <code>$default</code> has no extra word in the address.</li><li><strong>Invoke URL.</strong> The address of your API. Copy it, and add the path: <code>/notes</code>.</li><li><strong>Automatic deployment.</strong> Every change is online at once. Good for learning. For production, use a pipeline.</li><li><strong>Throttling.</strong> The maximum number of requests for each second. This protects your bill. Without your own value, the limit is that of the whole account: 10,000.</li><li><strong>None.</strong> Everybody in the world can call this route.</li></ol></figure><h2 id="what-your-function-receives">What your function receives</h2><div class="code-block"><div class="code-top"><span class="filename">api_function.py</span></div><pre><code>import json
+
+def lambda_handler(event, context):
+    method = event["requestContext"]["http"]["method"]   # GET, POST ...
+    path = event["rawPath"]                              # /notes
+    query = event.get("queryStringParameters") or {}     # ?limit=5
+    body = json.loads(event["body"]) if event.get("body") else {}
+
+    return {
+        "statusCode": 200,
+        "headers": {"Content-Type": "application/json"},
+        "body": json.dumps({"method": method, "path": path,
+                            "query": query, "body": body}),
+    }</code></pre></div><div class="callout bad"><p class="callout-title"><span><code>{&quot;message&quot;: &quot;Internal Server Error&quot;}</code></span></p><p>Your function failed, or its answer has the wrong shape. <code>body</code> must be <strong>text</strong>, so use <code>json.dumps</code>. The real error is in CloudWatch Logs.</p></div><h2 id="cors-when-the-browser-blocks-you">CORS: when the browser blocks you</h2><p>Your website is on <code>https://my-shop.com</code> and the API is on another address. Browsers block this unless the API says it is fine. That permission is called <strong>CORS</strong>.</p><div class="code-block"><pre><code>aws apigatewayv2 update-api --api-id abc123 \
+  --cors-configuration AllowOrigins=https://my-shop.com,AllowMethods=GET,POST,AllowHeaders=content-type,authorization</code></pre></div><p>Do not use <code>*</code> for <code>AllowOrigins</code> if your API uses logins.</p><h2 id="protect-it">Protect it</h2><p><strong>Login check.</strong> Add a JWT authorizer with <a href="../cognito/">Cognito</a> or another login service. Requests without a good token never reach your function, so you do not pay Lambda for them.</p><p><strong>Speed limit.</strong> Limit how many requests per second are allowed:</p><div class="code-block"><pre><code>aws apigatewayv2 update-stage --api-id abc123 --stage-name '$default' \
+  --default-route-settings ThrottlingRateLimit=20,ThrottlingBurstLimit=40</code></pre></div><div class="callout bad"><p class="callout-title"><span>A public API without limits is an open wallet</span></p><p>Someone can call it millions of times. A limit of 20 requests per second allows at most about 52 million requests a month, which is about $52 for the API. Without a limit there is no such ceiling. Choose a number that fits your app.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws apigatewayv2 delete-api --api-id abc123</code></pre></div><div class="callout plain"><p class="callout-title"><span>Read the error</span></p><p>Your page calls the API. What is the problem?</p><ol><li>The browser says "blocked by CORS policy", but <code>curl</code> works.</li><li><strong>403</strong> with <code>Missing Authentication Token</code> on a REST API</li><li><strong>429</strong></li><li><strong>500</strong>, and in the log of the function: <code>KeyError: &#x27;body&#x27;</code></li><li><strong>503</strong> or <strong>504</strong> after 30 seconds</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">The API must say which website may call it. Set the exact address, without <code>/</code> at the end. <code>curl</code> does not check this rule.</li><li value="2">Usually it is not the login but a wrong path or method.</li><li value="3">Too many requests. Your limit works. Is it a robot, or is the limit too small?</li><li value="4">Your code expects a body, but the request (maybe a GET) has none.</li><li value="5">The function needs longer than the door waits. Put the work into a queue, and answer at once with "accepted".</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>API Gateway gives your code a safe web address.</li><li>Choose the HTTP API first. It is much cheaper than REST.</li><li>For one simple function, a function URL is free.</li><li>Always set throttling.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Which API type should most new projects choose?</summary><p>HTTP API. It is simpler and costs $1.00 per million, not $3.50.</p></details><details><summary>Your browser shows a CORS error. What does it mean?</summary><p>The API has not said that your website address may call it. Add the address to the CORS settings.</p></details><details><summary>Why should the login check happen in API Gateway?</summary><p>Bad requests stop at the door. Your function does not run, so it is safer and cheaper.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-serverless-api/">Project 2: An API Without Servers</a>: Build an API with Lambda, API Gateway and DynamoDB.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../lambda/"><div class="dir">Previous</div><div class="title">Lambda: Run Code Without Servers</div></a><a class="next" href="../sqs/"><div class="dir">Next</div><div class="title">SQS: Queues</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

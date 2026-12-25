@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 7: A Web Setup With Terraform - The Ultimate DevOps Book</title>
+  <meta name="description" content="A complete web setup with Terraform: network, load balancer and servers that scale." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Project 7: A Web Setup With Terraform" />
+  <meta property="og:description" content="A complete web setup with Terraform: network, load balancer and servers that scale." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-terraform-web/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-terraform-web/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project 7: A Web Setup With Terraform", "description": "A complete web setup with Terraform: network, load balancer and servers that scale.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-terraform-web/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Project 7: A Web Setup With Terraform</h1><p>You build the classic web setup again, but like a professional: with <strong>Terraform</strong>, private servers in two zones, a load balancer, servers that grow by themselves, and <strong>tests for your infrastructure</strong>. And you save the NAT gateway with a small trick.</p><div class="table-scroll"><table><tbody><tr><td><strong>Time</strong></td><td>90 minutes</td></tr><tr><td><strong>Cost</strong></td><td>About <strong>5 cents per hour</strong>. If you forget it: about <strong>$37 a month</strong>.</td></tr><tr><td><strong>You learn</strong></td><td>Terraform in several files, private subnets, S3 endpoint, launch template, Auto Scaling, terraform test</td></tr></tbody></table></div><p>You should know <a href="../terraform-start/">Terraform from the first chapter</a> and <a href="../vpc/">VPC</a>.</p><figure class="figure"><figcaption><strong>What you build</strong></figcaption><ol><li>Users see only the load balancer. It is in two <strong>public</strong> subnets.</li><li>The servers are <strong>private</strong>. They have no public address. Nobody can knock on their door.</li><li>But they must install nginx. Amazon Linux keeps its software in <strong>S3</strong>. An S3 gateway endpoint is a private door to S3, and it is <strong>free</strong>.</li><li>So you do not need a NAT gateway, and you save $33 a month.</li></ol></figure><h2 id="the-files">The files</h2><div class="code-block"><pre><code>web/
+  versions.tf  variables.tf  network.tf  web.tf  outputs.tf
+  tests/web.tftest.hcl</code></pre></div><p>Terraform reads all <code>.tf</code> files in the folder together. The names are only for people.</p><div class="code-block"><div class="code-top"><span class="filename">web/versions.tf</span></div><pre><code>terraform {
+  required_version = "&gt;= 1.10"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~&gt; 6.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+  default_tags {
+    tags = { project = var.name, managed = "terraform" }
+  }
+}</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">web/variables.tf</span></div><pre><code>variable "name" {
+  type    = string
+  default = "book-tf"
+}
+
+variable "servers" {
+  type        = object({ min = number, max = number })
+  default     = { min = 2, max = 4 }
+  description = "How many servers, at least and at most"
+
+  validation {
+    condition     = var.servers.min &gt;= 1 &amp;&amp; var.servers.max &gt;= var.servers.min
+    error_message = "min must be 1 or more, and max must not be smaller than min."
+  }
+}</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">web/network.tf</span></div><pre><code>data "aws_availability_zones" "here" {
+  state = "available"
+  filter {
+    name   = "opt-in-status"
+    values = ["opt-in-not-required"]
+  }
+}
+
+locals {
+  zones = slice(data.aws_availability_zones.here.names, 0, 2)
+}
+
+resource "aws_vpc" "main" {
+  cidr_block           = "10.20.0.0/16"
+  enable_dns_hostnames = true
+  tags                 = { Name = var.name }
+}
+
+resource "aws_internet_gateway" "main" {
+  vpc_id = aws_vpc.main.id
+}
+
+resource "aws_subnet" "public" {
+  count             = 2
+  vpc_id            = aws_vpc.main.id
+  availability_zone = local.zones[count.index]
+  cidr_block        = cidrsubnet(aws_vpc.main.cidr_block, 8, count.index)
+  tags              = { Name = "${var.name}-public-${count.index}" }
+}
+
+resource "aws_subnet" "private" {
+  count             = 2
+  vpc_id            = aws_vpc.main.id
+  availability_zone = local.zones[count.index]
+  cidr_block        = cidrsubnet(aws_vpc.main.cidr_block, 8, count.index + 10)
+  tags              = { Name = "${var.name}-private-${count.index}" }
+}
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.main.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.main.id
+  }
+}
+
+resource "aws_route_table" "private" {
+  vpc_id = aws_vpc.main.id
+}
+
+resource "aws_route_table_association" "public" {
+  count          = 2
+  subnet_id      = aws_subnet.public[count.index].id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table_association" "private" {
+  count          = 2
+  subnet_id      = aws_subnet.private[count.index].id
+  route_table_id = aws_route_table.private.id
+}
+
+# The free private door to S3. Amazon Linux gets its software from there.
+resource "aws_vpc_endpoint" "s3" {
+  vpc_id            = aws_vpc.main.id
+  service_name      = "com.amazonaws.us-east-1.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = [aws_route_table.private.id]
+}</code></pre></div><p><code>cidrsubnet(&quot;10.20.0.0/16&quot;, 8, 10)</code> cuts a small network out of the big one: <code>10.20.10.0/24</code>. Try it with <code>terraform console</code>.</p><div class="code-block"><div class="code-top"><span class="filename">web/web.tf</span></div><pre><code>resource "aws_security_group" "alb" {
+  name_prefix = "${var.name}-alb-"
+  description = "Everybody may open the website"
+  vpc_id      = aws_vpc.main.id
+}
+
+resource "aws_security_group" "web" {
+  name_prefix = "${var.name}-web-"
+  description = "Only the load balancer may talk to the servers"
+  vpc_id      = aws_vpc.main.id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "world_to_alb" {
+  security_group_id = aws_security_group.alb.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+}
+
+resource "aws_vpc_security_group_egress_rule" "alb_to_web" {
+  security_group_id            = aws_security_group.alb.id
+  referenced_security_group_id = aws_security_group.web.id
+  ip_protocol                  = "tcp"
+  from_port                    = 80
+  to_port                      = 80
+}
+
+resource "aws_vpc_security_group_ingress_rule" "alb_to_web" {
+  security_group_id            = aws_security_group.web.id
+  referenced_security_group_id = aws_security_group.alb.id
+  ip_protocol                  = "tcp"
+  from_port                    = 80
+  to_port                      = 80
+}
+
+resource "aws_vpc_security_group_egress_rule" "web_to_s3" {
+  security_group_id = aws_security_group.web.id
+  description       = "Only S3, for software"
+  prefix_list_id    = aws_vpc_endpoint.s3.prefix_list_id
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+}
+
+resource "aws_lb" "main" {
+  name               = var.name
+  load_balancer_type = "application"
+  security_groups    = [aws_security_group.alb.id]
+  subnets            = aws_subnet.public[*].id
+}
+
+resource "aws_lb_target_group" "web" {
+  name                 = var.name
+  vpc_id               = aws_vpc.main.id
+  port                 = 80
+  protocol             = "HTTP"
+  deregistration_delay = 30
+
+  health_check {
+    path              = "/"
+    interval          = 10
+    healthy_threshold = 2
+  }
+}
+
+resource "aws_lb_listener" "http" {
+  load_balancer_arn = aws_lb.main.arn
+  port              = 80
+  protocol          = "HTTP"
+
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.web.arn
+  }
+}
+
+resource "aws_launch_template" "web" {
+  name_prefix            = "${var.name}-"
+  image_id               = "resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64"
+  instance_type          = "t4g.nano"
+  vpc_security_group_ids = [aws_security_group.web.id]
+
+  metadata_options {
+    http_tokens = "required"
+  }
+
+  user_data = base64encode(&lt;&lt;-EOT
+    #!/bin/bash
+    set -euo pipefail
+    dnf install -y nginx
+    TOKEN=$(curl -sX PUT http://169.254.169.254/latest/api/token \
+      -H "X-aws-ec2-metadata-token-ttl-seconds: 60")
+    ZONE=$(curl -s http://169.254.169.254/latest/meta-data/placement/availability-zone \
+      -H "X-aws-ec2-metadata-token: $TOKEN")
+    echo "&lt;h1&gt;Hello from $(hostname) in $ZONE&lt;/h1&gt;" &gt; /usr/share/nginx/html/index.html
+    systemctl enable --now nginx
+  EOT
+  )
+
+  tag_specifications {
+    resource_type = "instance"
+    tags          = { Name = var.name, project = var.name }
+  }
+}
+
+resource "aws_autoscaling_group" "web" {
+  name                      = var.name
+  min_size                  = var.servers.min
+  max_size                  = var.servers.max
+  vpc_zone_identifier       = aws_subnet.private[*].id
+  target_group_arns         = [aws_lb_target_group.web.arn]
+  health_check_type         = "ELB"
+  health_check_grace_period = 120
+
+  launch_template {
+    id      = aws_launch_template.web.id
+    version = aws_launch_template.web.latest_version
+  }
+
+  instance_refresh {
+    strategy = "Rolling"
+    preferences {
+      min_healthy_percentage = 100
+      max_healthy_percentage = 200
+    }
+  }
+
+  depends_on = [
+    aws_route_table_association.private,
+    aws_vpc_security_group_egress_rule.web_to_s3,
+  ]
+}
+
+resource "aws_autoscaling_policy" "cpu" {
+  name                   = "cpu-50"
+  autoscaling_group_name = aws_autoscaling_group.web.name
+  policy_type            = "TargetTrackingScaling"
+
+  target_tracking_configuration {
+    target_value = 50
+    predefined_metric_specification {
+      predefined_metric_type = "ASGAverageCPUUtilization"
+    }
+  }
+}</code></pre></div><p>Look at the security groups: the servers can talk to <strong>S3 only</strong>. If an attacker gets into a server, the attacker cannot send your data to a strange address on the internet.</p><div class="code-block"><div class="code-top"><span class="filename">web/outputs.tf</span></div><pre><code>output "url" {
+  value = "http://${aws_lb.main.dns_name}"
+}</code></pre></div><h2 id="test-it-before-you-build-it">Test it before you build it</h2><p>Yes, you can test infrastructure. With a <strong>mock</strong>, Terraform pretends that AWS is there. It costs nothing and needs only seconds.</p><div class="code-block"><div class="code-top"><span class="filename">web/tests/web.tftest.hcl</span></div><pre><code>mock_provider "aws" {
+  mock_data "aws_availability_zones" {
+    defaults = { names = ["us-east-1a", "us-east-1b", "us-east-1c"] }
+  }
+}
+
+run "servers_are_private" {
+  command = plan
+
+  assert {
+    condition     = length(aws_subnet.private) == 2
+    error_message = "We need two private subnets."
+  }
+
+  assert {
+    condition     = aws_subnet.private[0].availability_zone != aws_subnet.private[1].availability_zone
+    error_message = "The two subnets must be in different zones."
+  }
+
+  assert {
+    condition     = aws_launch_template.web.metadata_options[0].http_tokens == "required"
+    error_message = "Servers must use IMDSv2."
+  }
+}
+
+run "wrong_numbers_are_refused" {
+  command = plan
+
+  variables {
+    servers = { min = 3, max = 1 }
+  }
+
+  expect_failures = [var.servers]
+}</code></pre></div><div class="code-block"><pre><code>cd web
+terraform init
+terraform fmt -check
+terraform validate
+terraform test</code></pre></div><div class="code-block"><pre><code>tests/web.tftest.hcl... pass
+  run "servers_are_private"... pass
+  run "wrong_numbers_are_refused"... pass
+
+Success! 2 passed, 0 failed.</code></pre></div><h2 id="build-it">Build it</h2><div class="code-block"><pre><code>terraform plan -out plan.bin
+terraform apply plan.bin</code></pre></div><p>You see <code>25 to add</code>. <code>-out</code> saves the plan, and <code>apply</code> does exactly this and nothing else. After about 4 minutes:</p><div class="code-block"><pre><code>URL=$(terraform output -raw url)
+for i in 1 2 3 4; do curl -s "$URL"; done</code></pre></div><div class="code-block"><pre><code>&lt;h1&gt;Hello from ip-10-20-10-88.ec2.internal in us-east-1a&lt;/h1&gt;
+&lt;h1&gt;Hello from ip-10-20-11-42.ec2.internal in us-east-1b&lt;/h1&gt;
+&lt;h1&gt;Hello from ip-10-20-10-88.ec2.internal in us-east-1a&lt;/h1&gt;
+&lt;h1&gt;Hello from ip-10-20-11-42.ec2.internal in us-east-1b&lt;/h1&gt;</code></pre></div><h2 id="play-with-it">Play with it</h2><p><strong>1. Kill a server.</strong> Open EC2 in the console and terminate one. Run the <code>curl</code> loop. The site stays online, and after about 3 minutes there are two servers again.</p><p><strong>2. Change the text</strong> in <code>user_data</code>, and run <code>apply</code>. Terraform makes a new version of the launch template, and <code>instance_refresh</code> replaces the servers one after the other. No pause.</p><p><strong>3. Make drift.</strong> Change the tag of the VPC in the console. Then run <code>terraform plan</code>. Terraform sees it, and wants to change it back.</p><p><strong>4. Read the price before you pay.</strong> Install <strong>Infracost</strong> and run <code>infracost breakdown --path .</code>.</p><h2 id="if-something-does-not-work">If something does not work</h2><div class="table-scroll"><table><thead><tr><th>You see</th><th>Reason</th></tr></thead><tbody><tr><td>503 for more than 5 minutes</td><td>The servers are not healthy. EC2, select the server, <strong>Actions, Monitor and troubleshoot, Get system log</strong>.</td></tr><tr><td><code>dnf</code> hangs in the log</td><td>The S3 endpoint is missing in the private route table</td></tr><tr><td><code>UnauthorizedOperation</code></td><td><code>aws sts get-caller-identity</code>: the right account?</td></tr><tr><td><code>BucketAlreadyExists</code> or similar in another project</td><td>Names must be unique. Use <code>name_prefix</code>.</td></tr></tbody></table></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="table-scroll"><table><thead><tr><th>Part</th><th>Per month</th></tr></thead><tbody><tr><td>Load balancer</td><td>$16.43 + a little for traffic</td></tr><tr><td>2 IPv4 addresses of the load balancer</td><td>$7.30</td></tr><tr><td>2 servers <code>t4g.nano</code></td><td>$6.13</td></tr><tr><td>2 disks, 8 GB</td><td>$1.28</td></tr><tr><td>S3 endpoint</td><td>$0.00</td></tr><tr><td>NAT gateway that we did <strong>not</strong> build</td><td><del>$32.85</del></td></tr></tbody></table></div><p>About <strong>$31 a month</strong>, or 4 cents per hour.</p><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>terraform destroy</code></pre></div><div class="callout plain"><p class="callout-title"><span>Your next steps</span></p><ol><li>Put the state into S3, as in <a href="../terraform-team/">Terraform in a team</a>.</li><li>Make a module <code>network</code>, and use it here.</li><li>Add HTTPS: a certificate from ACM, and a second listener.</li><li>Add a GitHub workflow that runs <code>fmt</code>, <code>validate</code> and <code>test</code> for each pull request.</li><li>Add an RDS database in the private subnets.</li></ol><details class="answers"><summary>Hints</summary><ol><li value="1">Use a different <code>key</code> for each project in the bucket.</li><li value="2">Moving things into a module looks like "destroy and create". <code>moved</code> blocks prevent this. The plan must say <code>0 to destroy</code>.</li><li value="3">The validation of the certificate waits for a DNS record, <code>aws_route53_record</code>.</li><li value="4"><code>terraform test</code> needs no AWS login, because the provider is a mock.</li><li value="5">The security group of the database allows only the security group of the servers.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Private servers behind a public load balancer: this is the normal design.</li><li>An S3 gateway endpoint is free, and it is enough for Amazon Linux software.</li><li><code>terraform test</code> with a mock checks your rules without AWS and without cost.</li><li>A new launch template version plus instance refresh gives an update without a pause.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>How do the private servers install nginx without a NAT gateway?</summary><p>Amazon Linux keeps its packages in S3, and the free S3 gateway endpoint is a private way to it.</p></details><details><summary>What does terraform test with a mock provider need from AWS?</summary><p>Nothing. It only pretends. So it is fast and free.</p></details><details><summary>You change the user data. How do the running servers get the change?</summary><p>A new version of the launch template, and an instance refresh replaces the servers step by step.</p></details></div><h2>Read more about this</h2><ul><li><a href="../terraform-team/">Terraform in a Team: State, Modules and Environments</a>: Modules, remote state, environments and safe changes in a team.</li><li><a href="../cv-portfolio/">Your Portfolio and Your CV</a>: Show your projects so that a company wants to talk to you.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../project-container-pipeline/"><div class="dir">Previous</div><div class="title">Project 6: From git push to a Running Container</div></a><a class="next" href="../project-kubernetes-local/"><div class="dir">Next</div><div class="title">Project 8: Kubernetes on Your Laptop</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

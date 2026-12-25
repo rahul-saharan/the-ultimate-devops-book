@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estimate a Cost Before You Build - The Ultimate DevOps Book</title>
+  <meta name="description" content="Work out a monthly cost by hand, with four complete examples." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Estimate a Cost Before You Build" />
+  <meta property="og:description" content="Work out a monthly cost by hand, with four complete examples." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cost-estimate/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cost-estimate/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Estimate a Cost Before You Build", "description": "Work out a monthly cost by hand, with four complete examples.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cost-estimate/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Estimate a Cost Before You Build</h1><p>The cheapest mistake is the one you make on paper. In this chapter you learn to estimate a monthly cost in ten minutes, and you see <strong>four complete examples</strong>.</p><h2 id="the-five-steps">The five steps</h2><ol><li><strong>Draw</strong> the parts of your app: boxes and arrows.</li><li><strong>List</strong> what comes with each box: disk, IP address, backups, logs, data.</li><li><strong>Count:</strong> hours, GB and requests.</li><li><strong>Multiply</strong> by the price.</li><li><strong>Add 20%</strong> for things you forgot.</li></ol><div class="callout good"><p class="callout-title"><span>Two calculators</span></p><ul><li>The <a href="../../#/tools/cost">Cost Calculator</a> in this book is small and simple. It is good for a first idea.</li><li>The <a href="https://calculator.aws">AWS Pricing Calculator</a> is official and has almost every service and Region. Use it before you decide.</li></ul></div><h2 id="numbers-that-you-will-need">Numbers that you will need</h2><div class="table-scroll"><table><thead><tr><th>From</th><th>To</th></tr></thead><tbody><tr><td>1 month</td><td>730 hours = 2,628,000 seconds</td></tr><tr><td>1 request per second, all month</td><td>about 2.6 million requests</td></tr><tr><td>1 million requests a month</td><td>about 0.4 per second</td></tr><tr><td>10,000 page views × 2 MB</td><td>about 20 GB</td></tr></tbody></table></div><p>People make traffic, not servers. So start with people:</p><div class="code-block"><pre><code>1,000 visitors a day × 5 pages × 2 MB = 10,000 MB = 10 GB a day = 300 GB a month</code></pre></div><h2 id="example-1-a-small-blog">Example 1: a small blog</h2><p>One small server. 50 GB of traffic, which is inside the free 100 GB.</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Count</th><th>Cost</th></tr></thead><tbody><tr><td>Server <code>t4g.micro</code></td><td>730 h × $0.0084</td><td>$6.13</td></tr><tr><td>Public IPv4</td><td>730 h × $0.005</td><td>$3.65</td></tr><tr><td>Disk, 20 GB gp3</td><td>20 × $0.08</td><td>$1.60</td></tr><tr><td>Backups in S3, 5 GB</td><td>5 × $0.023</td><td>$0.11</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>$11.50</strong></td></tr></tbody></table></div><p><strong>Cheaper?</strong> If the blog has only static files, use S3 and CloudFront. Then it costs under <strong>$1</strong> a month, plus the domain. See <a href="../project-static-site/">Project 1</a>.</p><h2 id="example-2-a-small-company-web-app">Example 2: a small company web app</h2><p>Two servers in two zones, a load balancer, a database with a copy in a second zone, and private subnets.</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Count</th><th>Cost</th></tr></thead><tbody><tr><td>Database <code>db.t4g.medium</code>, Multi-AZ</td><td>730 h × $0.13</td><td>$94.90</td></tr><tr><td>NAT gateways</td><td>2 × 730 h × $0.045</td><td>$65.70</td></tr><tr><td>Servers <code>t4g.medium</code></td><td>2 × 730 h × $0.0336</td><td>$49.06</td></tr><tr><td>Data out, 400 GB</td><td>300 × $0.09</td><td>$27.00</td></tr><tr><td>Database storage, 100 GB, Multi-AZ</td><td>100 × $0.23</td><td>$23.00</td></tr><tr><td>Load balancer with 1 LCU</td><td>730 h × ($0.0225 + $0.008)</td><td>$22.27</td></tr><tr><td>Public IPv4</td><td>4 × $3.65</td><td>$14.60</td></tr><tr><td>Logs, 30 GB</td><td>25 × $0.50</td><td>$12.50</td></tr><tr><td>Disks, 60 GB</td><td>60 × $0.08</td><td>$4.80</td></tr><tr><td>Files in S3, 200 GB</td><td>200 × $0.023</td><td>$4.60</td></tr><tr><td>Data through NAT, 100 GB</td><td>100 × $0.045</td><td>$4.50</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>$322.92</strong></td></tr></tbody></table></div><p>Look at this again. <strong>The two servers are only 15% of the bill.</strong> Network parts (NAT, IPs, load balancer, data) are 42%.</p><p><strong>Cheaper?</strong></p><div class="table-scroll"><table><thead><tr><th>Change</th><th>Saves per month</th></tr></thead><tbody><tr><td>CloudFront in front (first TB free)</td><td>$27.00</td></tr><tr><td>One NAT gateway, and not two</td><td>$36.50</td></tr><tr><td>S3 gateway endpoint</td><td>up to $4.50</td></tr><tr><td>Log retention and less logging</td><td>about $8</td></tr><tr><td>Database Savings Plan, up to 20% of the server part</td><td>up to $18.98</td></tr><tr><td>Compute Savings Plan, about 27%</td><td>about $13</td></tr><tr><td><strong>Together</strong></td><td><strong>about $108, or 33%</strong></td></tr></tbody></table></div><h2 id="example-3-a-serverless-api">Example 3: a serverless API</h2><p>5 million requests a month. No servers. Lambda runs 120 ms with 256 MB on ARM.</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Count</th><th>Cost</th></tr></thead><tbody><tr><td>HTTP API</td><td>5 M × $1.00</td><td>$5.00</td></tr><tr><td>DynamoDB</td><td>3 M writes, 12 M reads, 10 GB</td><td>$3.38</td></tr><tr><td>Logs, 8 GB</td><td>(8 − 5 free) × $0.50</td><td>$1.50</td></tr><tr><td>Lambda</td><td>(5 − 1 free) M × $0.20</td><td>$0.80</td></tr><tr><td>Files in S3, 20 GB</td><td>20 × $0.023</td><td>$0.46</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>$11.14</strong></td></tr></tbody></table></div><p>The Lambda time is 5 M × 0.12 s × 0.25 GB = 150,000 GB-seconds. This is inside the free 400,000.</p><p>If you have <strong>zero</strong> users, this costs almost nothing. That is the big advantage.</p><h2 id="example-4-forgotten-things">Example 4: forgotten things</h2><p>A practice setup that someone left running. <strong>Nobody uses it.</strong></p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Cost</th></tr></thead><tbody><tr><td>Database <code>db.t4g.large</code></td><td>$94.17</td></tr><tr><td>Server <code>m7i.large</code></td><td>$73.58</td></tr><tr><td>NAT gateway</td><td>$32.85</td></tr><tr><td>Disks, 300 GB</td><td>$24.00</td></tr><tr><td>Load balancer</td><td>$22.27</td></tr><tr><td>Database storage, 100 GB</td><td>$11.50</td></tr><tr><td>3 public IPv4 addresses</td><td>$10.95</td></tr><tr><td>A little data through NAT</td><td>$0.22</td></tr><tr><td><strong>Total</strong></td><td><strong>$269.54</strong></td></tr></tbody></table></div><p>In one year, this is <strong>$3,234</strong> for nothing.</p><p>All four examples are buttons in the <a href="../../#/tools/cost">Cost Calculator</a>. Open it, choose one, and change the numbers.</p><h2 id="compare-two-designs">Compare two designs</h2><p>An estimate is most useful when you have a choice. Ask three questions for each design:</p><ol><li>What does it cost with <strong>zero</strong> users?</li><li>What does it cost <strong>today</strong>?</li><li>What does it cost with <strong>10 times</strong> more users?</li></ol><div class="table-scroll"><table><thead><tr><th></th><th>Serverless (example 3)</th><th>Servers (example 2)</th></tr></thead><tbody><tr><td>Zero users</td><td>about $0</td><td>about $268</td></tr><tr><td>Small</td><td>$11</td><td>$323</td></tr><tr><td>10 times more</td><td>about $146</td><td>about the same servers, if they are big enough</td></tr></tbody></table></div><p>Serverless is cheap when you are small. Servers can win when you are large and steady. See <a href="../compute-choose/">EC2, Lambda or Containers?</a>.</p><h2 id="what-people-forget">What people forget</h2><ul><li>Public IPv4 addresses</li><li>NAT gateways, hours <strong>and</strong> GB</li><li>Data between zones and to the internet</li><li>Logs and monitoring</li><li>Backups and snapshots</li><li>The test environment (often half the size of production)</li><li>Support plan</li><li>Tax</li></ul><h2 id="estimate-from-code">Estimate from code</h2><p>If you use Terraform or CloudFormation, a tool such as <strong>Infracost</strong> can read the code and show the monthly price before you create anything. Many teams add it to each code review, so that the reviewer sees "+$74 a month" next to the change.</p><h2 id="check-your-estimate">Check your estimate</h2><p>One month after the start, compare the estimate with the real bill. Write down what was different. After three times, your estimates will be good. This is a real skill, and companies like it.</p><div class="callout plain"><p class="callout-title"><span>Try it</span></p><p>Estimate this app before you look at the calculator: one <code>t4g.small</code> server ($0.0168 per hour), 30 GB disk, one public IP, a <code>db.t4g.micro</code> database ($0.016 per hour) with 20 GB storage, 200 GB of data out. <strong>Answer:</strong> $12.26 + $2.40 + $3.65 + $11.68 + $2.30 + $9.00 = <strong>$41.29</strong> a month.</p></div><h2 id="summary">Summary</h2><ul><li>Draw, list, count, multiply, add 20%.</li><li>Start from people and pages, not from servers.</li><li>The server is often a small part of the bill.</li><li>Compare designs at zero, now and 10 times.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>2,000 visitors a day open 3 pages of 1 MB. How much data is that per month?</summary><p>2,000 × 3 × 1 MB = 6 GB a day, about 180 GB a month.</p></details><details><summary>In the company web app example, what costs more: the servers or the NAT gateways?</summary><p>The two NAT gateways ($65.70) cost more than the two servers ($49.06).</p></details><details><summary>Which design costs almost nothing with zero users?</summary><p>The serverless one.</p></details></div><h2>Read more about this</h2><ul><li><a href="../appendix-prices/">Appendix C: Price List for Quick Estimates</a>: Important prices in one place, with monthly numbers.</li><li><a href="../scaling-story/">From 1 User to 1 Million</a>: One app grows step by step, with the monthly cost at each step.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../bill-emergency/"><div class="dir">Previous</div><div class="title">What To Do When a Bill Is Too High</div></a><a class="next" href="../cost-routine/"><div class="dir">Next</div><div class="title">Your Monthly Cost Routine</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone - The Ultimate DevOps Book</title>
+  <meta name="description" content="Watch a whole cluster: Prometheus, Grafana, alerts to your phone, and the numbers that matter." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone" />
+  <meta property="og:description" content="Watch a whole cluster: Prometheus, Grafana, alerts to your phone, and the numbers that matter." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-monitoring/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-monitoring/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone", "description": "Watch a whole cluster: Prometheus, Grafana, alerts to your phone, and the numbers that matter.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Monitoring and Reliability", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/k8s-monitoring/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Monitoring in Kubernetes: Prometheus, Grafana and Alarms on Your Phone</h1><p>A cluster changes all the time. Pods come and go, and nobody can watch them by hand. In this chapter you install the monitoring system that most companies use, you learn the ten numbers that matter, and an alarm arrives on your phone.</p><p>Everything runs in <a href="../k8s-clusters/">kind</a> on your computer. It needs about 1.5 GB of memory.</p><h2 id="what-you-get-with-one-command">What you get with one command</h2><figure class="figure"><figcaption><strong>kube-prometheus-stack</strong></figcaption><ol><li><strong>node-exporter</strong> runs on every server and measures the machine.</li><li><strong>kube-state-metrics</strong> asks Kubernetes: how many copies should run, how many do?</li><li><strong>Prometheus</strong> collects all numbers every 30 seconds.</li><li><strong>Grafana</strong> draws them.</li><li>If a rule is broken, <strong>Alertmanager</strong> decides who hears about it.</li><li>The <strong>Operator</strong> reads your own small files (ServiceMonitor, PrometheusRule), and tells Prometheus.</li></ol></figure><h2 id="step-1-install-it">Step 1: Install it</h2><div class="code-block"><div class="code-top"><span class="filename">values.yaml</span></div><pre><code># Take rules and monitors from every namespace, not only from this chart
+prometheus:
+  prometheusSpec:
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    retention: 7d
+    resources:
+      requests: { cpu: 100m, memory: 400Mi }
+
+grafana:
+  sidecar:
+    dashboards:
+      searchNamespace: ALL
+
+# kind and most managed clusters do not show these four. Without this, you get false alarms.
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeEtcd: { enabled: false }
+kubeProxy: { enabled: false }</code></pre></div><div class="callout plain"><p class="callout-title"><span>The three "false" lines</span></p><p>Without them, Prometheus only looks at rules that belong to its <strong>own</strong> Helm package. Your own ServiceMonitor is then silently ignored. This is the most common question about this package on the internet.</p></div><div class="code-block"><pre><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm install mon prometheus-community/kube-prometheus-stack \
+  -n monitoring --create-namespace -f values.yaml --wait --timeout 10m
+kubectl -n monitoring get pods</code></pre></div><div class="code-block"><pre><code>NAME                                                    READY   STATUS
+alertmanager-mon-kube-prometheus-stack-alertmanager-0   2/2     Running
+mon-grafana-6ffbf5bc8b-ngdz4                            3/3     Running
+mon-kube-prometheus-stack-operator-558cb5cf66-bzb7q     1/1     Running
+mon-kube-state-metrics-6d8cc8bb44-jlkbp                 1/1     Running
+mon-prometheus-node-exporter-9k767                      1/1     Running
+prometheus-mon-kube-prometheus-stack-prometheus-0       2/2     Running</code></pre></div><h2 id="step-2-open-grafana">Step 2: Open Grafana</h2><div class="code-block"><pre><code>kubectl -n monitoring get secret mon-grafana -o jsonpath='{.data.admin-password}' | base64 -d; echo
+kubectl -n monitoring port-forward svc/mon-grafana 3000:80</code></pre></div><p>Open <code>http://localhost:3000</code>, user <code>admin</code>, and the password from the first line.</p><figure class="figure"><figcaption><strong>The dashboards to know</strong></figcaption><ol><li><strong>Cluster.</strong> Start here. Look at the table <em>Requests vs. usage</em>: who books 4 CPUs and uses 0.1?</li><li><strong>Namespace.</strong> Choose a namespace at the top. In most companies, one namespace is one team.</li><li><strong>Pod.</strong> Memory against its limit. If the line goes up and never down, the app has a memory leak.</li><li><strong>Persistent Volumes.</strong> A full disk stops a database at once.</li><li><strong>USE.</strong> Use, saturation, errors: the three questions for each machine.</li></ol></figure><h2 id="step-3-the-ten-numbers-that-matter">Step 3: The ten numbers that matter</h2><p>You can write these in <strong>Explore</strong>, or in Prometheus itself:</p><div class="table-scroll"><table><thead><tr><th>Question</th><th>Query</th></tr></thead><tbody><tr><td>Who restarts again and again?</td><td><code>increase(kube_pod_container_status_restarts_total[1h]) &gt; 0</code></td></tr><tr><td>Who waits and cannot start?</td><td><code>kube_pod_status_phase{phase=&quot;Pending&quot;} == 1</code></td></tr><tr><td>Who was killed because of memory?</td><td><code>kube_pod_container_status_last_terminated_reason{reason=&quot;OOMKilled&quot;} == 1</code></td></tr><tr><td>Who uses the most CPU?</td><td><code>topk(5, sum by (namespace, pod) (rate(container_cpu_usage_seconds_total{container!=&quot;&quot;}[5m])))</code></td></tr><tr><td>Memory of each namespace</td><td><code>sum by (namespace) (container_memory_working_set_bytes{container!=&quot;&quot;})</code></td></tr><tr><td>How full are the nodes with bookings?</td><td><code>sum by (node) (kube_pod_container_resource_requests{resource=&quot;cpu&quot;}) / sum by (node) (kube_node_status_allocatable{resource=&quot;cpu&quot;})</code></td></tr><tr><td>How full is the memory of each node?</td><td><code>1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes</code></td></tr><tr><td>Which disk is almost full?</td><td><code>kubelet_volume_stats_used_bytes / kubelet_volume_stats_capacity_bytes &gt; 0.8</code></td></tr><tr><td><strong>Who books much and uses little?</strong></td><td><code>sum by (namespace) (kube_pod_container_resource_requests{resource=&quot;cpu&quot;}) - sum by (namespace) (rate(container_cpu_usage_seconds_total{container!=&quot;&quot;}[5m]))</code></td></tr><tr><td>How many of my requests fail?</td><td>Your own number, see the next step</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>The ninth query pays your salary</span></p><p>It shows CPUs that are booked, paid, and not used. In most clusters it is more than half. Go to the team with the biggest number, look at the real use of the last 14 days, and make the <code>requests</code> smaller. That is often 30% of the bill, in one afternoon. More in <a href="../save-compute/">Save on Servers</a>.</p></div><h2 id="step-4-watch-your-own-app">Step 4: Watch your own app</h2><p>Your app shows its numbers at <code>/metrics</code>, as in <a href="../prometheus-grafana/">Prometheus and Grafana</a>. A <strong>ServiceMonitor</strong> tells Prometheus where:</p><div class="code-block"><div class="code-top"><span class="filename">bookshop-monitor.yaml</span></div><pre><code>apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: bookshop
+spec:
+  selector:
+    matchLabels: { app: bookshop }
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s</code></pre></div><p>Three names must fit together. This is where most people lose an hour:</p><figure class="figure"><ul><li>ServiceMonitor matchLabels: app: bookshop</li><li>Service &lt;b&gt;labels&lt;/b&gt;: app: bookshop</li><li>ServiceMonitor port: http</li><li>Service ports: name: http</li><li>Pods with /metrics</li></ul></figure><p>The label must be on the <strong>Service</strong> itself, not only in its <code>selector</code>. And <code>port</code> is the <strong>name</strong>, not the number.</p><p>Is it working? Open Prometheus, then <strong>Status &gt; Target health</strong>:</p><div class="code-block"><pre><code>kubectl -n monitoring port-forward svc/mon-kube-prometheus-stack-prometheus 9090:9090</code></pre></div><p>Your app must be there with the state <strong>UP</strong>.</p><h2 id="step-5-alarms-on-your-phone">Step 5: Alarms on your phone</h2><p>The package brings more than 100 finished alarms: Pod restarts all the time, disk almost full, node not ready. But at first, they go <strong>nowhere</strong>. Now you give them a door.</p><figure class="figure"><figcaption><strong>Not every alarm may wake you up</strong></figcaption><ol><li>Prometheus: 139 rules</li><li>Alertmanager: looks at severity</li><li>Telegram: page: wake me up</li><li>Discord: warning: read it tomorrow</li><li>Nobody: Watchdog, info</li></ol></figure><p><strong>Telegram</strong>, for your phone: write to <code>@BotFather</code>, send <code>/newbot</code>, and you get a token. Write one message to your new bot. Then open <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code>, and copy the number after <code>&quot;chat&quot;:{&quot;id&quot;:</code>.</p><p><strong>Discord</strong>, for the team: <em>Channel settings &gt; Integrations &gt; Webhooks &gt; New Webhook &gt; Copy URL</em>.</p><p>Both are secrets. They go into the cluster, not into Git:</p><div class="code-block"><pre><code>kubectl -n monitoring create secret generic alarm-doors \
+  --from-literal=telegram='123456:ABC...' \
+  --from-literal=discord='https://discord.com/api/webhooks/...'</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">alarm.yaml</span></div><pre><code>alertmanager:
+  config:
+    route:
+      receiver: chat
+      group_by: [alertname, namespace]
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 12h
+      routes:
+        - receiver: nobody
+          matchers: ['alertname =~ "Watchdog|InfoInhibitor"']
+        - receiver: phone
+          matchers: ['severity =~ "page|critical"']
+          repeat_interval: 1h
+    receivers:
+      - name: nobody
+      - name: chat
+        discord_configs:
+          - webhook_url_file: /etc/alertmanager/secrets/alarm-doors/discord
+      - name: phone
+        telegram_configs:
+          - bot_token_file: /etc/alertmanager/secrets/alarm-doors/telegram
+            chat_id: 123456789
+            message: '{{ range .Alerts }}{{ .Status }}: {{ .Annotations.summary }}{{ "\n" }}{{ end }}'
+  alertmanagerSpec:
+    secrets: [alarm-doors]</code></pre></div><div class="table-scroll"><table><thead><tr><th>Line</th><th>Meaning</th></tr></thead><tbody><tr><td><code>group_by</code></td><td>40 Pods are broken? One message, not 40.</td></tr><tr><td><code>group_wait: 30s</code></td><td>Wait a moment, perhaps more belongs to it</td></tr><tr><td><code>repeat_interval</code></td><td>Still broken? Say it again after this time.</td></tr><tr><td><code>Watchdog</code></td><td>An alarm that is <strong>always</strong> on. If it ever stops, the monitoring itself is dead.</td></tr></tbody></table></div><div class="code-block"><pre><code>helm upgrade mon prometheus-community/kube-prometheus-stack \
+  -n monitoring -f values.yaml -f alarm.yaml</code></pre></div><p><strong>Test it.</strong> An alarm that you have never heard is not an alarm:</p><div class="code-block"><pre><code>kubectl -n monitoring port-forward svc/mon-kube-prometheus-stack-alertmanager 9093:9093 &amp;
+curl -X POST localhost:9093/api/v2/alerts -H 'content-type: application/json' -d '[
+  {"labels":{"alertname":"Test","severity":"page"},"annotations":{"summary":"This is only a test"}}]'</code></pre></div><p>After 30 seconds your phone says: <code>firing: This is only a test</code>.</p><p>Slack, Microsoft Teams, email, PagerDuty and Opsgenie work the same way, with <code>slack_configs</code>, <code>msteamsv2_configs</code>, <code>email_configs</code> and so on.</p><div class="callout bad"><p class="callout-title"><span>Everything is critical</span></p><p>If ten messages come every day, you stop reading them, and you miss the one that matters. Rule: <strong>a phone alarm needs a person, now</strong>. If you could also do it tomorrow, it belongs in the chat. If nobody ever does anything, delete it.</p></div><h2 id="step-6-logs">Step 6: Logs</h2><p>Prometheus has only numbers. For logs, add <a href="../logs-traces/">Loki</a>. A small program on each node, <strong>Alloy</strong>, reads the output of all containers and sends it there. In a managed cluster, start with what is already there: CloudWatch for EKS, Azure Monitor for AKS, Cloud Logging for GKE.</p><p>And for a quick look, without any installation:</p><div class="code-block"><pre><code>kubectl top nodes
+kubectl top pods -A --sort-by=memory | head
+kubectl get events -A --sort-by=.lastTimestamp | tail -20
+kubectl logs deploy/bookshop --since=10m --all-pods --prefix</code></pre></div><p><code>kubectl top</code> needs the <strong>metrics-server</strong>. AKS and GKE have it. In kind and EKS, install it first.</p><h2 id="in-production">In production</h2><div class="table-scroll"><table><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody><tr><td>Where do the numbers live?</td><td>Give Prometheus a disk, with <code>storageSpec</code>. Without it, everything is gone after a restart.</td></tr><tr><td>How long?</td><td>15 days are enough to repair things. For a year, send them to Mimir, Thanos, or a cloud service with <code>remoteWrite</code>.</td></tr><tr><td>What if the cluster dies?</td><td>Then your monitoring dies too. Something <strong>outside</strong> must look at your page: see <a href="../monitoring-tools/">Uptime Kuma</a>.</td></tr><tr><td>How much memory?</td><td>About 2 to 3 GB for each million number series. Our small cluster has about 60,000.</td></tr><tr><td>Dashboards</td><td>As files in Git (ConfigMaps with the label <code>grafana_dashboard: &quot;1&quot;</code>), not clicked by hand</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Own or managed?</span></p><p>On your own, you pay only the servers: for a small cluster about $15 to $30 a month, plus a day of work every few months. Managed Prometheus of AWS, Google or Azure takes the work away. For a small cluster that costs about the same. For a big one with millions of series, do the math before.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>helm uninstall mon -n monitoring
+kubectl delete namespace monitoring</code></pre></div><div class="callout plain"><p class="callout-title"><span>Try it yourself</span></p><ol><li>Start a Pod that always dies: <code>kubectl run bad --image=busybox -- sh -c &#x27;exit 1&#x27;</code>. Which alarm comes, and after how long?</li><li>Your ServiceMonitor is there, but the app is not in <em>Target health</em>. Name three possible reasons.</li><li>Find the namespace that wastes the most CPU in your cluster.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>KubePodCrashLooping</code>, after about 15 minutes. That is long on purpose: short trouble repairs itself.</li><li value="2">The label is not on the Service. The port has no name, or another one. The three lines <code>NilUsesHelmValues: false</code> are missing.</li><li value="3">The ninth query. In a new cluster it is <code>kube-system</code>.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>One Helm package brings Prometheus, Grafana, Alertmanager, dashboards and alarms.</li><li>ServiceMonitor and PrometheusRule are small files. They live next to your app in Git.</li><li>Labels on the Service and the <strong>name</strong> of the port must fit.</li><li>Page only for things that need a person now. Everything else goes to the chat.</li><li>Booked but unused CPU is the biggest waste. You can see it in one query.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your ServiceMonitor is ignored. What do you check first?</summary><p>serviceMonitorSelectorNilUsesHelmValues: false in the values. Then the label on the Service, and the name of the port.</p></details><details><summary>What is the Watchdog alarm good for?</summary><p>It is always on. If it stops, the monitoring itself is broken. Without it, silence could mean "all good" or "all dead".</p></details><details><summary>Why is monitoring inside the cluster not enough?</summary><p>If the cluster dies, the monitoring dies with it, and nobody calls you. A small check from outside is needed.</p></details></div><h2>Read more about this</h2><ul><li><a href="../prometheus-grafana/">Prometheus and Grafana</a>: Collect metrics with Prometheus, draw them with Grafana, and write alerts.</li><li><a href="../one-app-5/">One App 5: Change the Database While People Buy</a>: Rename a database column while people buy, without losing one order.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../logs-traces/"><div class="dir">Previous</div><div class="title">Logs and Traces: Follow One Request</div></a><a class="next" href="../monitoring-tools/"><div class="dir">Next</div><div class="title">Monitoring Tools: Which One, and How to Start</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

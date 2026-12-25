@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seven Common Designs You Can Copy - The Ultimate DevOps Book</title>
+  <meta name="description" content="Seven designs you will see everywhere, and when to use each." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Seven Common Designs You Can Copy" />
+  <meta property="og:description" content="Seven designs you will see everywhere, and when to use each." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/architecture-patterns/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/architecture-patterns/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Seven Common Designs You Can Copy", "description": "Seven designs you will see everywhere, and when to use each.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Good Architecture", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/architecture-patterns/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Seven Common Designs You Can Copy</h1><p>Most apps are one of these seven designs, or a mix of them. For each one you get the picture, when to use it, the starting cost and what to watch.</p><h2 id="1-static-website">1. Static website</h2><p>For a blog, documents, or a React or Vue app.</p><figure class="figure"><figcaption><strong>Pattern 1: static website</strong></figcaption><ol><li>User</li><li>CloudFront</li><li>Private bucket</li></ol></figure><div class="table-scroll"><table><tbody><tr><td><strong>Cost</strong></td><td>$0 to $1 a month</td></tr><tr><td><strong>Good</strong></td><td>Fast in the whole world, almost nothing can break</td></tr><tr><td><strong>Watch</strong></td><td>Keep the bucket private. Clear the cache after a change.</td></tr><tr><td><strong>Build it</strong></td><td><a href="../project-static-site/">Project 1</a></td></tr></tbody></table></div><h2 id="2-serverless-api">2. Serverless API</h2><p>For a new product, a mobile backend, or a small tool.</p><figure class="figure"><figcaption><strong>Pattern 2: serverless API</strong></figcaption><ol><li>User</li><li>API Gateway</li><li>Lambda</li><li>DynamoDB</li><li>Cognito: login</li></ol></figure><div class="table-scroll"><table><tbody><tr><td><strong>Cost</strong></td><td>$0 with no users, about $11 for 5 million requests</td></tr><tr><td><strong>Good</strong></td><td>No servers, grows by itself</td></tr><tr><td><strong>Watch</strong></td><td>Plan your DynamoDB questions first. Set a concurrency limit.</td></tr><tr><td><strong>Build it</strong></td><td><a href="../project-serverless-api/">Project 2</a></td></tr></tbody></table></div><h2 id="3-classic-three-tier-web-app">3. Classic three-tier web app</h2><p>For WordPress, Laravel, Django, Rails, Java, and most existing apps.</p><figure class="figure"><figcaption><strong>Pattern 3: three layers</strong></figcaption><ol><li>Users</li><li>Load balancer</li><li>Fargate or EC2</li><li>Fargate or EC2</li><li>Database</li><li>Standby</li></ol></figure><div class="table-scroll"><table><tbody><tr><td><strong>Cost</strong></td><td>From about $100 to $330 a month</td></tr><tr><td><strong>Good</strong></td><td>Works with almost any software, SQL database</td></tr><tr><td><strong>Watch</strong></td><td>NAT gateways. Do not store files on the servers.</td></tr><tr><td><strong>Build it</strong></td><td><a href="../project-three-tier/">Project 3</a></td></tr></tbody></table></div><h2 id="4-do-it-later-queue-and-worker">4. Do it later: queue and worker</h2><p>For video conversion, emails, reports, and calls to slow partners.</p><figure class="figure"><figcaption><strong>Pattern 4: queue and worker</strong></figcaption><ol><li>App</li><li>SQS</li><li>Worker: Lambda or Fargate</li><li>Result</li><li>Dead-letter queue</li></ol></figure><div class="table-scroll"><table><tbody><tr><td><strong>Cost</strong></td><td>From $0</td></tr><tr><td><strong>Good</strong></td><td>Users do not wait. A busy hour does not break anything.</td></tr><tr><td><strong>Watch</strong></td><td>The same message can come <strong>twice</strong>. Your worker must handle this.</td></tr></tbody></table></div><h2 id="5-react-to-a-file">5. React to a file</h2><p>For thumbnails, reading invoices, checking uploads.</p><figure class="figure"><figcaption><strong>Pattern 5: react to a file</strong></figcaption><ol><li>User</li><li>Bucket: uploads</li><li>Lambda</li><li>Bucket: results</li></ol></figure><div class="table-scroll"><table><tbody><tr><td><strong>Cost</strong></td><td>From $0</td></tr><tr><td><strong>Good</strong></td><td>Large files do not go through your server</td></tr><tr><td><strong>Watch</strong></td><td>Use <strong>two buckets</strong>. With one bucket, the function can start itself forever.</td></tr></tbody></table></div><h2 id="6-events-between-teams">6. Events between teams</h2><p>For a company with several services.</p><figure class="figure"><figcaption><strong>Pattern 6: events between teams</strong></figcaption><ol><li>Orders</li><li>EventBridge</li><li>Invoices</li><li>Stock</li><li>Emails</li></ol></figure><div class="table-scroll"><table><tbody><tr><td><strong>Cost</strong></td><td>$1 per million events</td></tr><tr><td><strong>Good</strong></td><td>You can add a new service and change nothing in the others</td></tr><tr><td><strong>Watch</strong></td><td>Harder to follow one order through all services. Use an order ID in every log line.</td></tr></tbody></table></div><h2 id="7-data-lake">7. Data lake</h2><p>For questions about large data.</p><figure class="figure"><figcaption><strong>Pattern 7: collect data and ask questions</strong></figcaption><ol><li>Apps</li><li>Firehose</li><li>S3: Parquet files</li><li>Athena: SQL</li><li>Charts</li></ol></figure><div class="table-scroll"><table><tbody><tr><td><strong>Cost</strong></td><td>From about $5 a month</td></tr><tr><td><strong>Good</strong></td><td>No server, and any amount of data</td></tr><tr><td><strong>Watch</strong></td><td>Use partitions and a limit for each query</td></tr></tbody></table></div><h2 id="which-one-do-i-need">Which one do I need?</h2><figure class="figure"><ul><li>1. Static website</li><li>2. Serverless API</li><li>3. Three-tier</li><li>4. Queue and worker</li><li>5. React to a file</li><li>6. Events</li><li>7. Data lake</li></ul></figure><p>Real apps mix them. A shop could be: 1 for the pages, 2 for the API, 4 for emails, and 7 for reports.</p><h2 id="designs-to-avoid">Designs to avoid</h2><div class="table-scroll"><table><thead><tr><th>Design</th><th>Why it is a problem</th><th>Better</th></tr></thead><tbody><tr><td>Database with a public IP</td><td>Attackers find it in minutes</td><td>Private subnet</td></tr><tr><td>Files on the server's disk</td><td>Lost when the server is replaced</td><td>S3</td></tr><tr><td>A server that only waits for a timer</td><td>You pay 24 hours for 1 minute of work</td><td>Scheduler and Lambda</td></tr><tr><td>One Lambda waits for another</td><td>You pay for both</td><td>Queue or Step Functions</td></tr><tr><td>Kubernetes for one small app</td><td>$73 a month and a lot of work</td><td>Fargate or Lambda</td></tr><tr><td>20 microservices for 3 developers</td><td>Slow and hard to debug</td><td>One app with clean modules</td></tr><tr><td>Two Regions "to be safe"</td><td>Double cost, hard to test</td><td>Two zones and backups in a second Region</td></tr></tbody></table></div><h2 id="draw-it-before-you-build-it">Draw it before you build it</h2><p>One page is enough. Use boxes, arrows and names. For each arrow, ask:</p><ol><li>What if this is <strong>slow</strong>?</li><li>What if this is <strong>down</strong>?</li><li><strong>Who</strong> is allowed to do this?</li><li>What does this <strong>cost</strong> for each GB or request?</li></ol><p>Free tools: <a href="https://www.diagrams.net">diagrams.net</a> has the AWS icons, and a paper and pen work too.</p><div class="callout plain"><p class="callout-title"><span>Name the pattern</span></p><ol><li>Users upload a film, and get an email when it is ready.</li><li>A page with recipes, changed once a week</li><li>A bank with an old Java program and an Oracle database</li><li>Six teams must react to "customer moved to a new address".</li><li>A company wants to ask questions about three years of log files.</li><li>For each arrow in your own design, ask: "What happens if the right side does not answer?"</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Upload to S3, a queue and a worker (4 and 5).</li><li value="2">Static website (1).</li><li value="3">Classic three-tier (3), with RDS.</li><li value="4">Events between teams (6), EventBridge with a queue for each team.</li><li value="5">Data lake (7) with S3 and Athena.</li><li value="6">A good answer is one of these: wait only 2 seconds, try again, put it into a queue, show an old value. A bad answer is "this never happens".</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Seven designs cover most apps. Mix them.</li><li>For a new small product, start with 1 and 2.</li><li>Existing software usually fits 3.</li><li>Ask the four questions for each arrow.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Users upload photos and you need small versions. Which design?</summary><p>Number 5, react to a file, with two buckets.</p></details><details><summary>Why must a queue worker handle the same message twice?</summary><p>SQS can deliver a message more than once.</p></details><details><summary>A small server only runs one job at midnight. What is better?</summary><p>EventBridge Scheduler with a Lambda function.</p></details></div><h2>Read more about this</h2><ul><li><a href="../system-design/">System Design: Draw a System in 45 Minutes</a>: Design a system on a whiteboard, step by step, with three full examples.</li><li><a href="../design-medium/">Eight Designs for a Growing Product</a>: Eight designs for a growing product: cache, CDN, read copies, queues, events, gateway, search and many customers.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../design-advanced/"><div class="dir">Previous</div><div class="title">Ten Designs for Big Systems</div></a><a class="next" href="../high-availability/"><div class="dir">Next</div><div class="title">High Availability and Disaster Recovery</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

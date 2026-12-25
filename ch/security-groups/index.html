@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Groups and Network ACLs - The Ultimate DevOps Book</title>
+  <meta name="description" content="The two firewalls of AWS, and which one to use." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Security Groups and Network ACLs" />
+  <meta property="og:description" content="The two firewalls of AWS, and which one to use." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/security-groups/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/security-groups/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Security Groups and Network ACLs", "description": "The two firewalls of AWS, and which one to use.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Networking", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/security-groups/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Security Groups and Network ACLs</h1><p>AWS has two firewalls inside a VPC. You will use the first one every day and the second one rarely.</p><div class="table-scroll"><table><thead><tr><th></th><th><strong>Security group</strong></th><th><strong>Network ACL (NACL)</strong></th></tr></thead><tbody><tr><td>Guards</td><td>One server, database or load balancer</td><td>A whole subnet</td></tr><tr><td>Rules</td><td>Only "allow"</td><td>"Allow" and "deny"</td></tr><tr><td>Remembers?</td><td>Yes. Replies are allowed by themselves.</td><td>No. You must allow both ways.</td></tr><tr><td>Start</td><td>New group: nothing in, everything out</td><td>Default one: everything allowed</td></tr><tr><td>Use it</td><td><strong>Always</strong></td><td>When you must block one bad address</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Stateful</span></p><p>A security group is <strong>stateful</strong>: it remembers. If it lets a question in, it lets the answer out. A NACL is <strong>stateless</strong>: it forgets, so you write a rule for each direction.</p></div><h2 id="how-a-security-group-rule-looks">How a security group rule looks</h2><div class="table-scroll"><table><thead><tr><th>Type</th><th>Port</th><th>Source</th><th>Meaning</th></tr></thead><tbody><tr><td>HTTPS</td><td>443</td><td><code>0.0.0.0/0</code></td><td>Everyone can open the website</td></tr><tr><td>SSH</td><td>22</td><td><code>203.0.113.7/32</code></td><td>Only one computer can log in</td></tr><tr><td>PostgreSQL</td><td>5432</td><td><code>sg-app</code></td><td>Only servers in the group <code>sg-app</code></td></tr></tbody></table></div><h2 id="the-best-trick-groups-that-point-to-groups">The best trick: groups that point to groups</h2><p>Do not write IP addresses for your own servers. Point to another <strong>security group</strong>.</p><figure class="figure"><figcaption><strong>Each group trusts only the one before it</strong></figcaption><ol><li><code>sg-lb</code> allows port 443 from <strong>everybody</strong>.</li><li><code>sg-app</code> allows port 8080 only from <code>sg-lb</code>. Not from an IP address, but from the <strong>group</strong>.</li><li><code>sg-db</code> allows port 5432 only from <code>sg-app</code>. An attacker on the internet cannot even knock on the door of the database.</li></ol></figure><ul><li><code>sg-lb</code> allows 443 from everyone.</li><li><code>sg-app</code> allows 8080 <strong>from sg-lb only</strong>.</li><li><code>sg-db</code> allows 5432 <strong>from sg-app only</strong>.</li></ul><p>You can add ten more app servers, and no rule changes. A stranger cannot reach the database, even with the password.</p><h2 id="hands-on">Hands-on</h2><div class="code-block"><pre><code>VPC=vpc-0abc1234
+
+LB=$(aws ec2 create-security-group --group-name sg-lb \
+  --description "Load balancer" --vpc-id $VPC --query GroupId --output text)
+APP=$(aws ec2 create-security-group --group-name sg-app \
+  --description "App servers" --vpc-id $VPC --query GroupId --output text)
+
+# Everyone can reach the load balancer on HTTPS
+aws ec2 authorize-security-group-ingress --group-id $LB \
+  --protocol tcp --port 443 --cidr 0.0.0.0/0
+
+# Only the load balancer can reach the app
+aws ec2 authorize-security-group-ingress --group-id $APP \
+  --protocol tcp --port 8080 --source-group $LB</code></pre></div><div class="callout bad"><p class="callout-title"><span>Opening SSH to the world</span></p><p>Port 22 with <code>0.0.0.0/0</code> is scanned by robots within minutes. Do not open port 22 at all. Use <strong>Session Manager</strong>, which needs no open port. The chapter <a href="../ec2-launch/">Launch Your First Web Server</a> shows how.</p></div><div class="callout bad"><p class="callout-title"><span>Opening a database "just for testing"</span></p><p>Never open 3306, 5432, 6379 or 27017 to <code>0.0.0.0/0</code>. Attackers find it, copy the data, delete it, and ask for money.</p></div><h2 id="in-the-console">In the console</h2><figure class="figure"><figcaption><strong>Edit inbound rules</strong></figcaption><ol><li><strong>Add rule.</strong> One rule opens one door. You can only <strong>allow</strong>. There is no "deny" here.</li><li><strong>Type.</strong> Choose the name, and the port is filled in for you.</li><li><strong>Anywhere.</strong> The whole world. Right for a website on port 443, and almost never for anything else.</li><li><strong>Another security group.</strong> Type <code>sg-</code> and choose it. This is better than IP addresses, because it still works when servers change.</li><li><strong>SSH from anywhere.</strong> Robots try passwords on port 22 within minutes. Delete this rule, and use Session Manager.</li><li><strong>Delete.</strong> Removes one rule. Open connections may live a little longer.</li><li><strong>Save rules.</strong> Works <strong>immediately</strong>, on all servers that use this group. You do not need a restart.</li></ol></figure><h2 id="find-dangerous-rules">Find dangerous rules</h2><p>This command lists every rule that is open to the whole internet:</p><div class="code-block"><pre><code>aws ec2 describe-security-group-rules \
+  --query "SecurityGroupRules[?CidrIpv4=='0.0.0.0/0' &amp;&amp; !IsEgress].[GroupId,IpProtocol,FromPort,ToPort]" \
+  --output table</code></pre></div><p>You should see only 80 and 443, on load balancers or public web servers.</p><h2 id="my-page-does-not-open-check-in-this-order">"My page does not open": check in this order</h2><p>A page that loads forever and then fails (a <strong>timeout</strong>) is nearly always a network rule. "Connection refused" means the network works, but no program is listening.</p><ol><li>Is the server running?</li><li>Does the security group allow the port <strong>from you</strong>?</li><li>Does the server have a public IP, or are you using the load balancer address?</li><li>Does the subnet have a route to the internet gateway?</li><li>Did someone change the NACL?</li><li>Is the program inside the server really listening on that port?</li></ol><div class="callout cost"><p class="callout-title"><span>Cost note</span></p><p>Security groups and NACLs are free.</p></div><div class="callout plain"><p class="callout-title"><span>Write the rules</span></p><p>Three groups: <code>lb</code> for the load balancer, <code>web</code> for the servers (port 8080), <code>db</code> for PostgreSQL.</p><ol><li>Write the inbound rules for all three.</li><li>The page does not open. The browser waits for a long time. Refused or timeout, and what does this tell you?</li><li>A colleague adds port 22 from <code>0.0.0.0/0</code>, "only for today". What do you propose?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>lb</code>: 443 (and 80, only to send people to 443) from <code>0.0.0.0/0</code>. <code>web</code>: 8080 from the group <code>lb</code>. <code>db</code>: 5432 from the group <code>web</code>.</li><li value="2">A timeout. The packets are thrown away, so a rule or a route is missing. With "refused", you reach the server, but the program is not running.</li><li value="3">Session Manager. It needs no open port. "Only for today" rules live for years, and robots find an open port 22 within minutes.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Use security groups for everything. Use NACLs only for special blocks.</li><li>Point groups to groups, not to IP addresses.</li><li>Open only 80 and 443 to the world.</li><li>Timeout means a rule or route problem. Refused means the program is not running.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You allow port 443 in. Must you also allow the reply out?</summary><p>Not with a security group. It is stateful, so replies are allowed by themselves.</p></details><details><summary>How should the database group allow the app servers?</summary><p>Allow the database port with the app security group as the source.</p></details><details><summary>How can you log in to a server without opening port 22?</summary><p>Use Session Manager.</p></details></div><h2>Read more about this</h2><ul><li><a href="../network-tools/">Network Tools: Why Can I Not Connect?</a>: Find out why a connection does not work, with six commands.</li><li><a href="../troubleshooting/">Troubleshooting: A Method, and 15 Common Problems</a>: A method for any problem, and the 15 most common AWS problems with their fix.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../vpc/"><div class="dir">Previous</div><div class="title">VPC: Your Private Network</div></a><a class="next" href="../vpc-connect/"><div class="dir">Next</div><div class="title">Connecting Networks: Endpoints, Peering, VPN</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

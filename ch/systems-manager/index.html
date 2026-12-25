@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systems Manager: Control Many Servers Without SSH - The Ultimate DevOps Book</title>
+  <meta name="description" content="Connect to servers without SSH, run commands on many of them, and install updates." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Systems Manager: Control Many Servers Without SSH" />
+  <meta property="og:description" content="Connect to servers without SSH, run commands on many of them, and install updates." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/systems-manager/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/systems-manager/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Systems Manager: Control Many Servers Without SSH", "description": "Connect to servers without SSH, run commands on many of them, and install updates.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Servers with EC2", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/systems-manager/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Systems Manager: Control Many Servers Without SSH</h1><p>You have 20 servers. An update must be installed on all of them today. Do you log in 20 times? No. <strong>AWS Systems Manager</strong> (short: <strong>SSM</strong>) does it for you.</p><p>It is a box with many tools. Four of them are worth learning first:</p><div class="table-scroll"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Session Manager</strong></td><td>Opens a terminal on a server, without SSH, keys or open ports</td></tr><tr><td><strong>Run Command</strong></td><td>Runs one command on many servers</td></tr><tr><td><strong>Parameter Store</strong></td><td>Keeps settings and small secrets</td></tr><tr><td><strong>Patch Manager</strong></td><td>Installs security updates on a schedule</td></tr></tbody></table></div><h2 id="how-it-works">How it works</h2><p>A small program, the <strong>SSM Agent</strong>, runs on each server. It asks AWS again and again: "Is there work for me?" So the server calls <strong>out</strong>. Nobody needs to come <strong>in</strong>.</p><figure class="figure"><figcaption><strong>Session Manager opens no door to your server</strong></figcaption><ol><li>You ask for a session. <strong>IAM</strong> checks whether you may connect to this server.</li><li>Your terminal talks to <strong>Systems Manager</strong>, not to the server.</li><li>The agent on the server already has a connection <strong>out</strong> to Systems Manager. Your keys and the answers travel through it. Port 22 stays closed.</li></ol></figure><div class="callout plain"><p class="callout-title"><span>Why this is better than SSH</span></p><ul><li>No port 22 open, so robots cannot attack it.</li><li>No key files that people lose or copy.</li><li>IAM decides who may connect. When a person leaves the company, the access ends.</li><li>Every session can be saved in a log.</li></ul></div><h2 id="get-a-server-ready">Get a server ready</h2><p>The server needs two things:</p><ol><li><strong>The agent.</strong> Amazon Linux 2023 and most AWS images for Ubuntu already have it.</li><li><strong>Permission.</strong> The role of the server needs the policy <code>AmazonSSMManagedInstanceCore</code>.</li></ol><div class="code-block"><pre><code>aws iam create-role --role-name web-server \
+  --assume-role-policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"ec2.amazonaws.com"},"Action":"sts:AssumeRole"}]}'
+
+aws iam attach-role-policy --role-name web-server \
+  --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+aws iam create-instance-profile --instance-profile-name web-server
+aws iam add-role-to-instance-profile --instance-profile-name web-server \
+  --role-name web-server</code></pre></div><div class="callout "><p class="callout-title"><span>Instance profile</span></p><p>A small wrapper around a role, so that a server can wear it. The console creates it for you. On the command line you do it yourself.</p></div><p>Which servers can Systems Manager see?</p><div class="code-block"><pre><code>aws ssm describe-instance-information \
+  --query 'InstanceInformationList[].[InstanceId,PingStatus,PlatformName]' --output table</code></pre></div><h2 id="session-manager-open-a-terminal">Session Manager: open a terminal</h2><figure class="figure"><figcaption><strong>Connect without SSH</strong></figcaption><ol><li><strong>Session Manager.</strong> Choose this tab. The other tabs need an open port or a key.</li><li><strong>No open ports.</strong> The security group of the server can be empty for incoming traffic.</li><li><strong>Connect.</strong> A new browser tab opens with a terminal. If the button is grey, the agent or the role is missing. After adding a role, wait a few minutes.</li></ol></figure><p>From your own computer (you need the small Session Manager plugin):</p><div class="code-block"><pre><code>aws ssm start-session --target i-0abc1234</code></pre></div><p>You can even reach a private database through a server, as if it were on your laptop:</p><div class="code-block"><pre><code>aws ssm start-session --target i-0abc1234 \
+  --document-name AWS-StartPortForwardingSessionToRemoteHost \
+  --parameters '{"host":["shop.abc.us-east-1.rds.amazonaws.com"],"portNumber":["5432"],"localPortNumber":["5432"]}'</code></pre></div><p>Now connect your database tool to <code>localhost:5432</code>.</p><h2 id="run-command-one-command-many-servers">Run Command: one command, many servers</h2><p>This checks the free disk space on all servers with the tag <code>env = test</code>:</p><div class="code-block"><pre><code>aws ssm send-command \
+  --document-name AWS-RunShellScript \
+  --targets Key=tag:env,Values=test \
+  --parameters 'commands=["df -h /","uptime"]' \
+  --max-concurrency 5 --max-errors 1</code></pre></div><ul><li><code>--max-concurrency 5</code> works on five servers at a time.</li><li><code>--max-errors 1</code> stops when more than one fails. This protects the rest.</li></ul><p>See the results:</p><div class="code-block"><pre><code>aws ssm list-command-invocations --details \
+  --query 'CommandInvocations[].[InstanceId,Status,CommandPlugins[0].Output]' --output text</code></pre></div><h2 id="parameter-store-settings-in-one-place">Parameter Store: settings in one place</h2><p>Do not write settings into your code. Keep them here:</p><div class="code-block"><pre><code>aws ssm put-parameter --name /shop/prod/db-host --type String \
+  --value shop.abc.us-east-1.rds.amazonaws.com
+
+aws ssm put-parameter --name /shop/prod/api-key --type SecureString \
+  --value 'change-me'
+
+aws ssm get-parameters-by-path --path /shop/prod --with-decryption</code></pre></div><p><code>SecureString</code> is encrypted with a key. The names look like folders, so a role can get access to <code>/shop/prod/*</code> only.</p><div class="table-scroll"><table><thead><tr><th></th><th>Parameter Store</th><th>Secrets Manager</th></tr></thead><tbody><tr><td>Price</td><td>Standard parameters are free</td><td>$0.40 per secret each month</td></tr><tr><td>Changes passwords automatically</td><td>No</td><td>Yes</td></tr><tr><td>Good for</td><td>Settings, simple secrets</td><td>Database passwords</td></tr></tbody></table></div><p>Read more in <a href="../kms-secrets/">KMS and Secrets Manager</a>.</p><h2 id="patch-manager-updates-while-you-sleep">Patch Manager: updates while you sleep</h2><p>Old software is one of the most common ways into a server. Patch Manager looks for missing updates and installs them.</p><ol><li>Open <strong>Systems Manager</strong>, then <strong>Patch Manager</strong>, then <strong>Create patch policy</strong>.</li><li>First choose <strong>Scan</strong> only, and look at the report for a week.</li><li>Then choose <strong>Scan and install</strong>, for example Sunday at 03:00.</li><li>Start with the test servers. Production follows some days later.</li></ol><div class="callout bad"><p class="callout-title"><span>Updates can restart a server</span></p><p>Allow a restart only at a quiet time, and with at least two servers behind a load balancer. Or do it the modern way: do not repair servers. Build a new image each month, and replace them.</p></div><h2 id="what-does-it-cost">What does it cost?</h2><p>For your EC2 servers, Session Manager, Run Command, Patch Manager and standard parameters are <strong>free</strong>. Since September 2026, servers <strong>outside</strong> AWS cost $0.05 per session and $0.002 per command.</p><div class="callout cost"><p class="callout-title"><span>The hidden part</span></p><p>A server in a private subnet must reach the Systems Manager address. That needs a NAT gateway (about $33 a month) or VPC endpoints (about $7 a month for each, in each zone, and you need two or three). If you already have a NAT gateway, there is nothing extra to pay for, only a little traffic.</p></div><h2 id="problems">Problems</h2><div class="table-scroll"><table><thead><tr><th>Problem</th><th>Look at</th></tr></thead><tbody><tr><td>The server is not in the list</td><td>Role with <code>AmazonSSMManagedInstanceCore</code>? Agent running? Way out to port 443?</td></tr><tr><td><strong>Connect</strong> is grey</td><td>Wait five minutes after you add the role, or restart the agent</td></tr><tr><td><code>TargetNotConnected</code></td><td>The server is stopped, or in another Region</td></tr><tr><td><code>SessionManagerPlugin is not found</code></td><td>Install the plugin on your computer</td></tr></tbody></table></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws ssm delete-parameters --names /shop/prod/db-host /shop/prod/api-key</code></pre></div><div class="callout plain"><p class="callout-title"><span>A day without SSH</span></p><ol><li>A server is running, but it does not appear in Systems Manager. It is in a private subnet without NAT. Name three possible reasons.</li><li>You must update a program on 80 servers. How do you do it so that a mistake does not stop all of them?</li><li>Where do you put the address of the database, and where its password?</li><li>The security team asks: "Who was on this server on Tuesday?" Where is the answer?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">No role with <code>AmazonSSMManagedInstanceCore</code>. No way to AWS: it needs the endpoints <code>ssm</code> and <code>ssmmessages</code> (old agents also <code>ec2messages</code>), or a NAT. Or the agent is not running.</li><li value="2">Run Command with a tag, <code>max-concurrency</code> 10% and <code>max-errors</code> 1. Try it with the test servers first.</li><li value="3">The address: Parameter Store, free. The password: a <code>SecureString</code> in Parameter Store, or Secrets Manager if it should change by itself.</li><li value="4">In CloudTrail (who opened a session) and in the session log in S3 or CloudWatch, if you switched it on.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Session Manager gives you a terminal without open ports and keys.</li><li>Run Command does one thing on many servers. Choose them by tag.</li><li>Parameter Store keeps settings for free.</li><li>The server needs the agent, a role and a way out to AWS.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Which port must be open in the security group for Session Manager?</summary><p>None. The agent on the server connects out to AWS.</p></details><details><summary>The server does not appear in Systems Manager. What are the first two things to check?</summary><p>The role with AmazonSSMManagedInstanceCore, and a way out to the internet or VPC endpoints.</p></details><details><summary>Why use max-errors with Run Command?</summary><p>If the command breaks something, it stops before it reaches all servers.</p></details></div><h2>Read more about this</h2><ul><li><a href="../ansible/">Ansible: Set Up Many Servers the Same Way</a>: Set up many servers the same way with Ansible.</li><li><a href="../linux-admin/">Linux: Users, Services, Disks and Updates</a>: Users, permissions, processes, services, disks and logs on a Linux server.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../auto-scaling/"><div class="dir">Previous</div><div class="title">Auto Scaling</div></a><a class="next" href="../simple-hosting/"><div class="dir">Next</div><div class="title">Simple Hosting: Lightsail, Beanstalk, Amplify and ECS Express</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

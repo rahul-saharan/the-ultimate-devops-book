@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ansible: Set Up Many Servers the Same Way - The Ultimate DevOps Book</title>
+  <meta name="description" content="Set up many servers the same way with Ansible." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Ansible: Set Up Many Servers the Same Way" />
+  <meta property="og:description" content="Set up many servers the same way with Ansible." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ansible/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ansible/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ansible: Set Up Many Servers the Same Way", "description": "Set up many servers the same way with Ansible.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Terraform and Setup as Code", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/ansible/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Ansible: Set Up Many Servers the Same Way</h1><p>Terraform <strong>creates</strong> servers. But who installs the software <strong>inside</strong> them, on 30 old servers that nobody may delete? <strong>Ansible</strong> does. It connects with SSH, and makes each server look like your description. Nothing has to be installed on the servers, except Python.</p><p>About one in four job ads for DevOps names it, most of all in companies with many normal servers.</p><h2 id="which-tool-for-what">Which tool for what?</h2><div class="table-scroll"><table><thead><tr><th>Tool</th><th>Its job</th><th>Like</th></tr></thead><tbody><tr><td><strong>Terraform</strong></td><td>Create servers, networks, databases</td><td>Build the house</td></tr><tr><td><strong>Ansible</strong></td><td>Install and set up software in servers</td><td>Put in the furniture</td></tr><tr><td><strong>Docker</strong></td><td>Pack an app with everything</td><td>A caravan: furniture included</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Do you need it in the cloud?</span></p><p>If you use containers or Lambda: almost never. If you have EC2 servers that live for years, or servers in your own building: yes.</p></div><h2 id="the-words">The words</h2><div class="table-scroll"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Inventory</strong></td><td>The list of servers, in groups</td></tr><tr><td><strong>Module</strong></td><td>One small tool: install a package, copy a file</td></tr><tr><td><strong>Task</strong></td><td>One use of a module</td></tr><tr><td><strong>Playbook</strong></td><td>A file with tasks for a group of servers</td></tr><tr><td><strong>Role</strong></td><td>A folder with tasks that you can use again</td></tr><tr><td><strong>Handler</strong></td><td>A task that runs only when something changed</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>One computer talks to many</strong></figcaption><ol><li>Your computer: or a pipeline</li><li>Playbook: what I want</li><li>web1</li><li>web2</li><li>db1</li></ol></figure><h2 id="install">Install</h2><div class="code-block"><pre><code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install ansible</code></pre></div><p>On Windows, use WSL.</p><h2 id="the-inventory">The inventory</h2><div class="code-block"><div class="code-top"><span class="filename">inventory.yaml</span></div><pre><code>web:
+  hosts:
+    web1:
+      ansible_host: 10.0.1.11
+    web2:
+      ansible_host: 10.0.1.12
+  vars:
+    ansible_user: ec2-user
+db:
+  hosts:
+    db1:
+      ansible_host: 10.0.21.7
+  vars:
+    ansible_user: ec2-user</code></pre></div><p>Is everybody there?</p><div class="code-block"><pre><code>ansible all -i inventory.yaml -m ping</code></pre></div><div class="code-block"><pre><code>web1 | SUCCESS =&gt; { "ping": "pong" }
+web2 | SUCCESS =&gt; { "ping": "pong" }</code></pre></div><h2 id="the-first-playbook">The first playbook</h2><div class="code-block"><div class="code-top"><span class="filename">site.yaml</span></div><pre><code>- name: Web servers
+  hosts: web
+  become: true
+  vars:
+    site_title: Our shop
+  tasks:
+    - name: Install nginx
+      ansible.builtin.package:
+        name: nginx
+        state: present
+
+    - name: Write the page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /usr/share/nginx/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Write the settings
+      ansible.builtin.copy:
+        src: shop.conf
+        dest: /etc/nginx/conf.d/shop.conf
+        mode: "0644"
+      notify: Reload nginx
+
+    - name: Start nginx now and after a restart
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded</code></pre></div><p><code>become: true</code> means: use <code>sudo</code>.</p><p>The template can use variables and facts about the server:</p><div class="code-block"><div class="code-top"><span class="filename">index.html.j2</span></div><pre><code>&lt;h1&gt;{{ site_title }}&lt;/h1&gt;
+&lt;p&gt;Served by {{ inventory_hostname }} with {{ ansible_facts['processor_vcpus'] }} CPUs&lt;/p&gt;</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">shop.conf</span></div><pre><code>server_tokens off;</code></pre></div><p>Run it:</p><div class="code-block"><pre><code>ansible-playbook -i inventory.yaml site.yaml --check --diff
+ansible-playbook -i inventory.yaml site.yaml</code></pre></div><p><code>--check</code> changes nothing. It only shows what would happen, like <code>terraform plan</code>.</p><div class="code-block"><pre><code>PLAY RECAP *********************************************************
+web1 : ok=6  changed=5  unreachable=0  failed=0
+web2 : ok=6  changed=5  unreachable=0  failed=0</code></pre></div><p>Run it a second time. Now it says <code>changed=0</code>. That is the most important idea in Ansible.</p><div class="callout plain"><p class="callout-title"><span>Idempotent</span></p><p>You describe the <strong>result</strong> ("nginx is installed"), not the steps ("install nginx"). If the result is already there, Ansible does nothing. So you can run the same playbook every day.</p></div><div class="callout bad"><p class="callout-title"><span>Shell for everything</span></p><p><code>ansible.builtin.shell: dnf install -y nginx</code> works, but Ansible cannot know whether something changed. Use the right module. There are modules for packages, files, users, services, cron and much more.</p></div><h2 id="update-servers-one-after-the-other">Update servers one after the other</h2><div class="code-block"><div class="code-top"><span class="filename">update.yaml</span></div><pre><code>- name: Update without a pause
+  hosts: web
+  become: true
+  serial: 1
+  tasks:
+    - name: Install security updates
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+        security: true
+
+    - name: Is a restart needed?
+      ansible.builtin.command: needs-restarting -r
+      register: restart
+      changed_when: false
+      failed_when: restart.rc not in [0, 1]
+
+    - name: Restart
+      ansible.builtin.reboot:
+        reboot_timeout: 600
+      when: restart.rc == 1
+
+    - name: Wait until the site answers
+      ansible.builtin.uri:
+        url: http://localhost/
+      register: answer
+      until: answer.status == 200
+      retries: 10
+      delay: 5</code></pre></div><p><code>serial: 1</code> takes one server at a time. If the site does not answer after the update, Ansible stops, and the other servers still work.</p><h2 id="secrets">Secrets</h2><p>Never write a password into a playbook. <strong>Ansible Vault</strong> encrypts a file:</p><div class="code-block"><pre><code>ansible-vault create secrets.yaml
+ansible-playbook -i inventory.yaml site.yaml -e @secrets.yaml --ask-vault-pass</code></pre></div><p>On AWS you can also read from Secrets Manager with a lookup.</p><h2 id="ansible-and-aws">Ansible and AWS</h2><p>The list of servers changes all the time in the cloud. Do not write it by hand. A <strong>dynamic inventory</strong> asks AWS:</p><div class="code-block"><div class="code-top"><span class="filename">aws_ec2.yaml</span></div><pre><code>plugin: amazon.aws.aws_ec2
+regions: [us-east-1]
+filters:
+  instance-state-name: running
+keyed_groups:
+  - key: tags.role
+    prefix: role</code></pre></div><div class="code-block"><pre><code>ansible-galaxy collection install amazon.aws
+ansible-inventory -i aws_ec2.yaml --graph</code></pre></div><p>Every server with the tag <code>role = web</code> is now in the group <code>role_web</code>.</p><h2 id="practice-without-servers">Practice without servers</h2><p>You can use containers as pretend servers. This is free and fast:</p><div class="code-block"><pre><code>docker run -d --name web1 python:3.14-slim sleep infinity
+ansible all -i 'web1,' -c community.docker.docker -m ansible.builtin.setup -a 'filter=ansible_distribution*'
+docker rm -f web1</code></pre></div><h2 id="mistakes">Mistakes</h2><div class="table-scroll"><table><thead><tr><th>Mistake</th><th>Better</th></tr></thead><tbody><tr><td>One playbook with 900 lines</td><td>Use roles: <code>roles/nginx</code>, <code>roles/users</code></td></tr><tr><td>Run on all servers at once</td><td><code>--limit web1</code> first, then <code>serial</code></td></tr><tr><td>Nobody tests</td><td><code>--check --diff</code>, and <code>ansible-lint</code> in the pipeline</td></tr><tr><td>Change servers by hand between two runs</td><td>The next run changes it back, or worse, does not</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Your first real playbook</span></p><p>Write a playbook that creates a user <code>deploy</code>, puts your public SSH key into its account, and forbids login with a password. Modules: <code>ansible.builtin.user</code>, <code>ansible.posix.authorized_key</code>, <code>ansible.builtin.lineinfile</code>. Run it two times. The second time must say <code>changed=0</code>.</p><details class="answers"><summary>One good answer</summary><div class="code-block"><pre><code>- hosts: all
+  become: true
+  tasks:
+    - ansible.builtin.user: { name: deploy, shell: /bin/bash }
+    - ansible.posix.authorized_key:
+        user: deploy
+        key: "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"
+    - ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PasswordAuthentication'
+        line: PasswordAuthentication no
+        validate: /usr/sbin/sshd -t -f %s
+      notify: reload ssh
+  handlers:
+    - name: reload ssh
+      ansible.builtin.service: { name: ssh, state: reloaded }</code></pre></div><p>Keep your open connection until you tested the new login in a second window. The line <code>validate</code> checks the file before it is saved, so a mistake cannot lock you out. On cloud servers, a file in <code>/etc/ssh/sshd_config.d/</code> can win over yours. Check with <code>sudo sshd -T | grep -i passwordauth</code>.</p></details></div><h2 id="summary">Summary</h2><ul><li>Terraform builds servers, Ansible sets them up inside.</li><li>A playbook describes the result. Running it twice does no harm.</li><li><code>--check --diff</code> first, then <code>serial</code> for real servers.</li><li>For containers and serverless, you usually do not need it.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What does a handler do?</summary><p>It runs only when a task reported a change, for example reload nginx after new settings.</p></details><details><summary>The second run shows changed=3. Is that good?</summary><p>No. Something is not idempotent. Usually a shell task instead of the right module.</p></details><details><summary>Do you need to install Ansible on the servers?</summary><p>No. They need only SSH and Python.</p></details></div><h2>Read more about this</h2><ul><li><a href="../systems-manager/">Systems Manager: Control Many Servers Without SSH</a>: Connect to servers without SSH, run commands on many of them, and install updates.</li><li><a href="../terraform-start/">Terraform: From the First File to a Web Server</a>: Terraform from the first file to a working web server, step by step.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../terraform-production/"><div class="dir">Previous</div><div class="title">Terraform for Years: Tests, Drift and Accidents</div></a><a class="next" href="../cloudwatch/"><div class="dir">Next</div><div class="title">CloudWatch: See What Is Happening</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

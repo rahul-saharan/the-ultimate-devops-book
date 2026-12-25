@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 10: One App on Three Clouds - The Ultimate DevOps Book</title>
+  <meta name="description" content="Put the same small app online in AWS, Azure and Google Cloud, and compare." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Project 10: One App on Three Clouds" />
+  <meta property="og:description" content="Put the same small app online in AWS, Azure and Google Cloud, and compare." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-three-clouds/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-three-clouds/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project 10: One App on Three Clouds", "description": "Put the same small app online in AWS, Azure and Google Cloud, and compare.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-three-clouds/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Project 10: One App on Three Clouds</h1><p>You put <strong>the same container</strong> online on AWS, Azure and Google Cloud. In one evening you see what is the same, what is different, and which one you like. In an interview, this sentence is gold: "I have run the same app on all three."</p><div class="table-scroll"><table><tbody><tr><td><strong>Time</strong></td><td>90 minutes</td></tr><tr><td><strong>Cost</strong></td><td>Azure and Google: $0. AWS: about 5 cents per hour.</td></tr><tr><td><strong>You need</strong></td><td>An account on each cloud. See <a href="../azure-lab/">Azure</a> and <a href="../gcp-lab/">Google Cloud</a>.</td></tr><tr><td><strong>You learn</strong></td><td>A public image, three CLIs, and how to compare fairly</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>One image, three homes</strong></figcaption><ol><li>Build the image one time, for Intel <strong>and</strong> Arm, and push it to a public registry.</li><li>AWS makes a load balancer, HTTPS and a service with at least one container.</li><li>Azure makes an environment and an address. With no visitors, it goes down to zero.</li><li>Google makes an address with HTTPS in some seconds. It also goes down to zero.</li></ol></figure><h2 id="step-1-the-image">Step 1: the image</h2><div class="code-block"><div class="code-top"><span class="filename">three-clouds/server.js</span></div><pre><code>const http = require("node:http");
+const os = require("node:os");
+
+const start = Date.now();
+const cloud = process.env.CLOUD ?? "my laptop";
+const port = Number(process.env.PORT ?? 8080);
+
+http
+  .createServer((req, res) =&gt; {
+    const facts = {
+      cloud,
+      cpu: os.arch(),
+      memory_mb: Math.round(os.totalmem() / 1024 / 1024),
+      seconds_alive: Math.round((Date.now() - start) / 1000),
+    };
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify(facts) + "\n");
+  })
+  .listen(port, () =&gt; console.log(`${cloud}: port ${port}`));
+
+process.on("SIGTERM", () =&gt; process.exit(0));</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">three-clouds/Dockerfile</span></div><pre><code>FROM node:24-slim
+COPY server.js /app/server.js
+USER node
+CMD ["node", "/app/server.js"]</code></pre></div><p>The app reads the port from <code>PORT</code>. Cloud Run sets it by itself. It is a good habit for every container.</p><p>Push it to the GitHub registry (<strong>GHCR</strong>). Use your own GitHub name, in small letters:</p><div class="code-block"><pre><code>IMAGE=ghcr.io/my-name/three-clouds:v1
+
+echo "$GITHUB_TOKEN" | docker login ghcr.io -u my-name --password-stdin
+docker buildx build --platform linux/amd64,linux/arm64 -t $IMAGE --push .</code></pre></div><p>The token needs the right <code>write:packages</code>. After the first push, open the package on GitHub, then <strong>Package settings</strong>, and change it to <strong>Public</strong>. A public image never contains secrets!</p><div class="callout good"><p class="callout-title"><span>Several platforms at once</span></p><p>If buildx says that it does not support several platforms, run <code>docker buildx create --use</code> first.</p></div><h2 id="step-2-google-cloud">Step 2: Google Cloud</h2><div class="code-block"><pre><code>gcloud run deploy three-clouds --image $IMAGE --region us-central1 \
+  --set-env-vars CLOUD=google --allow-unauthenticated --max-instances 2</code></pre></div><div class="code-block"><pre><code>Service URL: https://three-clouds-123456789012.us-central1.run.app</code></pre></div><div class="callout "><p class="callout-title"><span>If Cloud Run does not accept the address</span></p><p>It loads public images from Docker Hub directly. For other registries, it wants a <strong>remote repository</strong> in Artifact Registry. Then it is easier to push there: <code>gcloud run deploy --source .</code> builds and saves the image for you.</p></div><h2 id="step-3-azure">Step 3: Azure</h2><div class="code-block"><pre><code>az group create --name three-clouds --location eastus
+az containerapp up --name three-clouds --resource-group three-clouds \
+  --location eastus --image $IMAGE --ingress external --target-port 8080 \
+  --env-vars CLOUD=azure</code></pre></div><p>At the end, you see the address <code>https://three-clouds.....eastus.azurecontainerapps.io</code>.</p><h2 id="step-4-aws">Step 4: AWS</h2><p>If you did not use ECS Express Mode before, make the two roles first. The easy way: open <strong>Amazon ECS, Express mode</strong> in the console, and let it create them. Then:</p><div class="code-block"><pre><code>aws ecs create-express-gateway-service \
+  --service-name three-clouds \
+  --execution-role-arn arn:aws:iam::111122223333:role/ecsTaskExecutionRole \
+  --infrastructure-role-arn arn:aws:iam::111122223333:role/ecsInfrastructureRoleForExpressServices \
+  --primary-container "{\"image\":\"$IMAGE\",\"containerPort\":8080,
+    \"environment\":[{\"name\":\"CLOUD\",\"value\":\"aws\"}]}" \
+  --health-check-path /</code></pre></div><p>It takes some minutes, because AWS builds a load balancer. The address is in the answer, under <code>ingressPaths</code>.</p><h2 id="step-5-compare">Step 5: compare</h2><div class="code-block"><pre><code>for URL in https://google-address https://azure-address https://aws-address; do
+  curl -s $URL
+  curl -s -o /dev/null -w "  %{time_total} seconds\n" $URL
+done</code></pre></div><p>Now wait 20 minutes, and ask again. Two clouds have stopped your container, and must start it again. This is a <strong>cold start</strong>. Look at <code>seconds_alive</code>.</p><p>Write your own numbers into this table:</p><div class="table-scroll"><table><thead><tr><th>Question</th><th>AWS</th><th>Azure</th><th>Google</th></tr></thead><tbody><tr><td>How many minutes until the address worked?</td><td></td><td></td><td></td></tr><tr><td>How many commands?</td><td></td><td></td><td></td></tr><tr><td>First answer after 20 minutes of sleep</td><td></td><td></td><td></td></tr><tr><td>How easy was it to find the logs?</td><td></td><td></td><td></td></tr><tr><td>What runs when nobody visits?</td><td>Load balancer and 1 container</td><td>Nothing</td><td>Nothing</td></tr></tbody></table></div><h3 id="and-the-money">And the money?</h3><div class="table-scroll"><table><thead><tr><th></th><th>AWS ECS Express</th><th>Azure Container Apps</th><th>Google Cloud Run</th></tr></thead><tbody><tr><td>No visitors at all</td><td>About $30 a month</td><td>$0</td><td>$0</td></tr><tr><td>Free each month</td><td>Nothing</td><td>180,000 vCPU-seconds, 2 million requests</td><td>180,000 vCPU-seconds, 2 million requests</td></tr><tr><td>Busy all day</td><td>Similar on all three</td><td></td><td></td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>What this shows</span></p><p>For a small app that sleeps a lot, Cloud Run and Container Apps are cheaper than ECS. On AWS, the service with the same idea is <strong>Lambda</strong>: it also costs nothing when it sleeps. So do not ask "Which cloud is cheaper?". Ask "Which <strong>service</strong> fits to my traffic?".</p></div><h2 id="step-6-find-the-logs">Step 6: find the logs</h2><p>A good engineer finds the logs in one minute, on any cloud:</p><div class="code-block"><pre><code>gcloud run services logs read three-clouds --region us-central1 --limit 5
+az containerapp logs show --name three-clouds --resource-group three-clouds --tail 5
+aws logs describe-log-groups --query 'logGroups[?contains(logGroupName, `three-clouds`)].logGroupName'</code></pre></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>gcloud run services delete three-clouds --region us-central1 --quiet
+az group delete --name three-clouds --yes
+aws ecs delete-express-gateway-service \
+  --service-arn arn:aws:ecs:us-east-1:111122223333:service/default/three-clouds</code></pre></div><p>Look in the EC2 console under <strong>Load Balancers</strong>. The load balancer must be gone too. It is the expensive part.</p><div class="callout plain"><p class="callout-title"><span>Write about it</span></p><p>Write a page with your table, and two sentences for each cloud: what was good, what was bad. Put it into the README. Many people say "I know several clouds". You can <strong>show</strong> it.</p><details class="answers"><summary>Two sentences that help an employer</summary><p>"Google Cloud Run was the fastest way: from the image to an HTTPS address in three minutes. In Azure, the resource group made cleaning up easy, but the names of the services took me the longest." Say what <strong>you</strong> measured, not what a blog says.</p></details></div><h2 id="summary">Summary</h2><ul><li>A container runs everywhere. The commands around it are different.</li><li>Read the port from <code>PORT</code>, and the settings from the environment.</li><li>Cloud Run and Container Apps go to zero. ECS Express always keeps a load balancer.</li><li>Compare services, not clouds.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is a cold start?</summary><p>The first request after a pause must wait, because the container has to start again.</p></details><details><summary>Why build for amd64 and arm64?</summary><p>You do not know which processors a service uses. With both in one image, it runs everywhere.</p></details><details><summary>An app gets five visitors a day. Which kind of service is the cheapest?</summary><p>One that goes down to zero: Cloud Run, Container Apps or Lambda.</p></details></div><h2>Read more about this</h2><ul><li><a href="../service-map/">Same Service, Three Names</a>: One table to translate service names between AWS, Azure and Google Cloud.</li><li><a href="../multi-cloud/">Multi-Cloud: One Cloud or More?</a>: When two clouds make sense, when they do not, and how to stay free to move.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../project-monitoring/"><div class="dir">Previous</div><div class="title">Project 9: Build a Monitoring System</div></a><a class="next" href="../repair-lab/"><div class="dir">Next</div><div class="title">Repair Lab 1: Eight Broken Systems</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

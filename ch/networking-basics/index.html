@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Networking in Simple Words - The Ultimate DevOps Book</title>
+  <meta name="description" content="IP addresses, ports, DNS and CIDR, explained from zero." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Networking in Simple Words" />
+  <meta property="og:description" content="IP addresses, ports, DNS and CIDR, explained from zero." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/networking-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/networking-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Networking in Simple Words", "description": "IP addresses, ports, DNS and CIDR, explained from zero.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Networking", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/networking-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Networking in Simple Words</h1><p>Networking scares many beginners. It should not. If you understand how a letter reaches a house, you can understand this chapter.</p><h2 id="ip-address-the-house-address">IP address: the house address</h2><p>Every computer on a network has an <strong>IP address</strong>. It looks like this: <code>10.0.1.25</code>. It has four numbers, each from 0 to 255. This type is called <strong>IPv4</strong>.</p><p>There are two kinds:</p><div class="table-scroll"><table><thead><tr><th>Kind</th><th>Who can reach it</th><th>Like</th></tr></thead><tbody><tr><td><strong>Private IP</strong></td><td>Only computers in the same network</td><td>A room number inside a hotel</td></tr><tr><td><strong>Public IP</strong></td><td>Anyone on the internet</td><td>The street address of the hotel</td></tr></tbody></table></div><p>These ranges are always private: <code>10.x.x.x</code>, <code>172.16.x.x</code> to <code>172.31.x.x</code>, and <code>192.168.x.x</code>. Your home Wi-Fi uses one of them.</p><div class="callout cost"><p class="callout-title"><span>Public IPv4 addresses cost money</span></p><p>AWS charges <strong>$0.005 per hour</strong> for each public IPv4 address, used or not. That is about <strong>$3.65 a month</strong> each. Private IPs are free. IPv6 addresses are free.</p></div><div class="callout "><p class="callout-title"><span>IPv6</span></p><p>The world is running out of IPv4 addresses. <strong>IPv6</strong> is the newer, much longer type, like <code>2600:1f18:...</code>. There are enough for everyone.</p></div><h2 id="port-the-door-number">Port: the door number</h2><p>One computer can run many programs. A <strong>port</strong> tells which program should get the message. Think of flat numbers in one building.</p><div class="table-scroll"><table><thead><tr><th>Port</th><th>Used for</th></tr></thead><tbody><tr><td>22</td><td>SSH (logging in to Linux servers)</td></tr><tr><td>80</td><td>HTTP (web, not encrypted)</td></tr><tr><td>443</td><td>HTTPS (web, encrypted)</td></tr><tr><td>3306</td><td>MySQL database</td></tr><tr><td>5432</td><td>PostgreSQL database</td></tr><tr><td>6379</td><td>Redis or Valkey cache</td></tr></tbody></table></div><p><code>10.0.1.25:443</code> means "the HTTPS door of computer 10.0.1.25".</p><h2 id="dns-the-phone-book">DNS: the phone book</h2><p>People remember names, not numbers. <strong>DNS</strong> turns <code>example.com</code> into an IP address.</p><figure class="figure"><figcaption><strong>How your browser finds a server</strong></figcaption><ol><li>"Where is <code>example.com</code>?" DNS answers with a number: <code>93.184.215.14</code>.</li><li>The browser goes to this number, port 443, and asks for the page. The server sends it back.</li></ol></figure><h2 id="cidr-a-range-of-addresses">CIDR: a range of addresses</h2><p>In AWS you often write a <strong>range</strong> of addresses, not only one. <strong>CIDR</strong> is the short way to write it.</p><p><code>10.0.0.0/16</code> means: "all addresses that start with <code>10.0</code>".</p><p>The number after the slash says how many <strong>bits</strong> are fixed. You do not need the math. Remember this table:</p><div class="table-scroll"><table><thead><tr><th>CIDR</th><th>What stays fixed</th><th>How many addresses</th><th>Use</th></tr></thead><tbody><tr><td><code>10.0.0.0/16</code></td><td><code>10.0</code></td><td>65,536</td><td>A whole network</td></tr><tr><td><code>10.0.1.0/24</code></td><td><code>10.0.1</code></td><td>256</td><td>One subnet</td></tr><tr><td><code>10.0.1.0/28</code></td><td>first part of the last number</td><td>16</td><td>The smallest AWS subnet</td></tr><tr><td><code>203.0.113.7/32</code></td><td>everything</td><td>1</td><td>One exact computer</td></tr><tr><td><code>0.0.0.0/0</code></td><td>nothing</td><td>All of them</td><td>The whole internet</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Two easy rules</span></p><p>A <strong>bigger</strong> number after the slash means a <strong>smaller</strong> range. <code>0.0.0.0/0</code> means <strong>everyone in the world</strong>. When you see it in a firewall rule, stop and think.</p></div><p>Play with the <a href="../../#/tools/cidr">IP range calculator</a>. Type <code>10.0.0.0/16</code> and cut it into <code>/24</code> pieces.</p><h2 id="subnet-a-smaller-part-of-the-network">Subnet: a smaller part of the network</h2><p>A <strong>subnet</strong> is one piece of a bigger network. If the network is a building, a subnet is one floor. You can have a public floor with a reception, and a private floor with a lock.</p><h2 id="firewall-the-guard-at-the-door">Firewall: the guard at the door</h2><p>A <strong>firewall</strong> checks each message: where does it come from, and which door does it want? Then it allows or blocks it. In AWS the main firewall is the <a href="../security-groups/">security group</a>.</p><h2 id="http-and-https">HTTP and HTTPS</h2><p><strong>HTTP</strong> is the language of web pages. <strong>HTTPS</strong> is the same language, but locked, so nobody on the way can read it. The lock is called <strong>TLS</strong>. Always use HTTPS. AWS gives free certificates for load balancers and CloudFront.</p><h2 id="follow-one-request">Follow one request</h2><p>You type <code>https://shop.example.com</code> and press Enter:</p><ol><li>DNS gives the IP address.</li><li>Your browser knocks on port <strong>443</strong>.</li><li>The firewall checks: is port 443 open for everyone? Yes.</li><li>The server sends the page.</li><li>To make the page, the server asks the database on its <strong>private</strong> IP, port 5432.</li><li>The database firewall allows only the web server. Strangers cannot reach it.</li></ol><p>You just described the network of most websites in the world.</p><div class="callout plain"><p class="callout-title"><span>Calculate and decide</span></p><p>Try it in your head first, then use the <a href="../../#/tools/cidr">IP range calculator</a>.</p><ol><li>How many addresses has a <code>/24</code>, and how many a <code>/26</code>?</li><li>Is <code>10.0.5.17</code> inside <code>10.0.4.0/23</code>?</li><li>Do <code>10.0.0.0/16</code> and <code>10.0.128.0/20</code> overlap?</li><li>Your laptop has the address <code>192.168.1.20</code>. Can a friend in another city reach it with this address?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">256 and 64. In a subnet, AWS keeps 5 for itself, so you can use 251 and 59.</li><li value="2">Yes. A <code>/23</code> has 512 addresses: from <code>10.0.4.0</code> to <code>10.0.5.255</code>.</li><li value="3">Yes, the second is a part of the first.</li><li value="4">No. It is a private address. Thousands of homes use the same one.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>An IP is an address. A port is a door. DNS is the phone book.</li><li>Private IPs are free and hidden. Public IPv4 addresses cost about $3.65 a month.</li><li><code>/16</code> is big, <code>/24</code> is small, <code>/32</code> is one computer, <code>0.0.0.0/0</code> is everyone.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Which range is bigger, /16 or /24?</summary><p>/16. A smaller number after the slash means a bigger range.</p></details><details><summary>A rule opens port 5432 to 0.0.0.0/0. Why is that bad?</summary><p>It opens your PostgreSQL database to everyone on the internet.</p></details><details><summary>What does DNS do?</summary><p>It turns a name like example.com into an IP address.</p></details></div><h2>Read more about this</h2><ul><li><a href="../network-tools/">Network Tools: Why Can I Not Connect?</a>: Find out why a connection does not work, with six commands.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../organizations/"><div class="dir">Previous</div><div class="title">Many Accounts: AWS Organizations</div></a><a class="next" href="../vpc/"><div class="dir">Next</div><div class="title">VPC: Your Private Network</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

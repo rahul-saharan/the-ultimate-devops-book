@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse Proxy: One Door for All Your Apps - The Ultimate DevOps Book</title>
+  <meta name="description" content="One server, many apps: Nginx, Caddy and Traefik as the front door, with HTTPS." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Reverse Proxy: One Door for All Your Apps" />
+  <meta property="og:description" content="One server, many apps: Nginx, Caddy and Traefik as the front door, with HTTPS." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/reverse-proxy/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/reverse-proxy/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Reverse Proxy: One Door for All Your Apps", "description": "One server, many apps: Nginx, Caddy and Traefik as the front door, with HTTPS.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Containers", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/reverse-proxy/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Reverse Proxy: One Door for All Your Apps</h1><p>You have one server and three apps. Each app listens on its own port: 3000, 4000, 5000. But visitors come only to port 443, and they expect HTTPS. You need somebody at the door who asks "Who do you want to see?" and shows the way. This is a <strong>reverse proxy</strong>.</p><p>You use one every day without knowing it. A load balancer, a CDN and a Kubernetes ingress are all reverse proxies.</p><h2 id="what-does-it-do">What does it do?</h2><figure class="figure"><figcaption><strong>One public door, three private apps</strong></figcaption><ol><li>All visitors come to the same address and port. The proxy has the <strong>certificates</strong>.</li><li>It reads the <strong>name</strong> that the visitor wants, and sends the request to the shop.</li><li>It can also choose by <strong>path</strong>: everything under <code>/api</code> goes to the API.</li><li>The blog is on the same server. The apps do not need to know anything about HTTPS or about each other.</li></ol></figure><p>It also takes other work from your apps: compress answers, send pictures, limit too many requests, write one common log, and hide the apps from the internet.</p><div class="callout "><p class="callout-title"><span>Proxy and reverse proxy</span></p><p>A normal <strong>proxy</strong> stands in front of the <strong>users</strong>, for example in an office. A <strong>reverse</strong> proxy stands in front of the <strong>servers</strong>.</p></div><h2 id="which-one">Which one?</h2><div class="table-scroll"><table><thead><tr><th>Tool</th><th>Good for</th><th>HTTPS</th></tr></thead><tbody><tr><td><strong>Caddy</strong></td><td>Your own server. The shortest configuration.</td><td>Automatic</td></tr><tr><td><strong>Nginx</strong></td><td>Everything. The most used one, and in most job ads.</td><td>With Certbot</td></tr><tr><td><strong>Traefik</strong></td><td>Docker and Kubernetes. It finds containers by their labels.</td><td>Automatic</td></tr><tr><td><strong>HAProxy</strong></td><td>Very many connections</td><td>By hand or with a tool</td></tr><tr><td><strong>Envoy</strong></td><td>Service meshes and Kubernetes gateways</td><td>Controlled by other tools</td></tr><tr><td><strong>AWS load balancer</strong></td><td>Many servers in AWS</td><td>ACM</td></tr></tbody></table></div><p>My advice: <strong>Caddy</strong> for your own projects, and learn to <strong>read</strong> Nginx, because you will meet it.</p><h2 id="caddy-https-in-two-lines">Caddy: HTTPS in two lines</h2><p>You need a server with a public address, ports 80 and 443 open, and a DNS record that points to it. This is the complete configuration for the picture above:</p><div class="code-block"><div class="code-top"><span class="filename">Caddyfile</span></div><pre><code>shop.example.com {
+	encode zstd gzip
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy shop:3000
+	}
+}
+
+blog.example.com {
+	reverse_proxy blog:5000
+}
+
+www.example.com {
+	redir https://shop.example.com{uri} permanent
+}</code></pre></div><p>Caddy gets the certificates from Let's Encrypt, renews them, and redirects HTTP to HTTPS. You do nothing.</p><p>The whole server with Docker Compose:</p><div class="code-block"><div class="code-top"><span class="filename">compose.yaml</span></div><pre><code>services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+
+  shop:
+    image: my-name/shop:1.4.0
+    restart: unless-stopped
+
+  api:
+    image: my-name/shop-api:2.1.0
+    restart: unless-stopped
+
+  blog:
+    image: ghost:6-alpine
+    restart: unless-stopped
+    environment:
+      url: https://blog.example.com
+      server__port: "5000"
+
+volumes:
+  caddy_data:</code></pre></div><p>Only Caddy has <code>ports</code>. The other containers are not reachable from the internet, and this is what you want.</p><div class="callout bad"><p class="callout-title"><span>The volume is missing</span></p><p>Certificates live in <code>/data</code>. Without the volume, Caddy asks for new ones at each restart. After a few times, Let's Encrypt says <strong>too many requests</strong>, and you have no HTTPS for some days.</p></div><p>After a change:</p><div class="code-block"><pre><code>docker compose exec caddy caddy validate --config /etc/caddy/Caddyfile
+docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile</code></pre></div><p>A reload does not cut off anybody. A restart does.</p><h2 id="nginx-the-same-with-more-words">Nginx: the same, with more words</h2><div class="code-block"><div class="code-top"><span class="filename">/etc/nginx/conf.d/shop.conf</span></div><pre><code>upstream shop_app {
+    server 127.0.0.1:3000;
+    server 127.0.0.1:3001;
+    keepalive 32;
+}
+
+server {
+    listen 80;
+    server_name shop.example.com;
+
+    client_max_body_size 20m;
+
+    location / {
+        proxy_pass http://shop_app;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+
+    location /static/ {
+        root /var/www/shop;
+        expires 30d;
+    }
+}</code></pre></div><p>Read it like this:</p><ul><li><strong><code>upstream</code></strong> is a group of app copies. Nginx sends requests to them in turn. This is already a small load balancer.</li><li><strong><code>server_name</code></strong> is the name that this block is for.</li><li><strong><code>location</code></strong> chooses by path. <code>/static/</code> comes from the disk, all other requests go to the app.</li><li>The four <strong><code>proxy_set_header</code></strong> lines tell the app who the visitor really is. Without them, your app thinks that every visitor is <code>127.0.0.1</code>.</li></ul><p>Test, reload, and get the certificate:</p><div class="code-block"><pre><code>sudo nginx -t
+sudo systemctl reload nginx
+sudo certbot --nginx -d shop.example.com
+sudo certbot renew --dry-run</code></pre></div><div class="callout bad"><p class="callout-title"><span>WebSockets do not connect</span></p><p>Chats and live pages need two other lines instead of <code>Connection &quot;&quot;</code>: <code>proxy_set_header Upgrade $http_upgrade;</code> and <code>proxy_set_header Connection &quot;upgrade&quot;;</code>. Caddy does it alone.</p></div><h2 id="the-errors-of-a-proxy">The errors of a proxy</h2><p>These numbers come from the <strong>proxy</strong>, and they tell you about the <strong>app</strong> behind it:</p><div class="table-scroll"><table><thead><tr><th>Code</th><th>Meaning</th><th>Usual reason</th></tr></thead><tbody><tr><td><strong>502</strong> Bad Gateway</td><td>"I called, and nobody answered in a good way"</td><td>The app is dead, has another port, or listens only on <code>127.0.0.1</code> inside its container</td></tr><tr><td><strong>503</strong> Service Unavailable</td><td>"I have nobody to call"</td><td>All copies are unhealthy</td></tr><tr><td><strong>504</strong> Gateway Timeout</td><td>"I waited, and nothing came"</td><td>The app or the database is slow</td></tr><tr><td><strong>413</strong></td><td>"The upload is too big"</td><td><code>client_max_body_size</code> in Nginx</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>502 is almost never a problem of the proxy</span></p><p>Look at the log of the <strong>app</strong> first. The proxy only brings the bad news.</p></div><h2 id="safe-settings">Safe settings</h2><ul><li>Apps listen only inside: in Docker without <code>ports</code>, on a server on <code>127.0.0.1:3000</code>.</li><li>Limit the number of requests on the login page. In Nginx, the words are <code>limit_req_zone</code> and <code>limit_req</code>.</li><li>Do not show admin pages to everyone. Put them behind a VPN or a password.</li><li>Docker opens ports <strong>past</strong> the firewall <code>ufw</code>. A line <code>&quot;5432:5432&quot;</code> shows your database to the world, even if <code>ufw</code> says no. Write <code>&quot;127.0.0.1:5432:5432&quot;</code>.</li></ul><div class="callout plain"><p class="callout-title"><span>Try it on your laptop</span></p><p>Start two copies of the small server from <a href="../app-parts/">What Is an App Made Of?</a> on the ports 3001 and 3002. Then start Caddy as a load balancer in front of both:</p><div class="code-block"><pre><code>docker run --rm --network host caddy:2 \
+  caddy reverse-proxy --from :8080 --to localhost:3001 --to localhost:3002</code></pre></div><p>On Mac and Windows, first switch on <strong>host networking</strong> in the settings of Docker Desktop. Call <code>curl localhost:8080</code> a few times. You see both names. Then stop one of the servers.</p><details class="answers"><summary>What you should see</summary><p>Both names, in a random order. After you stop one server, about <strong>every second request fails</strong> with 502! Caddy does not know yet that the server is dead. A load balancer needs a <em>health check</em>. In a Caddyfile, add <code>health_uri /health</code> and <code>lb_try_duration 2s</code> to the block <code>reverse_proxy</code>. Then it finds the living server.</p></details></div><h2 id="summary">Summary</h2><ul><li>A reverse proxy is one door for many apps. It holds the certificates and chooses by name or path.</li><li>Caddy gives you HTTPS without work. Nginx is the one that you meet at work.</li><li>502, 503 and 504 tell you about the app behind the proxy.</li><li>Only the proxy should be open to the internet.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>The proxy shows 502. Where do you look first?</summary><p>In the log of the app. It is dead, on another port, or it listens only on 127.0.0.1 in its container.</p></details><details><summary>Your app says that all visitors have the same IP address. Why?</summary><p>It sees the address of the proxy. The proxy must send X-Forwarded-For, and the app must read it.</p></details><details><summary>Why is the /data volume of Caddy so important?</summary><p>It holds the certificates. Without it, Caddy asks for new ones too often, and Let's Encrypt blocks you for a while.</p></details></div><h2>Read more about this</h2><ul><li><a href="../https-tls/">HTTPS and Certificates in Simple Words</a>: What the lock in the browser means, how certificates work, and how to get one for free.</li><li><a href="../load-balancers/">Load Balancers</a>: Share traffic between many servers and skip the broken ones.</li><li><a href="../home-cloud-apps/">Put Apps Online From Home, for Free</a>: Put apps online from home for free: Coolify, k3s, domains, HTTPS, backups and monitoring.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../container-inside/"><div class="dir">Previous</div><div class="title">Inside a Container: Build One by Hand</div></a><a class="next" href="../ecs-fargate/"><div class="dir">Next</div><div class="title">ECS and Fargate</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budgets, Alerts and Spend Limits - The Ultimate DevOps Book</title>
+  <meta name="description" content="Get a warning early, and stop spending automatically." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Budgets, Alerts and Spend Limits" />
+  <meta property="og:description" content="Get a warning early, and stop spending automatically." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/budgets-alerts/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/budgets-alerts/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Budgets, Alerts and Spend Limits", "description": "Get a warning early, and stop spending automatically.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/budgets-alerts/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Budgets, Alerts and Spend Limits</h1><p>This is the chapter that protects you. If you do only one thing from this whole part, do this one. It takes 10 minutes and it is free.</p><h2 id="four-layers-of-protection">Four layers of protection</h2><p>One alarm is not enough. A good house has a lock, a camera and an alarm. Use the same idea here.</p><figure class="figure"><ul><li>1. Budget: tells you when you pass a number</li><li>2. Anomaly detection: tells you when something is strange</li><li>3. Budget action or spend limit: does something automatically</li><li>4. IAM rules: stop expensive things before they start</li></ul></figure><div class="table-scroll"><table><thead><tr><th>Layer</th><th>Stops the cost?</th><th>Price</th><th>Speed</th></tr></thead><tbody><tr><td>Budget alert</td><td>No, sends a message</td><td>Free</td><td>Hours to a day</td></tr><tr><td>Anomaly detection</td><td>No, sends a message</td><td>Free</td><td>Up to a day</td></tr><tr><td>Budget action</td><td><strong>Yes, partly</strong></td><td>First 2 free</td><td>Hours to a day</td></tr><tr><td>Spend limit (new sign-up only)</td><td><strong>Yes, pauses the project</strong></td><td>Free</td><td>See below</td></tr><tr><td>IAM or SCP rule</td><td><strong>Yes, before it starts</strong></td><td>Free</td><td>At once</td></tr></tbody></table></div><h2 id="layer-1-a-budget">Layer 1: a budget</h2><p>A budget has an <strong>amount</strong> and one or more <strong>alerts</strong>. An alert can use:</p><ul><li><strong>Actual</strong> cost: "You <strong>have spent</strong> 80% of $50."</li><li><strong>Forecasted</strong> cost: "You <strong>will probably spend</strong> more than $50 this month."</li></ul><div class="callout plain"><p class="callout-title"><span>Always use a forecast alert too</span></p><p>"Actual" tells you when it already happened. "Forecasted" can warn you in the first week. Use both.</p></div><h3 id="in-the-console">In the console</h3><figure class="figure"><figcaption><strong>A budget with three alerts</strong></figcaption><ol><li><strong>Template.</strong> Two fields and ready. <strong>Zero spend budget</strong> sends an email as soon as you spend more than $0.01.</li><li><strong>Recurring.</strong> Starts again each month.</li><li><strong>Fixed.</strong> The same amount each month. <strong>Auto-adjusting</strong> follows your last months.</li><li><strong>Filter.</strong> For example only one service, one account or one tag.</li><li><strong>Actual.</strong> The money is already spent.</li><li><strong>Forecasted.</strong> AWS thinks that you will pass the amount. This warning comes <strong>earlier</strong>. It needs some weeks of data before it works.</li><li><strong>Actions.</strong> AWS can stop servers or block rights by itself. Test this first in an account without customers.</li><li><strong>Create budget.</strong> Free. Look for an email that asks you to <strong>confirm your address</strong>. If you do not click it, you may get no alerts.</li></ol></figure><p>The steps in short:</p><ol><li>Open <strong>Billing and Cost Management</strong>, then <strong>Budgets</strong>, then <strong>Create budget</strong>.</li><li>Choose <strong>Customize (advanced)</strong>, then <strong>Cost budget</strong>.</li><li>Period: monthly. Amount: a number you can accept, for example <strong>$20</strong>.</li><li>Add three alerts: 50% actual, 80% actual, and 100% <strong>forecasted</strong>.</li><li>Enter your email. Add a second person if you can.</li></ol><h3 id="with-commands">With commands</h3><div class="code-block"><div class="code-top"><span class="filename">budget.json</span></div><pre><code>{
+  "BudgetName": "monthly-20-usd",
+  "BudgetLimit": { "Amount": "20", "Unit": "USD" },
+  "TimeUnit": "MONTHLY",
+  "BudgetType": "COST"
+}</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">alerts.json</span></div><pre><code>[
+  {
+    "Notification": {
+      "NotificationType": "ACTUAL",
+      "ComparisonOperator": "GREATER_THAN",
+      "Threshold": 50, "ThresholdType": "PERCENTAGE"
+    },
+    "Subscribers": [{ "SubscriptionType": "EMAIL", "Address": "you@example.com" }]
+  },
+  {
+    "Notification": {
+      "NotificationType": "ACTUAL",
+      "ComparisonOperator": "GREATER_THAN",
+      "Threshold": 80, "ThresholdType": "PERCENTAGE"
+    },
+    "Subscribers": [{ "SubscriptionType": "EMAIL", "Address": "you@example.com" }]
+  },
+  {
+    "Notification": {
+      "NotificationType": "FORECASTED",
+      "ComparisonOperator": "GREATER_THAN",
+      "Threshold": 100, "ThresholdType": "PERCENTAGE"
+    },
+    "Subscribers": [{ "SubscriptionType": "EMAIL", "Address": "you@example.com" }]
+  }
+]</code></pre></div><div class="code-block"><pre><code>aws budgets create-budget \
+  --account-id 111122223333 \
+  --budget file://budget.json \
+  --notifications-with-subscribers file://alerts.json</code></pre></div><div class="callout bad"><p class="callout-title"><span>Credits can hide the problem</span></p><p>By default, a budget looks at cost <strong>after</strong> credits. If you have $100 in credits, your cost shows $0 while a forgotten server eats the credits. In the budget's <strong>advanced options</strong>, turn <strong>credits off</strong>. Then you see the real usage.</p></div><h3 id="which-budgets-should-i-create">Which budgets should I create?</h3><div class="table-scroll"><table><thead><tr><th>Budget</th><th>Amount</th><th>Why</th></tr></thead><tbody><tr><td><strong>Zero spend</strong></td><td>$0.01</td><td>For accounts that should be free</td></tr><tr><td><strong>Monthly total</strong></td><td>Your normal month + 20%</td><td>The main alarm</td></tr><tr><td><strong>Daily</strong></td><td>Normal day × 3</td><td>Finds sudden jumps faster</td></tr><tr><td><strong>One for a service</strong></td><td>For example NAT or Bedrock</td><td>For the thing that worries you</td></tr></tbody></table></div><p>A daily budget cannot use a forecast alert. Only actual cost works there.</p><h2 id="layer-2-anomaly-detection">Layer 2: anomaly detection</h2><p>A budget knows only one number. <strong>Cost Anomaly Detection</strong> learns your normal pattern and tells you when something is <strong>unusual</strong>. For example: you spend $3 a day, and today it is $19. Your monthly budget is not reached, but something is wrong.</p><p>It is free. In the console: <strong>Cost Anomaly Detection</strong>, then <strong>Create monitor</strong>, then <strong>AWS services</strong>. Add an alert subscription with your email and an amount, for example $10.</p><div class="code-block"><pre><code>aws ce create-anomaly-monitor --anomaly-monitor '{
+  "MonitorName": "all-services",
+  "MonitorType": "DIMENSIONAL",
+  "MonitorDimension": "SERVICE"
+}'
+
+aws ce create-anomaly-subscription --anomaly-subscription '{
+  "SubscriptionName": "email-me",
+  "MonitorArnList": ["arn:aws:ce::111122223333:anomalymonitor/EXAMPLE"],
+  "Subscribers": [{ "Type": "EMAIL", "Address": "you@example.com" }],
+  "Frequency": "DAILY",
+  "ThresholdExpression": {
+    "Dimensions": {
+      "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+      "MatchOptions": ["GREATER_THAN_OR_EQUAL"],
+      "Values": ["10"]
+    }
+  }
+}'</code></pre></div><p>It checks about three times a day and needs around 10 days of history for a new service. So use it <strong>together</strong> with a budget.</p><h2 id="layer-3-stop-automatically">Layer 3: stop automatically</h2><h3 id="spend-limit-accounts-from-the-new-sign-up">Spend limit (accounts from the new sign-up)</h3><p>If your account was made with the new AWS sign-up and is on a paid plan, you have the best tool: a real limit.</p><ol><li>Open <a href="https://settings.aws.com">settings.aws.com</a>, then <strong>Billing</strong>.</li><li>Next to your project, choose <strong>Spend limit</strong>. The smallest is <strong>$20</strong> a month.</li><li>Turn on the early controls you want.</li></ol><p>What happens:</p><div class="table-scroll"><table><thead><tr><th>When</th><th>What AWS does</th></tr></thead><tbody><tr><td>50%, 75%, 90% of the limit</td><td>Sends you a message</td></tr><tr><td>About 7 days before you would reach it</td><td>Optional: stops new resources from starting</td></tr><tr><td>About 5 days before</td><td>Optional: pauses <strong>idle</strong> EC2, RDS and SageMaker</td></tr><tr><td>About 4 days before</td><td>Optional: pauses your most expensive resources</td></tr><tr><td>At the limit</td><td><strong>Pauses the project and stops everything.</strong> Data is kept.</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Two things to know</span></p><ol><li>A paused project is <strong>offline</strong>. Do not set a low limit on a website that must always work.</li><li>If you do nothing for <strong>90 days</strong> after the pause, AWS deletes the project's data.</li></ol></div><p>The limit counts cost <strong>before tax</strong> and <strong>without</strong> credits.</p><h3 id="budget-actions-all-other-accounts">Budget actions (all other accounts)</h3><p>A normal budget can also do something when you pass an alert:</p><ul><li>Stop <strong>chosen</strong> EC2 servers or RDS databases</li><li>Attach a <strong>Deny</strong> IAM policy, so that nobody can create new things</li><li>Attach an SCP (in an organization)</li></ul><p>In the console, open your budget, choose <strong>Actions</strong>, then <strong>Add action</strong>. You can choose <strong>automatic</strong>, or <strong>wait for my approval</strong>.</p><p>The first two budgets with actions are free. After that, each costs $0.10 per day.</p><div class="callout bad"><p class="callout-title"><span>What budget actions do not do</span></p><p>They are not a full stop. They do not stop NAT gateways, load balancers, S3 storage or Lambda by themselves. Also, billing data can be many hours late, so the cost can go over the amount before the action starts. Think of it as a seat belt, not a wall.</p></div><h2 id="layer-4-block-expensive-things">Layer 4: block expensive things</h2><p>The fastest protection is to make big mistakes impossible. In <a href="../iam-policies/">Reading and Writing IAM Policies</a> you saw a policy that allows only small servers. In <a href="../organizations/">AWS Organizations</a> you saw a rule that allows only two Regions. Both work <strong>before</strong> any money is spent.</p><p>Also use the limits inside services:</p><div class="table-scroll"><table><thead><tr><th>Service</th><th>Limit to set</th></tr></thead><tbody><tr><td>Auto Scaling</td><td>Maximum number of servers</td></tr><tr><td>Lambda</td><td>Reserved concurrency and timeout</td></tr><tr><td>Aurora Serverless</td><td>Maximum ACU</td></tr><tr><td>API Gateway</td><td>Throttling</td></tr><tr><td>DynamoDB on-demand</td><td>Maximum throughput for the table</td></tr><tr><td>Athena</td><td>Data limit per query</td></tr><tr><td>Bedrock</td><td><strong>AI budget</strong> (see the note below)</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>AI budgets, new in December 2026</span></p><p>AI budgets watch Bedrock, Quick and Kiro, and react within <strong>minutes</strong>, not hours. They are free. In a normal single account, they can only <strong>send alerts</strong>. They can <strong>block</strong> new Bedrock requests only when you create them in the <strong>management account</strong> of an <a href="../organizations/">organization</a>. Then they block the member accounts, but not the management account itself.</p></div><h2 id="test-your-alarm">Test your alarm</h2><p>An alarm that you never tested may not work.</p><ol><li>Create a budget for <strong>$0.01</strong>.</li><li>Wait a day. You should get an email.</li><li>Check your spam folder. Mark AWS emails as safe.</li></ol><h2 id="checklist">Checklist</h2><ul><li>Monthly budget with 50%, 80% and forecast alerts</li><li>Budget shows cost <strong>without</strong> credits</li><li>Anomaly detection is on</li><li>Alerts go to two people, or to an email you read every day</li><li>Spend limit or budget action is set for test accounts</li><li>Only small servers are allowed in learning accounts</li></ul><div class="callout plain"><p class="callout-title"><span>Build the four layers</span></p><ol><li>Your normal bill is $20. Which amount do you choose for the budget, and which warnings?</li><li>A stolen key starts servers for $900 a day at 2 in the morning. Which layer helps you first?</li><li>Test your alarm. How, without spending $20?</li><li>Your test account needs only small servers. Write in one sentence what an SCP should say.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">For example $30, with warnings at 50%, 80% and 100%, and one for the <strong>forecast</strong> at 100%.</li><li value="2">Layer 4, because the servers never start: the Region is blocked, or the type is not allowed. A budget is updated only a few times a day, so the email comes hours later.</li><li value="3">Make a second budget of $0.01 for a day. When the email came, delete it.</li><li value="4">"Deny <code>ec2:RunInstances</code>, if the type is not <code>t4g.*</code> or <code>t3.*</code>."</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A budget warns, but it does not stop anything by itself.</li><li>Use actual <strong>and</strong> forecast alerts, and anomaly detection.</li><li>New sign-up accounts can use a real spend limit that pauses the project.</li><li>The strongest protection is a rule that blocks expensive things before they start.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You set a $10 budget. Can your bill become $200?</summary><p>Yes. A normal budget only sends alerts. It does not stop resources.</p></details><details><summary>What is the difference between a budget and anomaly detection?</summary><p>A budget compares cost with your number. Anomaly detection compares it with your normal pattern.</p></details><details><summary>Why should a budget ignore credits?</summary><p>Credits hide the real usage. When they finish, the full cost appears suddenly.</p></details></div><h2>Read more about this</h2><ul><li><a href="../bill-emergency/">What To Do When a Bill Is Too High</a>: Calm steps for the first hour, the first day and the first week.</li><li><a href="../project-cost-guard/">Project 4: A Robot That Watches Your Bill</a>: A budget, daily cost email, and servers that stop at night.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../read-bill/"><div class="dir">Previous</div><div class="title">Read Your Bill Line by Line</div></a><a class="next" href="../cost-explorer/"><div class="dir">Next</div><div class="title">Cost Explorer: Find Where Money Goes</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

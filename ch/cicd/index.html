@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CI/CD: Deploy Without Fear - The Ultimate DevOps Book</title>
+  <meta name="description" content="Push code and let AWS or GitHub Actions deploy it." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="CI/CD: Deploy Without Fear" />
+  <meta property="og:description" content="Push code and let AWS or GitHub Actions deploy it." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CI/CD: Deploy Without Fear", "description": "Push code and let AWS or GitHub Actions deploy it.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "CI/CD: From Code to Users", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>CI/CD: Deploy Without Fear</h1><p><strong>Deploy</strong> means to put a new version of your app online. If you do it by hand, it is slow and scary. With <strong>CI/CD</strong>, a machine does it the same way each time.</p><ul><li><strong>CI, continuous integration:</strong> each change is built and <strong>tested</strong> automatically.</li><li><strong>CD, continuous delivery:</strong> each tested change can go online automatically.</li></ul><figure class="figure"><figcaption><strong>From your keyboard to the users</strong></figcaption><ol><li>You push your code. The pipeline starts by itself.</li><li>It builds the app one time, and runs all tests.</li><li>The result goes to a <strong>test system</strong> that looks like production.</li><li>Is everything fine? Small teams let a machine decide. Others want a click from a person.</li><li>The <strong>same</strong> build goes to production.</li></ol></figure><p>If a step fails, the line stops. Users never see the broken version.</p><h2 id="which-tool">Which tool?</h2><div class="table-scroll"><table><thead><tr><th>Tool</th><th>Good when</th></tr></thead><tbody><tr><td><strong>GitHub Actions</strong></td><td>Your code is on GitHub. Most small teams start here.</td></tr><tr><td><strong>GitLab CI</strong></td><td>Your code is on GitLab</td></tr><tr><td><strong>AWS CodePipeline + CodeBuild</strong></td><td>You want everything inside AWS</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>CodeCatalyst and CodeCommit</span></p><p>Amazon CodeCatalyst is closed to new customers. For new projects, use GitHub or GitLab, or CodePipeline.</p></div><h2 id="github-actions-without-secret-keys">GitHub Actions without secret keys</h2><p>Old guides tell you to save an AWS access key in GitHub. <strong>Do not do this.</strong> If it leaks, your account is open.</p><p>Use <strong>OIDC</strong>: GitHub proves who it is, and AWS gives it a role for one hour. No key is saved anywhere.</p><h3 id="step-1-tell-aws-to-trust-github-once">Step 1: tell AWS to trust GitHub (once)</h3><div class="code-block"><pre><code>aws iam create-open-id-connect-provider \
+  --url https://token.actions.githubusercontent.com \
+  --client-id-list sts.amazonaws.com</code></pre></div><h3 id="step-2-a-role-that-only-your-repository-can-use">Step 2: a role that only your repository can use</h3><div class="code-block"><div class="code-top"><span class="filename">trust.json</span></div><pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": "repo:my-name@123456/my-site@456789:ref:refs/heads/main"
+        }
+      }
+    }
+  ]
+}</code></pre></div><p>The two numbers are the ID of your GitHub account and the ID of your repository. Get your own line with the GitHub CLI:</p><div class="code-block"><pre><code>gh api repos/my-name/my-site \
+  --jq '"repo:\(.owner.login)@\(.owner.id)/\(.name)@\(.id):ref:refs/heads/main"'</code></pre></div><div class="callout "><p class="callout-title"><span>Old guides show it without the numbers</span></p><p>Repositories that were created <strong>after 15 July 2026</strong> use the form with numbers. If somebody deletes an account, and a stranger takes the same name, the stranger still has another number. Older repositories use the short form <code>repo:my-name/my-site:ref:refs/heads/main</code>, until you rename, move or change them. If AWS says <em>Not authorized to perform sts:AssumeRoleWithWebIdentity</em>, this line is the first thing to check.</p></div><div class="callout bad"><p class="callout-title"><span>The sub line is the lock</span></p><p>Without the <code>sub</code> condition, <strong>any</strong> GitHub repository in the world could try to use your role. Always write your own repository and branch.</p></div><div class="code-block"><pre><code>aws iam create-role --role-name github-deploy \
+  --assume-role-policy-document file://trust.json</code></pre></div><p>Then give the role only the permissions that it needs, for example to write to one bucket.</p><h3 id="step-3-the-workflow">Step 3: the workflow</h3><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/deploy.yml</span></div><pre><code>name: deploy
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/github-deploy
+          aws-region: us-east-1
+      - run: aws s3 sync dist/ s3://my-site-bucket --delete
+      - run: aws cloudfront create-invalidation --distribution-id E1EXAMPLE --paths "/*"</code></pre></div><p>Now each push to <code>main</code> tests the site and puts it online.</p><h2 id="the-aws-way-codebuild">The AWS way: CodeBuild</h2><p><strong>CodeBuild</strong> runs commands in a container. You describe them in <code>buildspec.yml</code>:</p><div class="code-block"><div class="code-top"><span class="filename">buildspec.yml</span></div><pre><code>version: 0.2
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+  pre_build:
+    commands:
+      - npm ci
+      - npm test
+  build:
+    commands:
+      - npm run build
+artifacts:
+  base-directory: dist
+  files:
+    - "**/*"</code></pre></div><p><strong>CodePipeline</strong> connects the steps: source, build, a person who approves, deploy.</p><h2 id="deploy-without-breaking-things">Deploy without breaking things</h2><div class="table-scroll"><table><thead><tr><th>Way</th><th>How it works</th><th>Risk</th></tr></thead><tbody><tr><td><strong>All at once</strong></td><td>Replace everything</td><td>High: all users see an error</td></tr><tr><td><strong>Rolling</strong></td><td>A few servers at a time</td><td>Medium</td></tr><tr><td><strong>Blue/green</strong></td><td>A full second copy. Switch when it is good.</td><td>Low, easy to go back</td></tr><tr><td><strong>Canary</strong></td><td>10% of users first, then everyone</td><td>Lowest</td></tr></tbody></table></div><p>Lambda can do a canary with an <strong>alias</strong>: version 5 gets 90% and version 6 gets 10%.</p><div class="code-block"><pre><code>aws lambda update-alias --function-name orders --name live \
+  --function-version 5 --routing-config '{"AdditionalVersionWeights":{"6":0.1}}'</code></pre></div><p>If the errors go up, set it back. For ECS, you can choose rolling, blue/green, linear or canary in the service settings.</p><h2 id="database-changes-be-careful">Database changes: be careful</h2><p>Code can go back in one minute. A deleted column cannot. Use small steps:</p><ol><li><strong>Add</strong> the new column. The old code still works.</li><li>Deploy code that writes to <strong>both</strong>.</li><li>Copy the old data.</li><li>Deploy code that reads the new column.</li><li>A week later, <strong>remove</strong> the old one.</li></ol><h2 id="a-good-small-pipeline">A good small pipeline</h2><ul><li>Tests run on every change</li><li>A second person looks at the change</li><li>It goes to a test environment first</li><li>The same package goes to production, not a new build</li><li>You know how to go back, and you tried it once</li><li>An alarm watches errors after each deploy</li></ul><div class="callout good"><p class="callout-title"><span>Small and often</span></p><p>Ten small deploys are safer than one big one. If something breaks, you know which change did it.</p></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="table-scroll"><table><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody><tr><td><strong>GitHub Actions</strong></td><td>Free for public repositories. Private ones have free minutes each month.</td></tr><tr><td><strong>CodeBuild</strong></td><td>100 small build minutes free a month, then about $0.005 per minute</td></tr><tr><td><strong>CodePipeline</strong></td><td>One pipeline (V1 type) free, then $1 each a month. V2 type: 100 minutes free, then $0.002 per minute.</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Read the trust policy</span></p><p>A role for GitHub Actions has this condition: <code>&quot;token.actions.githubusercontent.com:sub&quot;: &quot;repo:my-org/*&quot;</code>.</p><ol><li>Who may use this role?</li><li>The role has <code>AdministratorAccess</code>. What do you propose?</li><li>A canary deploy sends 10% of the users to the new version. The error rate goes from 0.1% to 4%. What should happen?</li><li>You want to rename a column in the database from <code>name</code> to <code>full_name</code>. How many deploys do you need?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><strong>Every</strong> repository and every branch of the organization, also a small test repository of an intern. Better: <code>repo:my-org/shop:ref:refs/heads/main</code>, or an environment.</li><li value="2">Only what the deploy needs, for example "update this one service".</li><li value="3">An alarm stops the deploy, and all users go back to the old version, without a person.</li><li value="4">At least three: add the new column and write both, copy the old data and read the new one, delete the old column.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>CI tests every change. CD puts it online.</li><li>Use OIDC and a role. Never save AWS keys in GitHub.</li><li>The <code>sub</code> condition limits the role to your repository.</li><li>Canary and blue/green reduce the risk.</li><li>Change databases in small steps.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why is OIDC better than an access key in GitHub?</summary><p>No long-term key is stored, so there is nothing to steal. The role works only for a short time.</p></details><details><summary>What does a canary deployment do?</summary><p>It sends a small part of the users to the new version first.</p></details><details><summary>Why should you not delete a database column in the same deploy as the new code?</summary><p>If you must go back to the old code, it needs that column.</p></details></div><h2>Read more about this</h2><ul><li><a href="../deploy-strategies/">Deploy Strategies: New Versions Without Fear</a>: Rolling, blue/green, canary and feature flags, and how to go back in one minute.</li><li><a href="../devsecops/">Security in the Pipeline (DevSecOps)</a>: Security in the pipeline: scan code, images and setup before they reach production.</li><li><a href="../cicd-from-zero/">Build Your Own CI/CD From Zero</a>: Build your own small pipeline by hand, and understand what every CI/CD tool does.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../testing/"><div class="dir">Previous</div><div class="title">Automatic Tests: Know That It Works</div></a><a class="next" href="../github-actions/"><div class="dir">Next</div><div class="title">GitHub Actions: A Pipeline From Zero</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

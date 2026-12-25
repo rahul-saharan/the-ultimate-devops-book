@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terraform for Years: Tests, Drift and Accidents - The Ultimate DevOps Book</title>
+  <meta name="description" content="Big projects: small states, tests without a cloud, drift, safe rebuilds and accidents." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Terraform for Years: Tests, Drift and Accidents" />
+  <meta property="og:description" content="Big projects: small states, tests without a cloud, drift, safe rebuilds and accidents." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-production/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-production/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Terraform for Years: Tests, Drift and Accidents", "description": "Big projects: small states, tests without a cloud, drift, safe rebuilds and accidents.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Terraform and Setup as Code", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-production/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Terraform for Years: Tests, Drift and Accidents</h1><p>The first <code>apply</code> is easy. The hard part comes after two years: 600 resources, eight people, three versions behind, and somebody changed things by hand. This chapter is about <strong>that</strong> Terraform. It is also what they ask in interviews for senior jobs.</p><p>You can try most of it on your own computer, without a cloud account.</p><h2 id="how-big-should-one-state-be">How big should one state be?</h2><p>At the beginning, everything is in one folder. Then each <code>plan</code> takes six minutes, and a small change of a tag could delete the database. Cut it into layers:</p><figure class="figure"><figcaption><strong>One state for everything, or layers?</strong></figcaption><ol><li>Everything: 600 things, 6 min</li><li>8 people: wait for one lock</li><li>network: changes once a year</li><li>databases: once a month</li><li>app shop: every day</li><li>app admin: every day</li><li>Parameter Store: IDs for the others</li></ol></figure><p>Three good rules:</p><ol><li><strong>What changes together, stays together.</strong> App and its queue: one state.</li><li><strong>What is dangerous, stands alone.</strong> Database and network have their own state. Then a mistake in the app cannot delete them.</li><li><strong>Test and production never share a state.</strong></li></ol><p>How does the app know the ID of the network? The network writes it down, and the app reads it:</p><div class="code-block"><pre><code># in the folder network
+resource "aws_ssm_parameter" "vpc_id" {
+  name  = "/network/prod/vpc-id"
+  type  = "String"
+  value = aws_vpc.main.id
+}
+
+# in the folder app
+data "aws_ssm_parameter" "vpc_id" {
+  name = "/network/prod/vpc-id"
+}</code></pre></div><p>You will also see <code>data &quot;terraform_remote_state&quot;</code>. It works, but the app then needs the right to read the <strong>whole</strong> state of the network, with all its secrets. The way with parameters is cleaner.</p><div class="callout good"><p class="callout-title"><span>A good size</span></p><p>If <code>plan</code> is faster than one minute and you understand its result completely, the size is right.</p></div><h2 id="tests-without-a-cloud-and-without-costs">Tests, without a cloud and without costs</h2><p>You wrote a module that ten teams use. Does it still do what it should after your change? Terraform can test itself. This module makes a bucket. In production, it is protected. In test, it is easy to delete:</p><div class="code-block"><div class="code-top"><span class="filename">modules/bucket/main.tf</span></div><pre><code>terraform {
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "~&gt; 6.0" }
+  }
+}
+
+variable "name" {
+  type        = string
+  description = "Name of the bucket, without the stage"
+  validation {
+    condition     = can(regex("^[a-z0-9-]{3,40}$", var.name))
+    error_message = "Only small letters, numbers and -, 3 to 40 characters."
+  }
+}
+
+variable "stage" {
+  type = string
+}
+
+resource "aws_s3_bucket" "this" {
+  bucket        = "${var.name}-${var.stage}"
+  force_destroy = var.stage != "prod"
+}
+
+resource "aws_s3_bucket_public_access_block" "this" {
+  bucket                  = aws_s3_bucket.this.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_versioning" "this" {
+  count  = var.stage == "prod" ? 1 : 0
+  bucket = aws_s3_bucket.this.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+output "name" {
+  value = aws_s3_bucket.this.bucket
+}</code></pre></div><p>And this is the test:</p><div class="code-block"><div class="code-top"><span class="filename">modules/bucket/tests/bucket.tftest.hcl</span></div><pre><code>mock_provider "aws" {}
+
+variables {
+  name = "shop-photos"
+}
+
+run "test_is_cheap_and_easy_to_delete" {
+  variables {
+    stage = "test"
+  }
+  assert {
+    condition     = aws_s3_bucket.this.force_destroy
+    error_message = "A test bucket must be easy to delete."
+  }
+  assert {
+    condition     = length(aws_s3_bucket_versioning.this) == 0
+    error_message = "Test needs no old versions."
+  }
+}
+
+run "prod_is_protected" {
+  variables {
+    stage = "prod"
+  }
+  assert {
+    condition     = !aws_s3_bucket.this.force_destroy
+    error_message = "Nobody may delete a full production bucket."
+  }
+  assert {
+    condition     = length(aws_s3_bucket_versioning.this) == 1
+    error_message = "Production must keep old versions."
+  }
+  assert {
+    condition     = output.name == "shop-photos-prod"
+    error_message = "The stage must be in the name."
+  }
+}
+
+run "bad_names_are_refused" {
+  command = plan
+  variables {
+    name  = "Shop Photos"
+    stage = "test"
+  }
+  expect_failures = [var.name]
+}</code></pre></div><p>The line <strong><code>mock_provider &quot;aws&quot; {}</code></strong> is the trick: it plays AWS. You need no account, no password, and nothing is built.</p><div class="code-block"><pre><code>cd modules/bucket
+terraform init
+terraform test</code></pre></div><div class="code-block"><pre><code>  run "test_is_cheap_and_easy_to_delete"... pass
+  run "prod_is_protected"... pass
+  run "bad_names_are_refused"... pass
+
+Success! 3 passed, 0 failed.</code></pre></div><p>Now make a typical mistake. Somebody renames the stage in the module, <code>!= &quot;prod&quot;</code> into <code>!= &quot;production&quot;</code>:</p><div class="code-block"><pre><code>  run "prod_is_protected"... fail
+
+│ aws_s3_bucket.this.force_destroy is true
+
+Nobody may delete a full production bucket.</code></pre></div><p>The test saved your production data. In the pipeline this takes ten seconds.</p><h2 id="a-pyramid-of-checks">A pyramid of checks</h2><div class="table-scroll"><table><thead><tr><th>Check</th><th>Finds</th><th>Time</th><th>Cost</th></tr></thead><tbody><tr><td><code>terraform fmt -check</code></td><td>Ugly code</td><td>1 s</td><td>$0</td></tr><tr><td><code>terraform validate</code></td><td>Wrong names, wrong types</td><td>3 s</td><td>$0</td></tr><tr><td><a href="https://github.com/terraform-linters/tflint"><code>tflint</code></a></td><td>A server type that does not exist, unused variables</td><td>5 s</td><td>$0</td></tr><tr><td><code>trivy config .</code></td><td>Open firewall, no encryption</td><td>5 s</td><td>$0</td></tr><tr><td><code>terraform test</code> with mock</td><td>Wrong logic in your module</td><td>10 s</td><td>$0</td></tr><tr><td><code>terraform plan</code></td><td>What will really change</td><td>1 min</td><td>$0</td></tr><tr><td><code>terraform test</code> without mock</td><td>Does it really work? Builds it, checks, deletes it</td><td>10 min</td><td>Some cents</td></tr></tbody></table></div><p>Run the first six at every pull request. The last one at night, for important modules.</p><h2 id="drift-somebody-clicked">Drift: somebody clicked</h2><p><strong>Drift</strong> means: the cloud is different from the code. Somebody opened a port in the console on a bad night, and never told anybody.</p><p>Try it on your computer:</p><div class="code-block"><div class="code-top"><span class="filename">drill/main.tf</span></div><pre><code>terraform {
+  required_providers {
+    local = { source = "hashicorp/local", version = "~&gt; 2.5" }
+  }
+}
+
+resource "local_file" "settings" {
+  filename = "${path.module}/out/settings.txt"
+  content  = "color = blue\n"
+}
+
+resource "local_file" "users" {
+  filename = "${path.module}/out/users.txt"
+  content  = "anna\nben\n"
+}</code></pre></div><div class="code-block"><pre><code>cd drill
+terraform init
+terraform apply
+echo "color = red" &gt; out/settings.txt
+terraform plan -detailed-exitcode
+echo "exit code: $?"</code></pre></div><div class="code-block"><pre><code>Plan: 1 to add, 0 to change, 0 to destroy.
+exit code: 2</code></pre></div><p><code>-detailed-exitcode</code> speaks to machines: <strong>0</strong> means all the same, <strong>1</strong> means error, <strong>2</strong> means something is different. With this, a robot can look every morning:</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/drift.yml</span></div><pre><code>name: drift
+
+on:
+  schedule:
+    - cron: "17 5 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+  issues: write
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/terraform-read-only
+          aws-region: us-east-1
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_wrapper: false
+      - run: terraform init -input=false
+      - name: Is something different?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          terraform plan -input=false -lock=false -detailed-exitcode -no-color &gt; plan.txt || code=$?
+          case $code in
+            0) echo "All the same." ;;
+            2) grep -E '^  #|^Plan' plan.txt &gt; short.txt
+               gh issue create --title "Drift found $(date +%F)" --body-file short.txt ;;
+            *) cat plan.txt; exit 1 ;;
+          esac</code></pre></div><p>The role can only <strong>read</strong>. This robot repairs nothing. It tells you, and you decide:</p><figure class="figure"><ul><li>terraform apply puts it back</li><li>Write it into the code, until plan says: No changes</li><li>ignore_changes for this one setting</li></ul></figure><div class="callout good"><p class="callout-title"><span>The real medicine</span></p><p>Take away the right to change things by hand in production. People get read-only access, and the pipeline has the only writing role. For emergencies there is a special role, and using it sends a message to everybody.</p></div><h2 id="rebuild-the-house-while-people-live-in-it">Rebuild the house while people live in it</h2><p>You want to rename something, or put it into a module. For Terraform, a new name is a <strong>new thing</strong>. Look:</p><div class="code-block"><pre><code>sed -i 's/"settings" {/"config" {/' main.tf
+terraform plan</code></pre></div><div class="code-block"><pre><code>  # local_file.config will be created
+  # local_file.settings will be destroyed
+Plan: 1 to add, 0 to change, 1 to destroy.</code></pre></div><p>With a file, who cares. With a database, this is the end of the company. Tell Terraform that it is the same thing:</p><div class="code-block"><pre><code>moved {
+  from = local_file.settings
+  to   = local_file.config
+}</code></pre></div><div class="code-block"><pre><code>  # local_file.settings has moved to local_file.config
+Plan: 0 to add, 0 to change, 0 to destroy.</code></pre></div><p>It also works for bigger steps:</p><div class="table-scroll"><table><thead><tr><th>You want to</th><th>Write</th></tr></thead><tbody><tr><td>Put it into a module</td><td><code>from = aws_s3_bucket.photos</code>, <code>to = module.photos.aws_s3_bucket.this</code></td></tr><tr><td>From <code>count</code> to <code>for_each</code></td><td><code>from = aws_subnet.a[0]</code>, <code>to = aws_subnet.a[&quot;us-east-1a&quot;]</code></td></tr><tr><td>Into <strong>another state</strong></td><td>Old folder: <code>removed</code> with <code>destroy = false</code>. New folder: <code>import</code>.</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>The rule for every rebuild</span></p><p>The plan must say <strong>0 to destroy</strong>. If it says anything else, you are not ready. And never rebuild and change something in the same pull request.</p></div><h2 id="accidents-and-how-to-get-out">Accidents, and how to get out</h2><h3 id="the-state-is-gone">The state is gone</h3><div class="code-block"><pre><code>mv terraform.tfstate away
+terraform plan</code></pre></div><div class="code-block"><pre><code>Plan: 2 to add, 0 to change, 0 to destroy.</code></pre></div><p>Both files still exist, but Terraform has lost its memory. In a cloud, <code>apply</code> would now fail with "already exists", or build everything a second time, and you pay double. <strong>Do not run apply.</strong> Bring the memory back:</p><div class="code-block"><pre><code>mv away terraform.tfstate</code></pre></div><p>With a bucket in S3, versioning is your memory:</p><div class="code-block"><pre><code>aws s3api list-object-versions --bucket my-name-tfstate --prefix shop/terraform.tfstate \
+  --query 'Versions[].[LastModified,VersionId,Size]' --output table
+aws s3api get-object --bucket my-name-tfstate --key shop/terraform.tfstate \
+  --version-id "THE-VERSION" good.tfstate
+terraform state push good.tfstate</code></pre></div><p>If Terraform refuses because the number inside (<code>serial</code>) is older, compare both files first. Then use <code>-force</code>.</p><h3 id="apply-stopped-in-the-middle">apply stopped in the middle</h3><p>The internet was gone, or there was an error at resource 14 of 30. This is <strong>not</strong> a disaster. Terraform wrote down the 13 that worked. Repair the reason, and run <code>apply</code> again. It goes on with the rest.</p><p>If you see a file <code>errored.tfstate</code>, the state could not be saved. Then: <code>terraform state push errored.tfstate</code>.</p><h3 id="error-acquiring-the-state-lock">"Error acquiring the state lock"</h3><p>Somebody is working, or a pipeline died. The message tells you who and since when. Ask first. Only if you are sure: <code>terraform force-unlock ID</code>.</p><h3 id="the-plan-wants-to-delete-everything">The plan wants to delete everything</h3><p>Read the first lines again. In this order: Wrong folder? Wrong account? Wrong <code>-var-file</code>? Did somebody delete a module? In nine of ten cases it is one of these.</p><h3 id="something-must-be-deleted-that-is-protected">Something must be deleted that is protected</h3><p>This is right so. <code>prevent_destroy</code> and <code>deletion_protection</code> need <strong>two</strong> pull requests: one takes the protection away, the next one deletes. Two chances to say "stop".</p><h2 id="updates-without-fear">Updates without fear</h2><p>Providers get a new version every week. If you wait for two years, the update is a project. If you do it each month, it takes ten minutes.</p><ol><li>Write versions with <code>~&gt;</code>: <code>version = &quot;~&gt; 6.0&quot;</code> allows 6.1 and 6.75, but not 7.0.</li><li>Put <code>.terraform.lock.hcl</code> into Git. Everybody then uses exactly the same version.</li><li>Let a robot ask. In <code>.github/dependabot.yml</code>:</li></ol><div class="code-block"><div class="code-top"><span class="filename">.github/dependabot.yml</span></div><pre><code>version: 2
+updates:
+  - package-ecosystem: terraform
+    directories: ["/**"]
+    schedule:
+      interval: monthly</code></pre></div><ol start="4"><li>The pull request comes with a plan. <strong>No changes?</strong> Merge. For a new big number (6 to 7), read the "upgrade guide" of the provider first.</li></ol><h2 id="terraform-or-opentofu">Terraform or OpenTofu?</h2><p>In 2023, HashiCorp changed the license of Terraform. You may still use it for free in your company. Only selling a competing product is not allowed. Some people did not like it, and made a free copy from the last open version: <strong>OpenTofu</strong>.</p><div class="table-scroll"><table><thead><tr><th></th><th>Terraform</th><th>OpenTofu</th></tr></thead><tbody><tr><td>Command</td><td><code>terraform</code></td><td><code>tofu</code></td></tr><tr><td>Language, providers, state</td><td>The same</td><td>The same, some extras</td></tr><tr><td>Encrypts the state by itself</td><td>No (the bucket does it)</td><td>Yes</td></tr><tr><td>Who decides?</td><td>HashiCorp, part of IBM</td><td>Linux Foundation</td></tr><tr><td>In job ads</td><td>Almost always this word</td><td>"Terraform/OpenTofu" more and more</td></tr></tbody></table></div><p>Learn it once, and you know both. A company should choose one, and not mix them on the same state: they grow apart slowly.</p><p>There are also services that run Terraform for you, with a web page, rights and history: <strong>HCP Terraform</strong>, <strong>Spacelift</strong>, <strong>env0</strong>, <strong>Scalr</strong>, or <strong>Atlantis</strong> (free, on your own server). For fewer than ten people, GitHub Actions is enough.</p><div class="callout cost"><p class="callout-title"><span>Terraform itself is free. The mistakes are not.</span></p><p>The most expensive ones: a forgotten test environment, <code>count = 30</code> in place of 3, and a NAT gateway for each zone in each of ten environments. Two things help: the tag <code>delete = &quot;friday&quot;</code> with a robot that looks for it, and <a href="../terraform-team/">the price in the pull request</a>.</p></div><div class="callout plain"><p class="callout-title"><span>Interview questions</span></p><ol><li>"Your colleague deleted the state file. What do you do?"</li><li>"The plan shows a change that nobody made. Where does it come from?"</li><li>"How do you move a database from one state to another?"</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Nobody runs <code>apply</code>. Get the last version from the bucket, <code>state push</code>, then <code>plan</code> must say "No changes". No version? Then <code>import</code> for each resource.</li><li value="2">Changed by hand, or by another program, or a new provider version with another default. Look into CloudTrail: who did it?</li><li value="3">Make a backup. <code>removed</code> with <code>destroy = false</code> in the old one, <code>import</code> in the new one. In both plans: 0 to destroy.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Small states, cut by "what changes together" and "what is dangerous".</li><li><code>terraform test</code> with <code>mock_provider</code> tests your modules without a cloud.</li><li>Exit code 2 means drift. Let a robot look every morning.</li><li>For every rename: <code>moved</code>, and 0 to destroy.</li><li>Versioning of the state bucket is your life insurance. Try the way back once, before you need it.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>The state file is lost, but all servers still run. What is the worst thing you can do now?</summary><p>terraform apply. It would build everything a second time or stop with errors in the middle. First get the old version of the state back.</p></details><details><summary>What does mock_provider do?</summary><p>It plays the cloud in a test. You need no account and no money, and you still see if the logic of your module is right.</p></details><details><summary>A plan for a rename says "1 to add, 1 to destroy". What is missing?</summary><p>A moved block. It tells Terraform that the old and the new name are the same thing.</p></details></div><h2>Read more about this</h2><ul><li><a href="../one-app-6/">One App 6: Into the Real Cloud</a>: The same shop on EKS and RDS with Terraform, for one dollar an afternoon.</li><li><a href="../terraform-team/">Terraform in a Team: State, Modules and Environments</a>: Modules, remote state, environments and safe changes in a team.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../terraform-team/"><div class="dir">Previous</div><div class="title">Terraform in a Team: State, Modules and Environments</div></a><a class="next" href="../ansible/"><div class="dir">Next</div><div class="title">Ansible: Set Up Many Servers the Same Way</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

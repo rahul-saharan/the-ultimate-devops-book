@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Is DevOps, and What Does a DevOps Engineer Do? - The Ultimate DevOps Book</title>
+  <meta name="description" content="What DevOps is, what a DevOps engineer does all day, and how good teams measure themselves." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="What Is DevOps, and What Does a DevOps Engineer Do?" />
+  <meta property="og:description" content="What DevOps is, what a DevOps engineer does all day, and how good teams measure themselves." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/what-is-devops/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/what-is-devops/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What Is DevOps, and What Does a DevOps Engineer Do?", "description": "What DevOps is, what a DevOps engineer does all day, and how good teams measure themselves.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/what-is-devops/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>What Is DevOps, and What Does a DevOps Engineer Do?</h1><p><strong>DevOps</strong> joins two words: <strong>Dev</strong>elopment (write the software) and <strong>Op</strong>eration<strong>s</strong> (run the software). It is a way of working in which the same team builds the app, puts it online and keeps it healthy.</p><h2 id="the-wall">The wall</h2><p>Years ago, companies had two teams:</p><ul><li><strong>Developers</strong> wanted to change things. New features, every week!</li><li><strong>Operations</strong> wanted no changes. Every change could break something.</li></ul><p>Developers threw the code over the wall, and operations had to run it. When something broke, each team said: "It is not our fault." A new version came twice a year, on a weekend, with pizza and fear.</p><p>DevOps takes the wall away.</p><h2 id="the-loop">The loop</h2><figure class="figure"><figcaption><strong>The DevOps loop. It never ends, and good teams go around many times a day.</strong></figcaption><ol><li>The team chooses a <strong>small</strong> change. Small changes are easy to test and easy to take back.</li><li>A developer writes the change and sends it to <strong>Git</strong>. Another person reads it.</li><li>A machine builds the app and runs all <strong>tests</strong>. If one fails, the loop stops here.</li><li>The result is one <strong>package</strong>, for example a container image. The same package goes everywhere.</li><li>The pipeline puts it online, first for a few users, then for all.</li><li>Metrics, logs and alarms show how it behaves with real users.</li><li>Is it slower? Do more people buy? The answer decides the next small step.</li></ol></figure><h2 id="what-does-a-devops-engineer-do-all-day">What does a DevOps engineer do all day?</h2><p>This is a real kind of Tuesday:</p><div class="table-scroll"><table><thead><tr><th>Time</th><th>Work</th><th>Tool</th></tr></thead><tbody><tr><td>09:00</td><td>Look at the alarms of the night. One disk was almost full. Write a rule that deletes old logs.</td><td>CloudWatch, Terraform</td></tr><tr><td>10:00</td><td>A developer needs a new queue. Review the change that they wrote.</td><td>GitHub, Terraform</td></tr><tr><td>11:00</td><td>The pipeline takes 18 minutes. Add a cache. Now it takes 6.</td><td>GitHub Actions</td></tr><tr><td>13:00</td><td>Update Kubernetes in the test environment</td><td>EKS, Helm</td></tr><tr><td>14:30</td><td>"The page is slow!" Find a database query without an index, together with the developer.</td><td>Logs, traces</td></tr><tr><td>16:00</td><td>Write down how to do the update, so the next person does not have to guess</td><td>Markdown</td></tr></tbody></table></div><p>You see: it is half <strong>building</strong> and half <strong>helping</strong>. You write code, but the "product" is the road on which other people drive.</p><h2 id="the-words-around-it">The words around it</h2><div class="table-scroll"><table><thead><tr><th>Name</th><th>What is different?</th></tr></thead><tbody><tr><td><strong>Cloud engineer</strong></td><td>Builds and runs things in the cloud: networks, servers, security, cost</td></tr><tr><td><strong>DevOps engineer</strong></td><td>Makes the way from code to production fast and safe</td></tr><tr><td><strong>SRE</strong> (Site Reliability Engineer)</td><td>Keeps the system reliable, with numbers and software. The idea comes from Google.</td></tr><tr><td><strong>Platform engineer</strong></td><td>Builds a self-service product <strong>for developers</strong>, so they do not need to ask</td></tr><tr><td><strong>SysAdmin</strong></td><td>Runs servers. Many learned automation and became one of the others.</td></tr></tbody></table></div><p>In small companies, one person does all of these. In job ads, the names are mixed up. Read the tasks, not the title.</p><h2 id="five-habits-that-make-the-difference">Five habits that make the difference</h2><h3 id="1-everything-in-git">1. Everything in Git</h3><p>Code, setup, pipelines, documents. If it is not in Git, it does not exist.</p><h3 id="2-automate-what-you-do-twice">2. Automate what you do twice</h3><p>The first time, do it by hand. The second time, write down the steps. The third time, write a script.</p><h3 id="3-small-changes-often">3. Small changes, often</h3><p>A change with 20 lines is easy to understand. A change with 2,000 lines hides the bug.</p><h3 id="4-everyone-can-see-what-happens">4. Everyone can see what happens</h3><p>Dashboards and logs are open for the whole team, not only for operations.</p><h3 id="5-no-blame">5. No blame</h3><p>When something breaks, ask <strong>"How could the system allow this?"</strong> and not "Who did it?". People who are afraid hide problems.</p><div class="callout plain"><p class="callout-title"><span>Tools do not make DevOps</span></p><p>You can buy Kubernetes, Jenkins and ten dashboards, and still have the wall. If developers never see how their app runs, and every deploy needs three permissions from other teams, you do not have DevOps.</p></div><h2 id="how-do-we-know-that-we-are-good">How do we know that we are good?</h2><p>A research group named <strong>DORA</strong> has studied thousands of teams for more than ten years. They found that a few numbers show how well a team delivers:</p><div class="table-scroll"><table><thead><tr><th>Number</th><th>Question</th><th>Good teams</th></tr></thead><tbody><tr><td><strong>Deployment frequency</strong></td><td>How often do we deploy?</td><td>Every day, or on demand</td></tr><tr><td><strong>Lead time for changes</strong></td><td>How long from "code is ready" to "users have it"?</td><td>Less than one day</td></tr><tr><td><strong>Change failure rate</strong></td><td>How many deploys cause a problem?</td><td>Few, about one in twenty to one in ten</td></tr><tr><td><strong>Failed deployment recovery time</strong></td><td>How fast do we repair it?</td><td>Less than one hour</td></tr></tbody></table></div><p>The surprise: teams that deploy <strong>more often</strong> also have <strong>fewer</strong> problems. Small changes are both faster and safer.</p><div class="callout bad"><p class="callout-title"><span>Making the numbers the goal</span></p><p>If the boss says "ten deploys a day!", people will deploy empty changes. Use the numbers to find problems, not to judge people.</p></div><h2 id="and-ai">And AI?</h2><p>AI tools write code, pipelines and Terraform very fast. This makes the work of a DevOps engineer <strong>more</strong> important: more changes arrive, and each needs tests, review, limits and a way back. Use AI for the first version. Then read every line, because it is your name on the alarm at night.</p><h2 id="where-you-learn-each-part">Where you learn each part</h2><p>This idea runs through the whole book. Each part of the loop has its own place:</p><div class="table-scroll"><table><thead><tr><th>Part of the loop</th><th>Where you learn it</th></tr></thead><tbody><tr><td>A place to run things</td><td>The parts about <a href="../what-is-cloud/">the cloud</a> and AWS</td></tr><tr><td>Daily tools</td><td><a href="../linux-basics/">Linux</a>, <a href="../shell-scripts/">shell scripts</a>, <a href="../git-teamwork/">Git</a>, <a href="../python-start/">Python</a></td></tr><tr><td>Plan, and work as a team</td><td><a href="../teamwork/">Tickets, Scrum and Kanban</a></td></tr><tr><td>Build and release</td><td><a href="../docker-deep/">Docker</a>, <a href="../versions-releases/">versions and releases</a></td></tr><tr><td>Test and deploy</td><td><a href="../cicd-from-zero/">CI/CD from zero</a></td></tr><tr><td>Run</td><td><a href="../k8s-basics/">Kubernetes</a></td></tr><tr><td>Everything as code</td><td><a href="../terraform-start/">Terraform</a></td></tr><tr><td>Keep it safe</td><td><a href="../secrets-vault/">Secrets</a>, <a href="../login-sso/">login</a>, <a href="../compliance/">rules and risks</a></td></tr><tr><td>Watch and learn</td><td><a href="../observability/">Observability</a>, <a href="../slo-sre/">SLOs</a> and <a href="../incidents/">incidents</a></td></tr><tr><td>Repair it when it is broken</td><td><a href="../repair-lab/">Repair Lab 1</a> and <a href="../repair-lab-k8s/">Repair Lab 2</a></td></tr><tr><td>All of it together, with one app</td><td><a href="../one-app-1/">One App, From Code to Production</a></td></tr></tbody></table></div><p>The next chapters give you the ground for all of this. First you <a href="../your-computer/">prepare your computer</a>. Then you see how the web works, what an app is made of, and what a server is. If you already know that, go to <a href="../cicd-from-zero/">CI/CD from zero</a>.</p><div class="callout plain"><p class="callout-title"><span>Find the wall in your own work</span></p><p>Think of the last project at work or school. How did a change reach the user? Write down each step and how long it waited. The longest wait is where DevOps should start.</p><details class="answers"><summary>A typical answer</summary><p>"I changed the code in one hour. Then it waited four days for a review, one week for the monthly release, and one night because the deploy failed." The work took one hour, the waiting eleven days. Nobody needs to type faster here. Start with the longest wait: smaller changes, a review on the same day, and releases that do not wait for a date.</p></details></div><h2 id="summary">Summary</h2><ul><li>DevOps means: one team builds and runs the software.</li><li>The loop is plan, code, build, release, deploy, run, watch, learn.</li><li>Everything is in Git, everything that repeats is automated, and changes are small.</li><li>Four numbers show how good the delivery is. Fast teams are also safer.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the main idea of DevOps in one sentence?</summary><p>The people who build the software also run it, with automation and small changes.</p></details><details><summary>Why are small deploys safer than big ones?</summary><p>You understand them, you find the bug quickly, and you can go back easily.</p></details><details><summary>A deploy broke the site. What is a good first question after it is repaired?</summary><p>How could the system allow this? Not: who did it?</p></details></div><h2>Read more about this</h2><ul><li><a href="../cloud-jobs/">Cloud Jobs: Who Does What?</a>: Cloud engineer, DevOps, SRE, platform, architect: what they do and what they need.</li><li><a href="../devops-roadmap/">The Roadmap: 24 Weeks to Your First Interviews</a>: A plan of 24 weeks from zero to your first interviews.</li><li><a href="../cicd-from-zero/">Build Your Own CI/CD From Zero</a>: Build your own small pipeline by hand, and understand what every CI/CD tool does.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../welcome/"><div class="dir">Previous</div><div class="title">Welcome: How to Use This Book</div></a><a class="next" href="../your-computer/"><div class="dir">Next</div><div class="title">Prepare Your Computer</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

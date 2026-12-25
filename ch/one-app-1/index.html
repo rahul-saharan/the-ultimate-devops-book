@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One App 1: The App and Its Tests - The Ultimate DevOps Book</title>
+  <meta name="description" content="A small bookshop with a real database, tests, and everything it needs for production." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="One App 1: The App and Its Tests" />
+  <meta property="og:description" content="A small bookshop with a real database, tests, and everything it needs for production." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-1/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-1/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "One App 1: The App and Its Tests", "description": "A small bookshop with a real database, tests, and everything it needs for production.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "One App, From Code to Production", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/one-app-1/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>One App 1: The App and Its Tests</h1><p>In this part, everything you learned comes together. You take <strong>one small app</strong> from the first line of code to real users. You build it, test it, ship it, watch it, break it, repair it, and change its database while people are buying.</p><p>It costs <strong>nothing</strong>: a free GitHub account and your own computer are enough. Only the very last chapter shows how to move to a real cloud.</p><h2 id="the-whole-way">The whole way</h2><figure class="figure"><figcaption><strong>What you build in this part</strong></figcaption><ol><li><strong>Chapter 1 and 2.</strong> You push code. A pipeline runs the tests.</li><li><strong>Chapter 2.</strong> It builds an image, looks for security holes, and saves the image with a number.</li><li><strong>Chapter 2.</strong> It writes the new number into a second repository.</li><li><strong>Chapter 3.</strong> Argo CD sees the change and brings the new version online.</li><li><strong>Chapter 4.</strong> Prometheus counts errors. A bad version wakes you up, and you go back.</li></ol></figure><div class="table-scroll"><table><thead><tr><th>Chapter</th><th>What you learn</th></tr></thead><tbody><tr><td><strong>1. The App and Its Tests</strong></td><td>A small app that is ready for production</td></tr><tr><td><a href="../one-app-2/">2. The Pipeline</a></td><td>From a push to a scanned image, by itself</td></tr><tr><td><a href="../one-app-3/">3. Online With GitOps</a></td><td>Test and production, run from Git</td></tr><tr><td><a href="../one-app-4/">4. A Bad Day</a></td><td>An alarm, a bad version, going back</td></tr><tr><td><a href="../one-app-5/">5. Change the Database</a></td><td>Rename a column while people buy</td></tr><tr><td><a href="../one-app-6/">6. Into the Real Cloud</a></td><td>The same on EKS with Terraform</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Why a small app?</span></p><p>Big example projects hide the idea behind 200 files. This app has about 100 lines. But it has everything that makes real life hard: a database, money, settings, health checks and numbers to watch.</p></div><h2 id="what-you-need">What you need</h2><ul><li><a href="https://nodejs.org">Node.js</a> 24 or newer, <a href="../containers-basics/">Docker</a> and <a href="../git-teamwork/">Git</a>.</li><li>A free GitHub account.</li><li>For chapter 3 to 5: a computer with 8 GB of memory.</li></ul><p>You do not need to know JavaScript. Read the code like a recipe.</p><h2 id="the-shop">The shop</h2><p>People can look at books and order them. That is all:</p><div class="table-scroll"><table><thead><tr><th>Address</th><th>What it does</th><th>Who uses it</th></tr></thead><tbody><tr><td><code>GET /</code></td><td>Says welcome, and which version runs</td><td>You</td></tr><tr><td><code>GET /books</code></td><td>All books and prices</td><td>Customers</td></tr><tr><td><code>POST /orders</code></td><td>Buy a book</td><td>Customers</td></tr><tr><td><code>GET /health</code></td><td>"I am alive"</td><td>Kubernetes</td></tr><tr><td><code>GET /ready</code></td><td>"I am alive, <strong>and</strong> I can reach the database"</td><td>Kubernetes</td></tr><tr><td><code>GET /metrics</code></td><td>Numbers: how many requests, how fast</td><td>Prometheus</td></tr></tbody></table></div><p>Make a folder <code>bookshop</code>, and in it these files.</p><h3 id="the-price">The price</h3><div class="code-block"><div class="code-top"><span class="filename">src/price.mjs</span></div><pre><code>export function total(cents, count, coupon) {
+  if (!Number.isInteger(count) || count &lt; 1) throw new Error('count must be 1 or more');
+  const sum = cents * count;
+  const off = coupon === 'BOOK10' ? Math.round(sum * 0.1) : 0;
+  return sum - off + (sum - off &gt;= 5000 ? 0 : 490);
+}</code></pre></div><p>Money is always in <strong>cents</strong>, as a whole number. <code>0.1 + 0.2</code> is <code>0.30000000000000004</code> in most programming languages. You do not want that on a bill.</p><p>The rule: shipping costs $4.90, and it is free from $50. The coupon <code>BOOK10</code> takes off 10%.</p><h3 id="the-database">The database</h3><div class="code-block"><div class="code-top"><span class="filename">src/db.mjs</span></div><pre><code>import pg from 'pg';
+
+const url = process.env.DATABASE_URL;
+if (!url) { console.error('DATABASE_URL is missing'); process.exit(1); }
+
+export const db = new pg.Pool({ connectionString: url, max: 5, connectionTimeoutMillis: 3000 });
+db.on('error', (e) =&gt; console.log(JSON.stringify({ level: 'error', msg: `database: ${e.message}` })));</code></pre></div><p>The address of the database comes from the <strong>environment</strong>, not from the code. If it is missing, the app stops at once and says why. A <strong>pool</strong> keeps a few connections open, so that not every request needs a new one.</p><h3 id="the-app">The app</h3><div class="code-block"><div class="code-top"><span class="filename">src/app.mjs</span></div><pre><code>import { createServer } from 'node:http';
+import client from 'prom-client';
+import { total } from './price.mjs';
+
+const version = process.env.VERSION ?? 'local';
+const seconds = new client.Histogram({
+  name: 'http_request_duration_seconds',
+  help: 'Time for one request',
+  labelNames: ['method', 'route', 'code'],
+  buckets: [0.01, 0.05, 0.1, 0.25, 0.5, 1, 2.5],
+});
+const orders = new client.Counter({ name: 'orders_total', help: 'Orders that were saved' });
+
+class BadRequest extends Error {}
+
+async function readJson(req) {
+  let text = '';
+  for await (const part of req) {
+    text += part;
+    if (text.length &gt; 10_000) throw new BadRequest('too long');
+  }
+  try { return JSON.parse(text); } catch { throw new BadRequest('not JSON'); }
+}
+
+const routes = {
+  'GET /': async () =&gt; ({ text: `Welcome to the bookshop (${version})\n` }),
+  'GET /health': async () =&gt; ({ text: 'ok\n' }),
+  'GET /ready': async (db) =&gt; { await db.query('SELECT 1'); return { text: 'ready\n' }; },
+  'GET /metrics': async () =&gt; ({ text: await client.register.metrics(), type: client.register.contentType }),
+  'GET /books': async (db) =&gt; ({ json: (await db.query('SELECT id, title, cents FROM books ORDER BY id')).rows }),
+  'POST /orders': async (db, req) =&gt; {
+    const { bookId, count, coupon } = await readJson(req);
+    const { rows: [book] } = await db.query('SELECT cents FROM books WHERE id = $1', [Number(bookId) || 0]);
+    if (!book) throw new BadRequest('no such book');
+    let cents;
+    try { cents = total(book.cents, count, coupon); } catch (e) { throw new BadRequest(e.message); }
+    const { rows: [order] } = await db.query(
+      'INSERT INTO orders (book_id, count, cents) VALUES ($1, $2, $3) RETURNING id', [bookId, count, cents]);
+    orders.inc();
+    return { code: 201, json: { id: order.id, cents } };
+  },
+};
+
+export function createApp(db) {
+  return createServer(async (req, res) =&gt; {
+    const start = process.hrtime.bigint();
+    const name = `${req.method} ${req.url.split('?')[0]}`;
+    const route = Object.hasOwn(routes, name) ? name : 'other';
+    let out;
+    try {
+      out = route === 'other' ? { code: 404, text: 'not found\n' } : await routes[route](db, req);
+    } catch (e) {
+      const mine = !(e instanceof BadRequest);
+      if (mine) console.log(JSON.stringify({ level: 'error', route, msg: e.message }));
+      out = { code: mine ? 500 : 400, json: { error: mine ? 'something went wrong' : e.message } };
+    }
+    const code = out.code ?? 200;
+    res.writeHead(code, { 'content-type': out.type ?? (out.json ? 'application/json' : 'text/plain') });
+    res.end(out.json ? JSON.stringify(out.json) + '\n' : out.text);
+    seconds.observe({ method: req.method, route, code }, Number(process.hrtime.bigint() - start) / 1e9);
+  });
+}</code></pre></div><p>Look at these lines:</p><ul><li><strong><code>$1, $2, $3</code></strong> in the SQL. The values travel separately from the command. So nobody can sneak a command into a value. This stops <strong>SQL injection</strong>, one of the oldest attacks.</li><li><strong>400 or 500?</strong> <code>BadRequest</code> means: the customer sent nonsense, answer 400. Everything else is our own fault: 500. This difference is important later. Alarms look only at 500.</li><li><strong>The customer never sees the real error</strong>, only "something went wrong". The real reason goes into the log, as JSON.</li><li><strong><code>seconds.observe(...)</code></strong> measures every request.</li></ul><h3 id="start-and-stop">Start and stop</h3><div class="code-block"><div class="code-top"><span class="filename">src/main.mjs</span></div><pre><code>import { createApp } from './app.mjs';
+import { db } from './db.mjs';
+
+const app = createApp(db);
+app.listen(8080, () =&gt; console.log(JSON.stringify({ level: 'info', msg: 'ready' })));
+
+process.on('SIGTERM', () =&gt; {
+  // Answer what is still coming in, but tell each client: this was the last time
+  app.prependListener('request', (req, res) =&gt; res.setHeader('connection', 'close'));
+  app.close(async () =&gt; { await db.end(); process.exit(0); });
+  app.closeIdleConnections();
+  setTimeout(() =&gt; process.exit(1), 20_000).unref();
+});</code></pre></div><p><code>SIGTERM</code> is the message "please stop". Kubernetes sends it at every new version. The app then takes no new requests, finishes the open ones, closes the database, and goes. Without these lines, customers get errors at each release.</p><h3 id="database-changes">Database changes</h3><div class="code-block"><div class="code-top"><span class="filename">migrations/001-start.sql</span></div><pre><code>CREATE TABLE books (
+  id    integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  title text    NOT NULL,
+  cents integer NOT NULL CHECK (cents &gt; 0)
+);
+CREATE TABLE orders (
+  id      integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  book_id integer NOT NULL REFERENCES books (id),
+  count   integer NOT NULL,
+  cents   integer NOT NULL,
+  at      timestamptz NOT NULL DEFAULT now()
+);
+INSERT INTO books (title, cents) VALUES
+  ('DevOps for Beginners', 2900), ('The Quiet Server', 1500), ('Cooking With Containers', 3900);</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">src/migrate.mjs</span></div><pre><code>import { readdir, readFile } from 'node:fs/promises';
+import { db } from './db.mjs';
+
+const c = await db.connect();
+try {
+  await c.query('SELECT pg_advisory_lock(42)');          // only one migration at a time
+  await c.query('CREATE TABLE IF NOT EXISTS migrations (name text PRIMARY KEY, at timestamptz DEFAULT now())');
+  const done = new Set((await c.query('SELECT name FROM migrations')).rows.map((r) =&gt; r.name));
+  for (const name of (await readdir('migrations')).filter((f) =&gt; f.endsWith('.sql')).sort()) {
+    if (done.has(name)) continue;
+    await c.query('BEGIN');
+    await c.query(await readFile(`migrations/${name}`, 'utf8'));
+    await c.query('INSERT INTO migrations (name) VALUES ($1)', [name]);
+    await c.query('COMMIT');
+    console.log(`done: ${name}`);
+  }
+  console.log('database is up to date');
+} finally {
+  c.release(true);
+  await db.end();
+}</code></pre></div><p>A <strong>migration</strong> is a file with one change to the database. The table <code>migrations</code> remembers which files were already used. You can start this program ten times, and nothing happens twice.</p><p><code>pg_advisory_lock</code> is a lock inside the database. If two copies start at the same moment, the second one waits.</p><h3 id="the-package-file">The package file</h3><div class="code-block"><div class="code-top"><span class="filename">package.json</span></div><pre><code>{
+  "name": "bookshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "migrate": "node src/migrate.mjs",
+    "test": "node --test 'test/*.test.mjs'"
+  },
+  "dependencies": {
+    "pg": "^8.16.0",
+    "prom-client": "^15.1.0"
+  }
+}</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">.gitignore</span></div><pre><code>node_modules</code></pre></div><h2 id="start-it-on-your-computer">Start it on your computer</h2><p>A real database is one file away:</p><div class="code-block"><div class="code-top"><span class="filename">compose.yaml</span></div><pre><code>services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: test
+    ports: ["127.0.0.1:5432:5432"]</code></pre></div><div class="code-block"><pre><code>npm install
+docker compose up -d --wait
+export DATABASE_URL=postgres://postgres:test@localhost:5432/postgres
+npm run migrate
+npm start</code></pre></div><div class="code-block"><pre><code>{"level":"info","msg":"ready"}</code></pre></div><p>In a second window:</p><div class="code-block"><pre><code>curl localhost:8080/books
+curl -d '{"bookId":1,"count":2,"coupon":"BOOK10"}' localhost:8080/orders</code></pre></div><div class="code-block"><pre><code>[{"id":1,"title":"DevOps for Beginners","cents":2900}, ...]
+{"id":1,"cents":5220}</code></pre></div><p>Two books cost $58.00. Minus 10% is $52.20. That is more than $50, so shipping is free.</p><div class="callout good"><p class="callout-title"><span>Port 5432 is already used?</span></p><p>Then another PostgreSQL runs on your computer. Change the first number: <code>&quot;127.0.0.1:5433:5432&quot;</code>, and use 5433 in <code>DATABASE_URL</code>.</p></div><h2 id="the-tests">The tests</h2><figure class="figure"><ul><li>price.test.mjs only the calculation milliseconds</li><li>api.test.mjs real app + real database 1 second</li><li>Chapter 4: the alarm real users</li></ul></figure><div class="code-block"><div class="code-top"><span class="filename">test/price.test.mjs</span></div><pre><code>import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { total } from '../src/price.mjs';
+
+test('small orders pay for shipping', () =&gt; assert.equal(total(1500, 1), 1990));
+test('shipping is free from exactly 50 dollars', () =&gt; assert.equal(total(5000, 1), 5000));
+test('the coupon can bring shipping back', () =&gt; assert.equal(total(5000, 1, 'BOOK10'), 4990));
+test('refuses strange counts', () =&gt; {
+  for (const count of [0, -1, 1.5, '2', undefined]) assert.throws(() =&gt; total(1500, count), /count/);
+});</code></pre></div><p>The second test is the most important one. "Free from $50": is <strong>exactly</strong> $50 free? Mistakes live at such borders.</p><div class="code-block"><div class="code-top"><span class="filename">test/api.test.mjs</span></div><pre><code>import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../src/app.mjs';
+import { db } from '../src/db.mjs';
+
+let url;
+const app = createApp(db);
+before(async () =&gt; {
+  await new Promise((ok) =&gt; app.listen(0, ok));
+  url = `http://localhost:${app.address().port}`;
+});
+after(async () =&gt; { app.close(); await db.end(); });
+
+const order = (body) =&gt; fetch(`${url}/orders`, { method: 'POST', body: JSON.stringify(body) });
+
+test('lists the books', async () =&gt; {
+  const books = await (await fetch(`${url}/books`)).json();
+  assert.equal(books[0].title, 'DevOps for Beginners');
+});
+
+test('an order is really in the database', async () =&gt; {
+  const res = await order({ bookId: 1, count: 2 });
+  assert.equal(res.status, 201);
+  const { id, cents } = await res.json();
+  assert.equal(cents, 5800);
+  const { rows } = await db.query('SELECT count, cents FROM orders WHERE id = $1', [id]);
+  assert.deepEqual(rows, [{ count: 2, cents: 5800 }]);
+});
+
+test('bad input gives 400 and not 500', async () =&gt; {
+  assert.equal((await order({ bookId: 999, count: 1 })).status, 400);
+  assert.equal((await order({ bookId: 1, count: 0 })).status, 400);
+  assert.equal((await order({ bookId: "1'; DROP TABLE books;--", count: 1 })).status, 400);
+  assert.equal((await fetch(`${url}/orders`, { method: 'POST', body: 'hello' })).status, 400);
+});
+
+test('unknown pages give 404', async () =&gt; assert.equal((await fetch(`${url}/admin`)).status, 404));</code></pre></div><p>These tests start the <strong>real app</strong> and use a <strong>real PostgreSQL</strong>. No fake database. One test even sends an attack: <code>1&#x27;; DROP TABLE books;--</code>. The answer is 400, and the table is still there.</p><div class="code-block"><pre><code>npm test</code></pre></div><div class="code-block"><pre><code># tests 8
+# pass 8
+# fail 0</code></pre></div><h2 id="put-it-in-an-image">Put it in an image</h2><div class="code-block"><div class="code-top"><span class="filename">Dockerfile</span></div><pre><code>FROM node:24-slim AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+FROM node:24-slim
+ARG VERSION=local
+ENV NODE_ENV=production VERSION=$VERSION
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY package.json ./
+COPY src ./src
+COPY migrations ./migrations
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+USER node
+EXPOSE 8080
+CMD ["node", "src/main.mjs"]</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">.dockerignore</span></div><pre><code>node_modules
+.git
+test</code></pre></div><div class="table-scroll"><table><thead><tr><th>Line</th><th>Why</th></tr></thead><tbody><tr><td>Two <code>FROM</code> lines</td><td>The first one gets the packages. The second one takes only the result.</td></tr><tr><td><code>COPY package*.json</code> before <code>COPY src</code></td><td>You change code often, packages rarely. Docker then takes the packages from its memory.</td></tr><tr><td><code>npm ci</code></td><td>Installs exactly what the lock file says. Same result today and in a year.</td></tr><tr><td><code>ARG VERSION</code></td><td>The pipeline puts the number in.</td></tr><tr><td><code>rm -rf ... npm</code></td><td>The finished app does not need npm. What is not there has no security holes.</td></tr><tr><td><code>USER node</code></td><td>The app is not root.</td></tr></tbody></table></div><div class="code-block"><pre><code>docker build --build-arg VERSION=hand -t bookshop:hand .
+docker run --rm --network host -e DATABASE_URL bookshop:hand
+curl localhost:8080</code></pre></div><div class="code-block"><pre><code>Welcome to the bookshop (hand)</code></pre></div><div class="callout "><p class="callout-title"><span>Mac and Windows</span></p><p><code>--network host</code> works in Docker Desktop only if you switch it on in the settings (Resources &gt; Network). Or use <code>-p 8080:8080</code> and write <code>host.docker.internal</code> in place of <code>localhost</code> in <code>DATABASE_URL</code>.</p></div><h2 id="save-it-in-git">Save it in Git</h2><div class="code-block"><pre><code>git init -b main
+git add .
+git status
+git commit -m "The bookshop"</code></pre></div><p>Look at <code>git status</code> before the commit. <code>node_modules</code> must not be in the list, but <code>package-lock.json</code> must be.</p><div class="callout cost"><p class="callout-title"><span>Price so far: $0</span></p><p>Everything runs on your computer. When you finish for today: <code>docker compose stop</code>. The orders stay. With <code>docker compose down -v</code> they are gone.</p></div><div class="callout plain"><p class="callout-title"><span>Try it yourself</span></p><ol><li>Stop the database with <code>docker compose stop db</code>. What do <code>/health</code> and <code>/ready</code> say now? Why are there two?</li><li>A customer orders 1 copy of "Cooking With Containers" (3900) with the coupon. Calculate the price first, then ask the app.</li><li>Change <code>&gt;= 5000</code> into <code>&gt; 5000</code> and run the tests. Which one gets red?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>/health</code> says <code>ok</code>, and <code>/ready</code> gives 500. The app is alive, so a restart does not help. But it should get no customers at the moment.</li><li value="2">3900 − 390 + 490 = 4000.</li><li value="3">"shipping is free from exactly 50 dollars".</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>One small app, but ready for production: settings from outside, health checks, metrics, clean stop, no root.</li><li>Money is in cents. SQL values go through <code>$1</code>.</li><li>400 is the customer's mistake, 500 is ours. Alarms look at 500.</li><li>Database changes are numbered files, and a program uses each one exactly once.</li><li>The tests use a real database.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why does the app have both /health and /ready?</summary><p>/health asks "is the program alive?" If not, Kubernetes starts it again. /ready asks "can it work now?" If the database is away, a restart does not help, but the app should get no customers.</p></details><details><summary>Why does the test use exactly 5000 cents?</summary><p>Because mistakes happen at borders. "More than 50" and "50 or more" differ only for exactly 50 dollars.</p></details><details><summary>What happens if you start the migration program twice?</summary><p>Nothing the second time. The table migrations remembers which files are done, and the lock lets only one program work at a time.</p></details></div><h2>Read more about this</h2><ul><li><a href="../testing/">Automatic Tests: Know That It Works</a>: Unit, integration, end-to-end, load and smoke tests, each with a small example that runs.</li><li><a href="../twelve-factor/">Build Apps That Are Easy to Run</a>: Twelve rules that make an app easy to run in any cloud.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../repair-lab-k8s/"><div class="dir">Previous</div><div class="title">Repair Lab 2: Eight Broken Clusters</div></a><a class="next" href="../one-app-2/"><div class="dir">Next</div><div class="title">One App 2: The Pipeline</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

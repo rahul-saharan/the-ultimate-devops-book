@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>40 Interview Questions With Simple Answers - The Ultimate DevOps Book</title>
+  <meta name="description" content="40 common questions with short, clear answers." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="40 Interview Questions With Simple Answers" />
+  <meta property="og:description" content="40 common questions with short, clear answers." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/interview/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/interview/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "40 Interview Questions With Simple Answers", "description": "40 common questions with short, clear answers.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Your Cloud Career", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/interview/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>40 Interview Questions With Simple Answers</h1><p>Cover the answer, say yours <strong>out loud</strong>, and then compare. In an interview, short and clear is better than long and perfect.</p><div class="callout good"><p class="callout-title"><span>How to answer</span></p><ol><li>One sentence that answers the question.</li><li>One reason or one example <strong>from your own project</strong>.</li><li>One disadvantage or cost. This shows real experience.</li></ol></div><h2 id="basics">Basics</h2><p><strong>1. What is cloud computing?</strong> Renting computers, storage and services over the internet, and paying for what you use, in place of buying your own.</p><p><strong>2. What is the difference between a Region and an Availability Zone?</strong> A Region is an area of the world, such as Mumbai. It has at least three zones. A zone is one or more data centers with their own power and network. I use several zones so that one failure does not stop my app.</p><p><strong>3. What is the shared responsibility model?</strong> AWS protects the cloud: buildings, hardware, network. I protect what I put <strong>in</strong> the cloud: my data, access rights, system updates and settings.</p><p><strong>4. How do you choose a Region?</strong> Laws about data, distance to users, services that are available, and price.</p><p><strong>5. What is the difference between scaling up and scaling out?</strong> Up means a bigger server. Out means more servers. Out is safer, because one can fail.</p><h2 id="iam-and-security">IAM and security</h2><p><strong>6. What is the difference between a user, a group and a role?</strong> A user is one person with a long-term login. A group is a set of users. A role has no password. People or services take it for a short time and get temporary keys.</p><p><strong>7. How does an app on EC2 read from S3 safely?</strong> With an IAM role on the server. No access keys in the code.</p><p><strong>8. An Allow and a Deny apply to the same action. Who wins?</strong> An explicit Deny always wins.</p><p><strong>9. What is least privilege?</strong> Give only the permissions that are needed, on only the resources that are needed.</p><p><strong>10. An access key is on GitHub. What do you do?</strong> Make it inactive at once. Look in CloudTrail for what it did. Remove what the attacker created. Move to roles, so it cannot happen again.</p><p><strong>11. What is the difference between a security group and a network ACL?</strong> A security group is on the server and remembers connections, so the answer is allowed automatically. It has only allow rules. A network ACL is on the subnet, does not remember, and also has deny rules.</p><p><strong>12. Where do you keep a database password?</strong> In Secrets Manager or Parameter Store. The app reads it with its role.</p><h2 id="network">Network</h2><p><strong>13. What makes a subnet public?</strong> Its route table sends <code>0.0.0.0/0</code> to an internet gateway.</p><p><strong>14. What does a NAT gateway do, and what is the problem with it?</strong> It lets private servers start connections to the internet, while nobody can connect in. The problem is the cost: about $33 a month plus $0.045 per GB.</p><p><strong>15. How do you reach S3 from a private subnet for less money?</strong> With a gateway endpoint. It is free.</p><p><strong>16. When do you use an ALB, and when an NLB?</strong> ALB for websites and APIs, because it understands paths and hosts. NLB for other protocols, very high speed, or fixed IP addresses.</p><p><strong>17. What happens when you type an address into a browser?</strong> DNS finds the IP. The browser opens a secure connection, for example to CloudFront. If the page is not in the cache, CloudFront asks the load balancer, which asks a healthy server, which asks the database. The answer goes back the same way.</p><h2 id="compute">Compute</h2><p><strong>18. EC2, Fargate or Lambda?</strong> Lambda for short jobs and uneven traffic. Fargate for containers that run all the time without server work. EC2 when I need full control or special hardware.</p><p><strong>19. What is a cold start?</strong> The first request after a pause is slower, because Lambda must start the environment. I use small packages, and provisioned concurrency only where it matters.</p><p><strong>20. How does Auto Scaling know when to add servers?</strong> With target tracking, I say "keep processor use at 50%", and it adds or removes servers.</p><p><strong>21. What is the difference between stopping and terminating a server?</strong> Stop is like turning off a computer. The disk stays, and I pay for it. Terminate deletes the server and usually its main disk.</p><p><strong>22. ECS or EKS?</strong> ECS is simpler and only for AWS. EKS is Kubernetes: more powerful, more work, and $73 a month for each cluster. I choose EKS if the team already knows Kubernetes.</p><h2 id="storage-and-databases">Storage and databases</h2><p><strong>23. S3, EBS or EFS?</strong> S3 for files through an API. EBS is a disk for one server. EFS is a shared folder for many servers.</p><p><strong>24. How do you make S3 cheaper?</strong> Lifecycle rules: move old files to cheaper classes, and delete old versions and unfinished uploads.</p><p><strong>25. SQL or DynamoDB?</strong> SQL when I have relations and many kinds of questions. DynamoDB when I know my questions and need steady speed at any size.</p><p><strong>26. Multi-AZ or read replica?</strong> Multi-AZ is for safety. A replica is for more read speed. They solve different problems.</p><p><strong>27. What is a good partition key?</strong> One with many different values and even use, such as a user ID. A date is bad, because all writes of today go to one place.</p><p><strong>28. What are RPO and RTO?</strong> RPO: how much data I can lose. RTO: how long I can be down.</p><h2 id="messages">Messages</h2><p><strong>29. Why use a queue?</strong> The parts do not need to work at the same time or speed. If the worker is down, messages wait and nothing is lost.</p><p><strong>30. SQS, SNS or EventBridge?</strong> SQS: one queue, one group of workers. SNS: send one message to many. EventBridge: send events by rules to many targets.</p><p><strong>31. A message is processed twice. What do you do?</strong> This is normal with SQS. I make the worker <strong>idempotent</strong>: I save the message ID or order ID, and skip it when I see it again.</p><p><strong>32. What is a dead-letter queue?</strong> A place for messages that failed several times. I set an alarm on it, look at the reason, fix it and send them again.</p><h2 id="cost">Cost</h2><p><strong>33. The bill doubled this month. What do you do?</strong> Cost Explorer, daily, by service. I find the day and the service, then group by usage type. CloudTrail tells me who created it. I stop it, fix the cause and add an alert.</p><p><strong>34. Name five ways to save money.</strong> Delete unused things, turn off test servers at night, use the right size and ARM, use CloudFront and S3 endpoints for data, and buy a Savings Plan for the steady part.</p><p><strong>35. Savings Plan or Spot?</strong> A Savings Plan for work that runs all the time. Spot for work that can be interrupted. Many systems use both.</p><h2 id="operations-and-design">Operations and design</h2><p><strong>36. Why Infrastructure as Code?</strong> I can create the same thing again, see changes in Git, review them, and delete everything with one command.</p><p><strong>37. How do you deploy without downtime?</strong> With rolling, blue/green or canary. New servers must pass health checks before they get users. Database changes in small steps that also work with the old code.</p><p><strong>38. The website is slow. How do you find the reason?</strong> I follow the request: CloudFront, load balancer, server, database. I look at p95 times, errors and database load, and often find a slow query. I measure before I change anything.</p><p><strong>39. Design a photo-sharing app.</strong> The app gets a presigned URL and uploads directly to S3. An event starts a Lambda function that makes small versions. Data about photos is in DynamoDB. CloudFront shows the images. Cognito does the login. Then I talk about limits, cost and what I would do for 10 million users.</p><p><strong>40. Tell me about a mistake you made.</strong> Be honest and end with what you changed. For example: "I left a NAT gateway running for a month. Now everything I test is in a CloudFormation stack, and I have a daily cost email."</p><h2 id="questions-that-you-can-ask-them">Questions that you can ask them</h2><ul><li>How do you deploy, and how often?</li><li>What happened in your last outage, and what did you change?</li><li>Who looks at the AWS bill?</li><li>What would I work on in the first three months?</li></ul><div class="callout plain"><p class="callout-title"><span>Practice</span></p><p>Choose five questions a day. Record yourself with your phone. If an answer is longer than one minute, make it shorter.</p><details class="answers"><summary>A form that always works</summary><p>One sentence as the direct answer. One example from your own work. One sentence about a limit or a cost. Example: "A NAT gateway lets private servers go out to the internet. I used one in my VPC project. It costs about $33 a month before any traffic, so for S3 I used a free gateway endpoint."</p></details></div><h2 id="summary">Summary</h2><ul><li>Answer first, then one reason, then one disadvantage.</li><li>Use examples from your own projects.</li><li>"I do not know, but I would look here" is a good answer.</li></ul><h2>Read more about this</h2><ul><li><a href="../interview-scenarios/">Interview: Twelve Situations</a>: &quot;The site is down. What do you do?&quot; Twelve situations with good answers.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cv-portfolio/"><div class="dir">Previous</div><div class="title">Your Portfolio and Your CV</div></a><a class="next" href="../interview-devops/"><div class="dir">Next</div><div class="title">52 DevOps Interview Questions</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

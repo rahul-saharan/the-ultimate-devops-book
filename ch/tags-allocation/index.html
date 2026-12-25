@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tags: Who Spent This? - The Ultimate DevOps Book</title>
+  <meta name="description" content="Label resources so each team and project sees its own cost." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Tags: Who Spent This?" />
+  <meta property="og:description" content="Label resources so each team and project sees its own cost." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/tags-allocation/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/tags-allocation/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tags: Who Spent This?", "description": "Label resources so each team and project sees its own cost.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/tags-allocation/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Tags: Who Spent This?</h1><p>Your bill says "EC2: $900". Is that the website, the mobile app or a test that someone forgot? AWS cannot know. You must <strong>label</strong> things. In AWS, a label is called a <strong>tag</strong>.</p><p>A tag has two parts, a <strong>key</strong> and a <strong>value</strong>:</p><div class="code-block"><pre><code>project = website
+env     = production
+owner   = asha</code></pre></div><p>Think of a shared fridge. Without names on the boxes, nobody knows whose food is old, and nobody throws it away.</p><h2 id="a-small-set-of-good-tags">A small set of good tags</h2><p>Do not create twenty tags. Four are enough at the start:</p><div class="table-scroll"><table><thead><tr><th>Key</th><th>Example values</th><th>Question it answers</th></tr></thead><tbody><tr><td><code>project</code></td><td><code>website</code>, <code>mobile-api</code></td><td>What is it for?</td></tr><tr><td><code>env</code></td><td><code>production</code>, <code>test</code>, <code>dev</code></td><td>Can we turn it off at night?</td></tr><tr><td><code>owner</code></td><td><code>asha</code>, <code>team-data</code></td><td>Who do we ask?</td></tr><tr><td><code>delete-after</code></td><td><code>2027-01-15</code>, <code>never</code></td><td>Can we delete it?</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Write tags the same way every time</span></p><p><code>Project</code>, <code>project</code> and <code>PROJECT</code> are <strong>three different tags</strong>. <code>prod</code> and <code>production</code> are two different values. Choose small letters, write the list down, and use it everywhere.</p></div><h2 id="add-tags">Add tags</h2><p>When you create something:</p><div class="code-block"><pre><code>aws ec2 run-instances --image-id ami-0abc1234 --instance-type t4g.micro \
+  --tag-specifications \
+  'ResourceType=instance,Tags=[{Key=project,Value=website},{Key=env,Value=test},{Key=owner,Value=asha}]' \
+  'ResourceType=volume,Tags=[{Key=project,Value=website},{Key=env,Value=test},{Key=owner,Value=asha}]'</code></pre></div><p>Later, for many things at once:</p><div class="code-block"><pre><code>aws resourcegroupstaggingapi tag-resources \
+  --resource-arn-list \
+    arn:aws:ec2:us-east-1:111122223333:instance/i-0abc1234 \
+    arn:aws:s3:::my-bucket-name \
+  --tags project=website,env=production</code></pre></div><p>The console has <strong>Tag Editor</strong>, under Resource Groups. It searches all Regions and lets you fix many resources together.</p><div class="callout bad"><p class="callout-title"><span>The disk has no tag</span></p><p>When you tag a server, its disk is <strong>not</strong> tagged by itself. Tag both, as in the first example. Snapshots also need tags.</p></div><h2 id="the-step-everyone-forgets-activate">The step everyone forgets: activate</h2><p>Tags do not show in billing until you <strong>activate</strong> them.</p><ol><li>Open <strong>Billing and Cost Management</strong>, then <strong>Cost allocation tags</strong>.</li><li>Find <code>project</code>, <code>env</code> and <code>owner</code>.</li><li>Select them and choose <strong>Activate</strong>.</li></ol><p>It can take up to 24 hours. Activation normally works from now on, so do it early. You can also ask AWS to <strong>backfill</strong> (go back) up to 12 months for a tag that was already on the resources.</p><div class="code-block"><pre><code>aws ce update-cost-allocation-tags-status \
+  --cost-allocation-tags-status \
+  TagKey=project,Status=Active TagKey=env,Status=Active TagKey=owner,Status=Active</code></pre></div><p>Now open Cost Explorer and group by <strong>Tag: project</strong>. You see the cost of each project.</p><h2 id="what-about-things-with-no-tag">What about things with no tag?</h2><p>Cost Explorer shows them as <strong>No tag key</strong>. At the start this may be half of your bill. That is normal. Look at the largest items and tag them. A good goal is <strong>80% to 90%</strong> tagged. You will never reach 100%, because some charges cannot have tags.</p><p>Find servers with no <code>project</code> tag:</p><div class="code-block"><pre><code>aws ec2 describe-instances \
+  --query "Reservations[].Instances[] | [?!not_null(Tags[?Key=='project'].Value | [0])].[InstanceId,InstanceType,LaunchTime]" \
+  --output table</code></pre></div><h2 id="make-tags-happen-by-themselves">Make tags happen by themselves</h2><p>People forget. Use tools that do not:</p><div class="table-scroll"><table><thead><tr><th>Method</th><th>How it helps</th></tr></thead><tbody><tr><td><strong>Terraform <code>default_tags</code></strong>, or tags on a CloudFormation stack</td><td>Everything created by the code gets the tags</td></tr><tr><td><strong>Tag policies</strong> (Organizations)</td><td>Check spelling and allowed values</td></tr><tr><td><strong>An IAM rule</strong></td><td>"You cannot start a server without a <code>project</code> tag"</td></tr><tr><td><strong>A weekly report</strong></td><td>A list of resources with no tags, sent to the team</td></tr></tbody></table></div><p>An IAM rule that asks for a tag:</p><div class="code-block"><div class="code-top"><span class="filename">require-tag.json</span></div><pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "NeedProjectTag",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:*:*:instance/*",
+      "Condition": { "Null": { "aws:RequestTag/project": "true" } }
+    }
+  ]
+}</code></pre></div><h2 id="accounts-are-the-best-tag">Accounts are the best tag</h2><p>For big things, do not depend on tags. Give <strong>production</strong> and <strong>test</strong> their own accounts. Then every charge belongs to one of them, with nothing to forget. Use tags for the details inside an account.</p><h2 id="cost-categories-groups-for-people">Cost Categories: groups for people</h2><p>The finance team does not want to see 40 tag values. <strong>Cost Categories</strong> put things together under a simple name:</p><ul><li>"Shop" = account A + tag <code>project=website</code> + tag <code>project=mobile-api</code></li><li>"Data team" = account C</li><li>"Shared" = everything else, split between the teams</li></ul><p>It is free. You find it in the Billing console.</p><h2 id="shared-costs">Shared costs</h2><p>Some things are used by everyone: a NAT gateway, a load balancer, a Kubernetes cluster. How do you split them?</p><ol><li><strong>Equal parts:</strong> simple. Good for small teams.</li><li><strong>By size:</strong> the team with 60% of the direct cost pays 60% of the shared cost.</li><li><strong>By real use:</strong> AWS can now split ECS, EKS, S3 and NAT gateway costs by who used them. This is called <strong>split cost allocation data</strong>, and it appears in Data Exports.</li></ol><p>Start with 1 or 2. An exact number that nobody understands is not better than a simple one that everyone accepts.</p><div class="callout "><p class="callout-title"><span>Showback and chargeback</span></p><p><strong>Showback:</strong> show each team what it spent. <strong>Chargeback:</strong> take the money from the team's budget. Start with showback. When people <strong>see</strong> their number, most of them fix it without being asked.</p></div><h2 id="do-not-put-secrets-in-tags">Do not put secrets in tags</h2><p>Tags are not private. Many people and tools can read them. Never write passwords or customer names in a tag.</p><div class="callout plain"><p class="callout-title"><span>Who pays for this?</span></p><ol><li>Three teams share one account. Make a plan with only four tags, and write one example of each.</li><li>35% of the cost has no tag. What are the usual reasons?</li><li>One Kubernetes cluster is used by all three teams, $900 a month. How do you split it?</li><li>Somebody writes the tag <code>Env=Prod</code>, and somebody else <code>env=production</code>. What helps?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>project=shop</code>, <code>env=prod</code>, <code>owner=team-a</code>, <code>delete-after=2027-01-31</code>.</li><li value="2">Snapshots, disks and network traffic, things from before the tags, and things that cannot have a tag, such as tax or support.</li><li value="3">By the requested CPU and memory of each namespace, for example with OpenCost. A simple start: three equal parts, and everybody knows that it is not exact.</li><li value="4">A fixed list of values, checked in the pipeline or with a <em>tag policy</em>. For AWS, these are two different tags.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Four tags are enough: project, env, owner, delete-after.</li><li>Activate them in the Billing console, or they do not show in reports.</li><li>Tag disks and snapshots too.</li><li>Use separate accounts for the biggest split, and tags for details.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You tagged everything last week, but Cost Explorer shows no tags. Why?</summary><p>The tags are probably not activated as cost allocation tags, or 24 hours have not passed.</p></details><details><summary>Are Project and project the same tag?</summary><p>No. Capital letters matter.</p></details><details><summary>What is better than a tag for splitting production and test?</summary><p>Two separate AWS accounts.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cost-routine/">Your Monthly Cost Routine</a>: A 5-minute weekly check, a monthly check, and a cost culture for teams.</li><li><a href="../terraform-start/">Terraform: From the First File to a Web Server</a>: Terraform from the first file to a working web server, step by step.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cost-explorer/"><div class="dir">Previous</div><div class="title">Cost Explorer: Find Where Money Goes</div></a><a class="next" href="../ways-to-pay/"><div class="dir">Next</div><div class="title">On-Demand, Savings Plans, Reserved and Spot</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

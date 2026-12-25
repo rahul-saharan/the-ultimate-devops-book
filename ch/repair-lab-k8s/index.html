@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repair Lab 2: Eight Broken Clusters - The Ultimate DevOps Book</title>
+  <meta name="description" content="Eight broken Kubernetes apps on your computer: images, probes, memory, DNS, network rules and rights." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Repair Lab 2: Eight Broken Clusters" />
+  <meta property="og:description" content="Eight broken Kubernetes apps on your computer: images, probes, memory, DNS, network rules and rights." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/repair-lab-k8s/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/repair-lab-k8s/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Repair Lab 2: Eight Broken Clusters", "description": "Eight broken Kubernetes apps on your computer: images, probes, memory, DNS, network rules and rights.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/repair-lab-k8s/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Repair Lab 2: Eight Broken Clusters</h1><p>You know how to start a Deployment. But in the job, people call you when it does <strong>not</strong> start, or when it runs and still nobody can use it. This lab breaks a small shop in Kubernetes in eight ways. Some of them show a clear error. The hard ones show <strong>nothing</strong>, and all lights are green.</p><p>Do <a href="../repair-lab/">the first repair lab</a> before this one, and read <a href="../k8s-debug/">When Pods Do Not Start</a>. The rules are the same: 15 minutes, one idea at a time, and write down what you found.</p><h2 id="the-shop">The shop</h2><figure class="figure"><figcaption><strong>What should happen. In each case, one line is broken.</strong></figcaption><ol><li>The Pod <strong>tester</strong> plays the customer. The check asks <code>http://shop</code> from there.</li><li>The Service sends the request to the Pod.</li><li>In some cases, the shop needs another service.</li><li>In one case, it asks Kubernetes itself which Pods exist.</li></ol></figure><h2 id="set-up">Set up</h2><p>You need a cluster with <strong>kind</strong>, and <code>kubectl</code>. <a href="../k8s-basics/">Kubernetes From Zero</a> shows how to install them.</p><div class="code-block"><pre><code>kind create cluster --name lab</code></pre></div><p>Save this script as <code>klab.sh</code> in <code>~/book/repair</code>. Again: do not read the functions <code>start_1</code> to <code>start_8</code> before you are done.</p><div class="code-block"><div class="code-top"><span class="filename">klab.sh</span></div><pre><code>#!/usr/bin/env bash
+# The Kubernetes repair lab:   ./klab.sh start 3   repair it   ./klab.sh check 3   ./klab.sh stop
+set -euo pipefail
+k() { kubectl -n lab "$@"; }
+ask() { k exec tester -- wget -qO- -T 4 "http://$1" | grep -q "$2"; }
+
+stop() {
+  k delete pod --all --grace-period=1 --ignore-not-found &gt;/dev/null 2&gt;&amp;1 || true
+  kubectl delete namespace lab --ignore-not-found &gt;/dev/null
+}
+
+base() {
+  kubectl create namespace lab --dry-run=client -o yaml | kubectl apply -f - &gt;/dev/null
+  k run tester --image=nginx:1.29-alpine --command -- sleep 1d &gt;/dev/null
+  k create configmap code --from-literal=app.py='
+import os, socket, ssl, time, urllib.request
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+def work():
+    mode = os.environ.get("MODE", "simple")
+    if mode == "catalog":
+        return urllib.request.urlopen("http://catalog/", timeout=3).status
+    if mode == "pay":
+        call = urllib.request.Request("http://catalog/", headers={"X-Key": os.environ["PAY_KEY"]})
+        return urllib.request.urlopen(call, timeout=3).status
+    if mode == "pods":
+        folder = "/var/run/secrets/kubernetes.io/serviceaccount/"
+        call = urllib.request.Request("https://kubernetes.default.svc/api/v1/namespaces/lab/pods",
+            headers={"Authorization": "Bearer " + open(folder + "token").read()})
+        return urllib.request.urlopen(call, timeout=3, context=ssl.create_default_context(cafile=folder + "ca.crt")).status
+
+class Shop(BaseHTTPRequestHandler):
+    def do_GET(self):
+        status, text = 200, "shop is open"
+        try:
+            if self.path != "/health": work()
+        except Exception as error:
+            status, text = 500, f"{type(error).__name__}: {error}"
+            print("ERROR", text, flush=True)
+        self.send_response(status); self.end_headers(); self.wfile.write((text + "\n").encode())
+    def log_message(self, *args): pass
+
+time.sleep(int(os.environ.get("START_SECONDS", "0")))
+print("listening on port 8000", flush=True)
+HTTPServer(("0.0.0.0", 8000), Shop).serve_forever()' &gt;/dev/null
+  k create deployment catalog --image=nginx:1.29-alpine &gt;/dev/null
+  k expose deployment catalog --port=80 &gt;/dev/null
+}
+
+# shop &lt;mode&gt; &lt;extra lines for the container&gt; &lt;extra lines for the pod&gt;
+shop() {
+  k apply -f - &gt;/dev/null &lt;&lt;EOF
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: shop}
+  template:
+    metadata:
+      labels: {app: shop}
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: shop
+          image: python:3.14-slim
+          command: [python, /code/app.py]
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: MODE, value: $1}
+          volumeMounts: [{name: code, mountPath: /code}]
+$2
+$3
+      volumes: [{name: code, configMap: {name: code}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop
+spec:
+  selector: {app: shop}
+  ports: [{port: 80, targetPort: 8000}]
+EOF
+}
+
+start_1() {
+  shop simple "" ""
+  k patch service shop -p '{"spec":{"selector":{"app":"shop-web"}}}' &gt;/dev/null
+}
+
+start_2() {
+  k create quota team --hard=limits.memory=1Gi,pods=10 &gt;/dev/null
+  shop simple "" ""
+}
+
+start_3() { shop simple "" "      nodeSelector: {disk: ssd}"; }
+
+start_4() {
+  shop simple "" ""
+  k rollout status deployment shop --timeout=90s &gt;/dev/null
+  k set image deployment shop shop=python:3.14-slimm &gt;/dev/null
+}
+
+start_5() {
+  shop simple "          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 3
+            failureThreshold: 2" ""
+  k set env deployment shop START_SECONDS=15 &gt;/dev/null
+}
+
+start_6() {
+  shop catalog "" ""
+  k apply -f - &gt;/dev/null &lt;&lt;'EOF'
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shop-out
+spec:
+  podSelector:
+    matchLabels: {app: shop}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app: catalog}
+      ports: [{port: 80}]
+EOF
+}
+
+start_7() {
+  k create serviceaccount shop &gt;/dev/null
+  k create role shop --verb=get --resource=pods &gt;/dev/null
+  k create rolebinding shop --role=shop --serviceaccount=lab:shop &gt;/dev/null
+  shop pods "" "      serviceAccountName: shop"
+}
+
+start_8() {
+  k apply -f - &gt;/dev/null &lt;&lt;EOF
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pay
+data:
+  key: $(echo 'live-key-1234' | base64)
+EOF
+  shop pay "" ""
+  k set env deployment shop --from=secret/pay --prefix=PAY_ &gt;/dev/null
+}
+
+ready() { k rollout status deployment shop --timeout="${WAIT:-60}s" &gt;/dev/null 2&gt;&amp;1; }
+
+n="${2:-0}"
+case "${1:-}-$n" in
+  start-[1-8])
+    stop
+    base
+    "start_$n"
+    echo "Case $n is broken. Look at it with: kubectl -n lab get all" ;;
+  check-[1-8])
+    if ready &amp;&amp; ask shop "shop is open"; then echo "REPAIRED. Well done!"; else echo "Still broken."; exit 1; fi ;;
+  stop-*) stop; echo "All clean." ;;
+  *) echo "usage: ./klab.sh start 1..8 | check 1..8 | stop"; exit 2 ;;
+esac</code></pre></div><div class="code-block"><pre><code>chmod +x klab.sh
+./klab.sh start 1
+kubectl config set-context --current --namespace lab</code></pre></div><p>The last line makes <code>lab</code> your normal namespace, so that you do not need <code>-n lab</code> each time. To ask like a customer:</p><div class="code-block"><pre><code>kubectl exec tester -- wget -qO- -T 4 http://shop</code></pre></div><div class="callout good"><p class="callout-title"><span>Four commands before you think</span></p><p><code>kubectl get pods -o wide</code>, <code>kubectl describe pod NAME</code>, <code>kubectl logs NAME --previous</code>, and <code>kubectl get events --sort-by=.lastTimestamp</code>. If there is no Pod at all, <code>describe</code> the <strong>ReplicaSet</strong>.</p></div><h2 id="case-1-all-green-and-nobody-can-buy">Case 1: All green, and nobody can buy</h2><blockquote><p>"The Pod is <em>Running</em> and <em>1/1</em>. The log says <em>listening</em>. But the shop does not answer."</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>Between the customer and the Pod stands the Service. Does it know any Pod? <code>kubectl get endpointslices</code>. Compare the line of catalog with the line of shop.</p></details><details><summary>Hint 2: What does it mean?</summary><p>The shop has no endpoints. A Service finds its Pods by labels. Compare <code>kubectl get service shop -o wide</code> (column SELECTOR) with <code>kubectl get pods --show-labels</code>.</p></details><details><summary>Solution</summary><p>The Service looks for <code>app=shop-web</code>, but the Pod has <code>app=shop</code>. Repair the Service: <code>kubectl patch service shop -p &#x27;{&quot;spec&quot;:{&quot;selector&quot;:{&quot;app&quot;:&quot;shop&quot;}}}&#x27;</code>. No component reports an error here, because a Service without Pods is allowed. An alarm for "Service without endpoints" finds it.</p></details></div><h2 id="case-2-where-are-my-pods">Case 2: Where are my Pods?</h2><blockquote><p>"I created the Deployment. <code>kubectl get pods</code> does not show any Pod of the shop. Not <em>Pending</em>, not <em>Error</em>. Nothing!"</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>A Deployment makes a ReplicaSet, and the ReplicaSet makes the Pods. If there is no Pod, ask the ReplicaSet: <code>kubectl describe replicaset</code>.</p></details><details><summary>Hint 2: What does it mean?</summary><p>The event says "FailedCreate ... is forbidden: failed quota: team: must specify limits.memory". Somebody gave this namespace a limit: <code>kubectl describe quota</code>.</p></details><details><summary>Solution</summary><p>Every container must now say how much memory it may use: <code>kubectl set resources deployment shop --limits=memory=128Mi</code>. In real life, write it into the YAML file. A LimitRange can give a default to everybody who forgets it.</p></details></div><h2 id="case-3-it-waits-for-ever">Case 3: It waits for ever</h2><blockquote><p>"The Pod is <em>Pending</em> since one hour. The cluster is almost empty."</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>Pending means that no node was found. The scheduler writes the reason: <code>kubectl describe pod</code>, last lines.</p></details><details><summary>Hint 2: What does it mean?</summary><p>"node(s) didn't match Pod's node affinity/selector". The Pod wants a special node. Which one? <code>kubectl get deployment shop -o yaml</code>, and look for <code>nodeSelector</code>. Then: <code>kubectl get nodes --show-labels</code>.</p></details><details><summary>Solution</summary><p>The Pod wants a node with the label <code>disk=ssd</code>, and no node has it. Two ways: give a fitting node the label (<code>kubectl label node NAME disk=ssd</code>), if it really has such a disk. Or remove the wish: <code>kubectl patch deployment shop --type=json -p &#x27;[{&quot;op&quot;:&quot;remove&quot;,&quot;path&quot;:&quot;/spec/template/spec/nodeSelector&quot;}]&#x27;</code>.</p></details></div><h2 id="case-4-the-new-version-does-not-arrive">Case 4: The new version does not arrive</h2><blockquote><p>"I deployed the new version ten minutes ago. The shop works. But users still see the old one."</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p><code>kubectl rollout status deployment shop</code>. It waits. Then <code>kubectl get pods</code>: there is an old Pod that runs, and a new one with a problem.</p></details><details><summary>Hint 2: What does it mean?</summary><p>ErrImagePull or ImagePullBackOff: this image does not exist, or the node may not read it. <code>kubectl describe pod</code> shows the exact name. Read it letter by letter.</p></details><details><summary>Solution</summary><p>The tag has a typing mistake: <code>3.14-slimm</code>. First bring back a clean state: <code>kubectl rollout undo deployment shop</code>. Then deploy the right tag. Good to see: Kubernetes did not stop the old Pod before the new one was ready. This is why nobody complained loudly. Your pipeline must wait for <code>kubectl rollout status</code>, or it says "done" while nothing was deployed.</p></details></div><h2 id="case-5-it-starts-and-starts-and-starts">Case 5: It starts, and starts, and starts</h2><blockquote><p>"On my laptop the app needs 15 seconds to start. That is fine. In the cluster, it never comes up."</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p><code>kubectl get pods</code>: RESTARTS goes up. <code>kubectl logs NAME --previous</code> is empty: the app did not even come to its first message. So who ends it? <code>kubectl describe pod</code>.</p></details><details><summary>Hint 2: What does it mean?</summary><p>"Liveness probe failed ... connection refused", and then "Container shop failed liveness probe, will be restarted". The probe asks every 3 seconds, and after two failures the container is ended. The app needs 15 seconds.</p></details><details><summary>Solution</summary><p>Give it a startupProbe: the same question, with failureThreshold: 20 and periodSeconds: 3. That is up to 60 seconds for the start. The livenessProbe waits until the startupProbe was successful once. Making the livenessProbe itself slower would also help, but then a really dead app is found later.</p></details></div><p>For the solution of case 5, use <code>kubectl edit deployment shop</code>, and add this next to <code>livenessProbe</code>:</p><div class="code-block"><pre><code>startupProbe:
+  httpGet: {path: /health, port: 8000}
+  periodSeconds: 3
+  failureThreshold: 20</code></pre></div><h2 id="case-6-the-security-team-was-here">Case 6: The security team was here</h2><blockquote><p>"Since yesterday we have network rules. The rule for the shop is right: it may talk to <code>catalog</code> on port 80. But the shop shows an error."</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>Read the whole error of the shop: <code>kubectl logs deploy/shop</code>. It does not say "refused" and not "timeout of the connection". It says something about a name.</p></details><details><summary>Hint 2: What does it mean?</summary><p>"Temporary failure in name resolution": before the shop can talk to catalog, it must ask DNS for the address. DNS is a Pod too, in the namespace <code>kube-system</code>, on port 53. Does the rule allow this? <code>kubectl describe networkpolicy</code>.</p></details><details><summary>Solution</summary><p>Add a rule that allows port 53, UDP and TCP, to the DNS Pods. You find it below. This is the most common mistake with network rules, in every company.</p></details></div><div class="code-block"><div class="code-top"><span class="filename">allow-dns.yaml</span></div><pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: lab
+spec:
+  podSelector:
+    matchLabels: {app: shop}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {port: 53, protocol: UDP}
+        - {port: 53, protocol: TCP}</code></pre></div><p>Try to write this rule yourself before you copy it.</p><h2 id="case-7-i-am-not-allowed-to-look">Case 7: I am not allowed to look</h2><blockquote><p>"The shop shows a list of all Pods to the administrators. It gets <em>403 Forbidden</em> from Kubernetes. But it has a role!"</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p>403 means: known, but no right. So who is the Pod? <code>kubectl get deployment shop -o jsonpath=&#x27;{.spec.template.spec.serviceAccountName}&#x27;</code>. And what may this account do? Ask Kubernetes directly: <code>kubectl auth can-i list pods --as=system:serviceaccount:lab:shop</code>.</p></details><details><summary>Hint 2: What does it mean?</summary><p><code>can-i get pods</code> says yes, <code>can-i list pods</code> says no. Look at the role: <code>kubectl describe role shop</code>. There are two different words for "one Pod" and "all Pods".</p></details><details><summary>Solution</summary><p>get reads one thing whose name you know. list reads all of them. The role has only get. Add list: <code>kubectl edit role shop</code>. Do not give the account cluster-admin "to make it work". That is the key to the whole house for a person who wants to read the doorbell.</p></details></div><h2 id="case-8-the-key-is-right">Case 8: The key is right!</h2><blockquote><p>"I put the payment key into the Secret, exactly as the company sent it. I compared it letter by letter. The shop still fails."</p></blockquote><div class="quiz"><p>Check yourself</p><details><summary>Hint 1: Where do you look?</summary><p><code>kubectl logs deploy/shop</code> shows the value that the app really got: Invalid header value b'live-key-1234\n'. Look at the end of it.</p></details><details><summary>Hint 2: What does it mean?</summary><p>There is an invisible line break at the end. How did it get in? Compare: echo 'live-key-1234' | base64 and <code>echo -n</code> 'live-key-1234' | base64. The results are different.</p></details><details><summary>Solution</summary><p>echo adds a line break, and it was encoded together with the key. Create it without base64 by hand: <code>kubectl create secret generic pay --from-literal=key=live-key-1234 --dry-run=client -o yaml | kubectl apply -f -</code>. Then <code>kubectl rollout restart deployment shop</code>, because running Pods keep the old environment variable. And one more lesson: the app wrote a secret into its log. This must be repaired too.</p></details></div><h2 id="the-map-in-your-head">The map in your head</h2><p>After eight cases, you can see where each problem lives:</p><div class="table-scroll"><table><thead><tr><th>What you see</th><th>Where the reason is</th><th>First command</th></tr></thead><tbody><tr><td>No Pod</td><td>ReplicaSet: quota, rights, policy</td><td><code>kubectl describe replicaset</code></td></tr><tr><td><code>Pending</code></td><td>Scheduler: size, labels, disk</td><td><code>kubectl describe pod</code></td></tr><tr><td><code>ImagePullBackOff</code></td><td>Name, tag, or login of the registry</td><td><code>kubectl describe pod</code></td></tr><tr><td>Restarts go up</td><td>App, memory limit, or liveness probe</td><td><code>kubectl logs --previous</code></td></tr><tr><td>Running, <code>0/1</code></td><td>Readiness probe</td><td><code>kubectl describe pod</code></td></tr><tr><td>Running, <code>1/1</code>, no answer</td><td>Service, labels, ports</td><td><code>kubectl get endpointslices</code></td></tr><tr><td>"name resolution"</td><td>DNS or a network rule</td><td><code>kubectl get networkpolicy</code></td></tr><tr><td>403 from the API</td><td>Role</td><td><code>kubectl auth can-i</code></td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Green does not mean good</span></p><p>In cases 1, 6, 7 and 8, all Pods were green. Kubernetes checks only what you ask it to check. The best alarm looks from the side of the <strong>customer</strong>: "Can I open the shop?"</p></div><div class="callout plain"><p class="callout-title"><span>Now without a net</span></p><ol><li>Ask a friend, or an AI assistant, to choose a case with <code>./klab.sh start N &gt;/dev/null</code> and not to tell you the number. Find it.</li><li>For case 2, write the three lines of YAML that belong into the Deployment, so that it never happens again.</li><li>Which of the eight cases would a pipeline have found before production, and how?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="2">In the container: <code>resources:</code>, then <code>limits:</code>, then <code>memory: 128Mi</code>. Better also a <code>requests</code> line.</li><li value="3">Cases 2, 3, 4 and 5: <code>kubectl rollout status --timeout=2m</code> in the pipeline fails. Cases 1, 6, 7 and 8: only a real request after the deploy finds them, a <em>smoke test</em>. It is one line with <code>curl</code>, and it is worth more than ten dashboards.</li></ol></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>./klab.sh stop
+kind delete cluster --name lab</code></pre></div><h2 id="summary">Summary</h2><ul><li>If there is no Pod, ask the ReplicaSet. If it is Pending, ask the scheduler.</li><li>A Service without endpoints is silent. Compare the labels.</li><li>Network rules must allow DNS. A slow start needs a <code>startupProbe</code>.</li><li><code>kubectl auth can-i</code> answers questions about rights.</li><li>Test like a customer after each deploy.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>The Deployment exists, but there is no Pod. Where is the error message?</summary><p>In the events of the ReplicaSet: <code>kubectl describe replicaset</code>.</p></details><details><summary>After a new network rule, an app says "Temporary failure in name resolution". What is missing?</summary><p>A rule that allows DNS, port 53 with UDP and TCP, to the Pods in <code>kube-system</code>.</p></details><details><summary>Why is echo dangerous for secrets?</summary><p>It adds an invisible line break at the end. Use <code>echo -n</code> or <code>printf</code>, or let <code>kubectl</code> create the secret.</p></details></div><h2>Read more about this</h2><ul><li><a href="../k8s-debug/">Kubernetes: When Pods Do Not Start</a>: Pods that do not start: read the status, find the reason, repair it.</li><li><a href="../repair-lab/">Repair Lab 1: Eight Broken Systems</a>: Eight broken Linux and Docker systems. Find the reason, repair them, and let a script check you.</li><li><a href="../project-kubernetes-local/">Project 8: Kubernetes on Your Laptop</a>: A full Kubernetes system on your laptop, for zero dollars.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../repair-lab/"><div class="dir">Previous</div><div class="title">Repair Lab 1: Eight Broken Systems</div></a><a class="next" href="../one-app-1/"><div class="dir">Next</div><div class="title">One App 1: The App and Its Tests</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

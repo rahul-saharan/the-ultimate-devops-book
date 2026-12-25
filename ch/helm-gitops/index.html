@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helm and GitOps: Kubernetes for Teams - The Ultimate DevOps Book</title>
+  <meta name="description" content="Package your app with Helm, and let Argo CD deploy it from Git." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Helm and GitOps: Kubernetes for Teams" />
+  <meta property="og:description" content="Package your app with Helm, and let Argo CD deploy it from Git." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/helm-gitops/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/helm-gitops/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Helm and GitOps: Kubernetes for Teams", "description": "Package your app with Helm, and let Argo CD deploy it from Git.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Kubernetes", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/helm-gitops/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Helm and GitOps: Kubernetes for Teams</h1><p>You have eight YAML files for test, and nearly the same eight for production. You change one, and forget the other. This chapter solves it in two steps:</p><ol><li><strong>Helm</strong> makes one template for all environments.</li><li><strong>GitOps</strong> lets a robot in the cluster copy from Git. Nobody types <code>kubectl apply</code> anymore.</li></ol><h2 id="helm-a-package-manager">Helm: a package manager</h2><p><strong>Helm</strong> is for Kubernetes what <code>apt</code> is for Linux. A package is a <strong>chart</strong>.</p><div class="table-scroll"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><strong>Chart</strong></td><td>A folder with templates</td></tr><tr><td><strong>Values</strong></td><td>The settings that you fill in</td></tr><tr><td><strong>Release</strong></td><td>One installed copy, with a name</td></tr><tr><td><strong>Repository</strong></td><td>A place with charts of other people</td></tr></tbody></table></div><h3 id="use-a-chart-from-others">Use a chart from others</h3><div class="code-block"><pre><code>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm show values prometheus-community/kube-prometheus-stack | less</code></pre></div><p><code>helm show values</code> lists every setting. Read it before you install.</p><h3 id="write-your-own">Write your own</h3><div class="code-block"><pre><code>chart/
+  Chart.yaml          name and version
+  values.yaml         the normal settings
+  values-prod.yaml    what is different in production
+  templates/
+    app.yaml          Deployment and Service with placeholders</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">chart/Chart.yaml</span></div><pre><code>apiVersion: v2
+name: shop-api
+description: The shop API
+version: 0.1.0
+appVersion: v1</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">chart/values.yaml</span></div><pre><code>replicas: 1
+image:
+  repository: shop-api
+  tag: v1
+redisUrl: redis://redis:6379
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { memory: 128Mi }</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">chart/values-prod.yaml</span></div><pre><code>replicas: 3
+resources:
+  requests: { cpu: 200m, memory: 128Mi }
+  limits: { memory: 256Mi }</code></pre></div><p>The template. Everything between <code>{{</code> and <code>}}</code> is filled in:</p><div class="code-block"><div class="code-top"><span class="filename">chart/templates/app.yaml</span></div><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels: { app: {{ .Release.Name }} }
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: { app: {{ .Release.Name }} }
+  template:
+    metadata:
+      labels: { app: {{ .Release.Name }} }
+    spec:
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 8080
+          env:
+            - name: REDIS_URL
+              value: {{ .Values.redisUrl | quote }}
+            - name: VERSION
+              value: {{ .Values.image.tag | quote }}
+          readinessProbe:
+            httpGet: { path: /ready, port: 8080 }
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  selector: { app: {{ .Release.Name }} }
+  ports:
+    - port: 80
+      targetPort: 8080</code></pre></div><p>Look at the result before you install it:</p><div class="code-block"><pre><code>helm lint chart
+helm template shop chart -f chart/values-prod.yaml</code></pre></div><p>Install, update, go back:</p><div class="code-block"><pre><code>helm upgrade --install shop chart -n shop --create-namespace
+helm upgrade --install shop chart -n shop --set image.tag=v2
+helm history shop -n shop
+helm rollback shop 1 -n shop</code></pre></div><p><code>upgrade --install</code> means: install it if it is new, and update it if it exists. It is the only form that you need.</p><div class="callout good"><p class="callout-title"><span>Kustomize, the other way</span></p><p><strong>Kustomize</strong> is built into <code>kubectl</code>. It has no templates: you write normal YAML as a base, and small changes for each environment. Good for your own simple apps. Helm is better when you give the package to others. Both are fine. Use one.</p></div><h2 id="gitops-git-is-the-boss">GitOps: Git is the boss</h2><p>In the classic way, the pipeline runs <code>kubectl apply</code>. It needs a key to your cluster. And when somebody changes something by hand, nobody notices.</p><p>With <strong>GitOps</strong>, a program <strong>inside</strong> the cluster looks at Git every few minutes, and makes the cluster the same as Git.</p><figure class="figure"><figcaption><strong>The cluster pulls. Nobody pushes.</strong></figcaption><ol><li>A pull request is approved and merged.</li><li>The pipeline tests the code.</li><li>It builds an image and stores it. Then it writes the new tag into the Git repository with the setup.</li><li><strong>Argo CD</strong> in the cluster sees that Git changed.</li><li>It makes the cluster like Git. If a person changed something by hand, Argo CD shows it, and can put it back.</li></ol></figure><p>What you win:</p><ul><li><strong>History:</strong> each change in production is a commit, with name, time and reason.</li><li><strong>Going back</strong> is <code>git revert</code>.</li><li><strong>Safety:</strong> the pipeline has no key to the cluster.</li><li><strong>Disaster:</strong> new cluster, install Argo CD, show it the repository. Everything comes back.</li></ul><p>The two common tools are <strong>Argo CD</strong> (with a good web page) and <strong>Flux</strong>.</p><h3 id="argo-cd">Argo CD</h3><div class="code-block"><pre><code>kubectl create namespace argocd
+kubectl apply -n argocd --server-side --force-conflicts \
+  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml</code></pre></div><p>Then tell it what to watch:</p><div class="code-block"><div class="code-top"><span class="filename">application.yaml</span></div><pre><code>apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shop
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/my-name/shop-setup.git
+    targetRevision: main
+    path: chart
+    helm:
+      valueFiles: [values-prod.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shop
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions: [CreateNamespace=true]</code></pre></div><div class="table-scroll"><table><thead><tr><th>Setting</th><th>Meaning</th></tr></thead><tbody><tr><td><code>prune</code></td><td>What was deleted in Git is deleted in the cluster</td></tr><tr><td><code>selfHeal</code></td><td>Changes by hand are put back</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>The web page of Argo CD</strong></figcaption><ol><li><strong>App Diff.</strong> Shows line by line what is different between Git and the cluster.</li><li><strong>Sync.</strong> Make the cluster like Git now. With automatic sync you do not need this button.</li><li><strong>History and Rollback.</strong> Go back to an older version. Better: <code>git revert</code>, so that Git stays right.</li><li><strong>Delete.</strong> Can delete the app <strong>and</strong> everything that belongs to it in the cluster.</li><li><strong>Health.</strong> Do the pods run and are they ready?</li><li><strong>Sync status.</strong> Is the cluster the same as Git? <em>OutOfSync</em> means: something is different.</li></ol></figure><div class="callout bad"><p class="callout-title"><span>Changing production by hand</span></p><p>With GitOps, <code>kubectl edit</code> in production is useless: after some minutes Argo CD puts it back. That feels hard at first, and it is the best thing about it. If it is not in Git, it does not exist.</p></div><h3 id="two-repositories">Two repositories</h3><p>Most teams keep the <strong>code</strong> and the <strong>setup</strong> in two repositories. The pipeline of the code builds the image, and then changes one line in the setup repository: the tag. So a new test does not start a new deploy, and only a few people can change production.</p><h2 id="what-does-it-cost">What does it cost?</h2><p>Helm, Argo CD and Flux are free. They need a little memory in the cluster (Argo CD about 1 GB). On EKS, AWS can also run Argo CD for you as an <strong>EKS Capability</strong>, for a fee per hour.</p><div class="callout plain"><p class="callout-title"><span>Two environments from one chart</span></p><ol><li>Write the chart above.</li><li><code>helm upgrade --install shop-test chart -n test --create-namespace</code></li><li><code>helm upgrade --install shop-prod chart -n prod --create-namespace -f chart/values-prod.yaml</code></li><li>Compare <code>kubectl get pods -n test</code> and <code>-n prod</code>.</li></ol><details class="answers"><summary>What you should see</summary><p>One Pod in <code>test</code>, three in <code>prod</code>, from the same chart. <code>helm list -A</code> shows both releases. The two environments differ only in <code>values-prod.yaml</code>, so you see all differences in one short file.</p></details></div><p>(Both need a Redis in their namespace before they become ready.)</p><h2 id="summary">Summary</h2><ul><li>A Helm chart is a template, and values files make the difference between environments.</li><li><code>helm upgrade --install</code> for everything, <code>helm rollback</code> to go back.</li><li>GitOps: Git says what is wanted, and Argo CD or Flux in the cluster makes it real.</li><li>Nobody changes production by hand.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is a values file?</summary><p>The settings that fill the placeholders of a Helm chart, for example the number of copies.</p></details><details><summary>Why is GitOps safer than kubectl apply from the pipeline?</summary><p>The pipeline needs no key to the cluster, and changes by hand are seen and put back.</p></details><details><summary>How do you undo a bad deploy with GitOps?</summary><p>git revert. Argo CD then makes the cluster like the old version.</p></details></div><h2>Read more about this</h2><ul><li><a href="../deploy-strategies/">Deploy Strategies: New Versions Without Fear</a>: Rolling, blue/green, canary and feature flags, and how to go back in one minute.</li><li><a href="../project-kubernetes-local/">Project 8: Kubernetes on Your Laptop</a>: A full Kubernetes system on your laptop, for zero dollars.</li><li><a href="../one-app-3/">One App 3: Online With GitOps</a>: Argo CD brings the shop online in test and production, only from Git.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../k8s-security/"><div class="dir">Previous</div><div class="title">Kubernetes Security: Close the Doors</div></a><a class="next" href="../eks/"><div class="dir">Next</div><div class="title">EKS: Kubernetes on AWS</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

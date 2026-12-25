@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servers, Virtual Machines, Containers and Serverless - The Ultimate DevOps Book</title>
+  <meta name="description" content="Servers, data centers, virtual machines, containers and serverless, step by step." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Servers, Virtual Machines, Containers and Serverless" />
+  <meta property="og:description" content="Servers, data centers, virtual machines, containers and serverless, step by step." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/what-is-a-server/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/what-is-a-server/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Servers, Virtual Machines, Containers and Serverless", "description": "Servers, data centers, virtual machines, containers and serverless, step by step.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/what-is-a-server/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Servers, Virtual Machines, Containers and Serverless</h1><p>In the last chapter you saw a box named "web server". Now we look inside it. You will also see how servers changed in the last 25 years, because this story explains why the cloud has so many ways to run code.</p><h2 id="a-server-is-only-a-computer">A server is only a computer</h2><p>There is no magic. A <strong>server</strong> is a computer that waits for requests and answers them. It has the same four parts as your laptop:</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>What it does</th><th>In a kitchen</th></tr></thead><tbody><tr><td><strong>CPU</strong></td><td>Does the work, step by step</td><td>The cook</td></tr><tr><td><strong>Memory (RAM)</strong></td><td>Holds what you are working on now. Fast, and empty after a restart.</td><td>The table</td></tr><tr><td><strong>Disk (storage)</strong></td><td>Keeps things for a long time. Slower.</td><td>The cupboard</td></tr><tr><td><strong>Network</strong></td><td>Talks to other computers</td><td>The door</td></tr></tbody></table></div><p>A server usually has no screen and no keyboard. You control it from far away, with text commands.</p><div class="callout "><p class="callout-title"><span>vCPU, GB and GiB</span></p><p><strong>vCPU:</strong> a virtual CPU. When you rent a server with 2 vCPUs, two pieces of work can run at the same time. <strong>GB</strong> and <strong>GiB:</strong> sizes for memory and disk. 1 GiB is about 7% more than 1 GB. In this book you can think of them as the same.</p></div><h2 id="a-data-center">A data center</h2><p>Thousands of servers stand in racks inside a <strong>data center</strong>. The building gives them:</p><ul><li><strong>Power</strong>, with batteries and generators for a power cut</li><li><strong>Cooling</strong>, because servers become hot</li><li><strong>Network</strong>, with fast cables from more than one company</li><li><strong>Security</strong>: guards, cameras and locked doors</li></ul><p>A big cloud company has hundreds of these buildings. You never visit them. You only use them through the internet.</p><h2 id="how-we-got-here-four-steps">How we got here: four steps</h2><figure class="figure"><figcaption><strong>From one big machine to "just run my code"</strong></figcaption><ol><li>One app: on one computer</li><li>Your job: everything</li><li>Many systems: on one computer</li><li>Your job: system and app</li><li>Many apps: share one system</li><li>Your job: the app package</li><li>Only code: runs when needed</li><li>Your job: only the code</li></ol></figure><h3 id="1-your-own-server">1. Your own server</h3><p>One computer, one operating system, one app. If the app uses 5% of the computer, you waste the other 95%. If it needs more, you buy a new one and wait.</p><h3 id="2-virtual-machines-vms">2. Virtual machines (VMs)</h3><p>A clever program, the <strong>hypervisor</strong>, cuts one big computer into many small pretend computers. Each has its own operating system. Each believes that it is alone.</p><p>It is like a building with many flats. Everyone has their own door and kitchen, and nobody sees the neighbor.</p><p><strong>This idea made the cloud possible.</strong> When you rent a server from AWS, you get one flat in a very big building. In AWS it is named <strong>EC2</strong>.</p><h3 id="3-containers">3. Containers</h3><p>A VM carries a full operating system. That is large, and it starts in about a minute. A <strong>container</strong> holds only your app and the libraries it needs. Many containers share one operating system, so they are small and start in seconds.</p><p>It is like rooms in a hotel. You bring only your bag. The kitchen, the water and the heating are shared.</p><p><strong>Docker</strong> made containers popular. <strong>Kubernetes</strong> runs very many of them.</p><h3 id="4-serverless">4. Serverless</h3><p>You give the cloud only your code. It runs when a request comes, and stops after. You never see a server, and when nobody uses it, you pay nothing for the running time.</p><p>It is like a taxi. You do not own a car, and you do not rent one. You pay for the trip. In AWS the best known example is <strong>Lambda</strong>.</p><h2 id="compare-them">Compare them</h2><div class="table-scroll"><table><thead><tr><th></th><th>Own server</th><th>Virtual machine</th><th>Container</th><th>Serverless</th></tr></thead><tbody><tr><td>Ready in</td><td>Weeks</td><td>About 1 minute</td><td>Seconds</td><td>Less than a second</td></tr><tr><td>You update the operating system</td><td>Yes</td><td>Yes</td><td>Only inside your image</td><td>No</td></tr><tr><td>You pay</td><td>At the start</td><td>Per second, also when idle</td><td>Per second, also when idle</td><td>Per request</td></tr><tr><td>Good for</td><td>Special hardware, huge steady work</td><td>Any software, full control</td><td>Modern apps, many small services</td><td>Events, APIs, work that comes and goes</td></tr><tr><td>AWS name</td><td>(Outposts)</td><td>EC2</td><td>ECS, EKS, Fargate</td><td>Lambda</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Newer does not mean better</span></p><p>All four are used today, often in one company. The question is always: <strong>how much do I want to manage myself?</strong> Less work costs a little more per hour, but it saves hours of people.</p></div><h2 id="operating-systems-why-linux">Operating systems: why Linux?</h2><p>The <strong>operating system</strong> is the software that controls the computer: Windows, macOS or Linux. Most cloud servers run <strong>Linux</strong>, because it is free, stable and easy to automate. A Windows server also works, but you pay extra for the license.</p><p>You do not need to know Linux now. The chapter <a href="../linux-basics/">Linux: The First Commands</a> teaches it when you need it.</p><h2 id="two-ways-to-grow">Two ways to grow</h2><p>A shop gets more visitors. What can you do?</p><div class="table-scroll"><table><thead><tr><th>Way</th><th>Meaning</th><th>Like</th></tr></thead><tbody><tr><td><strong>Scale up</strong> (vertical)</td><td>Take a bigger server</td><td>A bigger truck</td></tr><tr><td><strong>Scale out</strong> (horizontal)</td><td>Add more servers of the same size</td><td>More trucks</td></tr></tbody></table></div><p>Scaling up is simple, but there is a limit, and one truck can still break. Scaling out has almost no limit, and if one breaks, the others drive on. Cloud apps prefer <strong>out</strong>.</p><div class="callout plain"><p class="callout-title"><span>Look at your own computer</span></p><p>See how many CPUs and how much memory you have.</p><ul><li><strong>Linux:</strong> <code>nproc</code> and <code>free -h</code></li><li><strong>macOS:</strong> <code>sysctl -n hw.ncpu</code> and <code>sysctl -n hw.memsize</code></li><li><strong>Windows:</strong> open the Task Manager, tab <strong>Performance</strong></li></ul><p>A small cloud server (<code>t4g.micro</code>) has 2 vCPUs and 1 GiB of memory. That is much less than your laptop, and it is enough for a small website.</p><details class="answers"><summary>What it means</summary><p>A normal laptop has 8 to 16 CPUs and 16 GB of memory. So it is about 8 times bigger than this small server. But the server has one job, and it runs day and night. Most small websites need far less than people think.</p></details></div><h2 id="summary">Summary</h2><ul><li>A server is a normal computer that answers requests: CPU, memory, disk, network.</li><li>A <strong>VM</strong> is a pretend computer inside a big one. A <strong>container</strong> packs only the app. <strong>Serverless</strong> runs only your code.</li><li>Each step gives you less to manage.</li><li>Scale <strong>up</strong> means bigger. Scale <strong>out</strong> means more. Clouds like out.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between a virtual machine and a container?</summary><p>A VM has its own full operating system. A container shares the operating system with others, so it is smaller and starts faster.</p></details><details><summary>The server restarts. What is lost, memory or disk?</summary><p>Memory (RAM). What is on the disk stays.</p></details><details><summary>10,000 visitors come only on Friday evening. Scale up or out?</summary><p>Out. Add more servers on Friday, and remove them after.</p></details><details><summary>Does serverless mean no servers?</summary><p>No. Servers exist, but the cloud company manages them and you never see them.</p></details></div><h2>Read more about this</h2><ul><li><a href="../ec2-basics/">EC2: Virtual Servers</a>: What an EC2 instance is, and how to read names like t4g.micro.</li><li><a href="../containers-basics/">Containers and ECR</a>: What containers solve, how to build one, and where to store it.</li><li><a href="../lambda/">Lambda: Run Code Without Servers</a>: Write a function, run it on events, and pay per use.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../app-parts/"><div class="dir">Previous</div><div class="title">What Is an App Made Of?</div></a><a class="next" href="../what-is-cloud/"><div class="dir">Next</div><div class="title">What Is the Cloud?</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

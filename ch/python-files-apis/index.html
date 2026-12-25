@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python at Work: Files, APIs and Errors - The Ultimate DevOps Book</title>
+  <meta name="description" content="Read files, JSON and YAML, talk to APIs, handle errors, timeouts and retries." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Python at Work: Files, APIs and Errors" />
+  <meta property="og:description" content="Read files, JSON and YAML, talk to APIs, handle errors, timeouts and retries." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-files-apis/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-files-apis/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Python at Work: Files, APIs and Errors", "description": "Read files, JSON and YAML, talk to APIs, handle errors, timeouts and retries.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Python for DevOps", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/python-files-apis/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Python at Work: Files, APIs and Errors</h1><p>Most DevOps scripts do the same four things: <strong>read a file, ask an API, decide, report</strong>. In this chapter you build one that checks if your services are healthy. On the way, you learn what makes a script safe at 3 in the morning: timeouts, trying again, clear errors and exit codes.</p><p>You need the language from <a href="../python-start/">Python From Zero</a>. No packages are needed. Everything here is inside Python.</p><h2 id="files-json-and-csv">Files, JSON and CSV</h2><div class="code-block"><div class="code-top"><span class="filename">notes.py</span></div><pre><code>import csv
+import json
+from pathlib import Path
+
+folder = Path("data")
+folder.mkdir(exist_ok=True)
+
+file = folder / "servers.json"
+servers = [{"name": "web-1", "cpu": 91}, {"name": "web-2", "cpu": 35}]
+file.write_text(json.dumps(servers, indent=2))
+
+again = json.loads(file.read_text())
+print(again[0]["name"])
+
+with open(folder / "servers.csv", "w", newline="") as out:
+    writer = csv.DictWriter(out, fieldnames=["name", "cpu"])
+    writer.writeheader()
+    writer.writerows(again)
+
+for path in sorted(folder.glob("*")):
+    print(path.name, path.stat().st_size, "bytes")</code></pre></div><div class="code-block"><pre><code>web-1
+servers.csv 30 bytes
+servers.json 90 bytes</code></pre></div><div class="table-scroll"><table><thead><tr><th>Line</th><th>What it does</th></tr></thead><tbody><tr><td><code>Path(&quot;data&quot;) / &quot;servers.json&quot;</code></td><td>Puts a path together. Works on Linux, Mac and Windows.</td></tr><tr><td><code>json.dumps(x)</code></td><td>From Python to text. The <strong>s</strong> is for <em>string</em>.</td></tr><tr><td><code>json.loads(text)</code></td><td>From text to Python</td></tr><tr><td><code>with open(...) as out:</code></td><td>Opens the file, and closes it for sure, also when an error happens</td></tr></tbody></table></div><p>For YAML, install the package <code>pyyaml</code> and use <code>yaml.safe_load(text)</code>. Never use <code>yaml.load</code> without <em>safe</em>: it can start programs that are hidden in the file.</p><p>For a very big log, do not read everything at once. Go through it line by line: <code>for line in open(&quot;access.log&quot;):</code>. Then a file of 20 GB needs almost no memory.</p><h2 id="an-api-to-practice-with">An API to practice with</h2><p>Real services are sometimes slow and sometimes broken. So here is a small API that is slow and broken <strong>on purpose</strong>. You do not need to understand it. Start it in a second terminal, and let it run:</p><div class="code-block"><div class="code-top"><span class="filename">shaky.py</span></div><pre><code>"""A small API to practice with. /orders fails two times, then it works."""
+import json
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+calls = 0
+
+
+class Api(BaseHTTPRequestHandler):
+    def do_GET(self):
+        global calls
+        status, data = 404, {"error": "not found"}
+        if self.path == "/health":
+            status, data = 200, {"status": "ok", "version": "1.4.2"}
+        elif self.path == "/orders":
+            calls += 1
+            if calls % 3 != 0:
+                status, data = 503, {"error": "busy, try again"}
+            else:
+                status, data = 200, [{"id": 1, "total": 39.0}, {"id": 2, "total": 12.5}]
+        elif self.path == "/slow":
+            time.sleep(10)
+            status, data = 200, {"status": "finally"}
+        body = json.dumps(data).encode()
+        self.send_response(status)
+        self.send_header("content-type", "application/json")
+        self.send_header("content-length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+ThreadingHTTPServer(("127.0.0.1", 8099), Api).serve_forever()</code></pre></div><div class="code-block"><pre><code>python3 shaky.py</code></pre></div><h2 id="ask-an-api">Ask an API</h2><div class="code-block"><div class="code-top"><span class="filename">ask.py</span></div><pre><code>import json
+import urllib.request
+
+with urllib.request.urlopen("http://localhost:8099/health", timeout=5) as answer:
+    data = json.load(answer)
+
+print(answer.status, data["version"])</code></pre></div><div class="code-block"><pre><code>200 1.4.2</code></pre></div><div class="callout bad"><p class="callout-title"><span>No timeout</span></p><p>Without <code>timeout=5</code>, your script waits for an answer that never comes. A script that runs every minute and never ends fills the server with hundreds of copies. <strong>Every network call needs a timeout.</strong></p></div><p>Most teams use the package <strong>requests</strong>, because it is shorter. You will read it in many scripts:</p><div class="code-block"><pre><code>import os
+
+import requests
+
+answer = requests.get(
+    "https://api.example.com/orders",
+    headers={"Authorization": f"Bearer {os.environ['API_TOKEN']}"},
+    params={"status": "paid"},
+    timeout=5,
+)
+answer.raise_for_status()      # stop with an error for 4xx and 5xx
+orders = answer.json()</code></pre></div><p>The key comes from an environment variable, never from the code.</p><h2 id="errors-decide-what-happens">Errors: decide what happens</h2><p>An error in Python is an <strong>exception</strong>. You can catch it:</p><div class="code-block"><pre><code>try:
+    sites = json.loads(Path("sites.json").read_text())
+except FileNotFoundError:
+    print("no such file: sites.json")</code></pre></div><p>Three rules:</p><ol><li>Catch only what you <strong>expect</strong> and can answer. Never write <code>except:</code> alone, because it hides typing mistakes too.</li><li>Say <strong>what</strong> and <strong>where</strong> in the message: the file, the address, the server.</li><li>If you cannot repair it, let the program stop with an error. A script that says "done" after a failure is worse than one that crashes.</li></ol><h3 id="try-again-but-politely">Try again, but politely</h3><p>Networks have short problems. Many go away in a second. So try again, but wait longer each time. This is called <strong>exponential backoff</strong>.</p><figure class="figure"><figcaption><strong>What to do with each answer</strong></figcaption><ol><li>The answer is fine.</li><li>404 or 403 will be the same in one second. Trying again helps nobody. (One exception: <strong>429</strong> means "too many requests", so wait and try again.)</li><li>The server is busy or restarts. Wait a little, then more, then stop after a few times.</li></ol></figure><div class="callout bad"><p class="callout-title"><span>Not everything may be repeated</span></p><p>Reading again is always safe. But "pay 50 euros" two times is a real problem. Repeat a change only when the API promises that a double is ignored. See <a href="../system-ideas/">idempotency in Twelve Ideas</a>.</p></div><h2 id="the-complete-tool">The complete tool</h2><p>Save the list of your services:</p><div class="code-block"><div class="code-top"><span class="filename">sites.json</span></div><pre><code>[
+  {"name": "health", "url": "http://localhost:8099/health"},
+  {"name": "orders", "url": "http://localhost:8099/orders"},
+  {"name": "slow", "url": "http://localhost:8099/slow"},
+  {"name": "missing", "url": "http://localhost:8099/nothing"}
+]</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">health.py</span></div><pre><code>"""Check a list of addresses and say which ones are healthy."""
+import argparse
+import json
+import logging
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+log = logging.getLogger("health")
+
+
+def get(url: str, timeout: float) -&gt; int:
+    """Ask one address and return the status code. 0 means: no answer."""
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as answer:
+            return answer.status
+    except urllib.error.HTTPError as error:      # the server answered with 4xx or 5xx
+        return error.code
+    except (urllib.error.URLError, TimeoutError) as error:
+        log.debug("%s: %s", url, error)
+        return 0
+
+
+def check(url: str, timeout: float = 2, tries: int = 3) -&gt; int:
+    """Try again when the problem can go away by itself."""
+    status = 0
+    for attempt in range(1, tries + 1):
+        status = get(url, timeout)
+        if status != 0 and status &lt; 500:
+            return status
+        if attempt &lt; tries:
+            wait = 0.2 * 2 ** attempt            # 0.4 s, then 0.8 s
+            log.info("%s gave %s, try again in %.1f s", url, status, wait)
+            time.sleep(wait)
+    return status
+
+
+def main() -&gt; int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path, help="JSON file with names and addresses")
+    parser.add_argument("--timeout", type=float, default=2, help="seconds (default: 2)")
+    parser.add_argument("-v", "--verbose", action="store_true", help="show more")
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING,
+                        format="%(levelname)s %(message)s")
+
+    try:
+        sites = json.loads(args.file.read_text())
+    except FileNotFoundError:
+        print(f"no such file: {args.file}", file=sys.stderr)
+        return 2
+
+    bad = 0
+    for site in sites:
+        status = check(site["url"], args.timeout)
+        ok = 200 &lt;= status &lt; 400
+        bad += not ok
+        print(f"{'ok ' if ok else 'BAD'} {site['name']:&lt;10} {status or 'no answer'}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())</code></pre></div><div class="code-block"><pre><code>python3 health.py -v sites.json --timeout 1
+echo "exit code $?"</code></pre></div><div class="code-block"><pre><code>INFO http://localhost:8099/orders gave 503, try again in 0.4 s
+INFO http://localhost:8099/orders gave 503, try again in 0.8 s
+INFO http://localhost:8099/slow gave 0, try again in 0.4 s
+INFO http://localhost:8099/slow gave 0, try again in 0.8 s
+ok  health     200
+ok  orders     200
+BAD slow       no answer
+BAD missing    404
+exit code 1</code></pre></div><p>Look what happened: <code>orders</code> failed two times and then worked, so nobody gets an alarm. <code>slow</code> did not answer in time. <code>missing</code> was asked only once.</p><h3 id="the-parts-that-make-it-a-tool">The parts that make it a tool</h3><ul><li><strong><code>argparse</code></strong> reads the options and writes the help for you. Try <code>python3 health.py --help</code>.</li><li><strong><code>logging</code></strong> has levels. Normally you see only warnings. With <code>-v</code> you see more. A <code>print</code> cannot do this.</li><li><strong>Exit code</strong>: 0 is good, 1 is "something is unhealthy", 2 is "you used it wrong". With this number, cron, a pipeline or another script can react:</li></ul><div class="code-block"><pre><code>python3 health.py sites.json || echo "send a message to the team"</code></pre></div><ul><li><strong><code>if __name__ == &quot;__main__&quot;:</code></strong> means "only when somebody starts this file". When a test imports it, nothing runs.</li><li><strong><code>print</code> for results, <code>sys.stderr</code> for problems.</strong> Then <code>health.py sites.json &gt; result.txt</code> has only results in the file.</li></ul><h2 id="start-other-programs">Start other programs</h2><p>Sometimes the best tool is a command that exists already:</p><div class="code-block"><div class="code-top"><span class="filename">disk.py</span></div><pre><code>import subprocess
+
+result = subprocess.run(["df", "-h", "/"], capture_output=True, text=True, check=True)
+last = result.stdout.splitlines()[-1]
+print("used:", last.split()[4])</code></pre></div><div class="code-block"><pre><code>used: 5%</code></pre></div><ul><li><code>check=True</code> stops with an error if the command fails. Without it, Python goes on silently.</li><li>Give the command as a <strong>list</strong>. Never use <code>shell=True</code> with text from outside. A file with the name <code>x; rm -rf ~</code> would become a command.</li></ul><div class="callout good"><p class="callout-title"><span>Is there a library?</span></p><p>For AWS use <strong>boto3</strong>, for Kubernetes the package <code>kubernetes</code>, for GitHub <code>PyGithub</code>. They give you real data and not text that you must cut. The next step is <a href="../python-boto3/">Python with AWS</a>.</p></div><div class="callout cost"><p class="callout-title"><span>Watch your loops</span></p><p>A script that asks a paid API for each of 100,000 files makes 100,000 requests. In S3, 1,000 reads cost $0.0004, so that is cheap. A list of secrets, a language model or a maps service is not. Before you start a loop, multiply.</p></div><div class="callout plain"><p class="callout-title"><span>Make it better</span></p><ol><li>Add an option <code>--tries</code> with the default 3.</li><li>In <code>shaky.py</code>, change <code>ThreadingHTTPServer</code> to <code>HTTPServer</code> in both places, start it again, and run the check <strong>two times</strong>. Even <code>/health</code> fails now. Why?</li><li>Print the time that each check needed, in milliseconds.</li><li>A colleague writes <code>except Exception: pass</code> around everything, "so that it does not crash". What do you say in the review?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>parser.add_argument(&quot;--tries&quot;, type=int, default=3)</code>, and then <code>check(site[&quot;url&quot;], args.timeout, args.tries)</code>.</li><li value="2"><code>HTTPServer</code> answers only one request at a time. While <code>/slow</code> sleeps for ten seconds, everybody else waits. One slow request blocks a whole service. This happens in real apps too.</li><li value="3"><code>start = time.perf_counter()</code> before, and <code>(time.perf_counter() - start) * 1000</code> after.</li><li value="4">It hides every problem, also typing mistakes. The script then says "all fine" while nothing works. Catch only the errors that you expect, and write them to the log.</li></ol></details></div><h2 id="clean-up">Clean up</h2><p>Stop <code>shaky.py</code> with <kbd>Ctrl</kbd> + <kbd>C</kbd>. Delete the folder <code>data</code>.</p><h2 id="summary">Summary</h2><ul><li><code>pathlib</code> for files, <code>json</code> for data, <code>with</code> closes everything.</li><li>Every network call has a timeout. Repeat 5xx and "no answer" with longer waits, but not 4xx.</li><li>Catch only errors that you expect. Say what and where.</li><li>Exit code 0 means good. Everything else tells a machine to react.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why should you not try again after a 404?</summary><p>The address is wrong. The answer will be the same. Only problems that go away, such as 503 or a timeout, are worth another try.</p></details><details><summary>What is the exit code good for?</summary><p>Other programs read it. Cron, a pipeline or a script sees if it went well, without reading the text.</p></details><details><summary>Why do you give a command to subprocess as a list?</summary><p>Then text from outside can never become a second command. With shell=True it could.</p></details></div><h2>Read more about this</h2><ul><li><a href="../python-start/">Python From Zero, for DevOps</a>: Variables, lists, loops, functions and errors, with small examples from daily DevOps work.</li><li><a href="../python-tool/">Build a Real Tool in Python</a>: A command line tool with options, tests, linting, a package and a container.</li><li><a href="../yaml-json/">YAML and JSON: The Two Languages of Settings</a>: The two formats of all settings files, their traps, and how to check them.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../python-start/"><div class="dir">Previous</div><div class="title">Python From Zero, for DevOps</div></a><a class="next" href="../python-tool/"><div class="dir">Next</div><div class="title">Build a Real Tool in Python</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

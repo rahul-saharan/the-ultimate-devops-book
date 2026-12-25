@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Monthly Cost Routine - The Ultimate DevOps Book</title>
+  <meta name="description" content="A 5-minute weekly check, a monthly check, and a cost culture for teams." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Your Monthly Cost Routine" />
+  <meta property="og:description" content="A 5-minute weekly check, a monthly check, and a cost culture for teams." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cost-routine/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cost-routine/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Your Monthly Cost Routine", "description": "A 5-minute weekly check, a monthly check, and a cost culture for teams.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Billing and Cost: Keep Your Bill Small", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cost-routine/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Your Monthly Cost Routine</h1><p>Saving money once is easy. <strong>Staying</strong> cheap is a habit. A bill is like a garden. If nobody looks after it, it grows wild. This chapter gives you a simple routine.</p><h2 id="the-calendar">The calendar</h2><figure class="figure"><ul><li>Every day 0 minutes alerts do the work</li><li>Every week 5 minutes look at the graph</li><li>Every month 45 minutes clean up</li><li>Every 3 months 2 hours plans and sizes</li></ul></figure><h3 id="every-day-nothing">Every day: nothing</h3><p>Your budget and anomaly alerts work for you. Only act when you get a message.</p><h3 id="every-week-5-minutes">Every week: 5 minutes</h3><ol><li>Open Cost Explorer: last 14 days, daily, by service.</li><li>Is there a step or a spike?</li><li>If yes, find the reason <strong>today</strong>, while people still remember.</li></ol><h3 id="every-month-45-minutes">Every month: 45 minutes</h3><div class="table-scroll"><table><thead><tr><th>Minutes</th><th>Job</th></tr></thead><tbody><tr><td>10</td><td>Read the bill: top five services, all Regions. Compare with last month.</td></tr><tr><td>10</td><td>Run the <a href="../surprise-bills/">waste script</a>: servers, disks, IPs, NAT, load balancers</td></tr><tr><td>10</td><td>Open <strong>Cost Optimization Hub</strong> and do the top two items</td></tr><tr><td>5</td><td>Check log groups, snapshots and buckets without an end date</td></tr><tr><td>5</td><td>Find new resources without tags</td></tr><tr><td>5</td><td>Write three lines: what changed, why, what we do next</td></tr></tbody></table></div><h3 id="every-three-months-2-hours">Every three months: 2 hours</h3><ul><li>Right-size servers and databases with Compute Optimizer</li><li>Check Savings Plans: utilization, coverage, end dates</li><li>Is there a newer server type?</li><li>Is there an old Kubernetes or database version that will cost more soon?</li><li>Test one backup: can you really restore it?</li></ul><h2 id="the-free-helper-cost-optimization-hub">The free helper: Cost Optimization Hub</h2><p>AWS has one page that collects saving ideas from all accounts and Regions, with the amount in dollars. It is free. You must turn it on once.</p><div class="code-block"><pre><code>aws cost-optimization-hub update-enrollment-status --status Active
+# wait up to a day, then:
+aws cost-optimization-hub list-recommendations \
+  --query "items[].[actionType,currentResourceType,estimatedMonthlySavings,resourceId]" \
+  --output table</code></pre></div><p>Start with ideas that are <strong>easy</strong> and <strong>can be undone</strong>. Delete an unused disk (after a snapshot) before you redesign the database.</p><h2 id="which-work-first">Which work first?</h2><div class="table-scroll"><table><thead><tr><th></th><th>Saves a lot</th><th>Saves a little</th></tr></thead><tbody><tr><td><strong>Easy</strong></td><td><strong>Do it today:</strong> delete, schedule, gp3, S3 endpoint</td><td>Do it when you are there</td></tr><tr><td><strong>Hard</strong></td><td>Plan it: redesign, move to serverless</td><td>Do not do it</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Your time also costs money</span></p><p>If an engineer works two days to save $4 a month, the company loses. If it takes ten minutes to save $80 a month, do it now.</p></div><h2 id="one-better-number-cost-per-customer">One better number: cost per customer</h2><p>Your bill went from $500 to $800. Is that bad? You cannot know from the total.</p><div class="table-scroll"><table><thead><tr><th></th><th>Last month</th><th>This month</th></tr></thead><tbody><tr><td>Bill</td><td>$500</td><td>$800</td></tr><tr><td>Customers</td><td>1,000</td><td>2,000</td></tr><tr><td><strong>Cost per customer</strong></td><td><strong>$0.50</strong></td><td><strong>$0.40</strong></td></tr></tbody></table></div><p>The bill went up, but each customer is <strong>cheaper</strong>. This is good growth. Choose one number for your business (cost per customer, per order, or per 1,000 requests) and write it down each month.</p><h2 id="who-is-responsible">Who is responsible?</h2><p>In small teams, one person does the routine. In bigger ones:</p><ul><li><strong>Engineers</strong> see the cost of what they build, and fix waste.</li><li><strong>Finance</strong> knows the plan and the budget.</li><li><strong>One person</strong> brings them together once a month for 30 minutes.</li></ul><p>This way of working has a name: <strong>FinOps</strong>. The idea is simple. The people who create the cost should see the cost.</p><div class="callout good"><p class="callout-title"><span>Do not blame people</span></p><p>If people are punished for mistakes, they hide them. Say "What can we change so that this cannot happen again?" and not "Who did this?"</p></div><h2 id="rules-that-keep-cost-low-without-work">Rules that keep cost low without work</h2><p>Good habits are better than cleaning:</p><ol><li><strong>New resource = tags + end date.</strong> Without them, it is not finished.</li><li><strong>Test environments sleep</strong> at night and on weekends.</li><li><strong>Default is small.</strong> Someone must explain why they need big.</li><li><strong>Create with code</strong> (<a href="../cloudformation/">CloudFormation</a> or Terraform). One command deletes everything.</li><li><strong>Every log group and bucket</strong> has a lifecycle from the first day.</li><li><strong>Look at the price page</strong> before using a new service.</li><li><strong>No Savings Plan</strong> without two months of history.</li></ol><h2 id="three-plans-for-three-sizes">Three plans for three sizes</h2><h3 id="you-are-learning-under-10-a-month">You are learning: under $10 a month</h3><ul><li>Free plan, or a spend limit of $20</li><li>Zero-spend budget</li><li>Delete everything at the end of each day</li><li>Prefer Lambda, DynamoDB, S3 and CloudFront</li><li>No NAT gateway, no EKS, no big databases</li></ul><h3 id="a-small-business-50-to-1000-a-month">A small business: $50 to $1,000 a month</h3><ul><li>Budget, forecast alert, and anomaly detection</li><li>Separate production and test accounts</li><li>CloudFront in front, one NAT gateway or none, S3 endpoints</li><li>Test systems off at night</li><li>After three months: a 1-year Compute Savings Plan</li><li>The monthly 45 minutes</li></ul><h3 id="a-growing-company-over-1000-a-month">A growing company: over $1,000 a month</h3><ul><li>All of the above, and the tag rules</li><li>Data Exports with reports for each team</li><li>Cost Categories, and a monthly meeting</li><li>Savings Plan coverage of 70% to 80%</li><li>Cost per customer</li><li>Spot for jobs and builds</li></ul><h2 id="the-20-best-savings-sorted-by-effort">The 20 best savings, sorted by effort</h2><div class="table-scroll"><table><thead><tr><th>#</th><th>What to do</th><th>Typical saving</th><th>Time</th></tr></thead><tbody><tr><td>1</td><td>Delete unused servers</td><td>100% of them</td><td>10 min</td></tr><tr><td>2</td><td>Delete unattached disks</td><td>100% of them</td><td>10 min</td></tr><tr><td>3</td><td>Release unused IPs</td><td>$3.65 each</td><td>5 min</td></tr><tr><td>4</td><td>Delete idle load balancers</td><td>$16+ each</td><td>10 min</td></tr><tr><td>5</td><td>S3 and DynamoDB gateway endpoints</td><td>NAT cost for that data</td><td>5 min</td></tr><tr><td>6</td><td>gp2 to gp3</td><td>20%</td><td>10 min</td></tr><tr><td>7</td><td>Log retention</td><td>Most of old log storage</td><td>10 min</td></tr><tr><td>8</td><td>S3 lifecycle rules</td><td>20% to 80%</td><td>20 min</td></tr><tr><td>9</td><td>Test servers off at night</td><td>70%</td><td>1 hour</td></tr><tr><td>10</td><td>Test databases single-AZ</td><td>50%</td><td>10 min</td></tr><tr><td>11</td><td>One NAT gateway in test</td><td>$36.50 for each removed</td><td>30 min</td></tr><tr><td>12</td><td>One size smaller</td><td>50%</td><td>1 hour</td></tr><tr><td>13</td><td>Graviton for RDS and Lambda</td><td>10% to 20%</td><td>1 hour</td></tr><tr><td>14</td><td>CloudFront in front</td><td>Up to 100% of data out</td><td>2 hours</td></tr><tr><td>15</td><td>Upgrade old EKS and databases</td><td>Extended support fees</td><td>1 day</td></tr><tr><td>16</td><td>Less debug logging</td><td>50%+ of log cost</td><td>1 hour</td></tr><tr><td>17</td><td>Auto Scaling</td><td>30% to 60%</td><td>1 day</td></tr><tr><td>18</td><td>Savings Plan</td><td>27% to 66%</td><td>1 hour</td></tr><tr><td>19</td><td>Spot for jobs</td><td>Up to 90%</td><td>1 day</td></tr><tr><td>20</td><td>Move quiet apps to serverless</td><td>Up to 95%</td><td>Weeks</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Your homework</span></p><p>Open your calendar now. Create a repeating event on the 5th day of each month: <strong>"AWS bill, 45 minutes"</strong>. Put a link to this page in it.</p></div><h2 id="summary">Summary</h2><ul><li>Alerts daily, a look weekly, a clean-up monthly, plans every three months.</li><li>Do easy and big things first. Your time costs money too.</li><li>Cost per customer tells you more than the total.</li><li>Good defaults are better than cleaning.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your bill grew by 60%, but your customers doubled. Is this good or bad?</summary><p>It is good. The cost per customer went down.</p></details><details><summary>What does Cost Optimization Hub do?</summary><p>It collects saving ideas from your accounts and Regions, with the amount in dollars. It is free.</p></details><details><summary>What is FinOps?</summary><p>A way of working where the people who create the cost also see it and manage it, together with finance.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-cost-guard/">Project 4: A Robot That Watches Your Bill</a>: A budget, daily cost email, and servers that stop at night.</li><li><a href="../organizations/">Many Accounts: AWS Organizations</a>: Why companies use many accounts, and how to manage them together.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cost-estimate/"><div class="dir">Previous</div><div class="title">Estimate a Cost Before You Build</div></a><a class="next" href="../well-architected/"><div class="dir">Next</div><div class="title">The Six Pillars of a Good Design</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

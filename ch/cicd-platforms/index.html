@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Same Pipeline on Every Platform - The Ultimate DevOps Book</title>
+  <meta name="description" content="The same pipeline on GitHub, GitLab, Bitbucket, Azure DevOps, CircleCI, AWS, Google Cloud and Jenkins." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="The Same Pipeline on Every Platform" />
+  <meta property="og:description" content="The same pipeline on GitHub, GitLab, Bitbucket, Azure DevOps, CircleCI, AWS, Google Cloud and Jenkins." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd-platforms/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd-platforms/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Same Pipeline on Every Platform", "description": "The same pipeline on GitHub, GitLab, Bitbucket, Azure DevOps, CircleCI, AWS, Google Cloud and Jenkins.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "CI/CD: From Code to Users", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cicd-platforms/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>The Same Pipeline on Every Platform</h1><p>You know what a pipeline does. Now you set it up on <strong>eight</strong> platforms, each time from zero, with the same small app. Read the first part, and then only the platform that you need. When you change your job, come back.</p><p>The app is the one from <a href="../cicd-from-zero/">Build Your Own CI/CD From Zero</a>: <code>node --test</code> tests it, <code>docker build</code> packs it. Every pipeline here does the same three things:</p><ol><li>Test each pull request.</li><li>After a merge to <code>main</code>: build the image and store it with the Git commit as version.</li><li>Stop when something is red.</li></ol><figure class="figure"><figcaption><strong>The same three jobs, on every platform</strong></figcaption><ol><li>Your push wakes the platform up. It gives you a clean computer: the <strong>runner</strong>.</li><li>It runs the same command as on your laptop: <code>node --test</code>.</li><li>One test is red: nobody can merge.</li><li>After the merge: <code>docker build</code>.</li><li>The image goes to the store, with the Git commit as its version.</li></ol></figure><p>Only the file name and some words are different. <strong>What</strong> happens is the same eight times.</p><h2 id="which-one-should-i-take">Which one should I take?</h2><div class="table-scroll"><table><thead><tr><th>Your code or company is on</th><th>Take</th><th>Free each month</th></tr></thead><tbody><tr><td><strong>GitHub</strong></td><td>GitHub Actions</td><td>Public: free. Private: 2,000 minutes.</td></tr><tr><td><strong>GitLab</strong></td><td>GitLab CI/CD</td><td>400 minutes</td></tr><tr><td><strong>Bitbucket</strong> and Jira</td><td>Bitbucket Pipelines</td><td>50 minutes</td></tr><tr><td><strong>Azure DevOps</strong> or much Microsoft</td><td>Azure Pipelines</td><td>1,800 minutes, one job at a time</td></tr><tr><td>AWS, and rules forbid other services</td><td>CodePipeline and CodeBuild</td><td>100 minutes each</td></tr><tr><td>Google Cloud</td><td>Cloud Build</td><td>2,500 minutes</td></tr><tr><td>Any Git, and you want speed</td><td>CircleCI</td><td>30,000 credits, up to 6,000 minutes on the smallest machine</td></tr><tr><td>Your own servers</td><td><a href="../cicd-own-server/">Jenkins or Forgejo</a></td><td>You pay for the server</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Take the one next to your code</span></p><p>The best tool is almost always the one that is built into the place where your code lives. A second tool means a second login, a second bill and a second place to look.</p></div><h2 id="the-same-words-everywhere">The same words, everywhere</h2><div class="table-scroll"><table><thead><tr><th>GitHub Actions</th><th>GitLab</th><th>Bitbucket</th><th>Azure</th><th>CircleCI</th><th>Cloud Build</th></tr></thead><tbody><tr><td>Workflow</td><td>Pipeline</td><td>Pipeline</td><td>Pipeline</td><td>Workflow</td><td>Build</td></tr><tr><td>Job</td><td>Job</td><td>Step</td><td>Job</td><td>Job</td><td>–</td></tr><tr><td>Step</td><td><code>script</code> line</td><td><code>script</code> line</td><td>Step or task</td><td>Step</td><td>Step</td></tr><tr><td>Runner</td><td>Runner</td><td>Runner</td><td>Agent</td><td>Executor</td><td>Worker</td></tr><tr><td>Action</td><td>Component</td><td>Pipe</td><td>Task</td><td>Orb</td><td>Builder</td></tr><tr><td>Secret</td><td>CI/CD variable</td><td>Repository variable</td><td>Variable group</td><td>Context</td><td>Secret Manager</td></tr></tbody></table></div><h2 id="1-github-actions">1. GitHub Actions</h2><p><strong>Set up:</strong> nothing to switch on. Push the file, then look at the tab <strong>Actions</strong>.</p><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/ci.yaml</span></div><pre><code>name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test
+
+  image:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
+          docker build --build-arg VERSION="$GITHUB_SHA" -t "$image" .
+          docker push "$image"</code></pre></div><ul><li><strong>Image goes to:</strong> GitHub Container Registry. <code>GITHUB_TOKEN</code> exists by itself, only for this run.</li><li><strong>Secrets:</strong> repository, <strong>Settings</strong>, <strong>Secrets and variables</strong>, <strong>Actions</strong>.</li><li><strong>Details:</strong> <a href="../github-actions/">GitHub Actions, Step by Step</a>.</li></ul><p><code>${GITHUB_REPOSITORY,,}</code> writes the name in small letters, because image names may not have capital letters.</p><h2 id="2-gitlab-cicd">2. GitLab CI/CD</h2><p><strong>Set up:</strong> nothing to switch on. Put the file into the repository, then look at <strong>Build</strong>, <strong>Pipelines</strong>.</p><div class="code-block"><div class="code-top"><span class="filename">.gitlab-ci.yml</span></div><pre><code>stages: [test, build]
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+test:
+  stage: test
+  image: node:24-alpine
+  timeout: 10 minutes
+  script:
+    - node --test
+
+build-image:
+  stage: build
+  image: docker:29
+  services: [docker:29-dind]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build --build-arg VERSION="$CI_COMMIT_SHA" -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"</code></pre></div><ul><li><strong>Image goes to:</strong> the registry of GitLab, under <strong>Deploy</strong>, <strong>Container registry</strong>. The three <code>CI_REGISTRY</code> values are filled by GitLab.</li><li><strong>Secrets:</strong> <strong>Settings</strong>, <strong>CI/CD</strong>, <strong>Variables</strong>.</li><li><strong>Be careful:</strong> some names are reserved. A job may not be called <code>image</code>, <code>services</code> or <code>cache</code>.</li><li><strong>First time:</strong> GitLab.com may ask you to prove who you are before the free minutes work.</li></ul><figure class="figure"><figcaption><strong>GitLab: how to add a secret in the right way</strong></figcaption><ol><li><strong>Add variable.</strong> Opens the form.</li><li><strong>Masked and hidden.</strong> The value never appears in logs, and nobody can read it again on this page.</li><li><strong>Protect variable.</strong> Only protected branches such as <code>main</code> get it. If a job on another branch says "variable is empty", this is the reason.</li><li><strong>Value.</strong> For cloud access, do not store keys here. Use <code>id_tokens</code> (OIDC) instead.</li><li><strong>Environments.</strong> Only jobs for <code>production</code> can use it.</li></ol></figure><h2 id="3-bitbucket-pipelines">3. Bitbucket Pipelines</h2><p><strong>Set up:</strong> repository, <strong>Repository settings</strong>, <strong>Pipelines</strong>, <strong>Settings</strong>, then switch on <strong>Enable Pipelines</strong>.</p><div class="code-block"><div class="code-top"><span class="filename">bitbucket-pipelines.yml</span></div><pre><code>image: node:24
+
+definitions:
+  steps:
+    - step: &amp;test
+        name: Test
+        max-time: 10
+        script:
+          - node --test
+
+pipelines:
+  pull-requests:
+    '**':
+      - step: *test
+  branches:
+    main:
+      - step: *test
+      - step:
+          name: Build the image
+          services: [docker]
+          script:
+            - IMAGE="docker.io/$DOCKERHUB_USER/hello:$BITBUCKET_COMMIT"
+            - echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
+            - docker build --build-arg VERSION="$BITBUCKET_COMMIT" -t "$IMAGE" .
+            - docker push "$IMAGE"</code></pre></div><ul><li><strong>Image goes to:</strong> Docker Hub here. Make an access token there, not a password.</li><li><strong>Secrets:</strong> <strong>Repository settings</strong>, <strong>Repository variables</strong>. Tick <strong>Secured</strong>.</li><li><strong>Useful:</strong> <code>&amp;test</code> and <code>*test</code> are YAML: write a step once, use it two times.</li><li><strong>Be careful:</strong> 50 free minutes are gone in a few days. Watch them under <strong>Workspace settings</strong>.</li></ul><h2 id="4-azure-pipelines">4. Azure Pipelines</h2><p><strong>Set up:</strong></p><ol><li>Create an organization and a project on <code>dev.azure.com</code>.</li><li><strong>Pipelines</strong>, then <strong>New pipeline</strong>. Choose where the code is: Azure Repos, GitHub or Bitbucket.</li><li>Choose <strong>Existing Azure Pipelines YAML file</strong>.</li><li>For the registry: <strong>Project settings</strong>, <strong>Service connections</strong>, <strong>New service connection</strong>, <strong>Docker Registry</strong>, <strong>Azure Container Registry</strong>. Give it the name <code>my-registry</code>.</li></ol><div class="code-block"><div class="code-top"><span class="filename">azure-pipelines.yml</span></div><pre><code>trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Test
+    jobs:
+      - job: test
+        timeoutInMinutes: 10
+        steps:
+          - task: UseNode@1
+            inputs:
+              versionSource: spec
+              version: 24.x
+          - script: node --test
+            displayName: Run the tests
+
+  - stage: Build
+    dependsOn: Test
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: image
+        timeoutInMinutes: 15
+        steps:
+          - task: Docker@2
+            displayName: Build and push
+            inputs:
+              command: buildAndPush
+              containerRegistry: my-registry
+              repository: hello
+              dockerfile: Dockerfile
+              tags: $(Build.SourceVersion)</code></pre></div><ul><li><strong>Image goes to:</strong> Azure Container Registry, through the service connection. No password in the file.</li><li><strong>Secrets:</strong> <strong>Pipelines</strong>, <strong>Library</strong>, <strong>Variable groups</strong>. They can read from Azure Key Vault.</li><li><strong>First time:</strong> the free Microsoft machines are not active in a new organization. You must <strong>ask for the free grant</strong> with a form, and wait some days. Your own machine as an agent works at once.</li><li><strong>Be careful:</strong> the part <code>pr:</code> works for GitHub and Bitbucket. For code in <strong>Azure Repos</strong>, set a <strong>branch policy</strong> with <strong>Build validation</strong> instead.</li></ul><h2 id="5-circleci">5. CircleCI</h2><p><strong>Set up:</strong> log in on <code>circleci.com</code> with GitHub, GitLab or Bitbucket, then <strong>Projects</strong>, <strong>Create Project</strong>, and choose the repository.</p><div class="code-block"><div class="code-top"><span class="filename">.circleci/config.yml</span></div><pre><code>version: 2.1
+
+jobs:
+  test:
+    docker:
+      - image: cimg/node:24.24
+    resource_class: small
+    steps:
+      - checkout
+      - run: node --test
+
+  image:
+    docker:
+      - image: cimg/base:current
+    resource_class: small
+    steps:
+      - checkout
+      - setup_remote_docker
+      - run:
+          name: Build and push
+          command: |
+            image="docker.io/$DOCKERHUB_USER/hello:$CIRCLE_SHA1"
+            echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
+            docker build --build-arg VERSION="$CIRCLE_SHA1" -t "$image" .
+            docker push "$image"
+
+workflows:
+  main:
+    jobs:
+      - test
+      - image:
+          requires: [test]
+          context: dockerhub
+          filters:
+            branches:
+              only: main</code></pre></div><ul><li><strong>Secrets:</strong> <strong>Organization Settings</strong>, <strong>Contexts</strong>. A context is a group of secrets that jobs can ask for. Here it is called <code>dockerhub</code>.</li><li><strong>Good at:</strong> <code>circleci tests</code> splits slow tests over many machines, and <strong>Rerun job with SSH</strong> lets you log in to a broken run.</li></ul><h2 id="6-aws-codepipeline-and-codebuild">6. AWS CodePipeline and CodeBuild</h2><p>Two services work together. <strong>CodeBuild</strong> runs your commands in a container. <strong>CodePipeline</strong> is the line around it: source, build, approval, deploy.</p><p><strong>Set up:</strong></p><ol><li>Create an ECR repository with the name <code>hello</code>.</li><li>CodePipeline, <strong>Create pipeline</strong>, <strong>Build custom pipeline</strong>.</li><li>Source: <strong>GitHub (via GitHub App)</strong>, then <strong>Connect to GitHub</strong>. This makes a <em>connection</em>, so AWS stores no password of GitHub.</li><li>Build: <strong>Other build providers</strong>, <strong>AWS CodeBuild</strong>, <strong>Create project</strong>.</li><li>In the CodeBuild project, switch on <strong>Privileged</strong>. Without it, <code>docker build</code> does not work.</li><li>Give the role of the project the right to push to ECR.</li></ol><div class="code-block"><div class="code-top"><span class="filename">buildspec.yml</span></div><pre><code>version: 0.2
+env:
+  shell: bash
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+  pre_build:
+    commands:
+      - node --test
+      - ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+      - REGISTRY="$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com"
+      - aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+  build:
+    commands:
+      - IMAGE="$REGISTRY/hello:$CODEBUILD_RESOLVED_SOURCE_VERSION"
+      - docker build --build-arg VERSION="$CODEBUILD_RESOLVED_SOURCE_VERSION" -t "$IMAGE" .
+      - docker push "$IMAGE"</code></pre></div><figure class="figure"><figcaption><strong>CodePipeline: watch a change travel</strong></figcaption><ol><li><strong>Edit.</strong> Add stages, for example a <strong>manual approval</strong> before production.</li><li><strong>Stop execution.</strong> <em>Stop and wait</em> lets the current work finish. <em>Abandon</em> leaves it half done.</li><li><strong>Release change.</strong> Runs the newest commit again, without a push.</li><li><strong>Disable transition.</strong> Closes the gate between two stages. Good before a holiday: builds still run, but nothing goes on.</li><li><strong>View details.</strong> Opens the log of CodeBuild. Read from the bottom to the top.</li><li><strong>Retry stage.</strong> Runs only this stage again. Try it once when the network failed. If it fails two times, it is a real problem.</li></ol></figure><ul><li><strong>Secrets:</strong> Secrets Manager or Parameter Store, in the part <code>env: secrets-manager:</code> of the buildspec.</li><li><strong>Alternative:</strong> keep GitHub Actions, and let the jobs run on CodeBuild machines inside your VPC: <code>runs-on: codebuild-myproject-${{ github.run_id }}-${{ github.run_attempt }}</code>.</li></ul><h2 id="7-google-cloud-build">7. Google Cloud Build</h2><p><strong>Set up:</strong> Cloud Build, <strong>Repositories</strong>, <strong>Connect repository</strong>. Then <strong>Triggers</strong>, <strong>Create trigger</strong>: event <em>Push to a branch</em>, branch <code>^main$</code>, configuration <code>cloudbuild.yaml</code>. Create the storage for the images one time:</p><div class="code-block"><pre><code>gcloud artifacts repositories create apps --repository-format=docker --location=us-central1</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">cloudbuild.yaml</span></div><pre><code>steps:
+  - id: test
+    name: node:24-alpine
+    entrypoint: node
+    args: ["--test"]
+
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --build-arg
+      - VERSION=$COMMIT_SHA
+      - -t
+      - us-central1-docker.pkg.dev/$PROJECT_ID/apps/hello:$COMMIT_SHA
+      - .
+
+images:
+  - us-central1-docker.pkg.dev/$PROJECT_ID/apps/hello:$COMMIT_SHA
+
+timeout: 900s
+options:
+  logging: CLOUD_LOGGING_ONLY</code></pre></div><ul><li><strong>Idea:</strong> each step is a container, and all steps share the folder <code>/workspace</code>. This is the simplest model of all.</li><li><strong>Secrets:</strong> Secret Manager, with <code>availableSecrets</code> in the file.</li><li><strong>Try it from your laptop:</strong> <code>gcloud builds submit --substitutions=COMMIT_SHA=$(git rev-parse HEAD)</code>.</li><li>For pull requests, make a second trigger with the event <em>Pull request</em>, and a file that has only the first step.</li></ul><h2 id="8-jenkins">8. Jenkins</h2><p>Jenkins is not a service that you rent. You run it yourself. How to install it in ten minutes, with everything as code, is in <a href="../cicd-own-server/">Run Your Own CI/CD Server</a>. The pipeline:</p><div class="code-block"><div class="code-top"><span class="filename">Jenkinsfile</span></div><pre><code>pipeline {
+  agent any
+  options {
+    timeout(time: 15, unit: 'MINUTES')
+    disableConcurrentBuilds()
+  }
+  stages {
+    stage('Test') {
+      agent { docker { image 'node:24-alpine'; reuseNode true } }
+      steps { sh 'node --test' }
+    }
+    stage('Image') {
+      when { branch 'main' }
+      steps {
+        sh 'docker build --build-arg VERSION=$GIT_COMMIT -t hello:$GIT_COMMIT .'
+      }
+    }
+  }
+}</code></pre></div><h2 id="platforms-that-do-it-for-you">Platforms that do it for you</h2><p>For a website or a small app, you may need no pipeline file at all. These platforms build and deploy each push, and give each pull request its own address:</p><div class="table-scroll"><table><thead><tr><th>Platform</th><th>Good for</th><th>You must still do</th></tr></thead><tbody><tr><td><strong>Vercel</strong>, <strong>Netlify</strong>, <strong>Cloudflare</strong></td><td>Websites and frontends</td><td>Tests. They only build.</td></tr><tr><td><strong>Render</strong>, <strong>Railway</strong>, <strong>Fly.io</strong>, <strong>Heroku</strong></td><td>Small backends with a database</td><td>Tests, and a plan for the database</td></tr><tr><td><strong>AWS Amplify</strong>, <strong>Firebase App Hosting</strong></td><td>Frontends close to AWS or Google</td><td>Tests</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>Tests on GitHub, deploy on the platform</span></p><p>In Render, set <strong>Auto-Deploy</strong> to <strong>After CI Checks Pass</strong>. In Vercel, use <strong>Deployment Checks</strong>. Then the platform waits until your GitHub Actions are green.</p></div><h2 id="move-from-one-to-another">Move from one to another</h2><p>Since the real work is in your scripts, only the frame changes. Do it like this:</p><ol><li>Let both pipelines run side by side for one week. The new one only tests, and does not deploy.</li><li>Compare: same tests, same image?</li><li>Move the secrets. Better: do not move them, but switch to OIDC now.</li><li>Move the deploy. Delete the old pipeline, <strong>and its keys</strong>.</li></ol><div class="callout bad"><p class="callout-title"><span>Two pipelines deploy the same app</span></p><p>If both are active, the older one may win by accident, and an old version goes online. At any moment, only <strong>one</strong> pipeline may deploy.</p></div><div class="callout plain"><p class="callout-title"><span>Same app, second platform</span></p><p>Put the small app on GitHub <strong>and</strong> GitLab, with both files. Break the test in one pull request. Compare: Where do you see the reason faster? Which one is quicker?</p><details class="answers"><summary>What people usually find</summary><p>Both show the same error. GitHub shows it with fewer clicks inside the pull request. GitLab shows the whole pipeline as a picture, and its test report is directly in the merge request, if you add <code>artifacts: reports: junit</code>. The times differ by some seconds, and most of it is waiting for a free runner. The words are different: job and stage, runner, artifact. The idea is the same.</p></details></div><h2 id="summary">Summary</h2><ul><li>All platforms have the same parts with other names.</li><li>Take the one that is next to your code.</li><li>Keep the real commands in scripts, and the pipeline file stays short.</li><li>Know where secrets live, and use OIDC for clouds.</li><li>Only one pipeline may deploy.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Your code is on GitLab, and your team asks for "the best CI tool". What do you say?</summary><p>GitLab CI/CD. It is already there, with the same login, the same permissions and a registry.</p></details><details><summary>In GitLab, a job on a feature branch says that the variable is empty. What is the likely reason?</summary><p>The variable is protected, so only protected branches get it.</p></details><details><summary>In CodeBuild, docker build says that it cannot connect to the Docker daemon. What do you check?</summary><p>The option Privileged in the project. It must be on.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cicd-deploy/">Deploy to Every Cloud From CI</a>: Deploy from a pipeline to a server, AWS, Azure, Google Cloud, Cloudflare and Kubernetes, without stored passwords.</li><li><a href="../jenkins-gitlab/">Jenkins and GitLab CI: Read Any Pipeline</a>: Read and write pipelines in Jenkins and GitLab CI, because many companies use them.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../github-actions/"><div class="dir">Previous</div><div class="title">GitHub Actions: A Pipeline From Zero</div></a><a class="next" href="../cicd-deploy/"><div class="dir">Next</div><div class="title">Deploy to Every Cloud From CI</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

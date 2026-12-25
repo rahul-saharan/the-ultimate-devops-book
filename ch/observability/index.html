@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observability: See Inside Your System - The Ultimate DevOps Book</title>
+  <meta name="description" content="Metrics, logs and traces: what to measure, and what to wake up for." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Observability: See Inside Your System" />
+  <meta property="og:description" content="Metrics, logs and traces: what to measure, and what to wake up for." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/observability/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/observability/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Observability: See Inside Your System", "description": "Metrics, logs and traces: what to measure, and what to wake up for.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Monitoring and Reliability", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/observability/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Observability: See Inside Your System</h1><p>You cannot look into a cloud server and hear a strange noise. You need instruments, like a pilot. <strong>Monitoring</strong> tells you <strong>that</strong> something is wrong. <strong>Observability</strong> helps you find out <strong>why</strong>, also for problems that you never had before.</p><p><a href="../cloudwatch/">CloudWatch</a> showed you the AWS tool. This chapter shows the ideas behind all such tools.</p><h2 id="three-kinds-of-signals">Three kinds of signals</h2><figure class="figure"><figcaption><strong>One slow order, three signals</strong></figcaption><ol><li><strong>1. Metric.</strong> An alarm rings: the checkout is slow. Metrics are numbers over time. They are cheap, and good for alarms.</li><li><strong>2. Trace.</strong> You open one slow request. It shows every step: API 40 ms, database 2.3 s. Now you know <strong>where</strong>.</li><li><strong>3. Log.</strong> The log of this request says: <code>lock timeout on table orders</code>. Now you know <strong>why</strong>.</li></ol></figure><div class="table-scroll"><table><thead><tr><th></th><th>Metrics</th><th>Logs</th><th>Traces</th></tr></thead><tbody><tr><td><strong>What</strong></td><td>Numbers over time</td><td>Text, one line for each event</td><td>The way of one request through all services</td></tr><tr><td><strong>Question</strong></td><td>Is something wrong?</td><td>What exactly happened?</td><td>Where is the time lost?</td></tr><tr><td><strong>Price</strong></td><td>Low</td><td>High if you write much</td><td>Medium. Often only 5% are kept.</td></tr><tr><td><strong>AWS</strong></td><td>CloudWatch metrics</td><td>CloudWatch Logs</td><td>X-Ray, Application Signals</td></tr><tr><td><strong>Open source</strong></td><td>Prometheus</td><td>Loki, OpenSearch</td><td>Tempo, Jaeger</td></tr></tbody></table></div><h2 id="one-id-connects-everything">One ID connects everything</h2><p>The secret is a <strong>trace ID</strong>. It is created at the door and goes with the request to every service and into every log line:</p><div class="code-block"><pre><code>{"time":"2026-12-22T10:15:02Z","level":"error","msg":"payment failed",
+ "trace_id":"4bf92f3577b34da6a3ce929d0e0e4736","order":"o-1001","ms":2310}</code></pre></div><p>Now you search for one ID and get the whole story, from five services. Without it, you search in five logs, and compare times.</p><div class="callout good"><p class="callout-title"><span>Good logs</span></p><ul><li>One line is one JSON object.</li><li>Write <strong>what</strong> happened and to <strong>which</strong> order or user ID.</li><li>No passwords, no card numbers, no full addresses.</li><li>Use levels: <code>error</code> = a person should look. <code>warn</code> = strange, but okay. <code>info</code> = normal important things. <code>debug</code> = off in production.</li></ul></div><h2 id="what-should-i-measure">What should I measure?</h2><p>Do not measure everything. Three short lists help.</p><h3 id="for-something-that-users-call-the-four-golden-signals">For something that users call: the four golden signals</h3><p>These come from Google's SRE book:</p><div class="table-scroll"><table><thead><tr><th>Signal</th><th>Question</th><th>Example</th></tr></thead><tbody><tr><td><strong>Latency</strong></td><td>How long does it take?</td><td>p95 of <code>/checkout</code></td></tr><tr><td><strong>Traffic</strong></td><td>How many requests?</td><td>Requests for each second</td></tr><tr><td><strong>Errors</strong></td><td>How many fail?</td><td>Percent of 5xx answers</td></tr><tr><td><strong>Saturation</strong></td><td>How full is it?</td><td>Memory, disk, database connections, queue</td></tr></tbody></table></div><p>People also say <strong>RED</strong>: Rate, Errors, Duration. It is the same without the last line.</p><h3 id="for-a-thing-with-a-limit-use">For a thing with a limit: USE</h3><p>For a disk, a CPU or a connection pool, ask: <strong>U</strong>tilization (how busy?), <strong>S</strong>aturation (is work waiting?), <strong>E</strong>rrors.</p><h3 id="for-the-business">For the business</h3><p>Orders for each minute. Logins. Payments. If orders fall to zero on a normal Monday, something is wrong, even when all servers are green. This is often the <strong>best alarm of all</strong>.</p><h2 id="averages-lie">Averages lie</h2><p>Nine requests take 100 ms. One takes 10 seconds. The average is about 1.1 seconds, and <strong>nobody</strong> had this experience. Use percentiles:</p><ul><li><strong>p50</strong> (the middle): half of the users are faster than this</li><li><strong>p95</strong>: 95 of 100 are faster</li><li><strong>p99</strong>: 99 of 100 are faster. Your best customers, with a lot of data, are often in the last one.</li></ul><h2 id="opentelemetry-one-standard-for-all">OpenTelemetry: one standard for all</h2><p><strong>OpenTelemetry</strong> (short <strong>OTel</strong>) is a free standard and a set of libraries. Your app speaks OTel, and you choose later where the data goes: AWS, Grafana, Datadog. If you change the tool, you do not change the code.</p><figure class="figure"><figcaption><strong>OpenTelemetry in the middle</strong></figcaption><ol><li>The app sends all signals in one format, called <strong>OTLP</strong>.</li><li>The collector can send them to AWS.</li><li>Or to your own tools. Or to both. The app does not know.</li></ol></figure><p>For many languages you do not change the code at all:</p><div class="code-block"><pre><code>pip install opentelemetry-distro opentelemetry-exporter-otlp
+opentelemetry-bootstrap -a install
+OTEL_SERVICE_NAME=shop-api \
+OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 \
+OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf \
+opentelemetry-instrument python app.py</code></pre></div><p>This adds traces for web frameworks, database calls and HTTP calls.</p><h2 id="alarms-that-people-trust">Alarms that people trust</h2><div class="callout plain"><p class="callout-title"><span>Wake up a person only when users have a problem <strong>and</strong> a person can do something now</span></p></div><div class="table-scroll"><table><thead><tr><th>Bad alarm</th><th>Why</th><th>Better</th></tr></thead><tbody><tr><td>CPU over 80%</td><td>Perhaps everything is fine</td><td>Checkout slower than 1 second for 5 minutes</td></tr><tr><td>One error in the log</td><td>One error is normal</td><td>More than 2% errors for 5 minutes</td></tr><tr><td>Disk is 100% full</td><td>Too late</td><td>Disk will be full <strong>in 24 hours</strong></td></tr><tr><td>40 alarms for one broken database</td><td>Nobody reads 40</td><td>One alarm on what the user feels</td></tr><tr><td>A mail to a list of 30 people</td><td>Everybody thinks that another person looks</td><td>One person who is on call</td></tr></tbody></table></div><p>Two levels are enough: <strong>page</strong> (wake me up) and <strong>ticket</strong> (tomorrow).</p><p>Every alarm must have three things: what is wrong, how bad it is for users, and a link to a <strong>runbook</strong> (what to do).</p><div class="callout bad"><p class="callout-title"><span>Alarm fatigue</span></p><p>If the phone rings ten times each night and nine are nothing, people stop to look at the tenth. Delete alarms that nobody acts on. This makes your system <strong>safer</strong>.</p></div><h2 id="a-dashboard-that-helps">A dashboard that helps</h2><p>At three in the morning, nobody wants 60 charts. From top to bottom:</p><ol><li><strong>Do users have a problem?</strong> Traffic, errors, latency, orders for each minute.</li><li><strong>Which service?</strong> The same signals for each service.</li><li><strong>Which part?</strong> CPU, memory, connections, queue.</li></ol><p>Draw a line in the charts when a deploy happened. Most problems start with a change.</p><h2 id="which-tools-do-companies-use">Which tools do companies use?</h2><div class="table-scroll"><table><thead><tr><th>Way</th><th>Tools</th><th>Good when</th></tr></thead><tbody><tr><td><strong>AWS only</strong></td><td>CloudWatch, X-Ray, Application Signals</td><td>Small team, everything on AWS</td></tr><tr><td><strong>Open source</strong></td><td><a href="../prometheus-grafana/">Prometheus and Grafana</a>, Loki, Tempo</td><td>Kubernetes, several clouds, you have time to run it</td></tr><tr><td><strong>Bought</strong></td><td>Datadog, New Relic, Dynatrace, Grafana Cloud</td><td>You want everything ready, and you have money</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>Observability can cost more than the app</span></p><p>The big prices are for logs, and for metrics with many labels. Set a retention, write less at <code>info</code>, keep 5% of the good traces and <strong>all</strong> traces with errors.</p></div><div class="callout plain"><p class="callout-title"><span>Your own four signals</span></p><p>Take any app that you know. Write down: one number for latency, traffic, errors and saturation, and one number for the business. For each, write from which value you would wake up a person. Most people find that only two of the five need that.</p><details class="answers"><summary>Example, an online shop</summary><p>Latency: 95% of the pages under 500 ms. Traffic: 40 requests a second. Errors: 0.1%. Saturation: the database uses 60% of its connections. Business: 12 orders a minute. <strong>Wake somebody:</strong> errors over 5% for 5 minutes, and no orders for 10 minutes. All other values can wait until the morning.</p></details></div><h2 id="summary">Summary</h2><ul><li>Metrics say <strong>that</strong>, traces say <strong>where</strong>, logs say <strong>why</strong>. One trace ID connects them.</li><li>Measure latency, traffic, errors, saturation, and one number of the business.</li><li>p95 and p99 show what the average hides.</li><li>OpenTelemetry keeps you free to change tools.</li><li>Page a person only for a real problem of users.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What are the four golden signals?</summary><p>Latency, traffic, errors and saturation.</p></details><details><summary>An alarm rings every night, and nobody does anything. What should you do?</summary><p>Delete it, or change it so that it rings only for real problems.</p></details><details><summary>Why is the average response time not enough?</summary><p>It hides the slow requests. Use p95 and p99.</p></details><details><summary>What is the job of a trace ID?</summary><p>It connects the logs and steps of one request over all services.</p></details></div><h2>Read more about this</h2><ul><li><a href="../slo-sre/">SLOs and SRE: How Reliable Is Reliable Enough?</a>: How reliable must it be? SLOs, error budgets and the work of an SRE.</li><li><a href="../logs-traces/">Logs and Traces: Follow One Request</a>: Follow one request through your app with OpenTelemetry, Loki and Tempo.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cloudwatch/"><div class="dir">Previous</div><div class="title">CloudWatch: See What Is Happening</div></a><a class="next" href="../prometheus-grafana/"><div class="dir">Next</div><div class="title">Prometheus and Grafana</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

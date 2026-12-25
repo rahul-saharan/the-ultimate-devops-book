@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terraform on Every Cloud: AWS, Azure, Google, Cloudflare, GitHub, Kubernetes - The Ultimate DevOps Book</title>
+  <meta name="description" content="Set up Terraform for AWS, Azure, Google Cloud, Cloudflare, GitHub and Kubernetes: login, state and a first app." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Terraform on Every Cloud: AWS, Azure, Google, Cloudflare, GitHub, Kubernetes" />
+  <meta property="og:description" content="Set up Terraform for AWS, Azure, Google Cloud, Cloudflare, GitHub and Kubernetes: login, state and a first app." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-clouds/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-clouds/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Terraform on Every Cloud: AWS, Azure, Google, Cloudflare, GitHub, Kubernetes", "description": "Set up Terraform for AWS, Azure, Google Cloud, Cloudflare, GitHub and Kubernetes: login, state and a first app.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Terraform and Setup as Code", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-clouds/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Terraform on Every Cloud: AWS, Azure, Google, Cloudflare, GitHub, Kubernetes</h1><p>You learned Terraform with AWS. The good news: <code>plan</code>, <code>apply</code> and the language are <strong>the same everywhere</strong>. Only three things are new for each platform: how to log in, where the state lives, and the names of the resources.</p><p>In this chapter, you put the same tiny web page online on three clouds, and you also control Cloudflare, GitHub and Kubernetes. Each part stands alone. Take the one you need.</p><h2 id="install-it-once">Install it once</h2><div class="table-scroll"><table><thead><tr><th>System</th><th>Command</th></tr></thead><tbody><tr><td>macOS</td><td><code>brew install hashicorp/tap/terraform</code></td></tr><tr><td>Windows</td><td><code>winget install Hashicorp.Terraform</code></td></tr><tr><td>Linux</td><td>Add the package source of HashiCorp, then <code>sudo apt install terraform</code>. The three lines are on <a href="https://developer.hashicorp.com/terraform/install">developer.hashicorp.com/terraform/install</a>.</td></tr></tbody></table></div><div class="code-block"><pre><code>terraform version
+terraform -install-autocomplete</code></pre></div><p>You will work with many versions over the years. The tool <code>tenv</code> keeps several next to each other.</p><h2 id="the-three-questions-for-each-cloud">The three questions for each cloud</h2><figure class="figure"><figcaption><strong>One tool, many providers</strong></figcaption><ol><li>Terraform: same commands</li><li>aws: profile or role</li><li>azurerm: az login</li><li>google: gcloud login</li><li>cloudflare: API token</li><li>github: gh auth login</li><li>kubernetes, helm: kubeconfig</li></ol></figure><div class="table-scroll"><table><thead><tr><th></th><th>How to log in on your computer</th><th>Where the state lives</th><th>In a pipeline</th></tr></thead><tbody><tr><td><strong>AWS</strong></td><td><code>aws sso login</code>, then <code>profile</code></td><td>S3 bucket</td><td>Role with OIDC</td></tr><tr><td><strong>Azure</strong></td><td><code>az login</code></td><td>Storage account</td><td>App with federated credential</td></tr><tr><td><strong>Google Cloud</strong></td><td><code>gcloud auth application-default login</code></td><td>Cloud Storage bucket</td><td>Workload Identity Federation</td></tr><tr><td><strong>Cloudflare</strong></td><td><code>CLOUDFLARE_API_TOKEN</code></td><td>One of the others</td><td>Token as a secret</td></tr><tr><td><strong>GitHub</strong></td><td><code>gh auth login</code></td><td>One of the others</td><td>GitHub App</td></tr><tr><td><strong>Kubernetes</strong></td><td><code>~/.kube/config</code></td><td>One of the others</td><td>The login of the cloud</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Never write a password into a .tf file</span></p><p>All providers find the login by themselves: from the command line tool, or from an environment variable. If you see <code>access_key = &quot;AKIA...&quot;</code> in a Terraform file, somebody made a mistake.</p></div><h2 id="aws-a-small-web-page-with-lambda">AWS: a small web page with Lambda</h2><div class="code-block"><pre><code>aws sso login --profile dev</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">aws/main.tf</span></div><pre><code>terraform {
+  required_providers {
+    aws     = { source = "hashicorp/aws", version = "~&gt; 6.0" }
+    archive = { source = "hashicorp/archive", version = "~&gt; 2.7" }
+  }
+}
+
+provider "aws" {
+  region  = "us-east-1"
+  profile = "dev"
+  default_tags {
+    tags = { project = "hello", made-by = "terraform" }
+  }
+}
+
+data "archive_file" "app" {
+  type        = "zip"
+  output_path = "${path.module}/app.zip"
+  source {
+    filename = "index.mjs"
+    content  = &lt;&lt;-JS
+      export const handler = async () =&gt; ({
+        statusCode: 200,
+        headers: { "content-type": "text/html" },
+        body: "&lt;h1&gt;Hello from AWS&lt;/h1&gt;",
+      });
+    JS
+  }
+}
+
+resource "aws_iam_role" "app" {
+  name = "hello-app"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow"
+      Action    = "sts:AssumeRole"
+      Principal = { Service = "lambda.amazonaws.com" }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "logs" {
+  role       = aws_iam_role.app.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+resource "aws_lambda_function" "app" {
+  function_name    = "hello"
+  role             = aws_iam_role.app.arn
+  runtime          = "nodejs24.x"
+  handler          = "index.handler"
+  architectures    = ["arm64"]
+  filename         = data.archive_file.app.output_path
+  source_code_hash = data.archive_file.app.output_base64sha256
+}
+
+resource "aws_apigatewayv2_api" "app" {
+  name          = "hello"
+  protocol_type = "HTTP"
+  target        = aws_lambda_function.app.arn
+}
+
+resource "aws_lambda_permission" "api" {
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.app.function_name
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_apigatewayv2_api.app.execution_arn}/*"
+}
+
+output "url" {
+  value = aws_apigatewayv2_api.app.api_endpoint
+}</code></pre></div><p><code>default_tags</code> puts the two tags on everything. You see in the bill what belongs to this project.</p><p><strong>State in S3.</strong> Make the bucket once by hand, then add this block:</p><div class="code-block"><pre><code>terraform {
+  backend "s3" {
+    bucket       = "my-name-tfstate"
+    key          = "hello/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}</code></pre></div><div class="callout cost"><p class="callout-title"><span>Price: $0</span></p><p>Lambda and API Gateway cost almost nothing for a test page.</p></div><h2 id="azure-the-same-page-as-a-container-app">Azure: the same page as a Container App</h2><div class="code-block"><pre><code>az login
+az account show --query id --output tsv</code></pre></div><p>Put the number that you see into <code>subscription_id</code>. Without it, the provider refuses to work. This protects you from building in the wrong subscription.</p><div class="code-block"><div class="code-top"><span class="filename">azure/main.tf</span></div><pre><code>terraform {
+  required_providers {
+    azurerm = { source = "hashicorp/azurerm", version = "~&gt; 5.0" }
+  }
+}
+
+provider "azurerm" {
+  features {}
+  subscription_id = "00000000-0000-0000-0000-000000000000"
+}
+
+resource "azurerm_resource_group" "app" {
+  name     = "hello"
+  location = "westeurope"
+  tags     = { project = "hello", made-by = "terraform" }
+}
+
+resource "azurerm_container_app_environment" "app" {
+  name                = "hello"
+  location            = azurerm_resource_group.app.location
+  resource_group_name = azurerm_resource_group.app.name
+}
+
+resource "azurerm_container_app" "app" {
+  name                         = "hello"
+  resource_group_name          = azurerm_resource_group.app.name
+  container_app_environment_id = azurerm_container_app_environment.app.id
+  revision_mode                = "Single"
+
+  template {
+    min_replicas = 0
+    max_replicas = 2
+    container {
+      name   = "hello"
+      image  = "mcr.microsoft.com/k8se/quickstart:latest"
+      cpu    = 0.25
+      memory = "0.5Gi"
+    }
+  }
+
+  ingress {
+    external_enabled = true
+    target_port      = 80
+    traffic_weight {
+      latest_revision = true
+      percentage      = 100
+    }
+  }
+}
+
+output "url" {
+  value = "https://${azurerm_container_app.app.ingress[0].fqdn}"
+}</code></pre></div><p>Three things are different from AWS:</p><ul><li><strong>Everything needs a resource group.</strong> Delete the group, and everything inside is gone.</li><li><strong><code>features {}</code></strong> must be there, even if it is empty.</li><li><strong><code>min_replicas = 0</code></strong>: with no visitors, nothing runs and nothing costs.</li></ul><p><strong>State in a storage account:</strong></p><div class="code-block"><pre><code>az group create --name tfstate --location westeurope
+az storage account create --name mynametfstate --resource-group tfstate \
+  --sku Standard_LRS --allow-blob-public-access false
+az storage container create --name state --account-name mynametfstate --auth-mode login</code></pre></div><div class="code-block"><pre><code>terraform {
+  backend "azurerm" {
+    resource_group_name  = "tfstate"
+    storage_account_name = "mynametfstate"
+    container_name       = "state"
+    key                  = "hello.tfstate"
+    use_azuread_auth     = true
+  }
+}</code></pre></div><p>The lock is built in. Give yourself the role <strong>Storage Blob Data Contributor</strong>. Being <em>Owner</em> is not enough to read the files, and this surprises everybody once.</p><div class="callout "><p class="callout-title"><span>A second provider: azapi</span></p><p>New Azure services sometimes appear in <code>azurerm</code> only months later. The provider <code>azapi</code> speaks directly to the Azure API and knows everything at once.</p></div><h2 id="google-cloud-the-same-page-on-cloud-run">Google Cloud: the same page on Cloud Run</h2><div class="code-block"><pre><code>gcloud auth login
+gcloud auth application-default login
+gcloud config set project my-project-id</code></pre></div><p>The <strong>second</strong> line is the one that Terraform needs. Many people forget it, and get "could not find default credentials".</p><div class="code-block"><div class="code-top"><span class="filename">google/main.tf</span></div><pre><code>terraform {
+  required_providers {
+    google = { source = "hashicorp/google", version = "~&gt; 8.0" }
+  }
+}
+
+provider "google" {
+  project = "my-project-id"
+  region  = "europe-west1"
+  default_labels = {
+    project = "hello"
+    made-by = "terraform"
+  }
+}
+
+resource "google_project_service" "run" {
+  service            = "run.googleapis.com"
+  disable_on_destroy = false
+}
+
+resource "google_cloud_run_v2_service" "app" {
+  name                = "hello"
+  location            = "europe-west1"
+  deletion_protection = false
+  depends_on          = [google_project_service.run]
+
+  scaling {
+    max_instance_count = 2
+  }
+
+  template {
+    containers {
+      image = "us-docker.pkg.dev/cloudrun/container/hello"
+    }
+  }
+}
+
+resource "google_cloud_run_v2_service_iam_member" "public" {
+  name     = google_cloud_run_v2_service.app.name
+  location = google_cloud_run_v2_service.app.location
+  role     = "roles/run.invoker"
+  member   = "allUsers"
+}
+
+output "url" {
+  value = google_cloud_run_v2_service.app.uri
+}</code></pre></div><ul><li><strong><code>google_project_service</code></strong> switches on the API. In Google Cloud, each service is off at first.</li><li><strong><code>allUsers</code></strong> makes the page public. Without these lines, visitors get "403 Forbidden".</li><li><strong><code>deletion_protection = false</code></strong> is only for tests. The default protects you from <code>destroy</code>.</li></ul><p><strong>State in a bucket:</strong></p><div class="code-block"><pre><code>gcloud storage buckets create gs://my-name-tfstate --location=europe-west1 \
+  --uniform-bucket-level-access
+gcloud storage buckets update gs://my-name-tfstate --versioning</code></pre></div><div class="code-block"><pre><code>terraform {
+  backend "gcs" {
+    bucket = "my-name-tfstate"
+    prefix = "hello"
+  }
+}</code></pre></div><p>The lock is built in here too.</p><h2 id="cloudflare-your-domain-as-code">Cloudflare: your domain as code</h2><p>DNS is the best start for a company that does not use Terraform yet. It is small, it is important, and everybody has broken it once by hand.</p><p>In the Cloudflare dashboard, make a token: <strong>My Profile &gt; API Tokens &gt; Create Token &gt; Edit zone DNS</strong>. Only for your one domain.</p><div class="code-block"><pre><code>export CLOUDFLARE_API_TOKEN="..."
+export TF_VAR_zone_id="..."</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">cloudflare/main.tf</span></div><pre><code>terraform {
+  required_providers {
+    cloudflare = { source = "cloudflare/cloudflare", version = "~&gt; 5.0" }
+  }
+}
+
+provider "cloudflare" {}
+
+variable "zone_id" { type = string }
+
+resource "cloudflare_dns_record" "www" {
+  zone_id = var.zone_id
+  name    = "www.example.com"
+  type    = "CNAME"
+  content = "my-name.github.io"
+  ttl     = 1
+  proxied = true
+}
+
+resource "cloudflare_zone_setting" "https" {
+  zone_id    = var.zone_id
+  setting_id = "always_use_https"
+  value      = "on"
+}</code></pre></div><p>The zone ID is on the first page of your domain, on the right side. <code>ttl = 1</code> means "automatic". The setting <code>always_use_https</code> needs one more right in the token: <strong>Zone Settings: Edit</strong>.</p><h2 id="github-rules-for-all-repositories">GitHub: rules for all repositories</h2><p>You have 30 repositories, and in 11 of them <code>main</code> is not protected? This repairs it once and for all:</p><div class="code-block"><div class="code-top"><span class="filename">github/main.tf</span></div><pre><code>terraform {
+  required_providers {
+    github = { source = "integrations/github", version = "~&gt; 6.0" }
+  }
+}
+
+provider "github" {
+  owner = "my-name"
+}
+
+variable "repos" {
+  type    = set(string)
+  default = ["bookshop", "bookshop-deploy"]
+}
+
+resource "github_repository" "this" {
+  for_each               = var.repos
+  name                   = each.key
+  visibility             = "public"
+  auto_init              = true
+  delete_branch_on_merge = true
+  archive_on_destroy     = true
+}
+
+resource "github_repository_ruleset" "main" {
+  for_each    = github_repository.this
+  name        = "protect main"
+  repository  = each.value.name
+  target      = "branch"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["~DEFAULT_BRANCH"]
+      exclude = []
+    }
+  }
+
+  rules {
+    deletion         = true
+    non_fast_forward = true
+    pull_request {
+      required_approving_review_count = 1
+    }
+  }
+}</code></pre></div><div class="code-block"><pre><code>export GITHUB_TOKEN=$(gh auth token)
+terraform apply</code></pre></div><div class="callout bad"><p class="callout-title"><span>A repository can be deleted too</span></p><p>If you remove a name from the list, Terraform wants to delete the repository. <code>archive_on_destroy = true</code> changes "delete" into "archive". Never leave it out.</p></div><h2 id="kubernetes-install-things-into-the-cluster">Kubernetes: install things into the cluster</h2><div class="code-block"><div class="code-top"><span class="filename">kubernetes/main.tf</span></div><pre><code>terraform {
+  required_providers {
+    kubernetes = { source = "hashicorp/kubernetes", version = "~&gt; 3.0" }
+    helm       = { source = "hashicorp/helm", version = "~&gt; 3.0" }
+  }
+}
+
+provider "kubernetes" {
+  config_path    = "~/.kube/config"
+  config_context = "kind-book"
+}
+
+provider "helm" {
+  kubernetes = {
+    config_path    = "~/.kube/config"
+    config_context = "kind-book"
+  }
+}
+
+resource "kubernetes_namespace_v1" "hello" {
+  metadata {
+    name = "hello"
+  }
+}
+
+resource "helm_release" "hello" {
+  name       = "hello"
+  namespace  = kubernetes_namespace_v1.hello.metadata[0].name
+  repository = "https://stefanprodan.github.io/podinfo"
+  chart      = "podinfo"
+  version    = "6.9.2"
+
+  set = [
+    { name = "replicaCount", value = "2" },
+    { name = "ui.message", value = "Hello from Terraform" },
+  ]
+}</code></pre></div><p><code>config_context</code> is important. It says <strong>which</strong> cluster. Without it, Terraform takes the one that <code>kubectl</code> used last, and that may be production.</p><div class="code-block"><pre><code>terraform apply
+kubectl -n hello get pods</code></pre></div><div class="code-block"><pre><code>NAME                             READY   STATUS
+hello-podinfo-686959fb59-f8qrr   1/1     Running
+hello-podinfo-686959fb59-g79lv   1/1     Running</code></pre></div><div class="callout good"><p class="callout-title"><span>Who does what?</span></p><p>Terraform is good for the <strong>cluster</strong> and the basic things in it. For your own apps, take <a href="../helm-gitops/">Argo CD</a>. And never create the cluster and its content in the <strong>same</strong> folder: in the first plan, the cluster does not exist yet, and the Kubernetes provider does not know where to connect.</p></div><h2 id="the-same-service-three-names">The same service, three names</h2><div class="table-scroll"><table><thead><tr><th>What</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Network</td><td><code>aws_vpc</code></td><td><code>azurerm_virtual_network</code></td><td><code>google_compute_network</code></td></tr><tr><td>Part of the network</td><td><code>aws_subnet</code></td><td><code>azurerm_subnet</code></td><td><code>google_compute_subnetwork</code></td></tr><tr><td>Firewall</td><td><code>aws_security_group</code></td><td><code>azurerm_network_security_group</code></td><td><code>google_compute_firewall</code></td></tr><tr><td>Server</td><td><code>aws_instance</code></td><td><code>azurerm_linux_virtual_machine</code></td><td><code>google_compute_instance</code></td></tr><tr><td>Files</td><td><code>aws_s3_bucket</code></td><td><code>azurerm_storage_account</code></td><td><code>google_storage_bucket</code></td></tr><tr><td>PostgreSQL</td><td><code>aws_db_instance</code></td><td><code>azurerm_postgresql_flexible_server</code></td><td><code>google_sql_database_instance</code></td></tr><tr><td>Container without servers</td><td><code>aws_ecs_service</code></td><td><code>azurerm_container_app</code></td><td><code>google_cloud_run_v2_service</code></td></tr><tr><td>Kubernetes</td><td><code>aws_eks_cluster</code></td><td><code>azurerm_kubernetes_cluster</code></td><td><code>google_container_cluster</code></td></tr><tr><td>Rights</td><td><code>aws_iam_role</code></td><td><code>azurerm_role_assignment</code></td><td><code>google_project_iam_member</code></td></tr><tr><td>Passwords</td><td><code>aws_secretsmanager_secret</code></td><td><code>azurerm_key_vault_secret</code></td><td><code>google_secret_manager_secret</code></td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>"Terraform makes my code work on every cloud"</span></p><p>No. The <strong>language</strong> is the same, the resources are not. You cannot change one word and move from AWS to Azure. What you carry from cloud to cloud is your knowledge.</p></div><h2 id="two-clouds-in-one-folder">Two clouds in one folder</h2><p>It works, and sometimes it is useful: the page runs on AWS, and the domain is at Cloudflare.</p><div class="code-block"><pre><code>resource "cloudflare_dns_record" "app" {
+  zone_id = var.zone_id
+  name    = "app.example.com"
+  type    = "CNAME"
+  content = aws_lb.app.dns_name
+  ttl     = 1
+  proxied = true
+}</code></pre></div><p>The value from AWS goes directly into Cloudflare. Nobody copies an address by hand.</p><h2 id="in-a-pipeline">In a pipeline</h2><p>A pipeline should have <strong>no stored password</strong>. All three clouds trust GitHub directly (OIDC):</p><div class="code-block"><pre><code>permissions:
+  id-token: write
+  contents: read
+steps:
+  # AWS
+  - uses: aws-actions/configure-aws-credentials@v6
+    with:
+      role-to-assume: arn:aws:iam::111122223333:role/terraform
+      aws-region: us-east-1
+  # or Azure
+  - uses: azure/login@v2
+    with:
+      client-id: ${{ vars.AZURE_CLIENT_ID }}
+      tenant-id: ${{ vars.AZURE_TENANT_ID }}
+      subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  # or Google Cloud
+  - uses: google-github-actions/auth@v3
+    with:
+      workload_identity_provider: ${{ vars.GCP_PROVIDER }}
+      service_account: terraform@my-project-id.iam.gserviceaccount.com</code></pre></div><p>For Azure, the provider also needs <code>ARM_USE_OIDC=true</code>, and the three numbers as <code>ARM_CLIENT_ID</code>, <code>ARM_TENANT_ID</code> and <code>ARM_SUBSCRIPTION_ID</code>. How to build this trust, step by step: <a href="../cicd-deploy/">Deploy to Every Cloud</a>. The complete pipeline with plan and approval: <a href="../terraform-team/">Terraform in a Team</a>.</p><h2 id="clean-up">Clean up</h2><p>In each folder:</p><div class="code-block"><pre><code>terraform destroy</code></pre></div><p>In the cloud console, look once with your own eyes: is the resource group gone? Is the Cloud Run service gone?</p><div class="callout "><p class="callout-title"><span>What was tested?</span></p><p>All six examples passed <code>terraform validate</code> with the real providers (December 2026: aws 6, azurerm 5, google 8, cloudflare 5, github 6, kubernetes 3, helm 3). The Kubernetes example really ran in a cluster. The others were not started in real accounts for this book.</p></div><div class="callout plain"><p class="callout-title"><span>Try it yourself</span></p><ol><li>Take the Google example, and put your own image in. What must you change?</li><li>Your company has the DNS at Cloudflare, made by hand, with 40 records. How do you get them into Terraform without deleting anything?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">The line <code>image</code>, and perhaps <code>ports { container_port = ... }</code>, if your app does not use the port in <code>PORT</code>.</li><li value="2">With <code>import</code> blocks. Cloudflare has a tool, <code>cf-terraforming</code>, which writes the code and the imports for you. Then run <code>plan</code> until it says "No changes".</li></ol></details></div><h2 id="summary">Summary</h2><ul><li><code>plan</code>, <code>apply</code> and the language are the same on every platform.</li><li>For each platform you need: a login, a place for the state, and the names of the resources.</li><li>The provider finds the login by itself. No passwords in files.</li><li>Domains and repositories can be code too, not only servers.</li><li>Cluster and content of the cluster: two folders.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Can you move a Terraform project from AWS to Azure by changing the provider?</summary><p>No. The language is the same, but each resource has other names and settings. You must write it again.</p></details><details><summary>Terraform says "could not find default credentials" with Google Cloud. What did you forget?</summary><p>gcloud auth application-default login. The normal gcloud auth login is only for the gcloud command itself.</p></details><details><summary>Why should the cluster and the apps in it not be in one folder?</summary><p>At the first plan, the cluster does not exist, so the Kubernetes provider cannot connect. Later, a small change in an app always puts the cluster at risk too.</p></details></div><h2>Read more about this</h2><ul><li><a href="../cicd-deploy/">Deploy to Every Cloud From CI</a>: Deploy from a pipeline to a server, AWS, Azure, Google Cloud, Cloudflare and Kubernetes, without stored passwords.</li><li><a href="../connect-domain/">Connect Your Domain: A Guide for Every Famous Platform</a>: Bind your domain to Vercel, Netlify, GitHub Pages, Cloudflare, Render, AWS, Azure, Google Cloud and more.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../terraform-language/"><div class="dir">Previous</div><div class="title">The Terraform Language: Lists, Loops and Checks</div></a><a class="next" href="../terraform-team/"><div class="dir">Next</div><div class="title">Terraform in a Team: State, Modules and Environments</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

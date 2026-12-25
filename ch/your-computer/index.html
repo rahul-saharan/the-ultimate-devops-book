@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prepare Your Computer - The Ultimate DevOps Book</title>
+  <meta name="description" content="Install the terminal, Git, Node.js, Docker and an editor on Windows, macOS or Linux, step by step." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Prepare Your Computer" />
+  <meta property="og:description" content="Install the terminal, Git, Node.js, Docker and an editor on Windows, macOS or Linux, step by step." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/your-computer/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/your-computer/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Prepare Your Computer", "description": "Install the terminal, Git, Node.js, Docker and an editor on Windows, macOS or Linux, step by step.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "The Theory: Start From Zero", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/your-computer/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Prepare Your Computer</h1><p>From the next chapter on, you will type commands. This chapter puts everything on your computer that you need: a terminal, an editor, Git, Node.js, Python and Docker. It takes about one hour, and you do it once.</p><p>Everything here is free. You do not need a cloud account or a credit card.</p><h2 id="what-you-need">What you need</h2><ul><li>A computer with Windows 10 or 11, macOS, or Linux.</li><li>8 GB of memory. With 4 GB, everything works except the big Kubernetes parts.</li><li>About 30 GB of free disk space.</li></ul><div class="callout good"><p class="callout-title"><span>This is a computer from work?</span></p><p>Ask first. Many companies do not allow new programs. A cheap used laptop with Linux is perfect for learning, and later it can become <a href="../home-cloud/">your own cloud</a>.</p></div><h2 id="the-picture">The picture</h2><p>Almost all servers in the cloud run <strong>Linux</strong>. So you want Linux on your desk too. On Windows, it runs inside Windows and is called <strong>WSL</strong>. A Mac is close enough to Linux.</p><figure class="figure"><figcaption><strong>What will be on your computer</strong></figcaption><ol><li>In the <strong>editor</strong> you write code and settings. In the <strong>terminal</strong> you start things. Good editors have a terminal inside.</li><li><strong>Git</strong> remembers every version of your files.</li><li><strong>Node.js</strong> and <strong>Python</strong> are the two languages in this book. You need both only a little.</li><li><strong>Docker</strong> starts finished programs, such as a database, with one command.</li><li>When you are done, you delete them, and your computer is clean again.</li></ol></figure><h2 id="step-1-open-a-terminal">Step 1: Open a terminal</h2><p>The <strong>terminal</strong> is a window for text. You type a command and press <kbd>Enter</kbd>. The computer answers with text.</p><h3 id="windows">Windows</h3><ol><li>Click <strong>Start</strong>, type <code>PowerShell</code>, right-click it, and choose <strong>Run as administrator</strong>.</li><li>Type this and press Enter:</li></ol><div class="code-block"><pre><code>wsl --install</code></pre></div><ol start="3"><li>Restart the computer.</li><li>A black window opens and asks for a <strong>user name</strong> and a <strong>password</strong>. Choose a short name in small letters. When you type the password, you see nothing. That is normal.</li></ol><p>From now on, open <strong>Ubuntu</strong> from the Start menu. All commands in this book go there, <strong>not</strong> into PowerShell.</p><div class="callout bad"><p class="callout-title"><span>The two worlds of Windows</span></p><p>Keep your files inside Linux, in your home folder <code>~</code>. The Windows disk is at <code>/mnt/c</code>, but from Linux it is very slow. To see your Linux files in the Windows Explorer, type <code>explorer.exe .</code> with the dot.</p></div><h3 id="macos">macOS</h3><p>Press <kbd>Cmd</kbd> + <kbd>Space</kbd>, type <code>Terminal</code>, and press Enter. Then install <strong>Homebrew</strong>, the program that installs programs. The command is on the page <code>brew.sh</code>. At the end, it shows two or three lines under "Next steps". Copy them too.</p><h3 id="linux">Linux</h3><p>You have everything. Open <strong>Terminal</strong>. This book uses commands for Ubuntu and Debian.</p><h2 id="your-first-five-commands">Your first five commands</h2><p>Try them now. You cannot break anything with these.</p><div class="code-block"><pre><code>pwd
+mkdir -p ~/book
+cd ~/book
+echo "hello" &gt; first.txt
+ls</code></pre></div><div class="code-block"><pre><code>/home/rina
+first.txt</code></pre></div><div class="table-scroll"><table><thead><tr><th>Command</th><th>Meaning</th></tr></thead><tbody><tr><td><code>pwd</code></td><td>Where am I?</td></tr><tr><td><code>mkdir -p ~/book</code></td><td>Make a folder. <code>~</code> is your home folder.</td></tr><tr><td><code>cd ~/book</code></td><td>Go into it</td></tr><tr><td><code>echo &quot;hello&quot; &gt; first.txt</code></td><td>Write a word into a file</td></tr><tr><td><code>ls</code></td><td>Show the files here</td></tr></tbody></table></div><p>Four things that help from the first day:</p><ul><li><strong>Copy and paste</strong> in most terminals is <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> and <kbd>V</kbd>. On a Mac it is <kbd>Cmd</kbd> + <kbd>C</kbd> and <kbd>V</kbd>.</li><li>The key <kbd>Tab</kbd> finishes long names for you.</li><li>The key <kbd>↑</kbd> brings back the last command.</li><li><kbd>Ctrl</kbd> + <kbd>C</kbd> stops a program that does not end.</li></ul><div class="callout plain"><p class="callout-title"><span>No answer is a good answer</span></p><p>Many commands print nothing when all went well. If something is wrong, you get a message. Read it. It is written for you.</p></div><p>More about the terminal comes in <a href="../linux-basics/">Linux: The First Commands</a>.</p><h2 id="step-2-the-small-tools">Step 2: The small tools</h2><h3 id="windows-in-ubuntu-and-linux">Windows (in Ubuntu) and Linux</h3><div class="code-block"><pre><code>sudo apt update
+sudo apt install -y git curl unzip jq tree nano python3 python3-venv python3-pip</code></pre></div><p><code>sudo</code> means "do this as the administrator". It asks for the password that you chose.</p><h3 id="macos-2">macOS</h3><div class="code-block"><pre><code>brew install git jq tree python node</code></pre></div><p>Now test:</p><div class="code-block"><pre><code>git --version
+python3 --version</code></pre></div><div class="code-block"><pre><code>git version 2.43.0
+Python 3.12.3</code></pre></div><p>Your numbers can be higher. For Python, 3.10 or newer is fine.</p><h2 id="step-3-an-editor">Step 3: An editor</h2><p>You need a program that writes <strong>plain text</strong>. Word does not work for code. Most people use <strong>Visual Studio Code</strong>, in short <em>VS Code</em>. It is free. Download it at <code>code.visualstudio.com</code>.</p><p>On Windows, install it in Windows, not in Ubuntu. It then offers the extension <strong>WSL</strong>. Say yes. Now go to your Ubuntu window and type:</p><div class="code-block"><pre><code>cd ~/book
+code .</code></pre></div><figure class="figure"><figcaption><strong>The parts of the editor</strong></figcaption><ol><li><strong>Files.</strong> The folder that you opened. Always open the whole <strong>folder</strong>, not one file.</li><li><strong>Search.</strong> Finds a word in all files. Very useful in a strange project.</li><li><strong>Git.</strong> Shows what you changed since the last commit, line by line.</li><li><strong>Extensions.</strong> Install these: <strong>Python</strong>, <strong>Docker</strong>, <strong>YAML</strong>, <strong>HashiCorp Terraform</strong>. Install only extensions with many users and a known maker, because they can read your files.</li><li><strong>A dot or a letter</strong> next to the name. A dot means "not saved yet". Press Ctrl + S.</li><li><strong>Terminal.</strong> Open it with Ctrl + ` or in the menu <strong>Terminal</strong>, then <strong>New Terminal</strong>. It is the same Linux as before.</li><li><strong>The green or blue corner.</strong> On Windows, it must say <strong>WSL</strong>. If not, the editor works in the Windows world, and many commands of this book fail.</li></ol></figure><div class="callout good"><p class="callout-title"><span>Three settings that save time</span></p><p>Open the settings with <kbd>Ctrl</kbd> + <kbd>,</kbd>. Turn on <strong>Auto Save</strong> and <strong>Format On Save</strong>. Set <strong>Render Whitespace</strong> to <em>all</em>, so that you see spaces. In YAML files, one wrong space breaks everything.</p></div><h2 id="step-4-git-and-github">Step 4: Git and GitHub</h2><p>Tell Git who you are. This text is written into every version that you save, and on GitHub everybody can read it.</p><div class="code-block"><pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main</code></pre></div><p>Then open a free account at <code>github.com</code>. Turn on <strong>two-factor authentication</strong> in the settings on the same day.</p><div class="callout good"><p class="callout-title"><span>Hide your email address</span></p><p>In GitHub, open <strong>Settings</strong>, then <strong>Emails</strong>, and choose <strong>Keep my email addresses private</strong>. GitHub shows you an address that ends with <code>users.noreply.github.com</code>. Use that one in the command above.</p></div><p>The easiest way to connect your terminal with GitHub is the tool <code>gh</code>:</p><div class="code-block"><pre><code>sudo apt install -y gh     # macOS: brew install gh
+gh auth login</code></pre></div><p>Choose <strong>GitHub.com</strong>, <strong>HTTPS</strong>, and <strong>Login with a web browser</strong>. It shows a code with eight letters and digits. Type the code on the page that opens. After this, <code>git push</code> works without a password.</p><h2 id="step-5-nodejs">Step 5: Node.js</h2><p>Node.js runs JavaScript outside of the browser. The small shop in this book is written for it. Use <strong>nvm</strong>, a tool that installs Node for you and can change the version later:</p><div class="code-block"><pre><code>curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash</code></pre></div><p>Close the terminal and open it again. Then:</p><div class="code-block"><pre><code>nvm install 24
+node --version</code></pre></div><div class="code-block"><pre><code>v24.24.0</code></pre></div><p>On a Mac, you already have Node from <code>brew</code>.</p><div class="callout bad"><p class="callout-title"><span>A command that ends with "| bash"</span></p><p>It downloads a program and starts it at once. Do this only with projects that you know, and only with the address from the official page. If you are not sure, download the file first and read it.</p></div><h2 id="step-6-docker">Step 6: Docker</h2><p>Docker starts programs in small closed boxes, the <strong>containers</strong>. You learn it fully in <a href="../containers-basics/">Containers</a>. Today you only install it.</p><div class="table-scroll"><table><thead><tr><th>Your system</th><th>Do this</th></tr></thead><tbody><tr><td><strong>Windows</strong></td><td>Install <strong>Docker Desktop</strong> from <code>docker.com</code>. In its settings, under <strong>Resources</strong>, then <strong>WSL integration</strong>, turn on <strong>Ubuntu</strong>.</td></tr><tr><td><strong>macOS</strong></td><td>Install <strong>Docker Desktop</strong> from <code>docker.com</code>. Choose Apple silicon or Intel.</td></tr><tr><td><strong>Linux</strong></td><td>Use the commands below.</td></tr></tbody></table></div><div class="code-block"><pre><code>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker "$USER"</code></pre></div><p>The last line lets you use Docker without <code>sudo</code>. Log out and log in again, and it works.</p><div class="callout bad"><p class="callout-title"><span>The group "docker" is like root</span></p><p>Who can use Docker can read every file on that computer. On your own laptop this is fine. On a server, give it to nobody who should not be the administrator.</p></div><div class="callout cost"><p class="callout-title"><span>Is Docker Desktop free?</span></p><p>Yes, for learning, for private use, and for small companies: fewer than 250 people <strong>and</strong> less than 10 million dollars a year. Bigger companies pay for each user. The Docker Engine on Linux is always free.</p></div><p>Test it:</p><div class="code-block"><pre><code>docker run --rm hello-world</code></pre></div><div class="code-block"><pre><code>Hello from Docker!
+This message shows that your installation appears to be working correctly.</code></pre></div><h2 id="step-7-check-everything">Step 7: Check everything</h2><p>This script looks at each tool and tells you what is missing. Save it as <code>check.sh</code> in your folder <code>~/book</code>:</p><div class="code-block"><div class="code-top"><span class="filename">check.sh</span></div><pre><code>#!/usr/bin/env bash
+# Shows which tools of the book are ready.
+missing=0
+
+check() {
+  local name="$1" command="$2" chapter="$3"
+  if output="$($command 2&gt;/dev/null | head -n 1)" &amp;&amp; [[ -n "$output" ]]; then
+    printf 'ok       %-8s %s\n' "$name" "$output"
+  else
+    printf 'MISSING  %-8s see %s\n' "$name" "$chapter"
+    missing=$((missing + 1))
+  fi
+}
+
+check git     "git --version"                     "step 2"
+check curl    "curl --version"                    "step 2"
+check jq      "jq --version"                      "step 2"
+check python  "python3 --version"                 "step 2"
+check node    "node --version"                    "step 5"
+check docker  "docker version -f {{.Server.Version}}" "step 6, and start Docker"
+
+echo
+if (( missing == 0 )); then
+  echo "Everything is ready. Have fun!"
+else
+  echo "$missing tool(s) missing."
+fi</code></pre></div><div class="code-block"><pre><code>bash check.sh</code></pre></div><div class="code-block"><pre><code>ok       git      git version 2.43.0
+ok       curl     curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0
+ok       jq       jq-1.7
+ok       python   Python 3.12.3
+ok       node     v24.24.0
+MISSING  docker   see step 6, and start Docker
+
+1 tool(s) missing.</code></pre></div><p>Docker is a program that must <strong>run</strong>. If you see this result, open Docker Desktop, wait one minute, and try again.</p><h2 id="tools-for-later">Tools for later</h2><p>Do not install these today. Each chapter tells you when.</p><div class="table-scroll"><table><thead><tr><th>Tool</th><th>For what</th><th>When</th></tr></thead><tbody><tr><td><strong>AWS CLI</strong></td><td>Control AWS from the terminal</td><td><a href="../console-cli/">The Console, the CLI and SDKs</a></td></tr><tr><td><strong>kind</strong> and <strong>kubectl</strong></td><td>Kubernetes on your laptop</td><td><a href="../k8s-basics/">Kubernetes From Zero</a></td></tr><tr><td><strong>Terraform</strong></td><td>Your setup as code</td><td><a href="../terraform-start/">Terraform</a></td></tr></tbody></table></div><h2 id="when-something-does-not-work">When something does not work</h2><div class="table-scroll"><table><thead><tr><th>You see</th><th>Reason</th><th>Do this</th></tr></thead><tbody><tr><td><code>command not found</code></td><td>Not installed, or the terminal was open before</td><td>Close the terminal, open it again</td></tr><tr><td><code>Permission denied</code></td><td>You need the administrator, or the file may not run</td><td><code>sudo</code> in front, or <code>chmod +x file.sh</code></td></tr><tr><td><code>Cannot connect to the Docker daemon</code></td><td>Docker is not running</td><td>Start Docker Desktop, or <code>sudo systemctl start docker</code></td></tr><tr><td>WSL: <code>Virtual Machine Platform</code> or <code>0x80370102</code></td><td>A switch in the BIOS is off</td><td>Search for your computer's name and "enable virtualization"</td></tr><tr><td><code>port is already allocated</code></td><td>Another program uses this port</td><td>Stop it, or use another number</td></tr><tr><td>Everything is slow on Windows</td><td>Your files are in <code>/mnt/c</code></td><td>Move them to <code>~</code> in Linux</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>How to search for an error</span></p><p>Copy the <strong>exact</strong> message without your own names and paths, and add the name of the tool. For example: <code>docker &quot;port is already allocated&quot;</code>. Read two answers, not only the first. This small habit is a large part of the job.</p></div><div class="callout plain"><p class="callout-title"><span>Your first real result</span></p><ol><li>In <code>~/book</code>, make a folder <code>day1</code> and a file <code>notes.md</code> with one sentence in it. Use only the terminal.</li><li>Start a small web server in this folder with <code>python3 -m http.server 8000</code>. Open <code>http://localhost:8000</code> in your browser.</li><li>Stop the server. Which keys?</li><li>Start the same server with Docker: <code>docker run --rm -p 8080:80 nginx:1.29-alpine</code>. Which address do you open now, and why?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>mkdir ~/book/day1</code>, <code>cd ~/book/day1</code>, <code>echo &quot;My first note&quot; &gt; notes.md</code>.</li><li value="3"><kbd>Ctrl</kbd> + <kbd>C</kbd>.</li><li value="4"><code>http://localhost:8080</code>. The program in the container listens on port 80, and <code>-p 8080:80</code> connects your port 8080 to it.</li></ol></details></div><h2 id="clean-up">Clean up</h2><p>Nothing here costs money, and nothing runs in the background except Docker. To free disk space later:</p><div class="code-block"><pre><code>docker system df
+docker system prune</code></pre></div><p>The first command shows the space. The second deletes stopped containers and unused data. It asks before it starts.</p><h2 id="summary">Summary</h2><ul><li>On Windows, use Ubuntu in WSL. On a Mac, use Terminal and Homebrew.</li><li>You have an editor, Git, Node.js, Python and Docker. All are free for you.</li><li>Keep your files in your home folder.</li><li><code>check.sh</code> tells you what is missing.</li><li>Read error messages. They usually say what to do.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You are on Windows. Where do you type the commands of this book?</summary><p>In Ubuntu (WSL), not in PowerShell. Your files are in the Linux home folder too.</p></details><details><summary>A command prints nothing. Did it fail?</summary><p>Usually not. Many commands are silent when everything went well. Errors print a message.</p></details><details><summary>What does "Cannot connect to the Docker daemon" mean?</summary><p>Docker is installed but does not run. Start Docker Desktop or the Docker service.</p></details></div><h2>Read more about this</h2><ul><li><a href="../linux-basics/">Linux: The First Commands</a>: The Linux commands you need on a cloud server, with a safe place to practice.</li><li><a href="../git-teamwork/">Git and Teamwork: From First Commit to Pull Request</a>: Git from the first commit to pull requests in a team.</li><li><a href="../app-parts/">What Is an App Made Of?</a>: Browser, server, database, cache, queue and worker: see each part of an app run on your own computer.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../what-is-devops/"><div class="dir">Previous</div><div class="title">What Is DevOps, and What Does a DevOps Engineer Do?</div></a><a class="next" href="../how-web-works/"><div class="dir">Next</div><div class="title">What Happens When You Open a Website</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

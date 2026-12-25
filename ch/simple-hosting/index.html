@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Hosting: Lightsail, Beanstalk, Amplify and ECS Express - The Ultimate DevOps Book</title>
+  <meta name="description" content="Lightsail, Elastic Beanstalk, Amplify and ECS Express Mode: put an app online with little work." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Simple Hosting: Lightsail, Beanstalk, Amplify and ECS Express" />
+  <meta property="og:description" content="Lightsail, Elastic Beanstalk, Amplify and ECS Express Mode: put an app online with little work." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/simple-hosting/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/simple-hosting/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Simple Hosting: Lightsail, Beanstalk, Amplify and ECS Express", "description": "Lightsail, Elastic Beanstalk, Amplify and ECS Express Mode: put an app online with little work.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Servers with EC2", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/simple-hosting/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Simple Hosting: Lightsail, Beanstalk, Amplify and ECS Express</h1><p>You have an app. You do not want to learn VPCs, load balancers and IAM first. You want it online <strong>today</strong>. AWS has four services for this.</p><h2 id="choose-in-ten-seconds">Choose in ten seconds</h2><div class="table-scroll"><table><thead><tr><th>Service</th><th>You bring</th><th>You get</th><th>From about</th></tr></thead><tbody><tr><td><strong>Amplify Hosting</strong></td><td>A Git repository</td><td>A site with HTTPS. Each push goes online.</td><td>$0 a month</td></tr><tr><td><strong>Lightsail</strong></td><td>Nothing, or your files</td><td>A server for a fixed price</td><td>$5 a month</td></tr><tr><td><strong>Elastic Beanstalk</strong></td><td>A folder with code</td><td>Servers, load balancer and updates, made for you</td><td>$10 a month</td></tr><tr><td><strong>ECS Express Mode</strong></td><td>A container image</td><td>An HTTPS address, load balancer and scaling</td><td>$30 a month</td></tr></tbody></table></div><h2 id="lightsail-a-server-with-a-fixed-price">Lightsail: a server with a fixed price</h2><p>It works like the small hosting companies. The price includes the server, the disk, an IP address and traffic.</p><figure class="figure"><figcaption><strong>A WordPress server with a fixed price</strong></figcaption><ol><li><strong>An app is already installed.</strong> After two minutes WordPress is running.</li><li><strong>OS Only.</strong> An empty Linux. You install everything.</li><li><strong>Plan.</strong> The price for a full month. You pay per hour, up to this amount.</li><li><strong>The $7 plan.</strong> With 0.5 GB, WordPress is often too slow.</li><li><strong>Create instance.</strong> You pay from now until you <strong>delete</strong> it. A stopped Lightsail server still costs the full price.</li></ol></figure><p>After you create it, do three things: add a <strong>static IP</strong> (free while a server uses it), point your domain to it, and turn on <strong>automatic snapshots</strong> as a backup.</p><div class="callout bad"><p class="callout-title"><span>Stop does not save money here</span></p><p>In EC2, a stopped server costs only its disk. In Lightsail, a stopped server costs <strong>the same</strong>. Delete it when you do not need it.</p></div><h2 id="amplify-hosting-from-git-to-the-web">Amplify Hosting: from Git to the web</h2><ol><li>Open <strong>AWS Amplify</strong> and choose <strong>Deploy an app</strong>.</li><li>Connect GitHub, and choose the repository and branch.</li><li>Amplify sees your framework and suggests the build commands.</li><li>Press <strong>Save and deploy</strong>.</li></ol><p>Every push builds and publishes again. Each branch can have its own address, so your team can look at a change before it goes live.</p><div class="callout cost"><p class="callout-title"><span>Fixed plans</span></p><p>Amplify has plans now: <strong>Basic</strong> for $0, <strong>Pro</strong> for $20 and <strong>Pro Plus</strong> for $45 a month. When an allowance is used up, that part <strong>pauses</strong> until next month. So the Basic plan cannot give you a surprise bill, but your site can be offline.</p></div><h2 id="elastic-beanstalk-you-bring-code-it-builds-the-servers">Elastic Beanstalk: you bring code, it builds the servers</h2><p>You upload a folder. Beanstalk creates EC2 servers, a load balancer, scaling and logs. All of it is in <strong>your</strong> account, and you can look at every part.</p><div class="code-block"><pre><code>pip install awsebcli
+cd my-node-app
+eb init my-app --platform node.js --region us-east-1
+eb create my-app-test --single
+eb open</code></pre></div><p><code>--single</code> means one server and no load balancer. This is the cheap choice for tests.</p><p>A new version:</p><div class="code-block"><pre><code>eb deploy
+eb logs</code></pre></div><p>And at the end:</p><div class="code-block"><pre><code>eb terminate my-app-test</code></pre></div><p>Beanstalk itself is free. You pay for the servers, the disks and the load balancer that it creates.</p><h2 id="ecs-express-mode-a-container-with-an-address">ECS Express Mode: a container with an address</h2><p>AWS App Runner was the old answer for this. It does not take new customers anymore. <strong>ECS Express Mode</strong> is the new way. You give it three things: an image and two roles.</p><figure class="figure"><figcaption><strong>From an image to an HTTPS address</strong></figcaption><ol><li><strong>Image.</strong> Your container from ECR. See <a href="../containers-basics/">Containers and ECR</a>.</li><li><strong>Task execution role.</strong> Lets ECS load your image and write logs.</li><li><strong>Infrastructure role.</strong> Lets ECS create the load balancer, the scaling and the certificate for you.</li><li><strong>Port.</strong> Must be the port on which your app listens. A wrong port is the most common reason for a failed start.</li><li><strong>Health check.</strong> An address of your app that answers with 200. If it does not, ECS restarts the container.</li><li><strong>Create.</strong> Creates a load balancer (from about $16 a month) and at least one running container.</li></ol></figure><p>Express Mode has no price of its own. You pay for Fargate, the load balancer and logs. Several Express services can share one load balancer, so the second app is cheaper.</p><p>Everything it creates is a normal ECS service. When your app grows, you change the parts yourself. You do not start again.</p><h2 id="the-honest-comparison">The honest comparison</h2><div class="table-scroll"><table><thead><tr><th></th><th>Lightsail</th><th>Beanstalk</th><th>Amplify</th><th>ECS Express</th></tr></thead><tbody><tr><td>Grows by itself</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>You update the system</td><td>Yes</td><td>Partly</td><td>No</td><td>Only your image</td></tr><tr><td>Easy to move to "real" AWS later</td><td>Hard</td><td>Good</td><td>Medium</td><td><strong>Very good</strong></td></tr><tr><td>Good for</td><td>Blogs, small tools</td><td>Classic web apps</td><td>Frontends</td><td>APIs and web apps in containers</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Which one?</span></p><ol><li>Your aunt wants a WordPress site for her bakery.</li><li>A React app on GitHub with 200 visitors a day.</li><li>A Python API that is already in Docker.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Lightsail.</li><li value="2">Amplify, or <a href="../project-static-site/">S3 with CloudFront</a>.</li><li value="3">ECS Express Mode.</li></ol></details></div><h2 id="clean-up">Clean up</h2><ul><li><strong>Lightsail:</strong> delete the instance, its snapshots, and the static IP. A static IP without a server costs money.</li><li><strong>Amplify:</strong> App settings, then <strong>Delete app</strong>.</li><li><strong>Beanstalk:</strong> <code>eb terminate</code>. Then look for a bucket whose name starts with <code>elasticbeanstalk-</code>.</li><li><strong>ECS Express:</strong> delete the service, and then check that the load balancer is gone.</li></ul><h2 id="summary">Summary</h2><ul><li>Lightsail is one server for a fixed price. Beanstalk makes servers from your code. Amplify publishes a frontend from Git. ECS Express runs a container.</li><li>A stopped Lightsail server costs the full price.</li><li>ECS Express and Beanstalk create normal AWS parts, so you can grow later.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You stop a Lightsail server for a month. How much do you save?</summary><p>Nothing. You must delete it to stop paying.</p></details><details><summary>App Runner is closed for new customers. What do you use for a container with an HTTPS address?</summary><p>ECS Express Mode.</p></details><details><summary>Does Elastic Beanstalk have its own price?</summary><p>No. You pay for the servers, disks and load balancer that it creates.</p></details></div><h2>Read more about this</h2><ul><li><a href="../compute-choose/">EC2, Lambda or Containers?</a>: A simple decision guide with real price examples.</li><li><a href="../other-clouds/">Smaller Clouds and When They Are Better</a>: Oracle, DigitalOcean, Hetzner, Cloudflare, Vercel and more: when a small cloud is better.</li><li><a href="../connect-domain/">Connect Your Domain: A Guide for Every Famous Platform</a>: Bind your domain to Vercel, Netlify, GitHub Pages, Cloudflare, Render, AWS, Azure, Google Cloud and more.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../systems-manager/"><div class="dir">Previous</div><div class="title">Systems Manager: Control Many Servers Without SSH</div></a><a class="next" href="../s3-basics/"><div class="dir">Next</div><div class="title">S3: Store Any File</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

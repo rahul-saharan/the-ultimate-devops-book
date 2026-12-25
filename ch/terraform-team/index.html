@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terraform in a Team: State, Modules and Environments - The Ultimate DevOps Book</title>
+  <meta name="description" content="Modules, remote state, environments and safe changes in a team." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Terraform in a Team: State, Modules and Environments" />
+  <meta property="og:description" content="Modules, remote state, environments and safe changes in a team." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-team/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-team/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Terraform in a Team: State, Modules and Environments", "description": "Modules, remote state, environments and safe changes in a team.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Terraform and Setup as Code", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/terraform-team/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Terraform in a Team: State, Modules and Environments</h1><p>Alone, Terraform is easy. With five people and three environments, new questions come: Where is the state? How do we avoid copying? Who may apply? This chapter shows the way that most good teams use.</p><h2 id="1-state-in-one-shared-place">1. State in one shared place</h2><p>If each person has their own state, two people build the same thing twice. Put the state in S3, with a <strong>lock</strong>:</p><figure class="figure"><figcaption><strong>One state, one lock</strong></figcaption><ol><li>Rina starts. Terraform writes a small <strong>lock file</strong> into the bucket.</li><li>Omar starts one second later. Terraform sees the lock and says: "Somebody else is working."</li><li>Rina's changes are saved in the state. The lock is removed. Now Omar can go on, and he sees Rina's work.</li></ol></figure><p>Create the bucket once (a bucket for the state cannot be in its own state):</p><div class="code-block"><pre><code>B=my-terraform-state-111122223333
+aws s3api create-bucket --bucket $B
+aws s3api put-bucket-versioning --bucket $B \
+  --versioning-configuration Status=Enabled</code></pre></div><p>Then in every project:</p><div class="code-block"><div class="code-top"><span class="filename">backend.tf</span></div><pre><code>terraform {
+  backend "s3" {
+    bucket       = "my-terraform-state-111122223333"
+    key          = "shop/prod/network.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}</code></pre></div><div class="callout bad"><p class="callout-title"><span>The state contains secrets</span></p><p>Terraform writes everything into the state, also passwords, as plain text. Give access to the bucket only to the people and pipelines that need it. For passwords, use <code>manage_master_user_password = true</code> on RDS, so Terraform never sees them.</p></div><h2 id="2-many-small-states-not-one-large">2. Many small states, not one large</h2><p>If everything is in one state, each plan takes ten minutes, and one mistake can hurt everything. Cut it where things change at a different speed:</p><div class="table-scroll"><table><thead><tr><th>State</th><th>Changes</th><th>Who</th></tr></thead><tbody><tr><td><code>network</code></td><td>Almost never</td><td>Platform team</td></tr><tr><td><code>database</code></td><td>Seldom</td><td>Carefully, two people</td></tr><tr><td><code>app</code></td><td>Every day</td><td>Every developer</td></tr></tbody></table></div><p>One state reads from another through SSM parameters or a data source:</p><div class="code-block"><pre><code>data "aws_vpc" "main" {
+  tags = { Name = "shop-prod" }
+}</code></pre></div><h2 id="3-modules-write-once-use-often">3. Modules: write once, use often</h2><p>A <strong>module</strong> is a folder with <code>.tf</code> files that you can call like a function.</p><div class="code-block"><pre><code>terraform/
+  modules/
+    service/          main.tf  variables.tf  outputs.tf
+  envs/
+    test/             main.tf  backend.tf
+    prod/             main.tf  backend.tf</code></pre></div><p>The module, here a queue with a dead-letter queue and an alarm:</p><div class="code-block"><div class="code-top"><span class="filename">modules/queue/main.tf</span></div><pre><code>terraform {
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "&gt;= 6.0" }
+  }
+}
+
+variable "name" {
+  type = string
+}
+
+variable "alarm_topic_arn" {
+  type    = string
+  default = null
+}
+
+resource "aws_sqs_queue" "dead" {
+  name                      = "${var.name}-dead"
+  message_retention_seconds = 14 * 24 * 3600
+}
+
+resource "aws_sqs_queue" "main" {
+  name = var.name
+  redrive_policy = jsonencode({
+    deadLetterTargetArn = aws_sqs_queue.dead.arn
+    maxReceiveCount     = 5
+  })
+}
+
+resource "aws_cloudwatch_metric_alarm" "dead" {
+  count               = var.alarm_topic_arn == null ? 0 : 1
+  alarm_name          = "${var.name}-dead-letters"
+  namespace           = "AWS/SQS"
+  metric_name         = "ApproximateNumberOfMessagesVisible"
+  dimensions          = { QueueName = aws_sqs_queue.dead.name }
+  statistic           = "Maximum"
+  period              = 300
+  evaluation_periods  = 1
+  threshold           = 0
+  comparison_operator = "GreaterThanThreshold"
+  alarm_actions       = [var.alarm_topic_arn]
+}
+
+output "url" {
+  value = aws_sqs_queue.main.url
+}</code></pre></div><p>And how you use it:</p><div class="code-block"><div class="code-top"><span class="filename">envs/prod/main.tf</span></div><pre><code>provider "aws" {
+  region = "us-east-1"
+}
+
+module "orders" {
+  source = "../../modules/queue"
+  name   = "shop-prod-orders"
+}
+
+module "emails" {
+  source = "../../modules/queue"
+  name   = "shop-prod-emails"
+}
+
+output "orders_url" {
+  value = module.orders.url
+}</code></pre></div><p>Now every queue in the company has a dead-letter queue. Nobody can forget it.</p><div class="callout bad"><p class="callout-title"><span>A module for everything</span></p><p>Do not wrap one single resource in a module "for later". You only add another layer that hides things. Write a module when you copied the same thing the <strong>second</strong> time.</p></div><p>There are good public modules, such as <code>terraform-aws-modules/vpc/aws</code>. Always write a fixed version, and read what it creates. That VPC module can create NAT gateways for $33 a month each.</p><h2 id="4-environments">4. Environments</h2><p>Test and production should be <strong>the same code with other numbers</strong>. There are two ways:</p><div class="table-scroll"><table><thead><tr><th>Way</th><th>How</th><th>Good</th><th>Not so good</th></tr></thead><tbody><tr><td><strong>Folders</strong></td><td><code>envs/test</code>, <code>envs/prod</code>, each calls the same modules</td><td>Clear, separate state, separate account</td><td>A little copying</td></tr><tr><td><strong>Workspaces</strong></td><td>One folder, <code>terraform workspace select prod</code></td><td>Short</td><td>Easy to be in the wrong one</td></tr></tbody></table></div><p>Use <strong>folders</strong> for test and production. They are boring and safe. The best is one AWS account for each.</p><h2 id="5-nobody-applies-from-a-laptop">5. Nobody applies from a laptop</h2><figure class="figure"><figcaption><strong>The plan is part of the review</strong></figcaption><ol><li>A change arrives as a pull request. A machine checks form and mistakes.</li><li>The pipeline runs <code>plan</code> with a role that can only <strong>read</strong>.</li><li>The reviewer reads the plan, not only the code. "Why is there 1 to destroy?"</li><li>Approved.</li><li>After the merge, another role that can <strong>write</strong> runs <code>apply</code>.</li></ol></figure><div class="code-block"><div class="code-top"><span class="filename">.github/workflows/terraform.yml</span></div><pre><code>name: terraform
+on:
+  pull_request:
+    paths: ["terraform/**"]
+  push:
+    branches: [main]
+    paths: ["terraform/**"]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency: terraform-prod
+
+defaults:
+  run:
+    shell: bash
+    working-directory: terraform/envs/prod
+
+jobs:
+  plan:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/terraform-plan
+          aws-region: us-east-1
+      - run: terraform fmt -check -recursive ../..
+      - run: terraform init -input=false
+      - run: terraform validate
+      - run: terraform plan -input=false -lock=false -no-color | tee "$GITHUB_STEP_SUMMARY"
+
+  apply:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/terraform-apply
+          aws-region: us-east-1
+      - run: terraform init -input=false
+      - run: terraform apply -input=false -auto-approve</code></pre></div><p><code>shell: bash</code> is important here. Without it, a plan that fails could still show green, because <code>tee</code> was fine.</p><p><code>environment: production</code> can ask a person for a click before it runs. See <a href="../github-actions/">GitHub Actions</a>.</p><h2 id="6-things-that-already-exist">6. Things that already exist</h2><p>Somebody built a bucket by hand two years ago. You want it in Terraform, without deleting it. Write an <strong>import</strong> block:</p><div class="code-block"><div class="code-top"><span class="filename">import.tf</span></div><pre><code>import {
+  to = aws_s3_bucket.old
+  id = "company-files-2024"
+}</code></pre></div><div class="code-block"><pre><code>terraform plan -generate-config-out=generated.tf</code></pre></div><p>Terraform writes the code for you into <code>generated.tf</code>. Clean it up, and run <code>plan</code> until it says <strong>No changes</strong>. Then <code>apply</code>.</p><p>You want to <strong>rename</strong> something in your code? Without help, Terraform deletes the old one and creates a new one. Tell it that it is the same thing:</p><div class="code-block"><pre><code>moved {
+  from = aws_s3_bucket.old
+  to   = aws_s3_bucket.company_files
+}</code></pre></div><p>You want Terraform to <strong>forget</strong> something, but not delete it:</p><div class="code-block"><pre><code>removed {
+  from = aws_s3_bucket.company_files
+  lifecycle {
+    destroy = false
+  }
+}</code></pre></div><h2 id="7-repair-kit">7. Repair kit</h2><div class="table-scroll"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td><code>Error acquiring the state lock</code></td><td>Is somebody working? If the program really died: <code>terraform force-unlock ID</code></td></tr><tr><td>The plan wants to delete a lot</td><td><strong>Stop.</strong> Wrong folder? Wrong account? Wrong state?</td></tr><tr><td>Somebody changed things by hand</td><td><code>terraform plan -refresh-only</code> shows the drift</td></tr><tr><td>The state is broken</td><td>Get the older version from S3. That is why versioning is on.</td></tr><tr><td>One thing is broken and must be new</td><td><code>terraform apply -replace=aws_instance.web</code></td></tr><tr><td>What is in the state?</td><td><code>terraform state list</code></td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Never edit the state file by hand</span></p><p>It is JSON, and it looks easy. One wrong character, and Terraform wants to build everything again. Use <code>import</code>, <code>moved</code> and <code>removed</code>.</p></div><h2 id="see-the-price-in-the-pull-request">See the price in the pull request</h2><p>The free tool <strong>Infracost</strong> reads the plan and writes a comment: "This change costs +$32.85 a month." Then people talk about money <strong>before</strong> the bill comes.</p><div class="callout plain"><p class="callout-title"><span>Move a state to S3</span></p><p>Take the web server from <a href="../terraform-start/">your first Terraform chapter</a>. Create the bucket, add <code>backend.tf</code>, and run <code>terraform init -migrate-state</code>. Look into the bucket. Then destroy the server.</p><details class="answers"><summary>What you should see</summary><p>Terraform asks "Do you want to copy existing state to the new backend?". Say <code>yes</code>. The bucket now has one JSON file. Download it and look for passwords: they are there in clear text. So this bucket must be private and encrypted, and few people may read it. Destroy the server, but delete the bucket <strong>last</strong>: the state lives in it.</p></details></div><h2 id="summary">Summary</h2><ul><li>State in S3 with versioning, encryption and <code>use_lockfile</code>.</li><li>Several small states. Folders for environments, one account for each.</li><li>Write a module when you copy the second time.</li><li>The plan is part of the review, and only the pipeline applies.</li><li><code>import</code>, <code>moved</code> and <code>removed</code> change the state safely.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Two people run terraform apply at the same time. What protects the state?</summary><p>The lock. The second one must wait.</p></details><details><summary>You rename a resource in the code. How do you stop Terraform from deleting it?</summary><p>With a moved block from the old name to the new name.</p></details><details><summary>Why should the plan job and the apply job use different roles?</summary><p>The plan only needs to read. If a pull request is bad, it cannot change anything.</p></details><details><summary>Where do you get an old version of a broken state?</summary><p>From the versions in the S3 bucket.</p></details></div><h2>Read more about this</h2><ul><li><a href="../github-actions/">GitHub Actions: A Pipeline From Zero</a>: Build, test, scan and deploy with GitHub Actions: jobs, caches, environments and approvals.</li><li><a href="../project-terraform-web/">Project 7: A Web Setup With Terraform</a>: A complete web setup with Terraform: network, load balancer and servers that scale.</li><li><a href="../terraform-production/">Terraform for Years: Tests, Drift and Accidents</a>: Big projects: small states, tests without a cloud, drift, safe rebuilds and accidents.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../terraform-clouds/"><div class="dir">Previous</div><div class="title">Terraform on Every Cloud: AWS, Azure, Google, Cloudflare, GitHub, Kubernetes</div></a><a class="next" href="../terraform-production/"><div class="dir">Next</div><div class="title">Terraform for Years: Tests, Drift and Accidents</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

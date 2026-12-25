@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High Availability and Disaster Recovery - The Ultimate DevOps Book</title>
+  <meta name="description" content="Plan for failure, and choose a recovery plan you can afford." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="High Availability and Disaster Recovery" />
+  <meta property="og:description" content="Plan for failure, and choose a recovery plan you can afford." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/high-availability/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/high-availability/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "High Availability and Disaster Recovery", "description": "Plan for failure, and choose a recovery plan you can afford.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Good Architecture", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/high-availability/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>High Availability and Disaster Recovery</h1><p>Two different questions:</p><ul><li><strong>High availability (HA):</strong> one server breaks at 3 in the morning. Do users notice?</li><li><strong>Disaster recovery (DR):</strong> everything is gone: a fire, a bad delete, an attacker. How do we come back?</li></ul><p>You need an answer to both.</p><h2 id="what-do-the-nines-mean">What do the nines mean?</h2><div class="table-scroll"><table><thead><tr><th>Promise</th><th>Down per year</th></tr></thead><tbody><tr><td>99%</td><td>3.7 days</td></tr><tr><td>99.5%</td><td>1.8 days</td></tr><tr><td>99.9%</td><td>8.8 hours</td></tr><tr><td>99.95%</td><td>4.4 hours</td></tr><tr><td>99.99%</td><td>53 minutes</td></tr></tbody></table></div><p>Each extra nine costs much more. Most small companies are happy with <strong>99.9%</strong>. Do not promise 99.99% without knowing the price.</p><h3 id="chains-are-weaker-copies-are-stronger">Chains are weaker, copies are stronger</h3><ul><li>If your app needs <strong>three</strong> services, and each works 99.9% of the time, all three together work about <strong>99.7%</strong>.</li><li>If you have <strong>two copies</strong> and each works 99% of the time, at least one works <strong>99.99%</strong> (if they fail independently).</li></ul><div class="callout plain"><p class="callout-title"><span>So: fewer things in a row, more things side by side.</span></p></div><h2 id="high-availability-two-of-everything">High availability: two of everything</h2><figure class="figure"><figcaption><strong>One zone can fail</strong></figcaption><ol><li>Visitors go to servers in <strong>two</strong> zones.</li><li>Both servers write to the main database.</li><li>Each change is copied <strong>at once</strong> to the standby in the other zone.</li><li>Zone A loses power. The load balancer sends everybody to zone B.</li><li>The standby becomes the main database, after 1 to 2 minutes, with the same name. No data is lost.</li></ol></figure><div class="table-scroll"><table><thead><tr><th>Part</th><th>What to do</th></tr></thead><tbody><tr><td>Servers</td><td>At least 2, in 2 zones, with Auto Scaling</td></tr><tr><td>Load balancer</td><td>It uses 2 zones already. Add good health checks.</td></tr><tr><td>Database</td><td>Multi-AZ</td></tr><tr><td>Files</td><td>S3 keeps copies in 3 zones by itself</td></tr><tr><td>Login data</td><td>Do not keep it on the server. Use DynamoDB or ElastiCache.</td></tr></tbody></table></div><p>Lambda, DynamoDB, S3, SQS and API Gateway already use several zones. With serverless, you get HA without work.</p><h3 id="can-the-other-zone-carry-it-all">Can the other zone carry it all?</h3><p>You have two servers, each 70% busy. One dies. The other now has 140% of the work, and it dies too.</p><div class="callout bad"><p class="callout-title"><span>Two servers that are both full</span></p><p>With two zones, each one should stay <strong>under 50%</strong>. With three zones, under 66%. So three smaller servers are often cheaper than two big ones.</p></div><h3 id="let-small-things-fail-alone">Let small things fail alone</h3><p>If the "you may also like" box is broken, the shop must still sell. Use a short <strong>timeout</strong> (1 or 2 seconds), try again a few times with a longer pause each time, and then show the page without the box.</p><h2 id="disaster-recovery-two-numbers">Disaster recovery: two numbers</h2><figure class="figure"><ul><li>Last backup 02:00</li><li>RPO: data you lose</li><li>Disaster 09:00</li><li>RTO: time you are down</li><li>Working again 13:00</li></ul></figure><div class="table-scroll"><table><thead><tr><th>Name</th><th>Question</th><th>In the picture</th></tr></thead><tbody><tr><td><strong>RPO</strong>, recovery <strong>point</strong></td><td>How much data can we lose?</td><td>7 hours</td></tr><tr><td><strong>RTO</strong>, recovery <strong>time</strong></td><td>How long can we be down?</td><td>4 hours</td></tr></tbody></table></div><p>Ask the business, not the engineers. "What does one hour without the shop cost?" If the answer is $100, do not build a $5,000 plan.</p><h2 id="four-plans">Four plans</h2><div class="table-scroll"><table><thead><tr><th>Plan</th><th>How</th><th>RTO</th><th>Cost</th></tr></thead><tbody><tr><td><strong>1. Backup and restore</strong></td><td>Copy backups to another Region. Build again when needed.</td><td>Hours</td><td>Very low</td></tr><tr><td><strong>2. Pilot light</strong></td><td>The database copy runs. The servers are off.</td><td>Under an hour</td><td>Low</td></tr><tr><td><strong>3. Warm standby</strong></td><td>A small full copy always runs</td><td>Minutes</td><td>Medium</td></tr><tr><td><strong>4. Active-active</strong></td><td>Two Regions serve users all the time</td><td>Almost zero</td><td>Double or more</td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>For most companies</span></p><p>High availability in <strong>one Region with two or three zones</strong>, plus <strong>plan 1</strong> in a second Region and a second account. This is good and cheap.</p></div><h2 id="what-are-you-protecting-against">What are you protecting against?</h2><div class="table-scroll"><table><thead><tr><th>Problem</th><th>What helps</th><th>What does <strong>not</strong> help</th></tr></thead><tbody><tr><td>A server dies</td><td>Auto Scaling</td><td></td></tr><tr><td>A zone fails</td><td>Multi-AZ</td><td>One zone with a big server</td></tr><tr><td><strong>Someone deletes a table</strong></td><td><strong>Backups</strong></td><td><strong>Multi-AZ</strong>: the delete is copied in a moment</td></tr><tr><td>An attacker deletes everything</td><td>Backups in another <strong>account</strong>, locked</td><td>Backups in the same account</td></tr><tr><td>A Region fails</td><td>A copy in another Region</td><td>More zones</td></tr><tr><td>A bad deploy</td><td>Fast rollback</td><td>More servers</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>A copy is not a backup</span></p><p>Multi-AZ and replicas copy your <strong>mistakes</strong> too. You need both: copies for failures and backups for mistakes.</p></div><h2 id="test-it-or-it-does-not-work">Test it, or it does not work</h2><p>A backup that you never restored is only a hope.</p><p><strong>Every three months:</strong></p><ol><li>Restore the database to a new one, with another name.</li><li>Connect the app to it. Is the data right?</li><li>Measure the time. This is your <strong>real</strong> RTO.</li><li>Delete the test copy.</li></ol><div class="code-block"><pre><code>aws rds restore-db-instance-to-point-in-time \
+  --source-db-instance-identifier shop-db \
+  --target-db-instance-identifier shop-db-test \
+  --use-latest-restorable-time</code></pre></div><p><strong>Also test HA:</strong> force the database to change to the other zone, in a quiet hour.</p><div class="code-block"><pre><code>aws rds reboot-db-instance --db-instance-identifier shop-db --force-failover</code></pre></div><p>The app should have an error for a minute or two and then continue <strong>by itself</strong>. <strong>AWS Fault Injection Service</strong> can do planned tests like this, for example "lose one zone".</p><h2 id="a-one-page-plan">A one-page plan</h2><p>Write it now, while everything is calm. Print it. If AWS is down, can you still open the document?</p><div class="code-block"><pre><code>WHO decides:       Asha (phone), then Ravi (phone)
+WHERE backups are: backup account, Region us-west-2, vault "shop"
+HOW to rebuild:    git repo "shop-infra", README, about 40 minutes
+HOW to restore DB: steps 1 to 6
+WHO tells customers, and where: status page, email
+LAST TESTED:       2026-10-14, took 2 h 10 min</code></pre></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="table-scroll"><table><thead><tr><th>Step</th><th>Extra per month, small app</th></tr></thead><tbody><tr><td>Second server <code>t4g.small</code></td><td>about $17</td></tr><tr><td>Load balancer with IPs</td><td>about $24 to $30</td></tr><tr><td>RDS Multi-AZ</td><td>the database price again</td></tr><tr><td>Backups of 50 GB copied to another Region</td><td>about $6</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Calculate</span></p><ol><li>Your app needs a load balancer (99.99%), servers (99.9%) and a database (99.95%). About how good is the whole?</li><li>You have two zones, and each one has 3 servers at 70% CPU. One zone fails. What happens?</li><li>The backup runs at 02:00. The disk dies at 23:00. How much data is lost, and what is the name for it?</li><li>The shop earns $300 an hour. A second Region costs $2,500 a month. Your Region was down for 4 hours in the last three years. Is it worth it?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Multiply: about 99.84%. This is 14 hours a year. A chain is always weaker than its weakest part.</li><li value="2">The other three get double the work: 140%. They fail too. Each zone must be able to do the work alone.</li><li value="3">21 hours of data. This is the real RPO. For databases, use <em>point in time recovery</em>: 5 minutes.</li><li value="4">No. 4 hours × $300 = $1,200 in three years, against $90,000. Good backups in a second Region cost a few dollars.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>HA is for small failures, with no pause. DR is for big ones, to come back.</li><li>Use two or three zones, and keep each one half empty.</li><li>RPO is lost data. RTO is lost time. Ask the business.</li><li>Copies are not backups.</li><li>Test the restore every three months.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Someone runs DELETE without WHERE. Does Multi-AZ help?</summary><p>No. The delete is copied at once. You need a backup.</p></details><details><summary>Your backup runs once a day. What is the worst RPO?</summary><p>About 24 hours of data.</p></details><details><summary>Two servers are each 80% busy. Is this highly available?</summary><p>No. If one fails, the other cannot do all the work.</p></details></div><h2>Read more about this</h2><ul><li><a href="../slo-sre/">SLOs and SRE: How Reliable Is Reliable Enough?</a>: How reliable must it be? SLOs, error budgets and the work of an SRE.</li><li><a href="../incidents/">Incidents: When Production Is Down</a>: What to do when production is down: roles, steps, messages and the review after.</li><li><a href="../design-advanced/">Ten Designs for Big Systems</a>: Ten designs for big systems: saga, outbox, CQRS, sharding, cells, many Regions, zero trust, streams and RAG.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../architecture-patterns/"><div class="dir">Previous</div><div class="title">Seven Common Designs You Can Copy</div></a><a class="next" href="../scaling-story/"><div class="dir">Next</div><div class="title">From 1 User to 1 Million</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 9: Build a Monitoring System - The Ultimate DevOps Book</title>
+  <meta name="description" content="Build a monitoring system with Prometheus, Grafana and alerts, on your laptop." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Project 9: Build a Monitoring System" />
+  <meta property="og:description" content="Build a monitoring system with Prometheus, Grafana and alerts, on your laptop." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-monitoring/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-monitoring/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project 9: Build a Monitoring System", "description": "Build a monitoring system with Prometheus, Grafana and alerts, on your laptop.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Projects and Repair Labs", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/project-monitoring/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Project 9: Build a Monitoring System</h1><p>You build a complete monitoring system on your laptop: a small shop API, fake customers, Prometheus, Grafana, alerts, and a mailbox where the alarms arrive. Then you <strong>break the shop on purpose</strong>, and watch what happens. It is the best way to understand <a href="../prometheus-grafana/">Prometheus and Grafana</a>.</p><ul><li><strong>Time:</strong> 1 to 2 hours</li><li><strong>Cost:</strong> $0. Everything runs in Docker.</li><li><strong>You learn:</strong> metrics in an app, PromQL, dashboards, alert rules, how an incident feels</li></ul><h2 id="the-plan">The plan</h2><figure class="figure"><figcaption><strong>What you build</strong></figcaption><ol><li>A small program plays customers. It makes some requests each second.</li><li>Prometheus reads <code>/metrics</code> every 5 seconds.</li><li>The <strong>blackbox exporter</strong> visits the site from outside, like a user, and measures.</li><li>Grafana draws the numbers.</li><li>When a rule is true, the alarm goes to the Alertmanager.</li><li>You get an email. <strong>Mailpit</strong> is a pretend mailbox, so no real email is sent.</li></ol></figure><p>Make a folder <code>monitoring</code> with this structure:</p><div class="code-block"><pre><code>monitoring/
+  compose.yaml
+  api/           Dockerfile  package.json  server.js  load.js
+  prometheus/    prometheus.yml  rules.yml
+  alertmanager/  alertmanager.yml
+  grafana/       datasource.yaml  dashboards.yaml  shop.json</code></pre></div><h2 id="step-1-a-shop-that-you-can-break">Step 1: a shop that you can break</h2><div class="code-block"><div class="code-top"><span class="filename">monitoring/api/package.json</span></div><pre><code>{
+  "name": "monitored-shop",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "prom-client": "^15.1.3"
+  }
+}</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">monitoring/api/server.js</span></div><pre><code>const http = require("node:http");
+const { setTimeout: sleep } = require("node:timers/promises");
+const client = require("prom-client");
+
+client.collectDefaultMetrics();
+
+const duration = new client.Histogram({
+  name: "http_request_duration_seconds",
+  help: "How long requests take",
+  labelNames: ["route", "method", "status"],
+  buckets: [0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5],
+});
+const orders = new client.Counter({ name: "shop_orders_total", help: "Orders" });
+
+const trouble = { errors: 0, slow: 0 };
+const routes = { "/": 5, "/products": 30, "/checkout": 80 };
+
+async function answer(url) {
+  if (url.pathname === "/break") {
+    trouble.errors = Number(url.searchParams.get("errors") ?? 0);
+    trouble.slow = Number(url.searchParams.get("slow") ?? 0);
+    return [200, trouble];
+  }
+  const normal = routes[url.pathname];
+  if (normal === undefined) return [404, { error: "not found" }];
+
+  await sleep(normal * (0.5 + Math.random()) + trouble.slow * Math.random());
+  if (Math.random() * 100 &lt; trouble.errors) return [500, { error: "broken on purpose" }];
+  if (url.pathname === "/checkout") orders.inc();
+  return [200, { ok: true }];
+}
+
+const server = http.createServer(async (req, res) =&gt; {
+  const url = new URL(req.url, "http://localhost");
+  if (url.pathname === "/metrics") {
+    res.setHeader("Content-Type", client.register.contentType);
+    return res.end(await client.register.metrics());
+  }
+  const stop = duration.startTimer();
+  const [status, body] = await answer(url);
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(body) + "\n");
+  stop({
+    route: url.pathname in routes ? url.pathname : "other",
+    method: req.method,
+    status,
+  });
+});
+
+server.listen(8080, () =&gt; console.log("shop on port 8080"));
+process.on("SIGTERM", () =&gt; server.close(() =&gt; process.exit(0)));</code></pre></div><p>Open <code>/break?errors=30&amp;slow=2000</code>, and 30% of the requests fail, and all become slow. (Never build this into a real shop!)</p><p>The fake customers:</p><div class="code-block"><div class="code-top"><span class="filename">monitoring/api/load.js</span></div><pre><code>const { setTimeout: sleep } = require("node:timers/promises");
+const target = process.env.TARGET ?? "http://localhost:8080";
+const visit = ["/", "/", "/", "/products", "/products", "/checkout"];
+
+async function customer() {
+  for (;;) {
+    const path = visit[Math.floor(Math.random() * visit.length)];
+    await fetch(target + path)
+      .then((res) =&gt; res.arrayBuffer())
+      .catch(() =&gt; {});
+    await sleep(200 + Math.random() * 800);
+  }
+}
+
+for (let i = 0; i &lt; 10; i++) customer();</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">monitoring/api/Dockerfile</span></div><pre><code>FROM node:24-slim
+WORKDIR /app
+COPY package.json ./
+RUN npm install --omit=dev
+COPY server.js load.js ./
+USER node
+CMD ["node", "server.js"]</code></pre></div><h2 id="step-2-prometheus">Step 2: Prometheus</h2><div class="code-block"><div class="code-top"><span class="filename">monitoring/prometheus/prometheus.yml</span></div><pre><code>global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files: [rules.yml]
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: shop
+    static_configs:
+      - targets: ["api:8080"]
+
+  - job_name: outside
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets: ["http://api:8080/"]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115</code></pre></div><p>The <code>relabel_configs</code> part looks strange. It says: "Do not visit the address yourself. Ask the blackbox exporter to visit it."</p><div class="code-block"><div class="code-top"><span class="filename">monitoring/prometheus/rules.yml</span></div><pre><code>groups:
+  - name: shop
+    rules:
+      - alert: ShopDown
+        expr: probe_success{job="outside"} == 0 or up{job="shop"} == 0
+        for: 15s
+        labels:
+          severity: page
+        annotations:
+          summary: The shop does not answer
+          todo: "docker compose ps, then docker compose logs api"
+
+      - alert: TooManyErrors
+        expr: |
+          sum(rate(http_request_duration_seconds_count{status=~"5.."}[1m]))
+            / sum(rate(http_request_duration_seconds_count[1m])) &gt; 0.05
+        for: 30s
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of the requests fail"
+          todo: Was there a deploy? Go back to the last version.
+
+      - alert: CheckoutSlow
+        expr: |
+          histogram_quantile(0.95, sum by (le)
+            (rate(http_request_duration_seconds_bucket{route="/checkout"}[1m]))) &gt; 0.5
+        for: 30s
+        labels:
+          severity: ticket
+        annotations:
+          summary: "p95 of the checkout is {{ $value | humanizeDuration }}"
+          todo: Look at the database first.</code></pre></div><p>The times are short here, so you do not wait. In real life, use <code>for: 5m</code>.</p><h2 id="step-3-alarms-by-email">Step 3: alarms by email</h2><div class="code-block"><div class="code-top"><span class="filename">monitoring/alertmanager/alertmanager.yml</span></div><pre><code>global:
+  smtp_smarthost: mailpit:1025
+  smtp_from: alarm@shop.example
+  smtp_require_tls: false
+
+route:
+  receiver: team
+  group_by: [severity]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+
+receivers:
+  - name: team
+    email_configs:
+      - to: oncall@shop.example
+        send_resolved: true
+
+inhibit_rules:
+  - source_matchers: [alertname = ShopDown]
+    target_matchers: [alertname =~ "TooManyErrors|CheckoutSlow"]</code></pre></div><ul><li><code>group_by</code> puts several alarms into one email.</li><li><code>send_resolved</code> tells you also when it is <strong>over</strong>.</li><li><code>inhibit_rules</code>: when the shop is down, do not also complain that it is slow.</li></ul><h2 id="step-4-grafana-with-a-ready-dashboard">Step 4: Grafana with a ready dashboard</h2><p>Do not click your dashboards together. Keep them as files in Git.</p><div class="code-block"><div class="code-top"><span class="filename">monitoring/grafana/datasource.yaml</span></div><pre><code>apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prom
+    type: prometheus
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      timeInterval: 5s</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">monitoring/grafana/dashboards.yaml</span></div><pre><code>apiVersion: 1
+providers:
+  - name: book
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">monitoring/grafana/shop.json</span></div><pre><code>{
+  "uid": "shop",
+  "title": "Shop",
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Is the shop up?",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "prometheus", "uid": "prom" },
+      "targets": [{ "refId": "A", "expr": "probe_success{job=\"outside\"}" }],
+      "fieldConfig": { "defaults": {
+        "mappings": [{ "type": "value", "options": {
+          "0": { "text": "DOWN", "color": "red" },
+          "1": { "text": "UP", "color": "green" } } }]
+      }, "overrides": [] }
+    },
+    {
+      "id": 2, "type": "stat", "title": "Orders in 5 minutes",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 5 },
+      "datasource": { "type": "prometheus", "uid": "prom" },
+      "targets": [{ "refId": "A", "expr": "sum(increase(shop_orders_total[5m]))" }],
+      "fieldConfig": { "defaults": { "decimals": 0,
+        "color": { "mode": "fixed", "fixedColor": "blue" } }, "overrides": [] }
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Requests for each second",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 9 },
+      "datasource": { "type": "prometheus", "uid": "prom" },
+      "targets": [{ "refId": "A", "legendFormat": "{{route}}",
+        "expr": "sum by (route) (rate(http_request_duration_seconds_count[1m]))" }],
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] }
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "Errors in percent",
+      "gridPos": { "x": 0, "y": 5, "w": 12, "h": 13 },
+      "datasource": { "type": "prometheus", "uid": "prom" },
+      "targets": [{ "refId": "A", "legendFormat": "errors",
+        "expr": "(sum(rate(http_request_duration_seconds_count{status=~\"5..\"}[1m])) or vector(0)) / sum(rate(http_request_duration_seconds_count[1m]))" }],
+      "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0 }, "overrides": [] }
+    },
+    {
+      "id": 5, "type": "timeseries", "title": "p95: 95 of 100 requests are faster",
+      "gridPos": { "x": 12, "y": 9, "w": 12, "h": 9 },
+      "datasource": { "type": "prometheus", "uid": "prom" },
+      "targets": [{ "refId": "A", "legendFormat": "{{route}}",
+        "expr": "histogram_quantile(0.95, sum by (le, route) (rate(http_request_duration_seconds_bucket[1m])))" }],
+      "fieldConfig": { "defaults": { "unit": "s", "min": 0 }, "overrides": [] }
+    }
+  ]
+}</code></pre></div><h2 id="step-5-start-everything">Step 5: start everything</h2><div class="code-block"><div class="code-top"><span class="filename">monitoring/compose.yaml</span></div><pre><code>name: book-monitoring
+
+services:
+  api:
+    build: ./api
+    ports: ["127.0.0.1:8080:8080"]
+
+  load:
+    build: ./api
+    command: ["node", "load.js"]
+    environment:
+      TARGET: http://api:8080
+    depends_on: [api]
+
+  blackbox:
+    image: prom/blackbox-exporter:v0.30.0
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    volumes:
+      - ./alertmanager:/etc/alertmanager:ro
+    ports: ["127.0.0.1:9093:9093"]
+
+  mailpit:
+    image: axllent/mailpit:v1.35
+    ports: ["127.0.0.1:8025:8025"]
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Editor
+    volumes:
+      - ./grafana/datasource.yaml:/etc/grafana/provisioning/datasources/book.yaml:ro
+      - ./grafana/dashboards.yaml:/etc/grafana/provisioning/dashboards/book.yaml:ro
+      - ./grafana/shop.json:/var/lib/grafana/dashboards/shop.json:ro
+    ports: ["127.0.0.1:3000:3000"]
+
+volumes:
+  prometheus:</code></pre></div><div class="code-block"><pre><code>cd monitoring
+docker compose up -d --build
+docker compose ps</code></pre></div><div class="callout bad"><p class="callout-title"><span>No login, only for your laptop</span></p><p>Grafana is open for everybody here. That is okay, because all ports begin with <code>127.0.0.1</code>, so only your computer can reach them. Never do this on a server.</p></div><p>Open these pages:</p><div class="table-scroll"><table><thead><tr><th>Page</th><th>What you see</th></tr></thead><tbody><tr><td><code>http://localhost:3000/d/shop</code></td><td>Your dashboard</td></tr><tr><td><code>http://localhost:9090/targets</code></td><td>Does Prometheus reach everything? All should be <strong>UP</strong>.</td></tr><tr><td><code>http://localhost:9090/alerts</code></td><td>The rules: green, yellow (<em>pending</em>) or red (<em>firing</em>)</td></tr><tr><td><code>http://localhost:8025</code></td><td>The mailbox</td></tr></tbody></table></div><p>Wait two minutes until the charts have some data.</p><h2 id="step-6-break-it">Step 6: break it</h2><p>Keep the dashboard and the mailbox open next to each other.</p><h3 id="test-1-errors">Test 1: errors</h3><div class="code-block"><pre><code>curl "localhost:8080/break?errors=30"</code></pre></div><p>Watch the time:</p><ol><li>The error chart climbs to 30%.</li><li>On the page <em>Alerts</em>, <code>TooManyErrors</code> becomes yellow, and after 30 seconds red.</li><li>After some more seconds, the email arrives.</li></ol><p>Repair it: <code>curl &quot;localhost:8080/break&quot;</code>. About one minute later, you get the email <strong>[RESOLVED]</strong>.</p><h3 id="test-2-slow">Test 2: slow</h3><div class="code-block"><pre><code>curl "localhost:8080/break?slow=2000"</code></pre></div><p>Look at the charts: there are <strong>no errors</strong>. The shop is up. Only p95 shows the problem. With a normal "is it running?" check, you would see nothing.</p><p>And look at the chart with requests: it falls. The customers wait, so they make fewer requests. Slow costs you money.</p><h3 id="test-3-dead">Test 3: dead</h3><div class="code-block"><pre><code>docker compose stop api</code></pre></div><p><code>ShopDown</code> arrives. The other alarms are quiet, because of <code>inhibit_rules</code>. Start it again:</p><div class="code-block"><pre><code>docker compose start api</code></pre></div><h2 id="step-7-ask-questions-yourself">Step 7: ask questions yourself</h2><p>Open <code>http://localhost:9090</code> and try:</p><div class="code-block"><pre><code>up
+rate(shop_orders_total[1m]) * 60
+process_resident_memory_bytes{job="shop"} / 1024 / 1024
+topk(3, sum by (route) (rate(http_request_duration_seconds_count[5m])))</code></pre></div><div class="callout bad"><p class="callout-title"><span>"No data" in Grafana</span></p><p>Check in this order: 1. the time range at the top right, 2. <code>localhost:9090/targets</code>, 3. the query in Prometheus itself, 4. does the name of the metric really exist in <code>localhost:8080/metrics</code>?</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker compose down --volumes --rmi local</code></pre></div><div class="callout plain"><p class="callout-title"><span>Go on</span></p><ol><li>Add a rule <code>NoOrders</code>: no order for 2 minutes. Test it with <code>errors=100</code>. Why is this alarm so valuable?</li><li>Add a panel for the memory of the app.</li><li>Add <code>node_exporter</code> to see the numbers of your computer.</li><li>Write a runbook of ten lines for <code>TooManyErrors</code>.</li><li>Put the project on GitHub with a picture of the dashboard during test 1. This is a very good project for your CV.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>sum(increase(shop_orders_total[2m])) == 0</code>. It finds <strong>every</strong> reason: a broken payment company, a wrong price, a dead button. The other rules only know the errors that you thought of.</li><li value="2"><code>process_resident_memory_bytes</code>.</li><li value="4">What does the alarm mean, where do I look first, how do I go back, whom do I call?</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>You built the same system that many companies use, only smaller.</li><li>An alarm goes through three stations: rule in Prometheus, group in Alertmanager, message to a person.</li><li>A shop can be up, without errors, and still too slow.</li><li>Dashboards and rules are files in Git.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>The email came one minute after the problem started. Where does the time go?</summary><p>Scrape every 5 seconds, the rate over 1 minute, "for: 30s", and group_wait of 10 seconds.</p></details><details><summary>Why do we need the blackbox exporter when the app has /metrics?</summary><p>It looks from outside, like a user. If the app is dead, it cannot tell you anything itself.</p></details><details><summary>What do inhibit_rules do?</summary><p>They silence small alarms when a bigger one explains them.</p></details></div><h2>Read more about this</h2><ul><li><a href="../slo-sre/">SLOs and SRE: How Reliable Is Reliable Enough?</a>: How reliable must it be? SLOs, error budgets and the work of an SRE.</li><li><a href="../incidents/">Incidents: When Production Is Down</a>: What to do when production is down: roles, steps, messages and the review after.</li><li><a href="../monitoring-tools/">Monitoring Tools: Which One, and How to Start</a>: CloudWatch, Azure Monitor, Google Cloud, Datadog, New Relic, Grafana Cloud, Sentry and Uptime Kuma: which one, and how to start.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../project-kubernetes-local/"><div class="dir">Previous</div><div class="title">Project 8: Kubernetes on Your Laptop</div></a><a class="next" href="../project-three-clouds/"><div class="dir">Next</div><div class="title">Project 10: One App on Three Clouds</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

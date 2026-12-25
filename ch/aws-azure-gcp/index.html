@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS, Azure and Google Cloud Compared - The Ultimate DevOps Book</title>
+  <meta name="description" content="The three big clouds side by side: size, strong points, prices, free offers and jobs." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="AWS, Azure and Google Cloud Compared" />
+  <meta property="og:description" content="The three big clouds side by side: size, strong points, prices, free offers and jobs." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aws-azure-gcp/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aws-azure-gcp/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AWS, Azure and Google Cloud Compared", "description": "The three big clouds side by side: size, strong points, prices, free offers and jobs.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Azure, Google Cloud and Others", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/aws-azure-gcp/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>AWS, Azure and Google Cloud Compared</h1><p>Three companies sell most of the cloud in the world. This chapter shows you how they differ, and helps you to choose the one to learn first.</p><div class="callout plain"><p class="callout-title"><span>The short answer</span></p><p>They sell <strong>the same eight blocks</strong> with different names. Learn <strong>one</strong> of them well. The second one then takes weeks, not years.</p></div><h2 id="who-is-how-big">Who is how big?</h2><p>The research company Synergy looks at this every three months. Its numbers for July to September 2026:</p><div class="table-scroll"><table><thead><tr><th>Cloud</th><th>Owner</th><th>Share of the world market</th><th>Started</th></tr></thead><tbody><tr><td><strong>AWS</strong></td><td>Amazon</td><td>About 26%</td><td>2006</td></tr><tr><td><strong>Azure</strong></td><td>Microsoft</td><td>About 19%</td><td>2010</td></tr><tr><td><strong>Google Cloud</strong> (GCP)</td><td>Google</td><td>About 16%</td><td>2008</td></tr><tr><td>All others together</td><td>Oracle, Alibaba and many more</td><td>About 39%</td><td></td></tr></tbody></table></div><p>AWS is still the largest. Microsoft and Google grow faster.</p><h2 id="what-is-each-one-known-for">What is each one known for?</h2><div class="table-scroll"><table><thead><tr><th></th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td><strong>Strong at</strong></td><td>The most services, the most guides and answers online</td><td>Companies that use Microsoft: Windows, Office, Active Directory</td><td>Data, AI and Kubernetes (Google invented it)</td></tr><tr><td><strong>Loved by</strong></td><td>Startups, web companies, everyone</td><td>Large companies, governments, schools</td><td>Data teams, AI teams, developers</td></tr><tr><td><strong>Hard part</strong></td><td>Many choices, and a confusing console</td><td>Names change often, the portal is full</td><td>Fewer companies use it, so fewer jobs</td></tr><tr><td><strong>Free start</strong></td><td>Up to $200 in credits for new accounts</td><td>$200 for 30 days, then free amounts</td><td>$300 for 90 days, then free amounts</td></tr><tr><td><strong>Locations</strong></td><td>40 Regions</td><td>Over 70 regions</td><td>43 regions</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>More regions does not mean better</span></p><p>The companies count in different ways. In AWS, each Region has at least three separate zones. In Azure, some regions have no zones. Look only at this: is there a region near <strong>your</strong> users, with the services that <strong>you</strong> need?</p></div><h2 id="how-each-cloud-is-organized">How each cloud is organized</h2><p>This is the biggest difference for beginners. Each cloud puts your things into other boxes:</p><figure class="figure"><figcaption><strong>Where does a server live? Three clouds, three ways of sorting</strong></figcaption><ol><li>Organization: many accounts</li><li>Account: its own bill</li><li>Region: choose first</li><li>Server: EC2</li><li>Subscription: its own bill</li><li>Resource group: a folder</li><li>Region: a setting</li><li>Server: Virtual Machine</li><li>Organization: folders</li><li>Project: a container</li><li>Zone: a setting</li><li>Server: Compute Engine</li></ol></figure><ul><li><strong>AWS:</strong> you see one Region at a time. To separate two projects well, you use two accounts.</li><li><strong>Azure:</strong> everything must be in a <strong>resource group</strong>, a folder. Delete the folder, and all inside is gone. This is very good for practice.</li><li><strong>Google Cloud:</strong> everything is in a <strong>project</strong>. You see all regions at the same time. Delete the project to clean up.</li></ul><h2 id="the-same-small-server-three-prices">The same small server, three prices</h2><p>All three have 2 vCPUs. Linux, in the eastern or central USA, paid by the hour, checked in December 2026:</p><div class="table-scroll"><table><thead><tr><th>Server</th><th>Memory</th><th>Price per hour</th><th>About per month (730 hours)</th></tr></thead><tbody><tr><td>AWS <code>t4g.micro</code></td><td>1 GiB</td><td>$0.0084</td><td>$6.13</td></tr><tr><td>Azure <code>B2pts v2</code></td><td>1 GiB</td><td>$0.0084</td><td>$6.13</td></tr><tr><td>Google <code>e2-micro</code></td><td>1 GiB</td><td>$0.0084</td><td>$6.11</td></tr><tr><td>AWS <code>t4g.large</code></td><td>8 GiB</td><td>$0.0672</td><td>$49.06</td></tr><tr><td>Google <code>e2-standard-2</code></td><td>8 GiB</td><td>$0.0670</td><td>$48.92</td></tr></tbody></table></div><p>Look at the numbers. They are almost the same! The price of a server is <strong>not</strong> a reason to choose a cloud. What makes the difference is how well you use it: the right size, turned off at night, no forgotten things.</p><div class="table-scroll"><table><thead><tr><th>Other prices</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Object storage, per GB a month</td><td>$0.023</td><td>$0.0208</td><td>$0.020</td></tr><tr><td>Public IPv4 address, per hour</td><td>$0.005</td><td>$0.005</td><td>$0.005 on a normal server</td></tr><tr><td>Managed Kubernetes, per cluster</td><td>$0.10 an hour</td><td>Free tier, or $0.10 an hour with a guarantee</td><td>$0.10 an hour, about one small cluster free</td></tr></tbody></table></div><h2 id="the-free-offers">The free offers</h2><div class="table-scroll"><table><thead><tr><th></th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td><strong>Credit</strong></td><td>$100 at the start, up to $100 more for small tasks</td><td>$200</td><td>$300</td></tr><tr><td><strong>How long</strong></td><td>Up to 6 months on the free plan</td><td>30 days</td><td>90 days</td></tr><tr><td><strong>Card needed</strong></td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td><strong>Can it charge you by surprise?</strong></td><td>Not on the free plan</td><td>Not until you move to pay-as-you-go</td><td>Not until you activate the full account</td></tr><tr><td><strong>Free after that</strong></td><td>Always-free amounts, such as 1 million Lambda requests</td><td>12 months of small servers, and 65+ services always free</td><td>One <code>e2-micro</code> server in some US regions, 2 million Cloud Run requests, and more</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>The safe rule is the same everywhere</span></p><p>On the first day, <strong>before</strong> you build anything: set a budget with an email alert. Then look at the bill after each practice day.</p></div><h2 id="which-one-should-i-learn-first">Which one should I learn first?</h2><p>One study looked at 6,645 job ads for DevOps and platform engineers in 2026. This is how often each cloud was named:</p><div class="table-scroll"><table><thead><tr><th>Cloud</th><th>Named in job ads</th></tr></thead><tbody><tr><td>AWS</td><td>53%</td></tr><tr><td>Azure</td><td>39%</td></tr><tr><td>Google Cloud</td><td>23%</td></tr></tbody></table></div><p>Many ads name more than one. So: <strong>AWS first</strong> is a good choice for most people, and basic Azure is a strong second.</p><div class="callout plain"><p class="callout-title"><span>Look at your own market</span></p><ol><li>Open a job site and search for "cloud engineer" in your city or country.</li><li>Open 20 ads. Count AWS, Azure and Google Cloud.</li><li>Also count: Terraform, Kubernetes, Docker, Linux, Python, CI/CD.</li><li>The numbers tell you what to learn, better than any blog.</li></ol><details class="answers"><summary>How to read the result</summary><p>If one cloud has half of the ads, learn this one first. Usually it is AWS, or Azure in places with many banks, big companies and public offices. The second list is often more important: Terraform, Kubernetes, Linux and CI/CD appear with <strong>every</strong> cloud. What you learn there is never lost.</p></details></div><h2 id="what-is-the-same-everywhere">What is the same everywhere?</h2><p>These skills work in all three clouds. They never get old:</p><ul><li>Linux, networks, HTTP, DNS</li><li>Git, Docker, Kubernetes</li><li>Terraform (the idea and the language, not the resource names)</li><li>SQL</li><li>Permissions: give only what is needed</li><li>Reading a bill</li></ul><p>That is why this book has a full part about them.</p><h2 id="summary">Summary</h2><ul><li>AWS is the largest, Azure is strong in Microsoft companies, Google Cloud is strong in data and AI.</li><li>They have the same blocks, similar prices and different names.</li><li>AWS separates with accounts, Azure with resource groups, Google Cloud with projects.</li><li>Look at job ads near you, choose one, and go deep.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>A company uses Windows servers, Office and Active Directory. Which cloud do they probably like?</summary><p>Azure, because it works closely with these Microsoft products.</p></details><details><summary>Is one of the three clouds much cheaper for a small server?</summary><p>No. The prices are almost the same. How you use the cloud matters much more.</p></details><details><summary>What is a resource group in Azure?</summary><p>A folder for things that belong together. When you delete it, everything inside is deleted.</p></details></div><h2>Read more about this</h2><ul><li><a href="../azure-basics/">Azure: How It Works and the Basic Services</a>: How Azure is organized, and its twelve most important services.</li><li><a href="../gcp-basics/">Google Cloud: How It Works and the Basic Services</a>: How Google Cloud is organized, and its most important services.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../https-tls/"><div class="dir">Previous</div><div class="title">HTTPS and Certificates in Simple Words</div></a><a class="next" href="../service-map/"><div class="dir">Next</div><div class="title">Same Service, Three Names</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

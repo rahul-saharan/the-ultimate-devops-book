@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDS: Managed SQL Databases - The Ultimate DevOps Book</title>
+  <meta name="description" content="Run PostgreSQL or MySQL without managing the server." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="RDS: Managed SQL Databases" />
+  <meta property="og:description" content="Run PostgreSQL or MySQL without managing the server." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/rds/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/rds/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "RDS: Managed SQL Databases", "description": "Run PostgreSQL or MySQL without managing the server.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Databases", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/rds/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>RDS: Managed SQL Databases</h1><p><strong>RDS</strong> (Relational Database Service) runs a SQL database for you. You choose PostgreSQL, MySQL, MariaDB, SQL Server, Oracle or Db2. AWS does the installation, updates, backups and repairs. You still design tables and write queries.</p><h2 id="who-does-what">Who does what</h2><div class="table-scroll"><table><thead><tr><th>Job</th><th>On EC2</th><th>On RDS</th></tr></thead><tbody><tr><td>Install and update the system</td><td>You</td><td>AWS</td></tr><tr><td>Automatic backups</td><td>You</td><td>AWS</td></tr><tr><td>Replace a broken server</td><td>You</td><td>AWS</td></tr><tr><td>Design tables, write queries</td><td>You</td><td>You</td></tr><tr><td>Choose the size</td><td>You</td><td>You</td></tr><tr><td>Log in to the server itself</td><td>You can</td><td>You cannot</td></tr></tbody></table></div><h2 id="multi-az-and-read-replicas">Multi-AZ and read replicas</h2><p>People mix these up. They solve different problems.</p><div class="table-scroll"><table><thead><tr><th></th><th><strong>Multi-AZ</strong></th><th><strong>Read replica</strong></th></tr></thead><tbody><tr><td>Purpose</td><td><strong>Safety</strong></td><td><strong>Speed</strong></td></tr><tr><td>What it is</td><td>A hidden standby copy in another zone</td><td>A copy that your app can read from</td></tr><tr><td>Can the app read it?</td><td>No (in the normal two-zone type)</td><td>Yes</td></tr><tr><td>If the main database breaks</td><td>The standby takes over, usually in 1 to 2 minutes</td><td>You must act yourself</td></tr><tr><td>Cost</td><td>About 2 times</td><td>One more database each</td></tr></tbody></table></div><figure class="figure"><figcaption><strong>A standby is for safety, a replica is for speed</strong></figcaption><ol><li>The app reads and writes in the main database.</li><li><strong>Multi-AZ:</strong> each change is copied at once. If the main database dies, the standby takes over. In the normal setup you cannot read from it.</li><li><strong>Read replica:</strong> gets the changes a little later, usually in less than one second.</li><li>Heavy reports read from the replica. The shop does not become slow.</li></ol></figure><div class="callout plain"><p class="callout-title"><span>Simple rule</span></p><p>Production: <strong>Multi-AZ on</strong>. Test: <strong>Multi-AZ off</strong>, because it doubles the price.</p></div><h2 id="hands-on-a-small-postgresql">Hands-on: a small PostgreSQL</h2><p>First the page in the console. Here, one wrong click costs the most money in this book, so look carefully:</p><figure class="figure"><figcaption><strong>Create a database</strong></figcaption><ol><li><strong>Standard create.</strong> Shows all settings. <strong>Easy create</strong> hides some that cost money.</li><li><strong>Engine.</strong> PostgreSQL is a good choice for new apps.</li><li><strong>Production.</strong> Chooses large servers in two or three zones. Easily <strong>several hundred dollars</strong> a month. Do not click it for practice.</li><li><strong>Sandbox.</strong> The small setup for learning. On the free plan it has the name <strong>Free tier</strong>.</li><li><strong>Secrets Manager.</strong> AWS makes a password and changes it regularly. It costs $0.40 a month.</li><li><strong>Class.</strong> The size of the server. Look at it, also when you chose a template.</li><li><strong>Storage autoscaling.</strong> The disk grows when it is nearly full. Set a maximum. It can never become smaller.</li><li><strong>Public access: No.</strong> A database never belongs on the internet.</li><li><strong>Backups.</strong> With 0 days, there are no automatic backups.</li><li><strong>Deletion protection.</strong> For real data. For practice, leave it off, so that you can clean up.</li><li><strong>Estimated monthly costs.</strong> Read this number before you press the orange button. If you see $400, something above is wrong.</li></ol></figure><p>And the same small database with commands:</p><div class="code-block"><pre><code>aws rds create-db-instance \
+  --db-instance-identifier my-app-db \
+  --engine postgres \
+  --db-instance-class db.t4g.micro \
+  --allocated-storage 20 --storage-type gp3 \
+  --master-username appadmin \
+  --manage-master-user-password \
+  --backup-retention-period 7 \
+  --storage-encrypted \
+  --no-publicly-accessible \
+  --vpc-security-group-ids sg-0db12345
+
+aws rds wait db-instance-available --db-instance-identifier my-app-db
+
+aws rds describe-db-instances --db-instance-identifier my-app-db \
+  --query "DBInstances[0].Endpoint.Address" --output text</code></pre></div><p><code>--manage-master-user-password</code> creates the password for you and keeps it in Secrets Manager ($0.40 a month). You never type a password into a file.</p><p>Connect from a server in the same VPC:</p><div class="code-block"><pre><code>psql "host=my-app-db.abc123.us-east-1.rds.amazonaws.com user=appadmin dbname=postgres sslmode=require"</code></pre></div><h2 id="backups">Backups</h2><ul><li><strong>Automatic backups:</strong> one each day, plus a record of every change. You can go back to <strong>any second</strong> in the last days you keep (up to 35 days). This is called <strong>point-in-time restore</strong>.</li><li><strong>Manual snapshots:</strong> you make them, and they stay until you delete them.</li></ul><p>A restore always creates a <strong>new</strong> database. Your app must then use the new address.</p><div class="callout bad"><p class="callout-title"><span>Before you delete a database</span></p><p>Automatic backups are normally deleted together with the database. Make a <strong>final snapshot</strong> first, unless it is only a test.</p></div><h2 id="what-does-it-cost">What does it cost?</h2><p>PostgreSQL in Virginia, one zone:</p><div class="table-scroll"><table><thead><tr><th>Type</th><th>Memory</th><th>Per hour</th><th>Per month</th><th>Multi-AZ per month</th></tr></thead><tbody><tr><td><code>db.t4g.micro</code></td><td>1 GB</td><td>$0.016</td><td>$11.68</td><td>$23.36</td></tr><tr><td><code>db.t4g.small</code></td><td>2 GB</td><td>$0.032</td><td>$23.36</td><td>about $47</td></tr><tr><td><code>db.t4g.medium</code></td><td>4 GB</td><td>$0.065</td><td>$47.45</td><td>about $94</td></tr><tr><td><code>db.m7g.large</code></td><td>8 GB</td><td>$0.168</td><td>$122.64</td><td>about $245</td></tr></tbody></table></div><p>Also:</p><ul><li>Storage (gp3): <strong>$0.115</strong> per GB-month. With Multi-AZ: $0.23.</li><li>Backups: free up to the size of your databases. Above that, <strong>$0.095</strong> per GB-month.</li></ul><div class="callout cost"><p class="callout-title"><span>Four RDS money traps</span></p><ol><li><strong>A stopped database starts again by itself after 7 days.</strong> AWS does this for updates. If you forget, you pay.</li><li><strong>Storage can grow but not shrink.</strong> Turn on storage autoscaling with a maximum, and do not start with 500 GB.</li><li><strong>Old versions cost extra.</strong> When your PostgreSQL or MySQL version is too old, RDS moves it to <strong>Extended Support</strong> and adds a charge for each vCPU-hour. Upgrade before that date.</li><li><strong>Manual snapshots stay forever.</strong> Delete old ones.</li></ol></div><h2 id="too-many-connections">Too many connections</h2><p>Each open connection uses memory. A small database allows only about 100. Many Lambda functions can open hundreds in a second.</p><p>Fix: use <strong>RDS Proxy</strong>, which shares a few connections between many users. It costs extra, so use it only when you see this problem.</p><h2 id="is-my-database-too-slow">Is my database too slow?</h2><p>Look in this order before you buy a bigger one:</p><ol><li>Open <strong>CloudWatch Database Insights</strong> and find the slowest queries.</li><li>Add a missing <strong>index</strong>. This fixes most problems and is free.</li><li>Add a <a href="../elasticache/">cache</a> for repeated questions.</li><li>Then choose a bigger size.</li></ol><div class="callout "><p class="callout-title"><span>Index</span></p><p>An <strong>index</strong> in a database is like the index at the back of a book. You find the page quickly and do not read every page.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws rds delete-db-instance --db-instance-identifier my-app-db \
+  --skip-final-snapshot --delete-automated-backups</code></pre></div><div class="callout plain"><p class="callout-title"><span>One bad day</span></p><ol><li>At 14:05, a colleague runs <code>DELETE FROM orders</code> without <code>WHERE</code>. What do you do?</li><li>You stop a test database on the 1st. On the 15th it is running. Why?</li><li>The shop is slow every Monday at 9:00, when the boss opens a big report. What helps?</li><li>The app reports <code>too many connections</code>, but the CPU is at 10%. Is a bigger database the answer?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Restore to 14:04 (<em>point in time</em>). This makes a <strong>new</strong> database next to the old one. Copy the lost orders back from there.</li><li value="2">AWS starts a stopped database after 7 days. For long breaks, make a snapshot and delete it.</li><li value="3">A read replica for reports, or a report that runs at night.</li><li value="4">No. The app opens too many connections and does not close them. Use a connection pool, or RDS Proxy. See <a href="../db-operate/">Run a Database</a>.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>RDS does backups, updates and repairs. You do tables and queries.</li><li>Multi-AZ is for safety. Read replicas are for speed.</li><li>Keep the database private, encrypted and backed up.</li><li>Remember: a stopped database wakes up after 7 days.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>You need reports that do not slow down the shop. What do you add?</summary><p>A read replica, and send the report queries to it.</p></details><details><summary>You stopped a test database for a month. Why is there a charge?</summary><p>Storage is always charged, and RDS starts a stopped database again after 7 days.</p></details><details><summary>Your database is slow. What is the first thing to check?</summary><p>The slowest queries and missing indexes, before buying a bigger size.</p></details></div><h2>Read more about this</h2><ul><li><a href="../elasticache/">ElastiCache: A Fast Memory Layer</a>: Use a cache to make apps faster and databases cheaper.</li><li><a href="../project-three-tier/">Project 3: A Web App in Three Layers</a>: Load balancer, auto scaling servers and a private database.</li><li><a href="../db-operate/">Run a Database: Speed, Locks and Backups</a>: Indexes, slow queries, connections, locks, changes without downtime, and tested backups.</li><li><a href="../sql-basics/">SQL: Talk to a Database</a>: Tables, SELECT, JOIN, GROUP BY, transactions and safe changes, with a real PostgreSQL.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../db-choose/"><div class="dir">Previous</div><div class="title">Which Database Should I Use?</div></a><a class="next" href="../aurora/"><div class="dir">Next</div><div class="title">Aurora: SQL That Scales</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Same Service, Three Names - The Ultimate DevOps Book</title>
+  <meta name="description" content="One table to translate service names between AWS, Azure and Google Cloud." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Same Service, Three Names" />
+  <meta property="og:description" content="One table to translate service names between AWS, Azure and Google Cloud." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/service-map/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/service-map/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Same Service, Three Names", "description": "One table to translate service names between AWS, Azure and Google Cloud.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Azure, Google Cloud and Others", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/service-map/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Same Service, Three Names</h1><p>Someone says: "We use Blob Storage and Entra ID." You know only AWS. Use this chapter as a <strong>dictionary</strong>.</p><div class="callout good"><p class="callout-title"><span>How to use this page</span></p><p>Do not learn it by heart. Search in it when you see an unknown name. Similar does not mean identical: read the notes before you move a real app.</p></div><h2 id="the-most-important-twelve">The most important twelve</h2><div class="table-scroll"><table><thead><tr><th>What it does</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Virtual servers</td><td><strong>EC2</strong></td><td>Virtual Machines</td><td>Compute Engine</td></tr><tr><td>Run code without servers</td><td><strong>Lambda</strong></td><td>Functions</td><td>Cloud Run functions</td></tr><tr><td>Run containers, simple</td><td><strong>ECS with Fargate</strong></td><td>Container Apps</td><td>Cloud Run</td></tr><tr><td>Kubernetes</td><td><strong>EKS</strong></td><td>AKS</td><td>GKE</td></tr><tr><td>Files and pictures</td><td><strong>S3</strong></td><td>Blob Storage</td><td>Cloud Storage</td></tr><tr><td>SQL database</td><td><strong>RDS</strong>, Aurora</td><td>Azure SQL Database, Database for PostgreSQL / MySQL</td><td>Cloud SQL, AlloyDB</td></tr><tr><td>NoSQL database</td><td><strong>DynamoDB</strong></td><td>Cosmos DB</td><td>Firestore, Bigtable</td></tr><tr><td>Private network</td><td><strong>VPC</strong></td><td>Virtual Network (VNet)</td><td>VPC</td></tr><tr><td>Users and permissions</td><td><strong>IAM</strong></td><td>Microsoft Entra ID, and Azure RBAC</td><td>Cloud IAM</td></tr><tr><td>Queues</td><td><strong>SQS</strong></td><td>Queue Storage, Service Bus</td><td>Pub/Sub, Cloud Tasks</td></tr><tr><td>Metrics, logs, alarms</td><td><strong>CloudWatch</strong></td><td>Azure Monitor</td><td>Cloud Monitoring, Cloud Logging</td></tr><tr><td>Setup as code</td><td><strong>CloudFormation</strong>, CDK</td><td>Bicep, ARM templates</td><td>Infrastructure Manager</td></tr></tbody></table></div><h2 id="compute">Compute</h2><div class="table-scroll"><table><thead><tr><th>What it does</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Add and remove servers</td><td>Auto Scaling groups</td><td>Virtual Machine Scale Sets</td><td>Managed instance groups</td></tr><tr><td>Simple app hosting</td><td>Elastic Beanstalk, Lightsail</td><td>App Service</td><td>App Engine, Cloud Run</td></tr><tr><td>Store container images</td><td>ECR</td><td>Container Registry</td><td>Artifact Registry</td></tr><tr><td>Many calculation jobs</td><td>Batch</td><td>Batch</td><td>Batch</td></tr><tr><td>Cheap servers that can be taken away</td><td>Spot Instances</td><td>Spot Virtual Machines</td><td>Spot VMs</td></tr></tbody></table></div><h2 id="storage">Storage</h2><div class="table-scroll"><table><thead><tr><th>What it does</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Disk for one server</td><td>EBS</td><td>Managed Disks</td><td>Persistent Disk, Hyperdisk</td></tr><tr><td>Shared folder</td><td>EFS, FSx</td><td>Azure Files</td><td>Filestore</td></tr><tr><td>Cheap archive</td><td>S3 Glacier classes</td><td>Archive tier</td><td>Archive class</td></tr><tr><td>Central backups</td><td>AWS Backup</td><td>Azure Backup</td><td>Backup and DR Service</td></tr></tbody></table></div><h2 id="networking">Networking</h2><div class="table-scroll"><table><thead><tr><th>What it does</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Firewall around a server</td><td>Security groups</td><td>Network security groups (NSG)</td><td>VPC firewall rules</td></tr><tr><td>Share traffic (web)</td><td>Application Load Balancer</td><td>Application Gateway</td><td>Application Load Balancer</td></tr><tr><td>Copies near users (CDN)</td><td>CloudFront</td><td>Front Door</td><td>Cloud CDN</td></tr><tr><td>Domain names</td><td>Route 53</td><td>Azure DNS</td><td>Cloud DNS</td></tr><tr><td>Private way out to the internet</td><td>NAT gateway</td><td>NAT Gateway</td><td>Cloud NAT</td></tr><tr><td>Private cable to your office</td><td>Direct Connect</td><td>ExpressRoute</td><td>Cloud Interconnect</td></tr><tr><td>Protect a website</td><td>WAF, Shield</td><td>Web Application Firewall, DDoS Protection</td><td>Cloud Armor</td></tr></tbody></table></div><h2 id="databases-and-data">Databases and data</h2><div class="table-scroll"><table><thead><tr><th>What it does</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Fast memory (cache)</td><td>ElastiCache</td><td>Azure Managed Redis</td><td>Memorystore</td></tr><tr><td>Data warehouse</td><td>Redshift</td><td>Synapse Analytics, Microsoft Fabric</td><td>BigQuery</td></tr><tr><td>SQL on files</td><td>Athena</td><td>Fabric</td><td>BigQuery</td></tr><tr><td>Data streams</td><td>Kinesis</td><td>Event Hubs</td><td>Pub/Sub</td></tr><tr><td>Charts for people</td><td>QuickSight</td><td>Power BI</td><td>Looker</td></tr></tbody></table></div><h2 id="messages-and-apps">Messages and apps</h2><div class="table-scroll"><table><thead><tr><th>What it does</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Tell many listeners</td><td>SNS, EventBridge</td><td>Event Grid, Service Bus topics</td><td>Pub/Sub, Eventarc</td></tr><tr><td>Many steps in order</td><td>Step Functions</td><td>Logic Apps, Durable Functions</td><td>Workflows</td></tr><tr><td>API door</td><td>API Gateway</td><td>API Management</td><td>API Gateway</td></tr><tr><td>Jobs at a fixed time</td><td>EventBridge Scheduler</td><td>Logic Apps, Functions timer</td><td>Cloud Scheduler</td></tr><tr><td>Login for app users</td><td>Cognito</td><td>Entra External ID</td><td>Identity Platform</td></tr></tbody></table></div><h2 id="security">Security</h2><div class="table-scroll"><table><thead><tr><th>What it does</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Passwords and keys</td><td>Secrets Manager, KMS</td><td>Key Vault</td><td>Secret Manager, Cloud KMS</td></tr><tr><td>Who did what</td><td>CloudTrail</td><td>Activity log</td><td>Cloud Audit Logs</td></tr><tr><td>Find attacks</td><td>GuardDuty, Security Hub</td><td>Defender for Cloud</td><td>Security Command Center</td></tr><tr><td>Rules for all accounts</td><td>Organizations (SCP)</td><td>Azure Policy, management groups</td><td>Organization Policy</td></tr></tbody></table></div><h2 id="automation-money-and-ai">Automation, money and AI</h2><div class="table-scroll"><table><thead><tr><th>What it does</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr></thead><tbody><tr><td>Build and deploy</td><td>CodeBuild, CodePipeline</td><td>Azure DevOps, GitHub Actions</td><td>Cloud Build, Cloud Deploy</td></tr><tr><td>Commands in the browser</td><td>CloudShell</td><td>Cloud Shell</td><td>Cloud Shell</td></tr><tr><td>See and limit costs</td><td>Cost Explorer, Budgets</td><td>Cost Management</td><td>Cloud Billing, budgets</td></tr><tr><td>Pay less for a promise</td><td>Savings Plans</td><td>Savings plans, reservations</td><td>Committed use discounts</td></tr><tr><td>Use AI models</td><td>Bedrock</td><td>Microsoft Foundry</td><td>Gemini on Google Cloud</td></tr></tbody></table></div><h2 id="things-that-look-the-same-but-are-not">Things that look the same, but are not</h2><div class="callout bad"><p class="callout-title"><span>Four false friends</span></p><ul><li><strong>Network:</strong> an AWS VPC lives in <strong>one</strong> Region. A Google Cloud VPC is <strong>global</strong>, and its subnets are in regions.</li><li><strong>Role:</strong> in AWS, a <em>role</em> is something that you put on, like a jacket. In Azure and Google Cloud, a <em>role</em> is a list of permissions that you give to somebody.</li><li><strong>Azure Functions and Lambda:</strong> both run code on events, but the way you connect other services is different. You cannot copy the code without changes.</li><li><strong>Pub/Sub:</strong> it is a queue <strong>and</strong> a topic in one. In AWS these are two services, SQS and SNS.</li></ul></div><h2 id="translate-a-whole-design">Translate a whole design</h2><p>Here is one web app, written in three languages:</p><figure class="figure"><figcaption><strong>The same app in three clouds</strong></figcaption><ol><li>CloudFront</li><li>ALB</li><li>ECS Fargate</li><li>RDS</li><li>Front Door</li><li>App Gateway</li><li>Container Apps</li><li>Azure Database</li><li>Cloud CDN</li><li>Load Balancer</li><li>Cloud Run</li><li>Cloud SQL</li></ol></figure><p>The boxes and arrows are the same. Only the names change. This is why it is enough to understand <strong>one</strong> design well.</p><div class="callout plain"><p class="callout-title"><span>Translate this</span></p><p>A job ad says: "You will work with AKS, Blob Storage, Key Vault and Azure Monitor." Write the AWS names.</p><details class="answers"><summary>Answer</summary><p>EKS, S3, Secrets Manager and KMS, CloudWatch.</p></details></div><h2 id="summary">Summary</h2><ul><li>The clouds have the same kinds of services with other names.</li><li>Use this page as a dictionary.</li><li>Be careful with words that look the same: <em>role</em> and <em>VPC</em> mean different things.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is S3 called in Azure and in Google Cloud?</summary><p>Blob Storage in Azure, and Cloud Storage in Google Cloud.</p></details><details><summary>What does "role" mean in Google Cloud?</summary><p>A list of permissions that you give to a user or a service. In AWS a role is an identity that you take on for a short time.</p></details><details><summary>Your friend uses Cloud Run. What is close to it in AWS?</summary><p>ECS with Fargate. It runs containers without servers to manage.</p></details></div><h2>Read more about this</h2><ul><li><a href="../gcp-basics/">Google Cloud: How It Works and the Basic Services</a>: How Google Cloud is organized, and its most important services.</li><li><a href="../other-clouds/">Smaller Clouds and When They Are Better</a>: Oracle, DigitalOcean, Hetzner, Cloudflare, Vercel and more: when a small cloud is better.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../aws-azure-gcp/"><div class="dir">Previous</div><div class="title">AWS, Azure and Google Cloud Compared</div></a><a class="next" href="../azure-basics/"><div class="dir">Next</div><div class="title">Azure: How It Works and the Basic Services</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

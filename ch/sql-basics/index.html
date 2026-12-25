@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL: Talk to a Database - The Ultimate DevOps Book</title>
+  <meta name="description" content="Tables, SELECT, JOIN, GROUP BY, transactions and safe changes, with a real PostgreSQL." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="SQL: Talk to a Database" />
+  <meta property="og:description" content="Tables, SELECT, JOIN, GROUP BY, transactions and safe changes, with a real PostgreSQL." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/sql-basics/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/sql-basics/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SQL: Talk to a Database", "description": "Tables, SELECT, JOIN, GROUP BY, transactions and safe changes, with a real PostgreSQL.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Databases", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/sql-basics/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>SQL: Talk to a Database</h1><p>At 3 in the morning, the question is often: "How many orders are missing?" The answer is in the database, and nobody else is awake. <strong>SQL</strong> is the language for asking. It is 50 years old, it is almost English, and the 15 commands in this chapter are enough for most of your work.</p><h2 id="start-your-own-database">Start your own database</h2><p>You need Docker. If it is not there yet, look at <a href="../your-computer/">Prepare Your Computer</a>.</p><div class="code-block"><pre><code>docker run -d --name learn-db -e POSTGRES_PASSWORD=learn -e POSTGRES_DB=shop \
+  -p 127.0.0.1:5433:5432 postgres:17
+docker exec -it learn-db psql -U postgres -d shop</code></pre></div><p>The second command opens <strong>psql</strong>, the terminal of PostgreSQL. You see <code>shop=#</code>. Here you type SQL. <strong>Each command ends with a semicolon <code>;</code></strong>.</p><div class="table-scroll"><table><thead><tr><th>In psql</th><th>What it does</th></tr></thead><tbody><tr><td><code>\dt</code></td><td>Show all tables</td></tr><tr><td><code>\d orders</code></td><td>Show the columns of one table</td></tr><tr><td><code>\x</code></td><td>Show wide results one below the other</td></tr><tr><td><code>\q</code></td><td>Leave</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Nothing happens after Enter</span></p><p>You see <code>shop-#</code> with a minus. It waits for the end of the command. Type <code>;</code> and press Enter.</p></div><h2 id="tables-that-know-each-other">Tables that know each other</h2><p>A database is a set of tables. A row is one thing: one customer, one order. Each row has an <strong>ID</strong>, and other tables point to it.</p><figure class="figure"><figcaption><strong>Two tables, connected by a number</strong></figcaption><ol><li>Each customer is saved <strong>one time</strong>. The column <code>id</code> is the <strong>primary key</strong>: a number that belongs only to this row.</li><li>An order does not repeat the name and the email. It keeps only the number of the customer. This is a <strong>foreign key</strong>.</li><li>If Rina changes her email, you change one row, and all her orders are still right.</li></ol></figure><p>Copy this into psql:</p><div class="code-block"><div class="code-top"><span class="filename">shop.sql</span></div><pre><code>CREATE TABLE customers (
+  id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name       text NOT NULL,
+  email      text NOT NULL UNIQUE,
+  country    text NOT NULL DEFAULT 'DE',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE orders (
+  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  customer_id bigint NOT NULL REFERENCES customers (id),
+  total       numeric(10,2) NOT NULL CHECK (total &gt;= 0),
+  status      text NOT NULL DEFAULT 'new',
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+INSERT INTO customers (name, email, country) VALUES
+  ('Rina', 'rina@example.com', 'IN'),
+  ('Omar', 'omar@example.com', 'DE'),
+  ('Lena', 'lena@example.com', 'NO');
+
+INSERT INTO orders (customer_id, total, status) VALUES
+  (1, 39.00, 'paid'), (1, 80.00, 'paid'), (2, 12.50, 'new'), (1, 5.00, 'cancelled');</code></pre></div><div class="table-scroll"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><code>text</code>, <code>bigint</code>, <code>numeric(10,2)</code></td><td>Text, whole number, number with exactly two decimals (for money)</td></tr><tr><td><code>timestamptz</code></td><td>Date and time, with time zone. Always take this one.</td></tr><tr><td><code>NOT NULL</code></td><td>Must have a value</td></tr><tr><td><code>UNIQUE</code></td><td>No two rows with the same value</td></tr><tr><td><code>REFERENCES</code></td><td>Must exist in the other table</td></tr><tr><td><code>CHECK</code></td><td>Must fulfil this rule</td></tr></tbody></table></div><p>These rules are guards. Try to break them:</p><div class="code-block"><pre><code>INSERT INTO orders (customer_id, total) VALUES (99, 10);</code></pre></div><div class="code-block"><pre><code>ERROR:  insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"
+DETAIL:  Key (customer_id)=(99) is not present in table "customers".</code></pre></div><p>Good! There is no customer 99. The database protects you, also when the app has a bug.</p><h2 id="ask-questions-select">Ask questions: SELECT</h2><div class="code-block"><pre><code>SELECT id, total FROM orders WHERE status = 'paid' AND total &gt; 50 ORDER BY total DESC LIMIT 10;</code></pre></div><div class="code-block"><pre><code> id | total
+----+-------
+  2 | 80.00</code></pre></div><p>Read it like a sentence:</p><div class="table-scroll"><table><thead><tr><th>Part</th><th>Says</th></tr></thead><tbody><tr><td><code>SELECT id, total</code></td><td>Show these columns</td></tr><tr><td><code>FROM orders</code></td><td>From this table</td></tr><tr><td><code>WHERE status = &#x27;paid&#x27; AND total &gt; 50</code></td><td>Only rows like this</td></tr><tr><td><code>ORDER BY total DESC</code></td><td>Biggest first. <code>ASC</code> is smallest first.</td></tr><tr><td><code>LIMIT 10</code></td><td>Not more than ten rows</td></tr></tbody></table></div><p>Text has <strong>single</strong> quotes. More conditions: <code>country IN (&#x27;DE&#x27;, &#x27;NO&#x27;)</code>, <code>email LIKE &#x27;%@example.com&#x27;</code>, <code>created_at &gt; now() - interval &#x27;1 day&#x27;</code>.</p><h3 id="count-and-add-group-by">Count and add: GROUP BY</h3><div class="code-block"><pre><code>SELECT status, count(*), sum(total) FROM orders GROUP BY status ORDER BY 2 DESC;</code></pre></div><div class="code-block"><pre><code>  status   | count |  sum
+-----------+-------+--------
+ paid      |     2 | 119.00
+ cancelled |     1 |   5.00
+ new       |     1 |  12.50</code></pre></div><p><code>GROUP BY status</code> makes one row for each status. <code>count</code>, <code>sum</code>, <code>avg</code>, <code>min</code> and <code>max</code> work on each group.</p><h3 id="put-two-tables-together-join">Put two tables together: JOIN</h3><p>An order has only a customer number. To see the name, you <strong>join</strong> the tables:</p><div class="code-block"><pre><code>SELECT c.name, count(o.id) AS orders, coalesce(sum(o.total), 0) AS total
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.name
+ORDER BY total DESC;</code></pre></div><div class="code-block"><pre><code> name | orders | total
+------+--------+--------
+ Rina |      3 | 124.00
+ Omar |      1 |  12.50
+ Lena |      0 |      0</code></pre></div><ul><li><code>ON o.customer_id = c.id</code> says how the tables belong together.</li><li><code>JOIN</code> shows only customers <strong>with</strong> orders. <code>LEFT JOIN</code> keeps <strong>all</strong> customers. That is why you see Lena.</li><li><code>c</code> and <code>o</code> are short names for the tables.</li><li><code>coalesce(x, 0)</code> means: if there is no value, take 0.</li></ul><h3 id="null-means-unknown">NULL means "unknown"</h3><p>An empty field is <code>NULL</code>. It is not zero, and not an empty text. <strong>Nothing is equal to NULL, not even NULL.</strong> So <code>WHERE email = NULL</code> finds nothing. Write <code>WHERE email IS NULL</code>.</p><h2 id="change-data-carefully">Change data, carefully</h2><div class="code-block"><pre><code>UPDATE orders SET status = 'paid' WHERE id = 3;
+DELETE FROM orders WHERE id = 4;</code></pre></div><div class="callout bad"><p class="callout-title"><span>The most expensive missing word in IT</span></p><p><code>DELETE FROM orders;</code> without <code>WHERE</code> deletes <strong>every order</strong>. It does not ask. It answers <code>DELETE 4</code>, and they are gone.</p></div><p>This is how professionals do it. First look, then use a <strong>transaction</strong>:</p><div class="code-block"><pre><code>SELECT count(*) FROM orders WHERE status = 'cancelled';
+
+BEGIN;
+DELETE FROM orders WHERE status = 'cancelled';
+-- it says DELETE 1. Is this the number from above?
+COMMIT;</code></pre></div><ul><li><code>BEGIN</code> starts the transaction. From now on, only you see your changes.</li><li><code>COMMIT</code> makes them real. <code>ROLLBACK</code> takes <strong>everything</strong> back.</li></ul><p>Try the shock, and the rescue:</p><div class="code-block"><pre><code>BEGIN;
+DELETE FROM orders;
+ROLLBACK;
+SELECT count(*) FROM orders;</code></pre></div><p>All rows are still there.</p><div class="callout plain"><p class="callout-title"><span>A transaction is all or nothing</span></p><p>Take 50 from account A <strong>and</strong> put 50 into account B. If the server dies in the middle, the database takes the first part back. Money never disappears. This promise is the main reason why shops and banks use SQL databases.</p></div><h2 id="three-habits-for-production">Three habits for production</h2><ol><li><strong>Do not work on the real database by hand</strong> if a script or a pull request can do it. Then a second person can read it first.</li><li><strong>Use a user that can only read</strong> for looking around. <a href="../db-operate/">The next database chapter</a> shows how to make one.</li><li><strong>Never leave an open <code>BEGIN</code>.</strong> It holds locks, and other people wait. Finish it, or type <code>ROLLBACK</code>.</li></ol><h2 id="never-build-sql-from-text">Never build SQL from text</h2><p>This Python line looks harmless:</p><div class="code-block"><pre><code>db.execute(f"SELECT * FROM customers WHERE name = '{name}'")</code></pre></div><p>Somebody writes <code>&#x27; OR &#x27;1&#x27;=&#x27;1</code> into the search box. The database gets this:</p><div class="code-block"><pre><code>SELECT * FROM customers WHERE name = '' OR '1'='1';</code></pre></div><p><code>&#x27;1&#x27;=&#x27;1&#x27;</code> is always true, so the visitor sees <strong>all</strong> customers. This is <strong>SQL injection</strong>, one of the oldest attacks, and it still works every week somewhere. The answer is simple. Send the value separately, and the database never reads it as a command:</p><div class="code-block"><pre><code>db.execute("SELECT * FROM customers WHERE name = %s", (name,))</code></pre></div><p>When you review a pull request and see SQL text with <code>{</code>, <code>+</code> or <code>${</code>, stop and ask.</p><h2 id="changes-to-tables-migrations">Changes to tables: migrations</h2><p>A new version of the app often needs a new column. You do not type this by hand in production. You write a small numbered file, a <strong>migration</strong>, and put it into Git:</p><div class="code-block"><div class="code-top"><span class="filename">migrations/002_add_phone.sql</span></div><pre><code>ALTER TABLE customers ADD COLUMN phone text;</code></pre></div><p>A tool runs the files in order and remembers which ones are done. Famous tools: Flyway, Liquibase, Alembic (Python), Prisma and Drizzle (JavaScript), Rails and Django have their own. How to do this while people use the shop is a story of its own: <a href="../one-app-5/">Change the Database While People Buy</a>.</p><h2 id="the-same-language-everywhere">The same language everywhere</h2><p>PostgreSQL, MySQL, SQL Server, Oracle, SQLite: 90% is the same. SQL also works in places that you do not expect. <a href="../analytics/">Athena</a> reads files in S3 with it, and your AWS bill can be a table with ten million rows that you ask with SQL.</p><div class="callout plain"><p class="callout-title"><span>Six questions from your boss</span></p><ol><li>How many customers do we have in each country?</li><li>Which customers have no order?</li><li>What is the average of all paid orders?</li><li>Show the newest order with the name of the customer.</li><li>Omar moved to Norway (<code>NO</code>). Change it, and check first that you change only one row.</li><li>Which customers spent more than 100 in paid orders? (New word: <code>HAVING</code> is a <code>WHERE</code> for groups.)</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1"><code>SELECT country, count(*) FROM customers GROUP BY country;</code></li><li value="2"><code>SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;</code></li><li value="3"><code>SELECT avg(total) FROM orders WHERE status = &#x27;paid&#x27;;</code> gives 59.50.</li><li value="4"><code>SELECT c.name, o.* FROM orders o JOIN customers c ON c.id = o.customer_id ORDER BY o.created_at DESC, o.id DESC LIMIT 1;</code></li><li value="5"><code>BEGIN; UPDATE customers SET country = &#x27;NO&#x27; WHERE email = &#x27;omar@example.com&#x27;;</code> It must say <code>UPDATE 1</code>. Then <code>COMMIT;</code></li><li value="6"><code>SELECT c.name, sum(o.total) FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status = &#x27;paid&#x27; GROUP BY c.name HAVING sum(o.total) &gt; 100;</code> gives Rina with 119.00.</li></ol></details></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>docker rm -f learn-db</code></pre></div><p>Keep it if you go on with <a href="../db-operate/">Run a Database</a>. It costs nothing.</p><h2 id="summary">Summary</h2><ul><li>A table has rows and columns. Keys connect the tables.</li><li><code>SELECT … FROM … WHERE … ORDER BY … LIMIT</code> answers most questions. <code>GROUP BY</code> counts, <code>JOIN</code> connects.</li><li>Before you change something: count the rows, then <code>BEGIN</code>, change, look, <code>COMMIT</code>.</li><li>Never put text from users into SQL. Send values separately.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is the difference between JOIN and LEFT JOIN?</summary><p>JOIN shows only rows that have a partner in both tables. LEFT JOIN keeps all rows of the first table, also those without a partner.</p></details><details><summary>You typed DELETE without WHERE inside a BEGIN. What saves you?</summary><p>ROLLBACK. Nothing is final before COMMIT.</p></details><details><summary>Why does WHERE phone = NULL find nothing?</summary><p>NULL means unknown, and unknown is never equal to anything. Write IS NULL.</p></details></div><h2>Read more about this</h2><ul><li><a href="../db-choose/">Which Database Should I Use?</a>: A simple way to choose between SQL, NoSQL and cache.</li><li><a href="../rds/">RDS: Managed SQL Databases</a>: Run PostgreSQL or MySQL without managing the server.</li><li><a href="../db-operate/">Run a Database: Speed, Locks and Backups</a>: Indexes, slow queries, connections, locks, changes without downtime, and tested backups.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../efs-backup/"><div class="dir">Previous</div><div class="title">Shared Files and Backups</div></a><a class="next" href="../db-choose/"><div class="dir">Next</div><div class="title">Which Database Should I Use?</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

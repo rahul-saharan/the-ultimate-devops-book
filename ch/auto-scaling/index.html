@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Scaling - The Ultimate DevOps Book</title>
+  <meta name="description" content="Add servers when busy and remove them when quiet." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Auto Scaling" />
+  <meta property="og:description" content="Add servers when busy and remove them when quiet." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/auto-scaling/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/auto-scaling/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Auto Scaling", "description": "Add servers when busy and remove them when quiet.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Servers with EC2", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/auto-scaling/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Auto Scaling</h1><p>A shop hires more staff before a festival and fewer on normal days. <strong>EC2 Auto Scaling</strong> does this with servers. It adds servers when your app is busy and removes them when it is quiet.</p><p>It has a second job that many people forget: if a server breaks, Auto Scaling <strong>replaces it</strong> by itself.</p><h2 id="three-numbers">Three numbers</h2><div class="table-scroll"><table><thead><tr><th>Number</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><strong>Minimum</strong></td><td>Never go below this</td><td>2</td></tr><tr><td><strong>Desired</strong></td><td>How many you want right now</td><td>2</td></tr><tr><td><strong>Maximum</strong></td><td>Never go above this</td><td>6</td></tr></tbody></table></div><div class="callout cost"><p class="callout-title"><span>The maximum protects your wallet</span></p><p>If a bug or an attack makes your app very busy, Auto Scaling keeps adding servers until the <strong>maximum</strong>. Choose a number whose monthly cost you can accept.</p></div><h2 id="the-parts">The parts</h2><figure class="figure"><figcaption><strong>Who does what?</strong></figcaption><ol><li>The <strong>launch template</strong> is the recipe: image, size, security group, start script.</li><li><strong>CloudWatch</strong> says: the servers are busy, 80%. You want 50%.</li><li>The group starts one more server, with the recipe.</li><li>The load balancer sends visitors to all healthy servers. The new one is added by itself.</li></ol></figure><ul><li><strong>Launch template:</strong> the recipe for one server (AMI, size, firewall, user data).</li><li><strong>Auto Scaling group (ASG):</strong> how many servers, and in which subnets.</li><li><strong>Scaling policy:</strong> when to add or remove.</li></ul><h2 id="hands-on">Hands-on</h2><div class="code-block"><div class="code-top"><span class="filename">template.json</span></div><pre><code>{
+  "ImageId": "ami-0abc1234",
+  "InstanceType": "t4g.small",
+  "SecurityGroupIds": ["sg-0app12345"],
+  "IamInstanceProfile": { "Name": "ec2-ssm" },
+  "MetadataOptions": { "HttpTokens": "required" }
+}</code></pre></div><div class="code-block"><pre><code>aws ec2 create-launch-template \
+  --launch-template-name web \
+  --launch-template-data file://template.json
+
+aws autoscaling create-auto-scaling-group \
+  --auto-scaling-group-name web-asg \
+  --launch-template 'LaunchTemplateName=web,Version=$Latest' \
+  --min-size 2 --desired-capacity 2 --max-size 6 \
+  --vpc-zone-identifier "subnet-0aaa1111,subnet-0bbb2222" \
+  --target-group-arns arn:aws:elasticloadbalancing:us-east-1:111122223333:targetgroup/web/abc123 \
+  --health-check-type ELB --health-check-grace-period 120</code></pre></div><p><code>--health-check-type ELB</code> means: also replace a server when the <strong>load balancer</strong> says it is broken, not only when the machine is dead.</p><h3 id="the-important-pages-in-the-console">The important pages in the console</h3><figure class="figure"><figcaption><strong>Settings of a group</strong></figcaption><ol><li><strong>Desired.</strong> How many servers should run now. The policy changes this number for you.</li><li><strong>Min.</strong> Never fewer than this. This is the minimum of your bill.</li><li><strong>Max.</strong> Never more than this. It is your protection against a surprise bill.</li><li><strong>Zones.</strong> Two or more. The group shares the servers between them.</li><li><strong>ELB health checks.</strong> Without it, a server with a crashed app stays, because the machine itself is running.</li><li><strong>Grace period.</strong> How long a new server may need to start. If it is too short, servers are killed before they are ready, again and again.</li><li><strong>Target value.</strong> Like a thermostat: keep the CPU at about 50%.</li><li><strong>Launch before terminating.</strong> First a new one, then the old one goes. You never have too few.</li></ol></figure><h2 id="four-ways-to-scale">Four ways to scale</h2><div class="table-scroll"><table><thead><tr><th>Way</th><th>How it works</th><th>Use it for</th></tr></thead><tbody><tr><td><strong>Target tracking</strong></td><td>"Keep average CPU near 50%"</td><td>Most apps. Start here.</td></tr><tr><td><strong>Scheduled</strong></td><td>"10 servers at 9:00, 2 at 19:00"</td><td>Office hours, known events</td></tr><tr><td><strong>Step</strong></td><td>"Add 1 at 60%, add 3 at 80%"</td><td>Special needs</td></tr><tr><td><strong>Predictive</strong></td><td>AWS learns your pattern and prepares early</td><td>Apps with the same daily pattern</td></tr></tbody></table></div><div class="code-block"><div class="code-top"><span class="filename">cpu50.json</span></div><pre><code>{
+  "TargetValue": 50.0,
+  "PredefinedMetricSpecification": {
+    "PredefinedMetricType": "ASGAverageCPUUtilization"
+  }
+}</code></pre></div><div class="code-block"><pre><code>aws autoscaling put-scaling-policy \
+  --auto-scaling-group-name web-asg \
+  --policy-name keep-cpu-50 \
+  --policy-type TargetTrackingScaling \
+  --target-tracking-configuration file://cpu50.json</code></pre></div><p>Scaling down test servers every night:</p><div class="code-block"><pre><code>aws autoscaling put-scheduled-update-group-action \
+  --auto-scaling-group-name test-asg \
+  --scheduled-action-name night-off \
+  --recurrence "0 19 * * MON-FRI" --time-zone "Asia/Kolkata" \
+  --min-size 0 --desired-capacity 0 --max-size 0</code></pre></div><h2 id="your-servers-must-be-replaceable">Your servers must be replaceable</h2><p>Auto Scaling can delete any server at any time. So never keep important things <strong>on</strong> the server:</p><div class="table-scroll"><table><thead><tr><th>Do not keep on the server</th><th>Put it here</th></tr></thead><tbody><tr><td>User uploads</td><td>S3</td></tr><tr><td>Login sessions</td><td>ElastiCache or DynamoDB</td></tr><tr><td>Database</td><td>RDS</td></tr><tr><td>Logs</td><td>CloudWatch Logs</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Stateless</span></p><p>A server that keeps nothing important is called <strong>stateless</strong>. You can delete it and nobody notices. This is the secret of easy scaling.</p></div><div class="callout bad"><p class="callout-title"><span>"I terminated it, but it came back!"</span></p><p>This is Auto Scaling doing its job. It sees one server missing and starts a new one. To really stop, set minimum and desired to 0, or delete the group.</p></div><h2 id="release-a-new-version">Release a new version</h2><p>Make a new version of the launch template, then ask the group to replace servers slowly:</p><div class="code-block"><pre><code>aws autoscaling start-instance-refresh \
+  --auto-scaling-group-name web-asg \
+  --preferences MinHealthyPercentage=90</code></pre></div><h2 id="what-does-it-cost">What does it cost?</h2><div class="callout cost"><p class="callout-title"><span>Cost note</span></p><p>Auto Scaling itself is free. You pay for the servers it starts. Used well, it is one of the best ways to save: an app that needs 6 servers for 8 hours and 2 servers for the rest uses 80 server-hours a day, not 144. That is 44% less.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws autoscaling delete-auto-scaling-group \
+  --auto-scaling-group-name web-asg --force-delete
+aws ec2 delete-launch-template --launch-template-name web</code></pre></div><p><code>--force-delete</code> also terminates the servers in the group.</p><div class="callout plain"><p class="callout-title"><span>Play it through</span></p><p>A group has minimum 2, desired 2, maximum 6. The rule is "keep the CPU at 50%".</p><ol><li>The CPU goes up to 100% on both servers. How many servers do you get?</li><li>The program has an endless loop. Each server is always at 100% CPU. What happens, and what stops it?</li><li>You repair a setting by hand on one server. The next day it is gone. Why?</li><li>At night there are no visitors. How do you save more?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">About 4. Double the work for the goal, so double the servers.</li><li value="2">The group grows to 6, and the maximum stops it. More servers do not help against a bug. This is why you also need an alarm for "at the maximum".</li><li value="3">The group replaced the server, with the launch template. Change the template, not the server.</li><li value="4">Minimum 1 at night with a schedule. Do this only if one short break is no problem.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Auto Scaling changes the number of servers and replaces broken ones.</li><li>Set minimum, desired and maximum. The maximum limits your cost.</li><li>Start with target tracking on 50% CPU.</li><li>Keep nothing important on the servers.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Which number protects you from a very big bill?</summary><p>The maximum size.</p></details><details><summary>You terminate a server in an Auto Scaling group and a new one appears. Why?</summary><p>The group keeps the desired number of servers. Lower the desired and minimum numbers, or delete the group.</p></details><details><summary>Where should user uploads be saved?</summary><p>In S3, because any server can be deleted at any time.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-three-tier/">Project 3: A Web App in Three Layers</a>: Load balancer, auto scaling servers and a private database.</li><li><a href="../k8s-config/">Kubernetes: Settings, Health and Scaling</a>: Settings, passwords, health checks, limits and automatic scaling in Kubernetes.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../ebs-ami/"><div class="dir">Previous</div><div class="title">Disks and Images: EBS and AMI</div></a><a class="next" href="../systems-manager/"><div class="dir">Next</div><div class="title">Systems Manager: Control Many Servers Without SSH</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

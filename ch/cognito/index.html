@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognito: Login for Your App - The Ultimate DevOps Book</title>
+  <meta name="description" content="Add sign-up and sign-in to your app without building it yourself." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Cognito: Login for Your App" />
+  <meta property="og:description" content="Add sign-up and sign-in to your app without building it yourself." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cognito/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cognito/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cognito: Login for Your App", "description": "Add sign-up and sign-in to your app without building it yourself.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Security", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cognito/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Cognito: Login for Your App</h1><p>Your app needs users, passwords, "Forgot password?" emails, and "Sign in with Google". You <strong>can</strong> build this yourself, but it is easy to make dangerous mistakes. <strong>Amazon Cognito</strong> does it for you.</p><div class="callout "><p class="callout-title"><span>IAM is not for your customers</span></p><p><strong>IAM</strong> is for people and programs that work with <strong>your AWS account</strong>. <strong>Cognito</strong> is for the <strong>users of your app</strong>. Never create an IAM user for a customer.</p></div><h2 id="two-parts-with-similar-names">Two parts with similar names</h2><div class="table-scroll"><table><thead><tr><th></th><th><strong>User pool</strong></th><th><strong>Identity pool</strong></th></tr></thead><tbody><tr><td>Question</td><td><strong>Who are you?</strong></td><td><strong>What in AWS can you touch?</strong></td></tr><tr><td>Gives</td><td>A login page and tokens</td><td>Temporary AWS keys</td></tr><tr><td>Do I need it?</td><td><strong>Almost always this one</strong></td><td>Only if the app talks directly to S3 or other AWS services</td></tr></tbody></table></div><p>Most people need only a <strong>user pool</strong>.</p><h2 id="how-login-works">How login works</h2><p>A <strong>token</strong> is like the band on your wrist at a festival. You show your ticket once at the gate. After that, people only look at the band.</p><p>You get three tokens:</p><div class="table-scroll"><table><thead><tr><th>Token</th><th>Use</th><th>Lives</th></tr></thead><tbody><tr><td><strong>ID token</strong></td><td>Who the user is: name, email</td><td>1 hour</td></tr><tr><td><strong>Access token</strong></td><td>Send this one to your API</td><td>1 hour</td></tr><tr><td><strong>Refresh token</strong></td><td>Get new tokens without a new login</td><td>30 days</td></tr></tbody></table></div><p>(You can change these times.)</p><h2 id="create-a-user-pool">Create a user pool</h2><p>In the console: <strong>Cognito</strong>, then <strong>Create user pool</strong>. Choose the type of app, choose <strong>email</strong> for sign-in, and add your return address, such as <code>http://localhost:3000</code>. Cognito gives you a ready login page.</p><p>With commands:</p><div class="code-block"><pre><code>aws cognito-idp create-user-pool --pool-name shop-users \
+  --username-attributes email --auto-verified-attributes email \
+  --policies '{"PasswordPolicy":{"MinimumLength":12,"RequireLowercase":true,"RequireNumbers":true}}'
+
+aws cognito-idp create-user-pool-client \
+  --user-pool-id us-east-1_EXAMPLE --client-name web \
+  --explicit-auth-flows ALLOW_USER_SRP_AUTH ALLOW_REFRESH_TOKEN_AUTH</code></pre></div><h2 id="protect-an-api-with-one-setting">Protect an API with one setting</h2><p>API Gateway can check the token for you. Your Lambda function runs only for logged-in users.</p><div class="code-block"><pre><code>aws apigatewayv2 create-authorizer --api-id a1b2c3d4 \
+  --authorizer-type JWT --name cognito \
+  --identity-source '$request.header.Authorization' \
+  --jwt-configuration Audience=YOUR_CLIENT_ID,Issuer=https://cognito-idp.us-east-1.amazonaws.com/us-east-1_EXAMPLE</code></pre></div><p>In the function, you read who it is:</p><div class="code-block"><div class="code-top"><span class="filename">who.py</span></div><pre><code>def handler(event, context):
+    claims = event["requestContext"]["authorizer"]["jwt"]["claims"]
+    user_id = claims["sub"]          # a stable ID for this user
+    return {"statusCode": 200, "body": f"Hello, user {user_id}"}</code></pre></div><p>Use <code>sub</code> as the user ID in your database. An email can change, but <code>sub</code> never changes.</p><div class="callout bad"><p class="callout-title"><span>Trusting the user ID from the request</span></p><p>Never read the user from the address or the body, like <code>/orders?user=17</code>. Anyone can write 18. Always take it from the <strong>checked token</strong>.</p></div><h2 id="good-settings">Good settings</h2><ul><li><strong>MFA:</strong> make it optional for normal users and required for admins. Use an app or a passkey. SMS costs money and is less safe.</li><li><strong>Passkeys:</strong> users log in with a fingerprint or face, with no password.</li><li><strong>Social login:</strong> Google, Apple, Facebook and Amazon.</li><li><strong>Groups:</strong> for example <code>admin</code> and <code>customer</code>. The group name is inside the token.</li><li><strong>Email:</strong> Cognito's own email sender has a small daily limit. For a real app, connect <strong>Amazon SES</strong>.</li></ul><h2 id="what-does-it-cost">What does it cost?</h2><p>Cognito counts <strong>monthly active users</strong> (MAU): people who did something this month. Users who do not log in are free.</p><ul><li>The first <strong>10,000</strong> active users a month are free (Lite and Essentials plans, for direct and social login).</li><li>Login through a company system (SAML or OIDC): only the first <strong>50</strong> are free.</li><li>The <strong>Plus</strong> plan has extra security and no free amount.</li></ul><div class="callout cost"><p class="callout-title"><span>Text messages cost extra</span></p><p>SMS codes are charged for each message, and the price depends on the country. Bots can use a sign-up form to send thousands of messages. This is called <strong>SMS pumping</strong>. Use an app or email codes, or put WAF in front.</p></div><h2 id="when-not-to-use-cognito">When not to use Cognito</h2><ul><li>An internal tool for employees: use <strong>IAM Identity Center</strong>.</li><li>You already use another login service that works well.</li><li>You need very special login pages. Cognito can be limited here.</li></ul><div class="callout bad"><p class="callout-title"><span>Think before you start</span></p><p>You cannot export the <strong>passwords</strong> of your users. If you move to another system later, users must set a new password, or you must move them slowly. Some settings of a pool cannot be changed later, such as how users sign in.</p></div><h2 id="clean-up">Clean up</h2><div class="code-block"><pre><code>aws cognito-idp delete-user-pool --user-pool-id us-east-1_EXAMPLE</code></pre></div><div class="callout plain"><p class="callout-title"><span>Login questions</span></p><ol><li>The login works, but the API says 401. The browser sends the <strong>ID token</strong>. What is wrong?</li><li>A user changes the email address. In your database, the email is the key. What happens to the orders?</li><li>A shop has 8,000 active users a month. What does Cognito cost?</li><li>A company customer wants to log in with its own Microsoft accounts. Is this possible?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">An API should get the <strong>access token</strong>.</li><li value="2">They are lost, because the key does not fit any more. Save the value <code>sub</code>. It never changes.</li><li value="3">Nothing. The first 10,000 are free. Codes by SMS cost extra, so offer an authenticator app or a passkey.</li><li value="4">Yes, with SAML or OIDC as an external provider. Those users have their own price. How this works inside is in <a href="../login-sso/">Login for Your Apps</a>.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Cognito gives your app sign-up, login, password reset and social login.</li><li>A user pool answers "who are you". An identity pool gives AWS access.</li><li>API Gateway can check the token for you.</li><li>10,000 active users a month are free. SMS is not.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Should each customer of your shop get an IAM user?</summary><p>No. IAM is for people who work with your AWS account. Use Cognito for app users.</p></details><details><summary>Which token do you send to your API?</summary><p>The access token.</p></details><details><summary>Which value should you save as the user ID?</summary><p>The sub claim, because it never changes.</p></details></div><h2>Read more about this</h2><ul><li><a href="../project-serverless-api/">Project 2: An API Without Servers</a>: Build an API with Lambda, API Gateway and DynamoDB.</li><li><a href="../login-sso/">Login for Your Apps: OAuth, OIDC, JWT and SSO</a>: How login really works: OAuth 2, OpenID Connect, tokens, cookies and single sign-on, with Keycloak.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../login-sso/"><div class="dir">Previous</div><div class="title">Login for Your Apps: OAuth, OIDC, JWT and SSO</div></a><a class="next" href="../compliance/"><div class="dir">Next</div><div class="title">Rules and Risks: GDPR, SOC 2 and Threat Modelling</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

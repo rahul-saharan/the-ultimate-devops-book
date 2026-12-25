@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twelve Small Scripts for the Interview - The Ultimate DevOps Book</title>
+  <meta name="description" content="Twelve typical coding tasks with tests and solutions: logs, versions, retries, limits and more." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="Twelve Small Scripts for the Interview" />
+  <meta property="og:description" content="Twelve typical coding tasks with tests and solutions: logs, versions, retries, limits and more." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/interview-scripts/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/interview-scripts/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Twelve Small Scripts for the Interview", "description": "Twelve typical coding tasks with tests and solutions: logs, versions, retries, limits and more.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Your Cloud Career", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/interview-scripts/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>Twelve Small Scripts for the Interview</h1><p>Many DevOps interviews have a coding part. It is not about difficult algorithms. You get 30 to 45 minutes, a log file or some JSON, and somebody watches how you think. Here are twelve tasks of this kind, with tests, so that your computer can tell you if you are right. If Python is new for you, read <a href="../python-start/">Python From Zero</a> first.</p><h2 id="what-do-they-look-at">What do they look at?</h2><figure class="figure"><figcaption><strong>The same five steps for every task</strong></figcaption><ol><li>"Can the file be bigger than the memory? Can lines be broken?" Good questions are half of the points.</li><li>Write one small input and the result that you expect. Now both of you mean the same thing.</li><li>Write the simple version first, and say aloud what you do.</li><li>Run it. Then try an empty input and one broken line.</li><li>Say what you would do with more time. You do not have to build it.</li></ol></figure><div class="callout plain"><p class="callout-title"><span>A simple program that works wins</span></p><p>A half-finished clever program loses against a simple one that runs. Say "I start with the easy way and make it better later". This is also what good teams do at work.</p></div><p>You may normally look things up. Ask at the start: "Can I use the documentation?" And ask about AI helpers too. Some companies want to see how you use them. For others, it is cheating.</p><h2 id="the-twelve-tasks">The twelve tasks</h2><div class="table-scroll"><table><thead><tr><th></th><th>Write a function</th><th>The trap</th></tr></thead><tbody><tr><td>1</td><td><code>top_visitors(lines, n)</code>: the addresses with the most requests</td><td>Empty lines</td></tr><tr><td>2</td><td><code>errors_per_minute(lines)</code>: count the 5xx answers in each minute</td><td>A <code>500</code> can also be the size of the answer</td></tr><tr><td>3</td><td><code>group_by(items, name)</code>: servers for each team</td><td>A server without a team</td></tr><tr><td>4</td><td><code>balanced(text)</code>: are all brackets closed?</td><td><code>(]</code> and a single <code>)</code></td></tr><tr><td>5</td><td><code>newest(versions)</code>: the newest version</td><td><code>1.10</code> is newer than <code>1.9</code></td></tr><tr><td>6</td><td><code>differences(old, new)</code>: what changed in the settings?</td><td>Settings inside settings</td></tr><tr><td>7</td><td><code>start_order(needs)</code>: which service starts first?</td><td>A circle: a needs b, b needs a</td></tr><tr><td>8</td><td><code>RateLimit(limit, seconds)</code>: allow only some requests</td><td>How do you test time?</td></tr><tr><td>9</td><td><code>retry(work)</code>: try again after an error</td><td>Wait longer each time, and give up at the end</td></tr><tr><td>10</td><td><code>in_network(address, networks)</code>: in which network is this address?</td><td>Do not compare text</td></tr><tr><td>11</td><td><code>tail(path, n)</code>: the last lines of a very big file</td><td>Do not load all of it</td></tr><tr><td>12</td><td><code>bad_pods(text)</code>: which Pods restarted often?</td><td>A new Pod has no status yet</td></tr></tbody></table></div><h2 id="first-you-then-the-solution">First you, then the solution</h2><p>Here are the tests. Save them, write your own <code>tasks.py</code>, and run <code>pytest</code> until everything is green. Do not read the solutions before you tried for 20 minutes.</p><div class="code-block"><pre><code>mkdir interview &amp;&amp; cd interview
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install pytest
+pytest -x          # -x: stop at the first error</code></pre></div><div class="code-block"><div class="code-top"><span class="filename">test_tasks.py</span></div><pre><code>import json
+
+import pytest
+
+from tasks import (
+    RateLimit,
+    bad_pods,
+    balanced,
+    differences,
+    errors_per_minute,
+    group_by,
+    in_network,
+    newest,
+    retry,
+    start_order,
+    tail,
+    top_visitors,
+)
+
+LOG = ['1.1.1.1 - - [21/Dec/2026:10:00:01 +0000] "GET / HTTP/1.1" 200 1 1',
+       '1.1.1.1 - - [21/Dec/2026:10:00:09 +0000] "GET / HTTP/1.1" 502 1 1',
+       '2.2.2.2 - - [21/Dec/2026:10:01:01 +0000] "GET / HTTP/1.1" 500 1 1', ""]
+
+
+def test_logs():
+    assert top_visitors(LOG, 1) == [("1.1.1.1", 2)]
+    assert errors_per_minute(LOG) == {"21/Dec/2026:10:00": 1, "21/Dec/2026:10:01": 1}
+
+
+def test_small_ones():
+    assert group_by([{"name": "a", "team": "x"}, {"name": "b"}], "team") == {"x": ["a"], "none": ["b"]}
+    assert balanced("{[()]}") and not balanced("(]") and not balanced("((") and not balanced(")")
+    assert newest(["1.9.0", "1.10.0", "1.2.11"]) == "1.10.0"
+    assert list(differences({"a": 1, "db": {"port": 1}}, {"a": 1, "db": {"port": 2}, "c": 3})) == [
+        ("c", None, 3), ("db.port", 1, 2)]
+    assert in_network("10.0.1.7", ["10.0.0.0/16", "10.1.0.0/16"]) == ["10.0.0.0/16"]
+
+
+def test_order():
+    assert start_order({"web": ["api"], "api": ["db", "cache"]}) == ["db", "cache", "api", "web"]
+    with pytest.raises(ValueError):
+        start_order({"a": ["b"], "b": ["a"]})
+
+
+def test_rate_limit():
+    now = [0.0]
+    limit = RateLimit(2, 10, clock=lambda: now[0])
+    assert [limit.allow(), limit.allow(), limit.allow()] == [True, True, False]
+    now[0] = 10
+    assert limit.allow()
+
+
+def test_retry():
+    waits, calls = [], []
+
+    def work():
+        calls.append(1)
+        if len(calls) &lt; 3:
+            raise ConnectionError
+        return "ok"
+
+    assert retry(work, sleep=waits.append) == "ok"
+    assert waits == [1.0, 2.0]
+
+
+def test_files(tmp_path):
+    (tmp_path / "x").write_text("1\n2\n3\n4\n")
+    assert tail(tmp_path / "x", 2) == ["3", "4"]
+    pods = {"items": [{"metadata": {"name": "web"}, "status": {"containerStatuses": [{"restartCount": 9}]}},
+                      {"metadata": {"name": "new"}, "status": {}}]}
+    assert list(bad_pods(json.dumps(pods))) == [("web", 9)]</code></pre></div><p>Tip: when you have only one or two functions, delete the other names from the <code>import</code> line and the other tests.</p><h2 id="the-solutions">The solutions</h2><p>The four code blocks below belong into one file, one after the other.</p><h3 id="1-to-3-count-and-group">1 to 3: count and group</h3><div class="code-block"><div class="code-top"><span class="filename">tasks.py</span></div><pre><code>"""Twelve small tasks from DevOps interviews."""
+import ipaddress
+import json
+import re
+import time
+from collections import Counter, defaultdict, deque
+
+
+def top_visitors(lines, n=3):
+    """1. The n addresses with the most requests."""
+    return Counter(line.split()[0] for line in lines if line.strip()).most_common(n)
+
+
+def errors_per_minute(lines):
+    """2. How many 5xx answers in each minute?"""
+    result = Counter()
+    for line in lines:
+        found = re.search(r"\[(.{17}).*?\" (5\d\d) ", line)
+        if found:
+            result[found[1]] += 1
+    return dict(result)
+
+
+def group_by(items, name):
+    """3. Servers for each team."""
+    groups = defaultdict(list)
+    for item in items:
+        groups[item.get(name, "none")].append(item["name"])
+    return dict(groups)</code></pre></div><p><code>Counter</code> counts, and <code>most_common</code> sorts. This one tool solves half of all log questions. Task 2 uses a regular expression: the date with its first 17 signs (up to the minute), then the end of the text in quotes, then <code>5</code> and two more digits.</p><p><strong>The same in Bash</strong>, because they like to ask this too. (More in <a href="../text-tools/">Text Tools</a>.)</p><div class="code-block"><pre><code>awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -3</code></pre></div><h3 id="4-to-7-think-in-small-steps">4 to 7: think in small steps</h3><div class="code-block"><div class="code-top"><span class="filename">tasks.py</span></div><pre><code>def balanced(text):
+    """4. Are all brackets closed in the right order?"""
+    pairs, open_ones = {")": "(", "]": "[", "}": "{"}, []
+    for sign in text:
+        if sign in pairs.values():
+            open_ones.append(sign)
+        elif sign in pairs and (not open_ones or open_ones.pop() != pairs[sign]):
+            return False
+    return not open_ones
+
+
+def newest(versions):
+    """5. The newest version. 1.10 is newer than 1.9."""
+    return max(versions, key=lambda v: [int(part) for part in v.split(".")])
+
+
+def differences(old, new, path=""):
+    """6. What changed between two settings files?"""
+    for key in sorted(old.keys() | new.keys()):
+        here = f"{path}.{key}" if path else key
+        a, b = old.get(key), new.get(key)
+        if isinstance(a, dict) and isinstance(b, dict):
+            yield from differences(a, b, here)
+        elif a != b:
+            yield here, a, b
+
+
+def start_order(needs):
+    """7. In which order do services start? needs = {service: [must run before]}"""
+    order, busy = [], set()
+
+    def visit(name):
+        if name in order:
+            return
+        if name in busy:
+            raise ValueError(f"circle at {name}")
+        busy.add(name)
+        for other in needs.get(name, []):
+            visit(other)
+        order.append(name)
+
+    for name in needs:
+        visit(name)
+    return order</code></pre></div><ul><li><strong>4</strong> uses a <em>stack</em>: put each open bracket on top. Each closing one must fit to the top one.</li><li><strong>5</strong>: as text, <code>&quot;1.9&quot;</code> is bigger than <code>&quot;1.10&quot;</code>, because <code>9</code> is bigger than <code>1</code>. So compare lists of numbers. Ask if versions such as <code>1.2.0-rc1</code> can come. This solution cannot read them.</li><li><strong>6</strong>: the function calls itself for settings inside settings. This is <em>recursion</em>.</li><li><strong>7</strong>: this is what Terraform, Compose and package managers do inside. The proper name is <em>topological sort</em>. Python has it ready in <code>graphlib.TopologicalSorter</code>. Say that you know it, and then ask if you should still write it.</li></ul><h3 id="8-and-9-time">8 and 9: time</h3><div class="code-block"><div class="code-top"><span class="filename">tasks.py</span></div><pre><code>class RateLimit:
+    """8. Allow only `limit` requests in `seconds`."""
+
+    def __init__(self, limit, seconds, clock=time.monotonic):
+        self.limit, self.seconds, self.clock, self.times = limit, seconds, clock, deque()
+
+    def allow(self):
+        now = self.clock()
+        while self.times and now - self.times[0] &gt;= self.seconds:
+            self.times.popleft()
+        if len(self.times) &gt;= self.limit:
+            return False
+        self.times.append(now)
+        return True
+
+
+def retry(work, tries=4, wait=1.0, sleep=time.sleep):
+    """9. Try again with longer and longer waits."""
+    for attempt in range(tries):
+        try:
+            return work()
+        except ConnectionError:
+            if attempt == tries - 1:
+                raise
+            sleep(wait * 2 ** attempt)</code></pre></div><p>Look at <code>clock=time.monotonic</code> and <code>sleep=time.sleep</code>. The function gets the clock from outside. So the test can use a false clock and does not have to wait ten seconds. <strong>This is the point that makes you look experienced.</strong></p><p>Two good things to say aloud: "This limit works only for one process. With several servers I would keep the count in <a href="../elasticache/">Redis</a>." And: "In real life I would add a small random time to each wait, so that not all clients come back in the same second."</p><h3 id="10-to-12-everyday-work">10 to 12: everyday work</h3><div class="code-block"><div class="code-top"><span class="filename">tasks.py</span></div><pre><code>def in_network(address, networks):
+    """10. In which network is this address?"""
+    ip = ipaddress.ip_address(address)
+    return [net for net in networks if ip in ipaddress.ip_network(net)]
+
+
+def tail(path, n=3):
+    """11. The last n lines of a very big file, with little memory."""
+    with open(path) as file:
+        return [line.rstrip("\n") for line in deque(file, maxlen=n)]
+
+
+def bad_pods(text):
+    """12. Pods that restarted often, from: kubectl get pods -o json"""
+    for pod in json.loads(text)["items"]:
+        for box in pod["status"].get("containerStatuses", []):
+            if box["restartCount"] &gt; 5:
+                yield pod["metadata"]["name"], box["restartCount"]</code></pre></div><ul><li><strong>10</strong>: never compare addresses as text. <code>10.0.1.7</code> starts with <code>10.0.1</code>, but so does <code>10.0.100.7</code>.</li><li><strong>11</strong>: the file is read line by line, and the <code>deque</code> forgets old lines by itself. For a file of 100 GB, a faster way is to start at the end and read backwards.</li><li><strong>12</strong>: <code>.get(&quot;containerStatuses&quot;, [])</code>, because a Pod that just started does not have this field.</li></ul><h2 id="what-do-they-ask-next">What do they ask next?</h2><div class="table-scroll"><table><thead><tr><th>They ask</th><th>A good short answer</th></tr></thead><tbody><tr><td>"The file is 200 GB."</td><td>"I read line by line, so memory is no problem. Only the counter grows, with one entry for each address."</td></tr><tr><td>"How slow is it?"</td><td>"I look at each line one time. Double the lines, double the time."</td></tr><tr><td>"It runs every minute as a job."</td><td>"Then it needs a time limit, a clear exit code, and a log. And two runs must not disturb each other."</td></tr><tr><td>"How would you put it into production?"</td><td>"Tests in the pipeline, a container, settings from outside, and an alarm when it fails."</td></tr><tr><td>"Would you really write this yourself?"</td><td>"No. For logs I would first use the tools that we have, such as Loki or CloudWatch Logs Insights."</td></tr></tbody></table></div><div class="callout bad"><p class="callout-title"><span>Five ways to lose points</span></p><ol><li>You are silent for ten minutes.</li><li>You start to type before you understood the question.</li><li>You never run the program.</li><li>You catch all errors with <code>except: pass</code>.</li><li>You say "I know this" when you do not. "I don't know, but I would look here" is a good answer.</li></ol></div><div class="callout plain"><p class="callout-title"><span>Three more, without tests</span></p><ol><li>Write <code>slowest(lines, n)</code>: each line is <code>path milliseconds</code>, and you need the slowest paths by their average.</li><li>Write <code>missing(numbers)</code>: a list should have all numbers from 1 to n, but one is missing.</li><li>In Bash: print the five biggest files under <code>/var/log</code>.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Two dictionaries, or one with lists: <code>times[path].append(float(ms))</code>, then <code>sorted(times, key=lambda p: sum(times[p]) / len(times[p]), reverse=True)[:n]</code>. Then say that the average hides slow requests, and that p95 is better.</li><li value="2"><code>set(range(1, len(numbers) + 2)) - set(numbers)</code>.</li><li value="3"><code>sudo find /var/log -type f -printf &#x27;%s %p\n&#x27; | sort -rn | head -5</code></li></ol></details></div><h2 id="summary">Summary</h2><ul><li>Ask, make an example, take the easy way, try it, improve it. And talk while you do it.</li><li><code>Counter</code>, <code>defaultdict</code>, <code>deque</code>, <code>set</code> and <code>sorted(key=…)</code> solve most tasks.</li><li>Empty input, missing fields and versions as text are the usual traps.</li><li>Give clocks and waiting times from outside, so that you can test them.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Why is max(["1.9", "1.10"]) wrong?</summary><p>Text is compared sign by sign, and 9 is bigger than 1. Compare lists of numbers instead.</p></details><details><summary>How do you test a function that waits?</summary><p>Give it the clock or the sleep function as a parameter. The test then uses a false one and does not wait.</p></details><details><summary>What should you do in the first two minutes of a coding interview?</summary><p>Ask questions, and write one small example with the expected result.</p></details></div><h2>Read more about this</h2><ul><li><a href="../interview-devops/">52 DevOps Interview Questions</a>: Questions with answers about Linux, Git, Docker, Kubernetes, Terraform, CI/CD, monitoring, databases, login and secrets.</li><li><a href="../python-start/">Python From Zero, for DevOps</a>: Variables, lists, loops, functions and errors, with small examples from daily DevOps work.</li><li><a href="../text-tools/">Text Tools: grep, sed, awk and Regular Expressions</a>: Find and change text fast: grep, sed, awk, sort, uniq, jq and regular expressions.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../interview-devops/"><div class="dir">Previous</div><div class="title">52 DevOps Interview Questions</div></a><a class="next" href="../interview-scenarios/"><div class="dir">Next</div><div class="title">Interview: Twelve Situations</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

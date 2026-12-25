@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPC: Your Private Network - The Ultimate DevOps Book</title>
+  <meta name="description" content="Subnets, route tables, internet gateway and NAT gateway." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="VPC: Your Private Network" />
+  <meta property="og:description" content="Subnets, route tables, internet gateway and NAT gateway." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/vpc/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/vpc/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "VPC: Your Private Network", "description": "Subnets, route tables, internet gateway and NAT gateway.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Networking", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/vpc/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>VPC: Your Private Network</h1><p>A <strong>VPC</strong> (Virtual Private Cloud) is your own private network inside AWS. Your servers and databases live in it. Nobody can enter unless you open a door.</p><p>Think of a VPC as a plot of land with a wall. <strong>You</strong> decide where to put the gate.</p><h2 id="the-parts-of-a-vpc">The parts of a VPC</h2><div class="table-scroll"><table><thead><tr><th>Part</th><th>Simple meaning</th></tr></thead><tbody><tr><td><strong>VPC</strong></td><td>The land, with a range of addresses such as <code>10.0.0.0/16</code></td></tr><tr><td><strong>Subnet</strong></td><td>A piece of the land. Each subnet is in one Availability Zone.</td></tr><tr><td><strong>Route table</strong></td><td>Road signs. They say where traffic should go.</td></tr><tr><td><strong>Internet gateway</strong></td><td>The main gate to the internet. Free.</td></tr><tr><td><strong>NAT gateway</strong></td><td>A one-way door. Private servers can go out, but strangers cannot come in. <strong>Not free.</strong></td></tr><tr><td><strong>Security group</strong></td><td>A guard at the door of each server</td></tr></tbody></table></div><h2 id="public-and-private-subnets">Public and private subnets</h2><p>This is the most important idea in this chapter.</p><ul><li>A <strong>public subnet</strong> has a road to the internet gateway. Load balancers live here.</li><li>A <strong>private subnet</strong> has no direct road from the internet. App servers and databases live here.</li></ul><figure class="figure"><figcaption><strong>A VPC with all its parts</strong></figcaption><ol><li>The <strong>internet gateway</strong> is the only gate to the internet. Without it, nothing comes in or out.</li><li>The <strong>public</strong> subnet has a road sign (route) to this gate. So the load balancer can be reached.</li><li>The app server is in the <strong>private</strong> subnet. Nobody on the internet can reach it directly. Only the load balancer can.</li><li>The database talks only with the app.</li><li>The app needs updates from the internet. The <strong>NAT gateway</strong> lets it go <strong>out</strong>, but nobody comes <strong>in</strong>. It is the expensive part of this picture.</li></ol></figure><div class="callout plain"><p class="callout-title"><span>What makes a subnet public?</span></p><p>Only one thing: its route table has the line <code>0.0.0.0/0 → internet gateway</code>. There is no "public" switch.</p></div><h2 id="the-default-vpc">The default VPC</h2><p>Every Region in an advanced account starts with a <strong>default VPC</strong>. All its subnets are public. It is fine for learning. For a real app, build your own with private subnets.</p><h2 id="how-many-addresses">How many addresses?</h2><p>A VPC can be from <code>/16</code> (65,536 addresses) to <code>/28</code> (16). AWS keeps <strong>5</strong> addresses in every subnet for itself. So a <code>/24</code> has 251 usable addresses, not 256.</p><p>A good simple plan for two zones:</p><div class="table-scroll"><table><thead><tr><th>Subnet</th><th>Zone a</th><th>Zone b</th></tr></thead><tbody><tr><td>Public</td><td><code>10.0.1.0/24</code></td><td><code>10.0.2.0/24</code></td></tr><tr><td>Private (apps)</td><td><code>10.0.11.0/24</code></td><td><code>10.0.12.0/24</code></td></tr><tr><td>Private (databases)</td><td><code>10.0.21.0/24</code></td><td><code>10.0.22.0/24</code></td></tr></tbody></table></div><div class="callout good"><p class="callout-title"><span>Do not use the same range twice</span></p><p>If you may connect two VPCs one day, give them different ranges, such as <code>10.0.0.0/16</code> and <code>10.1.0.0/16</code>. Networks with the same range are hard to connect.</p></div><h2 id="hands-on-build-a-vpc">Hands-on: build a VPC</h2><p>The console has a very good helper: <strong>VPC</strong>, then <strong>Create VPC</strong>, then <strong>VPC and more</strong>. It draws a picture while you choose.</p><figure class="figure"><figcaption><strong>The helper VPC and more</strong></figcaption><ol><li><strong>VPC and more.</strong> Creates everything together, and draws it on the right. <strong>VPC only</strong> makes an empty network.</li><li><strong>Name tag.</strong> All parts get names such as <code>shop-subnet-public1-us-east-1a</code>.</li><li><strong>CIDR block.</strong> The range of addresses. You <strong>cannot change</strong> it later, only add another. Do not use the same range in two VPCs.</li><li><strong>Tenancy.</strong> Leave <strong>Default</strong>. <strong>Dedicated</strong> gives you your own hardware, and is very expensive.</li><li><strong>Zones.</strong> Two for most apps. With one zone, you are offline when it fails.</li><li><strong>Private subnets.</strong> For apps and databases. If you want to keep them apart, choose 4.</li><li><strong>NAT gateways.</strong> About <strong>$33 a month for each</strong>. Choose <strong>None</strong> for learning.</li><li><strong>S3 Gateway.</strong> A free private way to S3. Always take it.</li><li><strong>DNS.</strong> Leave both on. Many services need them.</li><li><strong>Create VPC.</strong> The VPC, subnets and routes cost nothing.</li></ol></figure><p>The same with commands, so you can see each part:</p><div class="code-block"><pre><code># 1. The network
+VPC=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 \
+  --query Vpc.VpcId --output text)
+
+# 2. One public and one private subnet
+PUB=$(aws ec2 create-subnet --vpc-id $VPC --cidr-block 10.0.1.0/24 \
+  --availability-zone us-east-1a --query Subnet.SubnetId --output text)
+PRI=$(aws ec2 create-subnet --vpc-id $VPC --cidr-block 10.0.11.0/24 \
+  --availability-zone us-east-1a --query Subnet.SubnetId --output text)
+
+# 3. The gate to the internet
+IGW=$(aws ec2 create-internet-gateway \
+  --query InternetGateway.InternetGatewayId --output text)
+aws ec2 attach-internet-gateway --internet-gateway-id $IGW --vpc-id $VPC
+
+# 4. The road sign that makes the first subnet public
+RT=$(aws ec2 create-route-table --vpc-id $VPC \
+  --query RouteTable.RouteTableId --output text)
+aws ec2 create-route --route-table-id $RT \
+  --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW
+aws ec2 associate-route-table --route-table-id $RT --subnet-id $PUB</code></pre></div><p>The private subnet has no road to the gate, so it stays private.</p><h2 id="the-nat-gateway-and-its-price">The NAT gateway, and its price</h2><p>Servers in a private subnet sometimes need the internet, for example to download updates. A <strong>NAT gateway</strong> lets them go out, and blocks strangers from coming in.</p><div class="callout cost"><p class="callout-title"><span>The NAT gateway is the most famous surprise on AWS bills</span></p><ul><li><strong>$0.045 per hour</strong>, which is about <strong>$33 a month</strong>, even if nobody uses it</li><li>plus <strong>$0.045 for every GB</strong> that passes through</li><li>plus a public IPv4 address, about $3.65 a month</li></ul><p>One NAT gateway per zone in three zones is about <strong>$110 a month</strong> before any traffic.</p></div><p>Ways to avoid or reduce it:</p><div class="table-scroll"><table><thead><tr><th>Idea</th><th>When it works</th></tr></thead><tbody><tr><td>Do not use one at all</td><td>Learning, or apps that never call the internet</td></tr><tr><td>Use one instead of three</td><td>Test environments. If its zone fails, others lose internet.</td></tr><tr><td>Add a free <strong>gateway endpoint</strong> for S3 and DynamoDB</td><td>Almost always. See <a href="../vpc-connect/">next chapters</a>.</td></tr><tr><td>Use IPv6 with an egress-only internet gateway</td><td>When the sites you call support IPv6. The gateway is free.</td></tr></tbody></table></div><div class="callout "><p class="callout-title"><span>Regional NAT gateway</span></p><p>AWS now also offers a <strong>regional</strong> NAT gateway that covers several zones as one resource. It is simpler to manage, but you still pay per hour for each zone it is active in.</p></div><h2 id="clean-up">Clean up</h2><p>Delete in the opposite order:</p><div class="code-block"><pre><code>aws ec2 delete-subnet --subnet-id $PUB
+aws ec2 delete-subnet --subnet-id $PRI
+aws ec2 delete-route-table --route-table-id $RT
+aws ec2 detach-internet-gateway --internet-gateway-id $IGW --vpc-id $VPC
+aws ec2 delete-internet-gateway --internet-gateway-id $IGW
+aws ec2 delete-vpc --vpc-id $VPC</code></pre></div><p>If you made a NAT gateway, delete it <strong>first</strong>, and then release its Elastic IP address. The IP keeps costing money until you release it.</p><div class="callout plain"><p class="callout-title"><span>Public or private?</span></p><p>A small shop has: a load balancer, two web servers, a PostgreSQL database and a cache.</p><ol><li>Which parts go into public subnets?</li><li>How many subnets do you need for two zones?</li><li>The web servers must download updates. Name two ways, and their price.</li><li>A server in a "public" subnet has no internet. Name three things to check.</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Only the load balancer.</li><li value="2">At least four: public and private, in each of two zones. Many teams make six, with extra subnets for the database.</li><li value="3">A NAT gateway for about $33 a month plus traffic, or no NAT at all: a ready AMI with all updates, and endpoints for the AWS services.</li><li value="4">Does the route table have <code>0.0.0.0/0</code> to the internet gateway? Does the server have a public address? Does the security group allow traffic to go out?</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>A VPC is your private network. Subnets are pieces of it, each in one zone.</li><li>A subnet is public only if its route table points to an internet gateway.</li><li>Put databases and app servers in private subnets.</li><li>A NAT gateway costs about $33 a month even when idle. Use it only when needed.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What makes a subnet public?</summary><p>A route to an internet gateway in its route table.</p></details><details><summary>Your database is in a public subnet. What should you change?</summary><p>Move it to a private subnet. Only your app servers need to reach it.</p></details><details><summary>How much does an idle NAT gateway cost per month?</summary><p>About $33 for the hours, plus about $3.65 for its public IPv4 address.</p></details></div><h2>Read more about this</h2><ul><li><a href="../network-tools/">Network Tools: Why Can I Not Connect?</a>: Find out why a connection does not work, with six commands.</li><li><a href="../project-terraform-web/">Project 7: A Web Setup With Terraform</a>: A complete web setup with Terraform: network, load balancer and servers that scale.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../networking-basics/"><div class="dir">Previous</div><div class="title">Networking in Simple Words</div></a><a class="next" href="../security-groups/"><div class="dir">Next</div><div class="title">Security Groups and Network ACLs</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

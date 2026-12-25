@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLOs and SRE: How Reliable Is Reliable Enough? - The Ultimate DevOps Book</title>
+  <meta name="description" content="How reliable must it be? SLOs, error budgets and the work of an SRE." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="SLOs and SRE: How Reliable Is Reliable Enough?" />
+  <meta property="og:description" content="How reliable must it be? SLOs, error budgets and the work of an SRE." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/slo-sre/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/slo-sre/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "SLOs and SRE: How Reliable Is Reliable Enough?", "description": "How reliable must it be? SLOs, error budgets and the work of an SRE.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Monitoring and Reliability", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/slo-sre/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>SLOs and SRE: How Reliable Is Reliable Enough?</h1><p>"Our site must never be down!" It sounds good. But 100% is impossible, and even 99.999% costs a fortune. <strong>SRE</strong> (Site Reliability Engineering) started at Google. It answers with numbers: how much failure is okay, and what do we do when we use it up?</p><h2 id="three-words">Three words</h2><div class="table-scroll"><table><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><strong>SLI</strong> (Indicator)</td><td>What you measure</td><td>99.93% of the requests were good</td></tr><tr><td><strong>SLO</strong> (Objective)</td><td>Your own goal</td><td>99.9% in 28 days</td></tr><tr><td><strong>SLA</strong> (Agreement)</td><td>A contract with money</td><td>Under 99.5%, the customer gets 10% back</td></tr></tbody></table></div><p>Remember it like this: <strong>SLI</strong> = the thermometer. <strong>SLO</strong> = the temperature that you want. <strong>SLA</strong> = what you pay when it is cold.</p><p>The SLA must be <strong>weaker</strong> than the SLO. You want to see the problem before it costs money.</p><h2 id="what-does-999-mean">What does 99.9% mean?</h2><div class="table-scroll"><table><thead><tr><th>Goal</th><th>Down in 30 days</th><th>Down in one year</th><th>Who needs it</th></tr></thead><tbody><tr><td>99%</td><td>7.2 hours</td><td>3.7 days</td><td>Internal tool</td></tr><tr><td>99.5%</td><td>3.6 hours</td><td>1.8 days</td><td>Small shop</td></tr><tr><td>99.9%</td><td>43 minutes</td><td>8.8 hours</td><td>Most web apps</td></tr><tr><td>99.95%</td><td>22 minutes</td><td>4.4 hours</td><td>Important services</td></tr><tr><td>99.99%</td><td>4.3 minutes</td><td>53 minutes</td><td>Payments</td></tr><tr><td>99.999%</td><td>26 seconds</td><td>5 minutes</td><td>Phone networks</td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Each extra nine costs about ten times more</span></p><p>With 99.99%, no person can repair in time. Everything must be automatic, in several Regions. Ask first: do our users notice? Their phone network is often worse than 99.9%.</p></div><h3 id="chains">Chains</h3><p>Your app needs a database (99.95%) and a payment service (99.9%). If one of them is down, you are down:</p><p><code>0.9995 × 0.999 = 0.9985</code>, so <strong>99.85%</strong> at best.</p><p>You cannot promise 99.9% here. Unless your app still works a little when payments are down: "We have your order. You can pay later."</p><h2 id="choose-a-good-sli">Choose a good SLI</h2><p>Measure as near to the user as you can.</p><div class="table-scroll"><table><thead><tr><th>Kind</th><th>Good events / all events</th></tr></thead><tbody><tr><td><strong>Availability</strong></td><td>Requests without 5xx / all requests</td></tr><tr><td><strong>Speed</strong></td><td>Requests under 300 ms / all requests</td></tr><tr><td><strong>Freshness</strong></td><td>Reports younger than 10 minutes / all reports</td></tr><tr><td><strong>Correctness</strong></td><td>Orders with the right price / all orders</td></tr></tbody></table></div><p>Two SLOs for each important thing are enough. "99.9% of the checkout requests work, and 95% are faster than 500 ms, in 28 days."</p><h2 id="the-error-budget">The error budget</h2><p>An SLO of 99.9% means: 0.1% may fail. This is your <strong>error budget</strong>. It is like pocket money. You may spend it.</p><figure class="figure"><figcaption><strong>The budget decides</strong></figcaption><ol><li>10 million requests a month. 0.1% means that <strong>10,000</strong> may fail.</li><li>A lot is left: be brave. Release often, try new things, move the database.</li><li>Empty: stop new features. The team works only on reliability until it is better.</li></ol></figure><p>This ends the old fight: developers want speed, operations wants calm. Now a <strong>number</strong> decides, not the louder person.</p><h3 id="burn-rate-when-to-wake-up">Burn rate: when to wake up</h3><p>A budget for 28 days can be used up in one hour, or slowly. <strong>Burn rate</strong> says how fast. A burn rate of 1 uses exactly the budget in 28 days.</p><div class="table-scroll"><table><thead><tr><th>Burn rate</th><th>Budget is gone in</th><th>What to do</th></tr></thead><tbody><tr><td>14.4</td><td>2 days</td><td>Wake up a person now</td></tr><tr><td>6</td><td>5 days</td><td>Wake up a person now</td></tr><tr><td>1</td><td>28 days</td><td>A ticket for tomorrow</td></tr></tbody></table></div><p>As a Prometheus rule, for an SLO of 99.9%:</p><div class="code-block"><div class="code-top"><span class="filename">slo-rules.yml</span></div><pre><code>groups:
+  - name: slo
+    rules:
+      - record: shop:errors:ratio_5m
+        expr: |
+          sum(rate(http_request_duration_seconds_count{status=~"5.."}[5m]))
+            / sum(rate(http_request_duration_seconds_count[5m]))
+      - record: shop:errors:ratio_1h
+        expr: |
+          sum(rate(http_request_duration_seconds_count{status=~"5.."}[1h]))
+            / sum(rate(http_request_duration_seconds_count[1h]))
+      - alert: BudgetBurnsFast
+        expr: shop:errors:ratio_1h &gt; 14.4 * 0.001 and shop:errors:ratio_5m &gt; 14.4 * 0.001
+        labels:
+          severity: page
+        annotations:
+          summary: At this speed, the error budget is gone in two days</code></pre></div><p>Why two windows? The long one (1 hour) says that the problem is real. The short one (5 minutes) says that it is <strong>still</strong> there. So the alarm stops soon after the repair.</p><p>In AWS, <strong>CloudWatch Application Signals</strong> can make SLOs and burn-rate alarms with some clicks.</p><h2 id="toil-work-that-nobody-should-do">Toil: work that nobody should do</h2><p><strong>Toil</strong> is work by hand that comes again and again, that a machine could do, and that does not make anything better for tomorrow. Examples: restart a server every Monday, copy a file, add users by hand.</p><p>SREs try to spend <strong>less than half</strong> of their time on it. The rest is for work that removes toil.</p><div class="table-scroll"><table><thead><tr><th>Task</th><th>How often</th><th>Minutes</th><th>In a year</th></tr></thead><tbody><tr><td>Restart a stuck job</td><td>3 times a week</td><td>20</td><td>52 hours</td></tr><tr><td>Give access to a new person</td><td>2 times a week</td><td>30</td><td>52 hours</td></tr><tr><td>Update a certificate by hand</td><td>4 times a year</td><td>60</td><td>4 hours</td></tr></tbody></table></div><p>Repair the first one. The last one costs little time, but it can break the site when it is forgotten. Use ACM.</p><h2 id="practice-failure">Practice failure</h2><p><strong>Chaos engineering</strong> means: break something on purpose, in a controlled way, and see what happens. It sounds crazy. But the failure comes anyway. The only question is whether it comes at 11:00 on a Tuesday, when all are there, or on a Saturday night.</p><ol><li>Say what you believe: "If one server dies, users do not notice."</li><li>Start in the test environment.</li><li>Know how to stop it.</li><li>Break one thing: stop an instance, or restart the database with failover.</li><li>Look. Was it true?</li></ol><p><strong>AWS Fault Injection Service</strong> can do this for you. It costs $0.10 for each minute of an action. A cheap start is <code>aws rds reboot-db-instance --db-instance-identifier test-db --force-failover</code>.</p><div class="callout "><p class="callout-title"><span>SRE, DevOps, platform engineering</span></p><p><strong>DevOps</strong> is an idea: build and run together. <strong>SRE</strong> is one way to do it, with numbers and code. <strong>Platform engineering</strong> builds an internal product, so that other teams can do it alone.</p></div><div class="callout plain"><p class="callout-title"><span>Calculate</span></p><ol><li>Your SLO is 99.5% in 28 days. You have 4 million requests. How many may fail?</li><li>This week, 15,000 failed. How much of the budget is left?</li><li>Your app needs three services, each with 99.9%. What is the best that you can reach?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">20,000.</li><li value="2">5,000, so 25%. Be careful now.</li><li value="3">0.999³ = 99.7%.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>SLI is the measurement, SLO your goal, SLA the contract.</li><li>100% is the wrong goal. Each nine costs about ten times more.</li><li>The error budget decides between new features and repair work.</li><li>Alarm on burn rate, not on every error.</li><li>Remove toil, and practice failure on purpose.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>What is an error budget?</summary><p>The part that may fail. With an SLO of 99.9% it is 0.1%.</p></details><details><summary>Which should be stricter, SLO or SLA?</summary><p>The SLO, so you see the problem before it costs money.</p></details><details><summary>Your error budget is empty. What does the team do?</summary><p>Stop new features, and work on reliability.</p></details><details><summary>How long may a service with 99.9% be down in 30 days?</summary><p>About 43 minutes.</p></details></div><h2>Read more about this</h2><ul><li><a href="../high-availability/">High Availability and Disaster Recovery</a>: Plan for failure, and choose a recovery plan you can afford.</li><li><a href="../one-app-4/">One App 4: A Bad Day</a>: Break the shop on purpose: alarm, git revert, and a repair that lasts.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../monitoring-tools/"><div class="dir">Previous</div><div class="title">Monitoring Tools: Which One, and How to Start</div></a><a class="next" href="../incidents/"><div class="dir">Next</div><div class="title">Incidents: When Production Is Down</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

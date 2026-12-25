@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CDK and Terraform: Other Ways to Write It - The Ultimate DevOps Book</title>
+  <meta name="description" content="Two other popular ways to write infrastructure as code." />
+  <meta name="author" content="Rahul Saharan" />
+  <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#1f2d3d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2d3d'/%3E%3Cpath d='M10.5 22a4.8 4.8 0 0 1-.4-9.6 6.4 6.4 0 0 1 12.2 1.7A4 4 0 0 1 21.8 22z' fill='none' stroke='%23f5a045' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Ultimate DevOps Book" />
+  <meta property="og:title" content="CDK and Terraform: Other Ways to Write It" />
+  <meta property="og:description" content="Two other popular ways to write infrastructure as code." />
+  <meta property="og:locale" content="en_US" />
+  <!-- address --><link rel="canonical" href="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cdk-terraform/" /><meta property="og:url" content="https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cdk-terraform/" /><meta property="og:image" content="https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="The Ultimate DevOps Book: from code to a running app" /><meta name="twitter:card" content="summary_large_image" /><!-- /address -->
+  <!-- about --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CDK and Terraform: Other Ways to Write It", "description": "Two other popular ways to write infrastructure as code.", "inLanguage": "en", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "articleSection": "Terraform and Setup as Code", "author": {"@type": "Person", "name": "Rahul Saharan"}, "isPartOf": {"@type": "Book", "name": "The Ultimate DevOps Book"}, "url": "https://rahul-saharan.github.io/the-ultimate-devops-book/ch/cdk-terraform/", "image": "https://rahul-saharan.github.io/the-ultimate-devops-book/assets/og-cover.png"}</script><!-- /about -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = localStorage.getItem('awsbook-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content" id="skip-link">Skip to content</a>
+
+  <header class="app-header">
+    <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open chapter list" aria-expanded="false" data-icon="menu"></button>
+    <a href="../../#/" class="brand"><i data-icon="cloud"></i><span><span class="full">The Ultimate </span>DevOps Book</span></a>
+    <button class="header-search" id="header-search" type="button" aria-label="Search the book"><i data-icon="search"></i><span>Search the book</span><kbd>Ctrl K</kbd></button>
+    <div class="header-spacer"></div>
+    <a href="../../#/tools/cost" class="icon-btn" title="Cost calculator and other tools" aria-label="Tools"><i data-icon="calc"></i><span>Tools</span></a>
+    <a href="../../#/progress" class="icon-btn" title="Your progress and bookmarks" aria-label="Progress"><i data-icon="check"></i><span>Progress</span></a>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+    <a href="../../#/" class="icon-btn" id="repo-link" title="Source on GitHub" aria-label="GitHub" target="_blank" rel="noopener" hidden><i data-icon="code"></i></a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Chapters">
+      <div class="nav-progress">
+        <div class="label"><span id="progress-label">0 read</span><a href="../../#/progress">View progress</a></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <nav id="nav-tree"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="main">
+      <div class="content-wrap">
+        <article class="content" id="content" tabindex="-1">
+          <p class="muted loading">Loading the book…</p>
+          <!-- The next block is for search engines and for browsers without JavaScript. scripts/build.py fills it. -->
+          <div class="static"><!-- chapters --><h1>CDK and Terraform: Other Ways to Write It</h1><p>CloudFormation is not the only way to write your setup as code. This chapter compares the popular tools and helps you to choose <strong>one</strong>.</p><h2 id="the-four-tools">The four tools</h2><div class="table-scroll"><table><thead><tr><th>Tool</th><th>You write</th><th>Made by</th><th>Works with</th></tr></thead><tbody><tr><td><strong>CloudFormation</strong></td><td>YAML or JSON</td><td>AWS</td><td>AWS only</td></tr><tr><td><strong>AWS CDK</strong></td><td>Python, TypeScript, Java, Go, C#</td><td>AWS (open source)</td><td>AWS (it makes CloudFormation)</td></tr><tr><td><strong>Terraform</strong> or <strong>OpenTofu</strong></td><td>HCL, a simple own language</td><td>HashiCorp (IBM), or the community</td><td>AWS, Azure, Google, GitHub and more</td></tr><tr><td><strong>AWS SAM</strong></td><td>Short YAML</td><td>AWS (open source)</td><td>Serverless apps on AWS</td></tr></tbody></table></div><p>They all have the same idea: a file says what you want, and the tool builds it.</p><h2 id="the-same-bucket-three-ways">The same bucket, three ways</h2><p><strong>Terraform:</strong></p><div class="code-block"><div class="code-top"><span class="filename">main.tf</span></div><pre><code>terraform {
+  required_version = "&gt;= 1.10"
+  required_providers {
+    aws = { source = "hashicorp/aws", version = "~&gt; 6.0" }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+  default_tags {
+    tags = { project = "shop", env = "test" }
+  }
+}
+
+resource "aws_s3_bucket" "files" {
+  bucket_prefix = "shop-files-"
+}
+
+resource "aws_s3_bucket_public_access_block" "files" {
+  bucket                  = aws_s3_bucket.files.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+output "bucket" {
+  value = aws_s3_bucket.files.bucket
+}</code></pre></div><p><strong>CDK in Python:</strong></p><div class="code-block"><div class="code-top"><span class="filename">app.py</span></div><pre><code>import aws_cdk as cdk
+from aws_cdk import aws_s3 as s3
+
+class ShopStack(cdk.Stack):
+    def __init__(self, scope, id, **kwargs):
+        super().__init__(scope, id, **kwargs)
+        s3.Bucket(
+            self, "Files",
+            block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
+            enforce_ssl=True,
+            removal_policy=cdk.RemovalPolicy.RETAIN,
+        )
+
+app = cdk.App()
+ShopStack(app, "Shop")
+app.synth()</code></pre></div><p><strong>SAM</strong>, for a complete API with one function:</p><div class="code-block"><div class="code-top"><span class="filename">template.yaml</span></div><pre><code>AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  Hello:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.13
+      Architectures: [arm64]
+      Handler: app.handler
+      CodeUri: src/
+      Events:
+        Web:
+          Type: HttpApi
+          Properties:
+            Path: /hello
+            Method: get</code></pre></div><p>Look at how short SAM is. It creates the function, its role, the API and the permission.</p><h2 id="how-you-work-with-each">How you work with each</h2><div class="table-scroll"><table><thead><tr><th>Step</th><th>Terraform</th><th>CDK</th><th>SAM</th></tr></thead><tbody><tr><td>Prepare</td><td><code>terraform init</code></td><td><code>cdk bootstrap</code> (once per account and Region)</td><td><code>sam init</code></td></tr><tr><td><strong>See the changes</strong></td><td><code>terraform plan</code></td><td><code>cdk diff</code></td><td><code>sam deploy</code> shows them</td></tr><tr><td>Build</td><td><code>terraform apply</code></td><td><code>cdk deploy</code></td><td><code>sam build</code>, then <code>sam deploy --guided</code></td></tr><tr><td>Delete all</td><td><code>terraform destroy</code></td><td><code>cdk destroy</code></td><td><code>sam delete</code></td></tr></tbody></table></div><div class="callout plain"><p class="callout-title"><span>Always read the plan</span></p><p><code>terraform plan</code> and <code>cdk diff</code> show what will happen. Look for the words <strong>destroy</strong> and <strong>replace</strong>. If a database is there, stop.</p></div><h2 id="terraform-state-the-one-thing-to-understand">Terraform state: the one thing to understand</h2><p>Terraform keeps a file called <strong>state</strong>. It remembers what it created. CloudFormation and CDK keep this inside AWS. With Terraform, <strong>you</strong> must look after it.</p><ul><li><strong>Do not</strong> keep it only on your laptop. If you lose it, Terraform forgets everything.</li><li><strong>Do not</strong> put it in Git. It can contain passwords.</li><li><strong>Do</strong> keep it in a private S3 bucket with versioning:</li></ul><div class="code-block"><div class="code-top"><span class="filename">backend.tf</span></div><pre><code>terraform {
+  backend "s3" {
+    bucket       = "my-terraform-state-111122223333"
+    key          = "shop/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}</code></pre></div><p><code>use_lockfile</code> stops two people from changing things at the same time. Old guides use a DynamoDB table for this. You do not need it now.</p><div class="callout "><p class="callout-title"><span>Terraform and OpenTofu</span></p><p>In 2023, Terraform changed its license. The community made a free copy named <strong>OpenTofu</strong>. The commands are almost the same (<code>tofu plan</code>). Both are free for normal use in a company.</p></div><h2 id="which-one-should-i-learn">Which one should I learn?</h2><ul><li>Many <strong>job ads</strong> ask for Terraform.</li><li>CDK is very productive for developers, but it can hide what it creates. Look at the result with <code>cdk synth</code>.</li><li>Learn the <strong>basics of CloudFormation</strong> in any case. CDK and SAM both turn into it, and the error messages come from it.</li></ul><p><strong>The best tool is the one that your team already uses.</strong> Do not use three.</p><div class="callout cost"><p class="callout-title"><span>Defaults can cost money</span></p><p>High-level tools create a lot from one line. In CDK, <code>ec2.Vpc(self, &quot;Vpc&quot;)</code> creates NAT gateways by default, one for each zone. For practice, write <code>nat_gateways=0</code>. Always look at the plan for NAT gateways, load balancers and databases.</p></div><h2 id="ai-can-write-it-you-must-read-it">AI can write it. You must read it.</h2><p>AI tools write Terraform and CDK well. Still check three things:</p><ol><li>Is anything open to <code>0.0.0.0/0</code> that should not be?</li><li>Is there <code>&quot;*&quot;</code> in an IAM policy?</li><li>What does it cost per month?</li></ol><div class="callout plain"><p class="callout-title"><span>Which tool, and what now?</span></p><ol><li>Your company uses AWS, Cloudflare and GitHub. You want to describe all three as code.</li><li>A team of TypeScript developers works only with AWS.</li><li>The state file of Terraform was on the laptop of a colleague, and the laptop is broken. What now?</li><li>An AI writes a template for you. It looks good. What do you check before you apply it?</li></ol><details class="answers"><summary>Answers</summary><ol><li value="1">Terraform (or OpenTofu). It has providers for all three.</li><li value="2">CDK is a good choice. They already know the language.</li><li value="3">The real things still exist, but Terraform does not know them any more. Bring them back with <code>import</code> blocks. Then put the state into S3, today.</li><li value="4">The <strong>plan</strong>: What is created, what is deleted? Then: open ports, public buckets, too many permissions, and the price.</li></ol></details></div><h2 id="summary">Summary</h2><ul><li>All tools share one idea: describe, look at the plan, apply.</li><li>Terraform works with many clouds. CDK uses real programming languages. SAM is short for serverless.</li><li>Keep Terraform state in S3, with versioning and a lock.</li><li>Choose one tool, and always read the plan.</li></ul><div class="quiz"><p>Check yourself</p><details><summary>Where should a team keep the Terraform state file?</summary><p>In a private, encrypted S3 bucket with versioning and locking.</p></details><details><summary>What does CDK create in the background?</summary><p>A CloudFormation template.</p></details><details><summary>A plan says "1 to destroy" and it is your database. What do you do?</summary><p>Stop. Do not apply. Find out why it would be replaced.</p></details></div><h2>Read more about this</h2><ul><li><a href="../terraform-team/">Terraform in a Team: State, Modules and Environments</a>: Modules, remote state, environments and safe changes in a team.</li></ul><nav class="chapter-nav" aria-label="Previous and next chapter"><a class="prev" href="../cloudformation/"><div class="dir">Previous</div><div class="title">CloudFormation: Your Setup as Code</div></a><a class="next" href="../terraform-start/"><div class="dir">Next</div><div class="title">Terraform: From the First File to a Web Server</div></a></nav><!-- /chapters --><noscript><p class="muted">The diagrams, the search and the tools need JavaScript.</p></noscript></div>
+        </article>
+        <aside class="toc-right" id="toc-right" aria-label="On this page"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search chapters, services, commands" aria-label="Search text" autocomplete="off" spellcheck="false" />
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script src="../../assets/vendor/prism-core.min.js"></script>
+  <script src="../../assets/vendor/prism-clike.min.js"></script>
+  <script src="../../assets/vendor/prism-bash.min.js"></script>
+  <script src="../../assets/vendor/prism-json.min.js"></script>
+  <script src="../../assets/vendor/prism-yaml.min.js"></script>
+  <script src="../../assets/vendor/prism-python.min.js"></script>
+  <script src="../../assets/vendor/prism-hcl.min.js"></script>
+  <script src="../../assets/vendor/prism-sql.min.js"></script>
+  <script src="../../assets/js/markdown.js"></script>
+  <script src="../../assets/js/visuals.js"></script>
+  <script src="../../assets/js/tools.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>
